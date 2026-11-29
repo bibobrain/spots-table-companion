@@ -281,8 +281,6 @@
       card.filled[ref.slot] = true;
     });
     out.yard = yardAfter; out.bones = bonesAfter;
-    const unscored = out.cards.filter(card => !card.scored);
-    if (unscored.length && unscored.every(card => card.filled.every(Boolean))) unscored.forEach(card => { card.scored = true; });
     return appendRecord(state, out, event, filled.length, filled, emptied);
   }
   function endGame(state) {

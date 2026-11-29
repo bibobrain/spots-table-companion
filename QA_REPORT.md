@@ -1,4 +1,43 @@
-# Validation — 1.0.0-rc.18 (2026-11-29)
+# Validation — 1.0.0-rc.19 (2026-11-29)
+
+## Scope of this candidate
+
+This revision separates the thin Yard indicator, existing scene and 0–7 slider; replaces duplicate dog-builder entry points with one right-opening +; enlarges Dice and Bones quantity controls; and distinguishes empty dog-card spaces from placed dice. Complete dogs remain unscored until the explicit 计分 (Score) action. A Yard drag is grouped by its actual gesture instead of a pause timeout, and scoring at the six-card limit selects an available focus target.
+
+The game model intentionally changes to remove automatic scoring from filling and settlement. The settlement feasibility model, saved-game schema, illustration atlases and previously scored cards remain in use. Runtime journal copy contains only approved phrases; unapproved alternatives remain outside the public release. The positive matched-BUST threshold for “万中无一的黑” remains 0.0001.
+
+## Observed source checks
+
+The current candidate passed all 78 module checks:
+
+| Suite | Passed | Scope |
+|---|---:|---|
+| `tests/test_game_model.cjs` | 19 | Current-game state, explicit scoring and settlement behavior |
+| `tests/test_settlement_model.cjs` | 23 | Settlement feasibility against the page's probability code |
+| `tests/test_journal_strategy.cjs` | 16 | Recorded-plan classification and approved-title behavior |
+| `tests/test_journal_reactions.cjs` | 20 | Context qualification, rarity boundaries and approved-only reactions |
+
+These source checks do not establish browser interaction, responsive layout, physical-device behavior, public deployment, or user acceptance.
+
+## Browser verification
+
+The current candidate was exercised in Chrome through the original HTML entrypoint on an isolated loopback origin. At the normal 1525 px desktop viewport, the single Dogs + opened a 420 px palette to its right without inserting another builder button. The thin Yard indicator, existing illustration, and full-width slider appeared in that order. An empty space and a placed die were visually distinct.
+
+At 390 px and 320 px viewport widths, the dog palette stayed inside the page. The corresponding document widths were 375 px and 305 px, including the browser's scrollbar allowance; neither page overflowed horizontally. All four Dice/Bones stepper controls measured 44 × 44 px at 320 px. The viewport override was reset after the checks. These are browser viewport checks, not physical-device measurements.
+
+The actual entrypoint retained a fully filled, unscored dog after adding a bone and reloading. The page still showed 待计分 and an explicit Score action. Scoring with another empty dog present moved focus to that dog's first empty space. At the six-card limit, scoring the remaining five complete dogs produced 6 / 6 in the scored gallery and focused the enabled End game button.
+
+Confirming BUST cleared Yard and all unscored placed dice while retaining five templates and the previously scored dog. One Undo restored the pre-BUST board. A pointer drag from Yard 7 to 4 was reversed by one Undo back to 7; keyboard End and Undo also updated the value correctly. The pause-spanning pointer lifetime was inspected in source; the physical paused-pointer sequence was not separately replayed in this pass.
+
+The mixed-record journal showed the approved rare-result headline and omitted unapproved strategy/action remarks while preserving the factual entries. Fresh desktop, mobile picker, and journal screenshots accompany this revision. The rc.18 observations retained below describe that earlier version.
+
+## Package and publication checks
+
+The release workflow runs the existing eight release checks on the final source and extracted offline ZIP, compares all 26 archive members byte for byte, and freezes the 35 tracked files. Only the intended 13 tracked files may differ from the rc.18 baseline. The settlement model and all other protected files must match that baseline. Browser evidence is bound to the exact seven runtime files and slot metadata. Published assets and the original Pages deployment are read back separately before the release is adopted.
+
+---
+
+## Earlier validation — 1.0.0-rc.18 (2026-11-29)
 
 ## Layout and interaction
 

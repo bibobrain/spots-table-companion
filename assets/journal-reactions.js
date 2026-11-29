@@ -5,148 +5,148 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  // Short reactions combine original copy with familiar gaming expressions.
-  // They describe this recorded move, never a future roll or a player's character.
+  // Only wording explicitly approved by the user is active. Empty pools retain
+  // their event identity while the remaining choices await review.
   const LINES = {
-    recorded: ['这一笔，记下了', '有案可查', '留个爪印'],
-    fillZero: ['空手而归', '路过，没坐下', '白忙一场'],
-    fillOne: ['先占一格', '落子有声', '一点进账', '这一颗有着落'],
-    fillMany: ['各就各位', '安排得明白', '一并收下', '有序入座'],
-    fillLots: ['满载而归', '大户进场', '排着队入座', '这桌坐得下'],
-    scored: ['收狗回家', '牵走一位', '这一只，齐了'],
-    scoredMany: ['一并牵走', '结伴回家', '收队有方'],
-    rareFill: ['全是技术', '凭本事走运', '冷门开了', '借了点东风'],
-    veryRareFill: ['建议查查骰子', '概率留了后门', '天选之骰'],
-    rareLots: ['欧气有点盈余', '冷门开大了', '一并破例'],
-    veryRareLots: ['建议查查骰子', '概率集体请假', '欧气包场'],
-    rareScore: ['凭本事收狗', '天意也来凑整', '冷门送到家'],
-    rareZero: ['精准避奖', '空手中的孤品', '运气用在了别处'],
-    highRiskFill: ['悬崖上捡漏', '刀尖上落子', '富贵险中求'],
-    highRiskScore: ['虎口牵狗', '悬崖边收队', '险路送到家'],
-    highRiskZero: ['刀尖上空转', '空手凯旋', '虚惊一场'],
-    bust: ['体面散场', '此处省略战报', '计划赶不上骰子', '后院谢幕'],
-    rareBust: ['冷门有埋伏', '概率刺客', '偏偏这一颗'],
-    veryRareBust: ['冷门留了座', '概率刺客', '天谴局'],
-    ultraRareBust: ['万中无一的黑', '概率刺客'],
-    highRiskBust: ['胆子够大，动静也够大', '风度留在起跳时', '狗在河边走'],
-    reward: ['骨头另算', '换个计量单位'],
-    rewardGain: ['骨头到手', '口粮到账', '有骨为证'],
-    rewardBig: ['一捧收下', '大份到账', '口粮很有分量'],
-    rewardZero: ['没领到骨头', '空碗而归', '骨头缺席'],
-    rareReward: ['冷门送骨', '全是技术', '凭本事领赏'],
-    veryRareReward: ['建议查查骰子', '概率留了后门', '天选口粮'],
-    rareRewardZero: ['精准避骨', '罕见的空碗'],
-    highRiskReward: ['刀尖上添饭', '悬崖边取餐', '险中取骨'],
-    resource: ['骨头另算', '翻翻账本'],
-    resourceGain: ['余粮添了', '骨头入库', '存粮见长'],
-    resourceZero: ['库存未动', '账面如常', '骨头没变'],
-    resourceLoss: ['库存见薄', '花骨有声', '骨头出库'],
-    checkpoint: ['等下一位落座', '新客未入席', '留个位子']
+    recorded: [],
+    fillZero: [],
+    fillOne: [],
+    fillMany: [],
+    fillLots: [],
+    scored: ["收狗回家"],
+    scoredMany: [],
+    rareFill: ["全是技术"],
+    veryRareFill: [],
+    rareLots: [],
+    veryRareLots: [],
+    rareScore: [],
+    rareZero: [],
+    highRiskFill: [],
+    highRiskScore: [],
+    highRiskZero: [],
+    bust: [],
+    rareBust: ["概率刺客"],
+    veryRareBust: ["概率刺客"],
+    ultraRareBust: ["万中无一的黑", "概率刺客"],
+    highRiskBust: ["胆子够大，动静也够大", "狗在河边走"],
+    reward: [],
+    rewardGain: [],
+    rewardBig: [],
+    rewardZero: [],
+    rareReward: ["全是技术"],
+    veryRareReward: [],
+    rareRewardZero: [],
+    highRiskReward: [],
+    resource: [],
+    resourceGain: [],
+    resourceZero: [],
+    resourceLoss: [],
+    checkpoint: []
   };
 
   const ACTIONS = {
     normal: {
-      safe: ['落骰为定', '点数已落座'],
-      bust: ['场面一度安静', '此骰作罢']
+      safe: [],
+      bust: []
     },
     howl: {
-      safe: ['回声不算', '一嗓子开场'],
-      bust: ['一声震院', '余音绕梁']
+      safe: [],
+      bust: []
     },
     rollover: {
-      safe: ['翻身未必翻盘', '这一面朝上'],
-      bust: ['翻身也是翻车', '侧翻现场'],
-      cleared: ['院子松了口气', '翻出点空地']
+      safe: [],
+      bust: [],
+      cleared: []
     },
     dig: {
-      safe: ['刨根问底', '地下作业'],
-      bust: ['坑归自己了', '挖到此为止']
+      safe: [],
+      bust: []
     },
     retrieve: {
-      safe: ['按图索骥', '带着门牌来'],
-      bust: ['按图翻车', '门牌没保平安']
+      safe: [],
+      bust: []
     },
     track: {
-      safe: ['鼻子说了算', '循味而行'],
-      bust: ['鼻子也有盲区', '嗅到一阵冷风'],
-      spent: ['付费闻一闻', '这鼻子有账单']
+      safe: [],
+      bust: [],
+      spent: []
     },
     trot: {
-      safe: ['小步快跑', '小跑一程'],
-      bust: ['小步踩了大坑', '小跑大动静']
+      safe: [],
+      bust: []
     },
     walk: {
-      safe: ['随骰散步', '沿途看看'],
-      bust: ['散步散到沟里', '回家突然顺路'],
-      extra: ['还惦记着远路', '归程多留一步'],
-      stopped: ['到此收绳', '不加这一程']
+      safe: [],
+      bust: [],
+      extra: [],
+      stopped: []
     },
     fetch: {
-      safe: ['只认这一门', '一色通行'],
-      bust: ['一色也翻车', '偏爱没偏成']
+      safe: [],
+      bust: []
     },
     guard: {
-      safe: ['门槛说了算', '大点数谢绝'],
-      bust: ['守门没守住', '门内起风了']
+      safe: [],
+      bust: []
     },
     hunt: {
-      safe: ['只留两席', '二位有请'],
-      bust: ['名额少，动静大', '精选的麻烦']
+      safe: [],
+      bust: []
     },
     scavenge: {
-      safe: ['低头寻宝', '路边捡一手'],
-      bust: ['捡了个响的', '路边也有坑']
+      safe: [],
+      bust: []
     },
     search: {
-      safe: ['七颗寻八', '一心凑个八'],
-      bust: ['寻宝寻到坑', '算盘先收一收']
+      safe: [],
+      bust: []
     },
     bolt: {
-      safe: ['一颗一步', '爪子管刹车'],
-      bust: ['后院先喊停', '飞奔急停']
+      safe: [],
+      bust: []
     },
     chase: {
-      safe: ['追着悬念跑', '先追上再说'],
-      bust: ['风停在后院', '追到一声响']
+      safe: [],
+      bust: []
     },
     dogpile: {
-      safe: ['挤出点热闹', '尾巴各归各'],
-      bust: ['叠出了动静', '挤翻了场面'],
-      oldDie: ['旧骰也入席', '新旧同桌']
+      safe: [],
+      bust: [],
+      oldDie: []
     },
     run: {
-      safe: ['耳后有风', '跑出点风声'],
-      bust: ['风停在这步', '奔跑临时收场']
+      safe: [],
+      bust: []
     },
     sprint: {
-      safe: ['各跑各的缺口', '斑点没齐先起跑'],
-      bust: ['齐步急停', '集体歇一脚']
+      safe: [],
+      bust: []
     },
     beg: {
-      safe: ['眼神递申请', '碗已就位'],
-      gain: ['眼神获批', '准予加餐']
+      safe: [],
+      gain: ['眼神获批']
     },
     chew: {
-      safe: ['细嚼慢算', '慢慢嚼账'],
-      gain: ['嚼出了余粮', '骨头越嚼越多'],
-      doubled: ['翻倍还带零头', '两份还添一根'],
-      zero: ['嚼了个原数', '嘴忙账不动']
+      safe: [],
+      gain: [],
+      doubled: [],
+      zero: []
     },
     gobble: {
-      safe: ['先咽了再说', '这一口很忙'],
-      loss: ['吃到账本上', '库存下了肚']
+      safe: [],
+      loss: []
     },
     playdead: {
-      safe: ['闭目候场', '眼闭耳开'],
-      bust: ['这下躺实了', '躺也没躲过'],
-      placed: ['不动声色', '闭眼落子'],
-      gain: ['闭目收礼', '骨头送到枕边'],
-      zero: ['躺着没领到', '骨头没来']
+      safe: [],
+      bust: [],
+      placed: [],
+      gain: [],
+      zero: []
     },
     stay: {
-      safe: ['坐等下文', '以静制动'],
-      gain: ['坐收骨头', '坐等有了回音'],
-      zero: ['骨头也没动', '安坐如初']
+      safe: [],
+      gain: [],
+      zero: []
     }
   };
 
@@ -193,6 +193,7 @@
   // Keep a saved event's wording stable across reopening, undo/restore and
   // list reordering. Pool selection never depends on the other records.
   function pick(lines, record, namespace) {
+    if (!Array.isArray(lines) || lines.length === 0) return '';
     const identity = typeof record.id === 'string' || typeof record.id === 'number'
       ? String(record.id)
       : String(record.createdAt || '') + ':' + String(record.sequence || '') + ':' + String(record.kind || '');
@@ -276,7 +277,8 @@
   }
 
   /**
-   * Return original plain-text reactions to one saved record.
+   * Return approved plain-text reactions and stable event keys for one record.
+   * An empty reaction means that event's wording has not been approved.
    * options.risk must be the number|null returned by PipJournalStrategy.riskOf.
    * Rarity independently checks the observed outcome against its frozen bucket;
    * risk is the complete plan's pre-action BUST probability. Neither is inferred
@@ -307,14 +309,15 @@
     const key = headlineKey(record, facts);
     const mode = typeof snapshot.mode === 'string' && Object.prototype.hasOwnProperty.call(ACTIONS, snapshot.mode)
       ? snapshot.mode : null;
-    let actionLine = '';
+    let actionLine = '', selectedActionKey = null;
     if (mode) {
       const action = ACTIONS[mode];
       const requested = actionKey(record, facts, mode, params);
       const selected = Object.prototype.hasOwnProperty.call(action, requested) ? requested : 'safe';
+      selectedActionKey = mode + ':' + selected;
       actionLine = pick(action[selected], record, 'action:' + mode + ':' + selected);
     }
-    return { headline: pick(LINES[key], record, 'headline:' + key), actionLine };
+    return { headline: pick(LINES[key], record, 'headline:' + key), actionLine, resultKey: key, actionKey: selectedActionKey };
   }
 
   return Object.freeze({ forRecord });

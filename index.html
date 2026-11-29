@@ -207,7 +207,6 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .dog-builder .draft-chip,.dog-builder .draft-placeholder{width:44px;height:44px;flex:none}
 .dog-builder .clear-draft[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}
 .dog-builder .create-dog{min-height:44px;padding:10px 13px;font-size:12px}
-.pack-heading-tools #openBuilder[aria-expanded=true],#addNextDog[aria-expanded=true]{background:#e7eddc;border-color:#9dae8e;color:#3e5a3b}
 .dog-name{display:block;min-width:0}
 .dog-name-en{display:block;font:400 17px/1.3 Georgia,'Times New Roman',serif;letter-spacing:0;text-transform:none;word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
 .dog-name-zh{display:block;margin-top:5px;font:400 13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif;letter-spacing:0;color:#64715d;word-break:normal;overflow-wrap:break-word}
@@ -294,23 +293,70 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 @media(prefers-reduced-motion:reduce){.yard-story *{animation:none!important;transition:none!important}.yard-story .yard-dirt-flight{display:none}.yard-meter .yard-meter-fill{transition:none}}
 
 
-/* Full-width Yard scale and compact, adjacent roll controls. */
-.yard{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:0 0 12px}
-.yard .num,.yard .num:nth-child(n+5){grid-column:auto;position:relative;min-height:44px;border:1px solid transparent;border-radius:5px;background:var(--quiet);font:400 18px/1 Georgia,'Times New Roman',serif;color:var(--muted);box-shadow:none}
-.yard{--yard-fill:#d6e9de;--yard-edge:#5d8074;--yard-ink:#365e50}
-.yard[data-level=caution]{--yard-fill:#f1e6bf;--yard-edge:#a18138;--yard-ink:#76602e}
-.yard[data-level=full]{--yard-fill:#f2d5cd;--yard-edge:#b26352;--yard-ink:#914d41}
-.yard .num.is-filled{background:var(--yard-fill);color:var(--yard-ink)}
-.yard .num[aria-pressed=true]{border-color:var(--yard-edge);background:var(--yard-fill);color:var(--yard-ink);box-shadow:inset 0 -3px var(--yard-edge);font-weight:700}
-.yard .num:hover{border-color:var(--yard-edge)}
-.yard-scene{margin-bottom:0}
-.yard-status{min-width:0}
-.controlrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.valuebox{flex:none;flex-direction:row;justify-content:center;gap:12px;padding:6px 8px}
-.valuebox label{gap:6px;white-space:nowrap}
-.valuebox .token-icon{width:28px;height:28px}
-.stepper{gap:4px}
-.stepper output{width:24px}
+/* Yard is a quiet gauge above the scene, with its adjustment underneath. */
+.yard-section .head{gap:12px;margin-bottom:10px}
+.yard-heading{flex:1;gap:14px}
+.yard-status{flex:1;gap:13px}
+.yard-status .status-value{flex:none}
+.yard-meter{display:block;flex:1;height:5px;min-width:28px;border-radius:4px;background:#e7e9e2;overflow:hidden}
+.yard-meter .yard-meter-fill{display:block;width:var(--yard-progress,0%);height:100%;border-radius:inherit;background:currentColor;opacity:var(--yard-depth,.65);transition:width .13s ease-out,background .18s,opacity .18s}
+.yard-scene{margin-bottom:8px}
+.yard{display:block;margin:0 0 2px;padding:0 8px;--yard-edge:#5d8074;--yard-fill:#d6e9de;--yard-ink:#365e50}
+.yard[data-level=caution]{--yard-edge:#a18138;--yard-fill:#f1e6bf;--yard-ink:#76602e}
+.yard[data-level=full]{--yard-edge:#b26352;--yard-fill:#f2d5cd;--yard-ink:#914d41}
+.yard-range{display:block;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:ew-resize;touch-action:pan-y;--yard-progress:0%}
+.yard-range::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--yard-edge) 0 var(--yard-progress),#e4e8e1 var(--yard-progress) 100%)}
+.yard-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border:3px solid var(--paper);border-radius:50%;background:var(--yard-edge);box-shadow:0 0 0 1px var(--yard-edge),0 2px 5px #3f59431a}
+.yard-range::-moz-range-track{height:5px;border-radius:5px;background:#e4e8e1}
+.yard-range::-moz-range-progress{height:5px;border-radius:5px;background:var(--yard-edge)}
+.yard-range::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--paper);border-radius:50%;background:var(--yard-edge);box-shadow:0 0 0 1px var(--yard-edge)}
+.yard-range:focus-visible{outline:2px solid var(--yard-edge);outline-offset:2px;border-radius:8px}
+.yard-range:disabled{cursor:default;opacity:.45}
+.yard-scale{display:flex;justify-content:space-between;gap:0;margin:-4px 1px 0;color:#869086;font:400 14px/1.5 Georgia,serif;pointer-events:none}
+.yard-scale span{width:20px;text-align:center}
+.yard-scale span[aria-current=true]{color:var(--yard-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
+/* One entrance, beside its subject. */
+.dogs-identity{display:flex;align-items:center;gap:8px}
+#openBuilder{width:44px;height:44px;min-width:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:24px;font-weight:400;line-height:1}
+#openBuilder[aria-expanded=true]{background:var(--mint-paper);border-color:#9eafa7;color:#355c4d}
+#openBuilder:hover{background:var(--quiet)}
+.pack-section .head{margin-bottom:8px}
+.pack-empty{min-height:94px;justify-content:center;padding:20px;border:0;background:var(--quiet);color:#819184;font-size:13px}
+.dog-builder{transform-origin:top left}
+.dog-builder .builder-heading{min-height:38px}
+.dog-builder .builder-heading p{margin:0;font-size:12px}
+.dog-builder .create-dog{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-family:inherit;font-size:25px;font-weight:400;line-height:1}
+.dog-builder .builder-footer{grid-template-columns:minmax(0,1fr) 44px}
+.dog-builder .draft-selection{justify-content:flex-start}
+@keyframes builder-unfold{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
+/* Placed dice are solid objects; vacant spots remain light outlines. */
+.card-slot .vacant-face{width:29px;height:29px}
+.card-slot .vacant-face rect{fill:#fffef74d;stroke:#87917f;stroke-width:1.15;stroke-dasharray:2 2.6}
+.card-slot .vacant-face circle{fill:#78836f;opacity:.72}
+.card-slot.is-filled .die-art{width:46px;height:52px;filter:drop-shadow(0 3px 2px #263e392b)}
+.die-art--placed>path:nth-of-type(1){fill:#76998a;stroke:#3f6555}
+.die-art--placed>path:nth-of-type(2){fill:#28483e;stroke:#203b33}
+.die-art--placed>rect:first-of-type{fill:#3e6958;stroke:#254e3e;stroke-width:2}
+.die-art--placed>rect:nth-of-type(2){stroke:#a0bcaa;opacity:.5}
+.die-art--placed g[data-pip] circle{fill:#fffdf1}
+.die-art--placed g[data-pip] path{stroke:#c8d7c8;stroke-opacity:.45}
+/* Quantity is expressed by the pieces, with one clear number and two controls. */
+#outcomes>.outcome-heading{margin-bottom:12px}
+.controlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px);margin:0 auto 20px;justify-content:stretch}
+.valuebox{position:relative;display:block;min-width:0;width:auto;height:208px;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--quiet);overflow:hidden}
+.valuebox label{position:absolute;top:17px;left:17px;display:block;font-size:12px;line-height:24px;color:#6a7f74;letter-spacing:.035em}
+.valuebox .stepper{display:contents}
+.valuebox .stepper button{position:absolute;top:7px;width:44px;height:44px;min-width:44px;min-height:44px;background:transparent;border:0;border-radius:10px;font-size:25px;color:#4b6f60;z-index:2}
+.valuebox .stepper button:first-child{right:51px}
+.valuebox .stepper button:last-child{right:7px}
+.valuebox .stepper button:not(:disabled):hover{background:#dce9e2}
+.valuebox .stepper output{position:absolute;right:20px;bottom:12px;width:auto;min-width:22px;font:500 33px/1.1 Georgia,serif;color:#3e5e50;text-align:right;z-index:1}
+.resource-art{position:absolute;inset:48px 13px 38px;pointer-events:none}
+.token-piece{display:block;position:absolute;left:50%;top:50%;width:var(--piece-size,92px);height:var(--piece-size,92px);transform:translate(-50%,-50%) translate(var(--piece-x,0px),var(--piece-y,0px)) rotate(var(--piece-turn,0deg));filter:drop-shadow(0 3px 3px #455b4820)}
+.token-piece .die-art,.token-piece .bone-art{display:block;width:100%;height:100%}
+.resource-art[data-count="0"] .token-piece{opacity:.23;filter:none}
+.result-definition:empty{display:none}
 .result-definition{display:block;text-align:left;margin:0 0 9px}
 .result-matrix{display:grid;grid-template-columns:minmax(0,1fr) 164px;column-gap:12px;align-items:stretch}
 .result-matrix .fill-grid{grid-column:1;grid-row:1}
@@ -318,48 +364,43 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .result-matrix .unknown-note{grid-column:1/-1;grid-row:3}
 .result-matrix .bust-line{position:relative;grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:7px;width:100%;padding:13px 9px;text-align:center}
 .result-matrix .bust-title{justify-content:center;gap:5px}
-.result-matrix .bust-title small{flex-basis:100%;font-size:10px}
 .result-matrix .bust-line output{margin:0;font-size:32px}
 .result-matrix .bust-reset{position:absolute;right:8px;top:7px;font-size:13px;opacity:.65}
 .result-matrix:has(>.fill-grid[hidden]){grid-template-columns:1fr}
 .result-matrix:has(>.fill-grid[hidden]) .bust-line{grid-column:1;grid-row:auto;flex-direction:row;gap:16px;min-height:64px}
-.result-matrix:has(>.fill-grid[hidden]) .bust-title small{flex-basis:auto}
 .fill-item{justify-content:center;min-height:104px}
 @media(max-width:650px){
- .yard{gap:3px;margin:0 0 10px}
- .yard .num,.yard .num:nth-child(n+5){grid-column:auto;min-height:44px;font-size:17px;border-radius:5px}
- #outcomes>.outcome-heading{flex-wrap:wrap;gap:12px}
- #outcomes>.outcome-heading h2{flex-basis:100%}
- .controlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
- .valuebox{flex-direction:column;gap:5px;padding:8px 4px}
- .valuebox .token-icon{width:25px;height:25px}
- .stepper{gap:3px}
- .stepper output{width:22px}
+ .yard-heading{gap:10px}.yard-status{gap:10px}.yard-meter{width:auto}.yard{margin:0 0 2px;padding:0 5px}.yard-scale{font-size:13px}
+ .dog-builder .create-dog{width:44px}.dog-builder .draft-selection{gap:3px}.dog-builder .draft-slots{gap:3px}
+ .controlrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-bottom:16px}
+ .valuebox{height:180px;min-height:0;border-radius:15px;padding:0;display:block}
+ .valuebox label{left:12px;top:auto;bottom:14px;font-size:11px;line-height:20px}
+ .valuebox .stepper button:first-child{right:44px}.valuebox .stepper button:last-child{right:0}
+ .valuebox .stepper button{top:6px;font-size:23px}
+ .valuebox .stepper output{right:14px;bottom:11px;font-size:29px}
+ .resource-art{inset:48px 4px 36px;transform:scale(.87)}
  .result-matrix{grid-template-columns:1fr}
  .result-matrix .fill-grid,.result-matrix .other-values,.result-matrix .unknown-note{grid-column:1;grid-row:auto}
  .result-matrix .bust-line{grid-column:1;grid-row:auto;flex-direction:row;justify-content:center;gap:16px;padding:12px;margin-top:5px;min-height:64px}
- .result-matrix .bust-title small{flex-basis:auto}
- .result-matrix .bust-line output{font-size:30px}
- .result-matrix .bust-reset{position:static;font-size:17px}
- .fill-item{min-height:88px}
+ .result-matrix .bust-line output{font-size:30px}.result-matrix .bust-reset{position:static;font-size:17px}.fill-item{min-height:88px}
 }
 @media(max-width:380px){
- .yard{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:0 0 10px}
- .controlrow{grid-template-columns:repeat(2,minmax(0,1fr))}
- .result-matrix .bust-title{gap:5px}
- .result-matrix .bust-title small{font-size:9px}
- .result-matrix .bust-line{gap:10px;padding:10px 7px}
- .result-matrix .bust-line output{font-size:28px}
+ .yard-heading{gap:8px}.yard-status{gap:8px}.yard-scale{font-size:12px}
+ .valuebox{height:173px}.valuebox label{left:8px;font-size:10px}.valuebox .stepper button{font-size:22px}.valuebox .stepper button:first-child{right:44px}.valuebox .stepper button:last-child{right:0}
+ .resource-art{inset:49px 0 34px;transform:scale(.76)}
+ .dog-builder .draft-chip,.dog-builder .draft-placeholder{width:38px;height:44px}.dog-builder .draft-chip .die-art{width:38px;height:42px}
+ .result-matrix .bust-line{gap:10px;padding:10px 7px}.result-matrix .bust-line output{font-size:28px}
 }
+@media(prefers-reduced-motion:reduce){.yard-meter-fill{transition:none}}
 
 </style></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div class="yard" id="yard" role="group" aria-label="庭院总点数"></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div></div>
-<div class="section pack-section"><div class="head dogs-head"><h2>Dogs</h2><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>✓ 计分完整狗牌</button><button type="button" class="text-button" id="openBuilder" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋ 添加狗牌</button></div></div>
-<div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle">添加狗牌</h3><p>照整张狗牌选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" disabled>添加 ＋</button></div></div>
-<div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>再迎接一位新伙伴。</span><button type="button" class="text-button" id="addNextDog" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋ 添加狗牌</button></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
+<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院风险" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span class="yard-meter-fill"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard"><input class="yard-range" id="yardRange" type="range" min="0" max="7" step="1" value="0" aria-label="庭院点数"><div class="yard-scale" aria-hidden="true"><span data-yard-tick="0">0</span><span data-yard-tick="1">1</span><span data-yard-tick="2">2</span><span data-yard-tick="3">3</span><span data-yard-tick="4">4</span><span data-yard-tick="5">5</span><span data-yard-tick="6">6</span><span data-yard-tick="7">7</span></div></div></div>
+<div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>计分</button></div></div>
+<div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
+<div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
 </div>
-<div class="outcomes" id="outcomes" aria-live="polite"><div class="outcome-heading"><h2 id="activeName">Roll</h2><div class="controlrow"><div class="valuebox"><label title="骰子" aria-label="骰子"><svg class="token-icon" viewBox="0 0 48 48" role="img" aria-label="骰子"><rect x="4" y="4" width="40" height="40" rx="10" fill="#fffcf2" stroke="#496951" stroke-width="3"/><circle cx="15" cy="15" r="4" fill="#315c46"/><circle cx="33" cy="15" r="4" fill="#315c46"/><circle cx="24" cy="24" r="4" fill="#315c46"/><circle cx="15" cy="33" r="4" fill="#315c46"/><circle cx="33" cy="33" r="4" fill="#315c46"/></svg><span>Dice</span></label><div class="stepper"><button id="diceMinus" aria-label="减少骰子">−</button><output id="diceN">2</output><button id="dicePlus" aria-label="增加骰子">＋</button></div></div><div class="valuebox"><label title="骨头" aria-label="骨头"><svg class="token-icon" viewBox="0 0 54 48" role="img" aria-label="骨头"><path d="M14 13 C3 6 1 21 9 23 C1 30 8 43 17 34 L39 17 C46 24 56 16 50 10 C54 2 43 -1 39 7Z" fill="#f2d6ac" stroke="#a46d47" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 33L38 16" stroke="#d3a477" stroke-width="2.4"/></svg><span>Bones</span></label><div class="stepper"><button id="bonesMinus" aria-label="减少骨头">−</button><output id="bonesN">0</output><button id="bonesPlus" aria-label="增加骨头">＋</button></div></div></div></div><span class="event-definition result-definition" id="eventDefinition">安全 · 恰好填上</span><p class="general-empty" id="generalEmpty">添加你的狗牌，开始这一局。</p><div class="result-matrix"><div class="fill-grid" id="fillGrid"><button type="button" class="fill-item" id="recordFill1"><span id="fillLabel1">1 颗</span><output id="fill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill2"><span id="fillLabel2">2 颗</span><output id="fill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill3"><span id="fillLabel3">3 颗</span><output id="fill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill4"><span id="fillLabel4">4 颗</span><output id="fill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><div class="other-values" id="otherValues"><button type="button" id="zeroNote">0 颗 —</button><button type="button" id="moreNote">5 颗以上 —</button></div><button type="button" class="unknown-note" id="unknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="bustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong><small>记录并清空</small></span><output id="bust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="resourceResult" hidden><span id="resourceTitle">行动后骨头总数</span><output id="resourceValue">—</output></button><div class="context-note" id="scope" role="status"></div><details class="roll-method"><summary>计算方式</summary><p>匹配的骰子先填入；当这一批无法安全填入空位时，按 Bones 上限花骨头重掷整批。概率对应这套方案。点选实际结果后，再确认填入的位置与结算后的 Yard。</p></details></div></section>
+<div class="outcomes" id="outcomes" aria-live="polite"><div class="outcome-heading"><h2 id="activeName">Roll</h2></div><div class="controlrow"><div class="valuebox"><label for="diceN">Dice</label><div id="diceArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="diceMinus" aria-label="减少骰子">−</button><output id="diceN" aria-label="骰子数量">2</output><button type="button" id="dicePlus" aria-label="增加骰子">＋</button></div></div><div class="valuebox"><label for="bonesN">Bones</label><div id="bonesArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="bonesMinus" aria-label="减少骨头">−</button><output id="bonesN" aria-label="骨头数量">0</output><button type="button" id="bonesPlus" aria-label="增加骨头">＋</button></div></div></div><span class="event-definition result-definition" id="eventDefinition" hidden></span><p class="general-empty" id="generalEmpty" hidden></p><div class="result-matrix"><div class="fill-grid" id="fillGrid"><button type="button" class="fill-item" id="recordFill1"><span id="fillLabel1">1 颗</span><output id="fill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill2"><span id="fillLabel2">2 颗</span><output id="fill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill3"><span id="fillLabel3">3 颗</span><output id="fill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill4"><span id="fillLabel4">4 颗</span><output id="fill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><div class="other-values" id="otherValues"><button type="button" id="zeroNote">0 颗 —</button><button type="button" id="moreNote">5 颗以上 —</button></div><button type="button" class="unknown-note" id="unknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="bustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="bust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="resourceResult" hidden><span id="resourceTitle">行动后骨头总数</span><output id="resourceValue">—</output></button><div class="context-note" id="scope" role="status"></div><details class="roll-method"><summary>计算方式</summary><p>匹配的骰子先填入；当这一批无法安全填入空位时，按 Bones 上限花骨头重掷整批。概率对应这套方案。点选实际结果后，再确认填入的位置与结算后的 Yard。</p></details></div></section>
 <section class="trick-module" id="trickModule" aria-label="Action rules and results">
 <div class="trick-heading"><h2>Action</h2><small id="categorySummary">22 cards · 5 groups</small></div>
 <div class="trick-picker"><div class="trick-groups" id="trickGroups" role="group" aria-label="Action groups"></div>
@@ -368,10 +409,10 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 <div id="actionDetail" hidden><div class="detail-top"><button type="button" id="backToCards" class="back-button">← Back</button><div class="detail-identity"><span id="detailArt" aria-hidden="true"></span><h3 id="detailName" class="detail-name" tabindex="-1"></h3></div></div>
 <div class="trick-rule" aria-live="polite"><p id="actionRule" class="rule-lead"></p><ol id="ruleSteps" class="rule-steps"></ol></div>
 <div class="action-settings" id="actionSettings"><div id="specialExtra" class="special-extra"></div></div>
-<div class="outcomes action-outcome" id="actionOutcomes" aria-live="polite"><div class="outcome-heading"><h2 id="actionActiveName">Action</h2><span class="event-definition" id="actionEventDefinition">安全 · 恰好填上</span></div><div class="result-matrix"><div class="fill-grid" id="actionFillGrid"><button type="button" class="fill-item" id="actionRecordFill1"><span id="actionFillLabel1">1 颗</span><output id="actionFill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill2"><span id="actionFillLabel2">2 颗</span><output id="actionFill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill3"><span id="actionFillLabel3">3 颗</span><output id="actionFill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill4"><span id="actionFillLabel4">4 颗</span><output id="actionFill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><div class="other-values" id="actionOtherValues"><button type="button" id="actionZeroNote">0 颗 —</button><button type="button" id="actionMoreNote">5 颗以上 —</button></div><button type="button" class="unknown-note" id="actionUnknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="actionBustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong><small>记录并清空</small></span><output id="actionBust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="actionResourceResult" hidden><span id="actionResourceTitle">行动后骨头总数</span><output id="actionResourceValue">—</output></button><div class="context-note" id="actionScope" role="status"></div><button class="choose-spots" id="chooseSpots" type="button" hidden>Choose spots ↑</button></div></div></section>
+<div class="outcomes action-outcome" id="actionOutcomes" aria-live="polite"><div class="outcome-heading"><h2 id="actionActiveName">Action</h2><span class="event-definition" id="actionEventDefinition" hidden></span></div><div class="result-matrix"><div class="fill-grid" id="actionFillGrid"><button type="button" class="fill-item" id="actionRecordFill1"><span id="actionFillLabel1">1 颗</span><output id="actionFill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill2"><span id="actionFillLabel2">2 颗</span><output id="actionFill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill3"><span id="actionFillLabel3">3 颗</span><output id="actionFill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill4"><span id="actionFillLabel4">4 颗</span><output id="actionFill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><div class="other-values" id="actionOtherValues"><button type="button" id="actionZeroNote">0 颗 —</button><button type="button" id="actionMoreNote">5 颗以上 —</button></div><button type="button" class="unknown-note" id="actionUnknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="actionBustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="actionBust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="actionResourceResult" hidden><span id="actionResourceTitle">行动后骨头总数</span><output id="actionResourceValue">—</output></button><div class="context-note" id="actionScope" role="status"></div><button class="choose-spots" id="chooseSpots" type="button" hidden>Choose spots ↑</button></div></div></section>
 <footer class="release-footer"><div class="foot-title">Pip &amp; Paw · Free, unofficial Spots companion</div><a href="https://www.cmyk.games/products/spots" target="_blank" rel="noopener noreferrer">Spots</a> · <a href="https://www.rulespal.com/spots/rulebook" target="_blank" rel="noopener noreferrer">Rules</a></footer></main>
 <dialog id="settlementDialog" class="game-dialog" aria-labelledby="settlementTitle"><div class="dialog-header"><div><h2 id="settlementTitle">本次结算</h2><small id="settlementOrigin"></small></div><button type="button" class="icon-button" id="settlementClose" aria-label="取消结算">×</button></div><div class="dialog-body"><div class="settlement-chance"><strong id="settlementProbability"></strong><span>当时方案概率</span></div><p class="settlement-note" id="settlementNote"></p><div class="settle-resource" id="settleResource" hidden></div><div class="settlement-section" id="settleSource" hidden><div class="settle-section-head">取回哪一个旧骰</div><div class="settle-source-choices" id="settleSourceChoices"></div></div><div id="settleSlots"><div class="settle-section-head"><strong>这次填上的位置</strong><span id="settleCount"></span></div><div id="settlementDogs"></div></div><fieldset class="settlement-section" id="settleYardGroup"><legend>结算后 Yard · 总点数</legend><div class="settlement-yards" id="settlementYards"></div></fieldset><fieldset class="settlement-section" id="settleFaceGroup" hidden><legend>本次埋下的骰面</legend><div class="settlement-faces" id="settlementFaces"></div></fieldset><fieldset class="settlement-section" id="settleBoneGroup" hidden><legend>这次重掷用掉的骨头</legend><div class="spent-bones-row"><input id="spentBones" type="range" min="0" max="10" value="0" step="1" aria-label="这次用掉的骨头"><output id="spentBonesValue">0 根</output></div></fieldset><p id="settlementWarning" class="settlement-warning" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="cancelSettlement">取消</button><button type="button" class="primary-button" id="confirmSettlement">确认结算</button></div></dialog>
-<dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局手记</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div class="dialog-body"><section class="journal-strategy" id="strategySection" aria-labelledby="strategyTitle" hidden><div class="strategy-copy"><div class="strategy-eyebrow">这几手的路数</div><h3 id="strategyTitle"></h3><p id="strategyDescription"></p><small id="strategyBasis"></small></div><div class="strategy-art" id="strategyArt" aria-hidden="true"></div></section><section class="journal-award" id="awardSection" aria-labelledby="awardTitle" hidden><div class="award-copy"><div class="award-eyebrow">已记录 · 最罕见的一次</div><div class="award-heading"><h3 id="awardTitle"></h3><div class="award-odds"><output class="award-probability" id="awardProbability" aria-label="当时方案概率"></output><span class="award-rarity" id="awardRarity"></span></div></div><div class="award-event" id="awardEvent"></div></div><div class="award-art" id="awardArt" aria-hidden="true"></div></section><div class="record-heading"><h3>已记录的操作</h3><span id="recordCount"></span></div><p class="record-empty" id="recordEmpty">还没有记录。</p><ol class="records-list" id="recordsList"></ol><p class="report-footnote" id="reportFootnote" hidden>路数只看已记录的方案；稀有度只比较其中有效的结果。记几手，也算数。</p></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
+<dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局手记</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div class="dialog-body"><section class="journal-strategy" id="strategySection" aria-label="已记录操作的策略" hidden><div class="strategy-copy"><div class="strategy-eyebrow">这几手的路数</div><h3 id="strategyTitle"></h3><p id="strategyDescription"></p><small id="strategyBasis"></small></div><div class="strategy-art" id="strategyArt" aria-hidden="true"></div></section><section class="journal-award" id="awardSection" aria-label="已记录的最罕见结果" hidden><div class="award-copy"><div class="award-eyebrow">已记录 · 最罕见的一次</div><div class="award-heading"><h3 id="awardTitle"></h3><div class="award-odds"><output class="award-probability" id="awardProbability" aria-label="当时方案概率"></output><span class="award-rarity" id="awardRarity"></span></div></div><div class="award-event" id="awardEvent"></div></div><div class="award-art" id="awardArt" aria-hidden="true"></div></section><div class="record-heading"><h3>已记录的操作</h3><span id="recordCount"></span></div><p class="record-empty" id="recordEmpty">还没有记录。</p><ol class="records-list" id="recordsList"></ol><p class="report-footnote" id="reportFootnote" hidden>路数只看已记录的方案；稀有度只比较其中有效的结果。记几手，也算数。</p></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
 <script src="assets/game-model.js"></script>
 <script src="assets/settlement-model.js"></script>
@@ -397,7 +438,7 @@ function dieArt(face, options = {}) {
   const number = Number(face);
   if (!Number.isInteger(number) || number < 1 || number > 6) throw new RangeError('A die face must be 1–6.');
   const id = 'pp-die-' + (++dieArtworkSerial);
-  const className = String(options.className || '').replace(/[^a-zA-Z0-9_ -]/g, '');
+  const className = String(options.className || '').replace(/[^a-zA-Z0-9_ -]/g, '') + (options.placed ? ' die-art--placed' : '');
   const points = {
     1: [[45, 54]],
     2: [[29, 37], [61, 71]],
@@ -409,7 +450,7 @@ function dieArt(face, options = {}) {
   const pips = points[number].map(([x, y]) =>
     `<g data-pip="true"><circle cx="${x}" cy="${y + .7}" r="4.55" fill="#fffef5" opacity=".9"/><circle cx="${x}" cy="${y}" r="4.15" fill="url(#${id}-pip)"/><path d="M${x - 2.1} ${y + 2.1}q2.1 1.4 4.2 0" fill="none" stroke="#91a18c" stroke-opacity=".38" stroke-width=".8" stroke-linecap="round"/></g>`
   ).join('');
-  return `<svg class="die-art ${options.quiet ? 'die-art--quiet ' : ''}${className}" data-face="${number}" viewBox="0 0 100 104" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="die-art ${options.quiet ? 'die-art--quiet ' : ''}${className}" data-face="${number}" viewBox="${options.placed ? '7 4 84 94' : '0 0 100 104'}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="${id}-top" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fffffb"/><stop offset="1" stop-color="#ece7d8"/></linearGradient>
       <linearGradient id="${id}-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0d8c6"/><stop offset="1" stop-color="#b6aa91"/></linearGradient>
@@ -425,6 +466,19 @@ function dieArt(face, options = {}) {
     <path d="M27 12h43q9 0 11 5M17 39v29" fill="none" stroke="#fffef9" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
     ${pips}
   </svg>`;
+}
+
+function boneArt(){
+ return '<svg class="bone-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><ellipse cx="50" cy="79" rx="34" ry="7" fill="#76563e" opacity=".09"/><path d="M29 28C17 18 6 32 17 41C5 51 16 66 29 56L68 34C80 44 94 31 83 21C91 9 73 5 67 18Z" fill="#edd1a5" stroke="#9c7151" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 31C19 24 13 30 18 35M33 31 64 22M33 51 68 30" fill="none" stroke="#fff2d5" stroke-width="3" stroke-linecap="round"/><path d="m33 54 36-21M23 51c-5 7-9 3-9-1" fill="none" stroke="#c79b70" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function renderResourceArt(kind,count){
+ const host=$(kind+'Art');
+ if(host.dataset.count===String(count))return;
+ host.dataset.count=String(count);
+ const visible=Math.min(6,Math.max(1,count));
+ const layouts={1:[[0,5,0]],2:[[-23,0,-13],[22,8,14]],3:[[0,-16,1],[-27,12,-15],[27,16,15]],4:[[-23,-16,-12],[24,-13,13],[-28,18,-16],[26,19,14]],5:[[0,-22,-2],[-33,-3,-19],[32,-3,19],[-20,24,-9],[26,22,13]],6:[[-20,-20,-10],[25,-18,12],[-40,6,-22],[1,6,2],[38,11,22],[-7,32,-4]]};
+ const size=visible===1?102:visible===2?86:visible<5?75:67;
+ host.innerHTML=layouts[visible].map(([x,y,turn],i)=>'<span class="token-piece" style="--piece-size:'+size+'px;--piece-x:'+x+'px;--piece-y:'+y+'px;--piece-turn:'+turn+'deg">'+(kind==='dice'?dieArt([5,3,6,2,4,1][i]):boneArt())+'</span>').join('');
 }
 
 // Round 6: the table, the physical cards and the recorded result remain distinct.
@@ -510,14 +564,15 @@ function loadTable() {
  } catch { /* A damaged save never breaks the table. */ }
 }
 function notifyTable(text) {
+ if(!text){$('toast').hidden=true;clearTimeout(toastTimer);return;}
  $('toastText').textContent=text; $('toastUndo').hidden=undoStack.length===0;
  $('toast').hidden=false; clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>{$('toast').hidden=true;},4800);
 }
-function changeTable(label, transform, message='') {
+function changeTable(label, transform, message='', group='') {
  try {
   const next=transform(table);
-  rememberChange(label);
+  rememberChange(label,group);
   if(next.yard!==table.yard||JSON.stringify(next.cards)!==JSON.stringify(table.cards))params.verified=0;
   table=next; syncBoard(); renderDogs(); recalc();
   if(message)notifyTable(message);
@@ -552,7 +607,7 @@ function emptySpot(face) {
 // The open state belongs to the transient editor; the draft survives dismissal.
 let builderInvoker = null, builderPositionFrame = 0, builderPointerIntent = null;
 function builderUsesNativePopover(){return typeof $('dogBuilder').showPopover==='function';}
-function builderInvokers(){return [$('openBuilder'),$('addNextDog')];}
+function builderInvokers(){return [$('openBuilder')];}
 function updateBuilderExpanded(open){builderInvokers().forEach(button=>button.setAttribute('aria-expanded',String(open)));}
 function positionBuilder(){
  const panel=$('dogBuilder');
@@ -566,15 +621,15 @@ function positionBuilder(){
  panel.style.width=Math.min(420,width-margin*2)+'px';
  panel.style.maxHeight=Math.max(44,height-margin*2)+'px';
  let box=panel.getBoundingClientRect(),left,top,side;
- // Keep the component attached to the entrance, opening toward the table.
- if(rect.left-leftEdge>=box.width+gap+margin){
-  side='left';left=rect.left-gap-box.width;top=rect.top;
+ // Open to the right of Dogs when there is room; on narrow screens, unfold below.
+ if(rightEdge-rect.right>=box.width+gap+margin){
+  side='right';left=rect.right+gap;top=rect.top;
  }else{
   const below=bottomEdge-rect.bottom-gap-margin,above=rect.top-topEdge-gap-margin;
   side=below>=box.height||below>=above?'bottom':'top';
   const available=side==='bottom'?below:above;
   if(available<box.height){panel.style.maxHeight=Math.max(44,available)+'px';box=panel.getBoundingClientRect();}
-  left=rect.right-box.width;top=side==='bottom'?rect.bottom+gap:rect.top-gap-box.height;
+  left=rect.left;top=side==='bottom'?rect.bottom+gap:rect.top-gap-box.height;
  }
  panel.style.left=Math.round(Math.max(leftEdge+margin,Math.min(left,rightEdge-box.width-margin)))+'px';
  panel.style.top=Math.round(Math.max(topEdge+margin,Math.min(top,bottomEdge-box.height-margin)))+'px';
@@ -664,14 +719,14 @@ function renderDogs() {
  $('dogs').innerHTML=unscored.map(card=>{
   const storedPose=DOG_ART.poses[card.pose],pose=storedPose?.slots[String(card.faces.length)]?storedPose:DOG_ART.poses.find(p=>p.slots[String(card.faces.length)]),positions=pose.slots[String(card.faces.length)];
   const complete=card.filled.every(Boolean),name=dogNameText(card.pose);
-  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card.pose)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-figure" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" style="--slot-x:'+positions[i][0]*100+'%;--slot-y:'+positions[i][1]*100+'%" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face):emptySpot(face))+'</button>').join('')+'</div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span>'+(complete?'已填满 · 待计分':'')+'</span></div></article>';
+  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card.pose)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-figure" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" style="--slot-x:'+positions[i][0]*100+'%;--slot-y:'+positions[i][1]*100+'%" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span>'+(complete?'待计分':'')+'</span></div></article>';
  }).join('');
  $('dogs').classList.toggle('one-dog',unscored.length===1);
  $('scoredDogs').hidden=scored.length===0;
  $('scoredCount').textContent=scored.length+' / 6';
  $('scoredList').innerHTML=scored.map(card=>'<div class="scored-dog" title="'+escapeHTML(dogNameText(card.pose)+'，已计分')+'">'+dogSprite(card.pose)+dogNameMarkup(card.pose)+'<b aria-label="已计分">✓</b></div>').join('');
  $('bankDogs').hidden=!unscored.some(c=>c.filled.every(Boolean))||!!table.endedAt;
- $('packEmpty').hidden=unscored.length>0||table.cards.length===0||table.cards.length>=6||!!table.endedAt;
+ $('packEmpty').hidden=unscored.length>0||table.cards.length>=6||!!table.endedAt;
  lastDogRender=key;
  if(focused){const target=document.querySelector('[data-slot-key="'+focused+'"]');if(target)target.focus({preventScroll:true});}
 }
@@ -681,7 +736,7 @@ function renderSessionControls() {
  $('undoButton').disabled=undoStack.length===0||!!pending;
  $('tableEnded').hidden=!table.endedAt;
  for(const id of ['dicePlus','diceMinus','bonesPlus','bonesMinus','zero'])$(id).disabled=!!table.endedAt;
- document.querySelectorAll('#yard button').forEach(b=>b.disabled=!!table.endedAt);
+ $('yardRange').disabled=!!table.endedAt;
  $('diceMinus').disabled=!!table.endedAt||dice<=1;$('dicePlus').disabled=!!table.endedAt||dice>=12;
  $('bonesMinus').disabled=!!table.endedAt||bones<=0;$('bonesPlus').disabled=!!table.endedAt||bones>=99;
 }
@@ -761,7 +816,7 @@ function renderSettlementSlots() {
  const p=pending,work=pendingWork();
  $('settleSource').hidden=p.type==='bust'||p.sourceCandidates.length<=1;
  $('settleSourceChoices').innerHTML=p.sourceCandidates.map((x,i)=>'<button type="button" class="source-pick" data-source-pick="'+i+'" aria-pressed="'+(p.sourcePick?.dogId===x.dogId&&p.sourcePick?.slot===x.slot)+'">'+dogNameMarkup(work.cards.find(c=>c.id===x.dogId).pose)+'<span class="source-pick-slot">第 '+(x.slot+1)+' 格</span></button>').join('');
- $('settlementDogs').innerHTML=work.cards.filter(c=>!c.scored).map(card=>'<div class="settle-dog"><div class="settle-dog-name">'+dogSprite(card.pose)+dogNameMarkup(card.pose)+'</div><div class="settle-dog-slots">'+card.faces.map((face,slot)=>'<button type="button" class="settle-slot" data-settle-dog="'+card.id+'" data-settle-slot="'+slot+'" aria-label="'+escapeHTML(dogNameText(card.pose)+'，第'+(slot+1)+'格，'+face+'点')+'" aria-pressed="'+p.selected.some(x=>x.dogId===card.id&&x.slot===slot)+'" '+(card.filled[slot]?'disabled':'')+'>'+(card.filled[slot]?dieArt(face):emptySpot(face))+'</button>').join('')+'</div></div>').join('');
+ $('settlementDogs').innerHTML=work.cards.filter(c=>!c.scored).map(card=>'<div class="settle-dog"><div class="settle-dog-name">'+dogSprite(card.pose)+dogNameMarkup(card.pose)+'</div><div class="settle-dog-slots">'+card.faces.map((face,slot)=>'<button type="button" class="settle-slot" data-settle-dog="'+card.id+'" data-settle-slot="'+slot+'" aria-label="'+escapeHTML(dogNameText(card.pose)+'，第'+(slot+1)+'格，'+face+'点')+'" aria-pressed="'+p.selected.some(x=>x.dogId===card.id&&x.slot===slot)+'" '+(card.filled[slot]?'disabled':'')+'>'+(card.filled[slot]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div></div>').join('');
 }
 function settlementReport() {
  return PipSettlement.analyze(pending,pendingWork(),{
@@ -821,11 +876,9 @@ function confirmSettlement() {
  if(p.params.supply>=0)params.supply=Math.max(0,p.params.supply+p.spent-(event.rewardBones||0));
  dialogClose($('settlementDialog'));syncBoard();renderDogs();recalc();
  if(p.type==='bust'){$('yardScene').classList.remove('just-busted');void $('yardScene').offsetWidth;$('yardScene').classList.add('just-busted');setTimeout(()=>$('yardScene').classList.remove('just-busted'),500);}
- const newlyScored=table.cards.filter(c=>c.scored).length-p.before.cards.filter(c=>c.scored).length;
- if(newlyScored&&table.cards.length<6){$('openBuilder').focus({preventScroll:true});}
  const recorded=table.records[table.records.length-1];
  const reaction=PipJournalReactions.forRecord(recorded,{risk:PipJournalStrategy.riskOf(recorded)});
- notifyTable(reaction.headline+(newlyScored?' '+newlyScored+'只狗计分。':''));
+ notifyTable(reaction.headline);
 }
 function cancelSettlement() {pending=null;dialogClose($('settlementDialog'));renderSessionControls();}
 function eventLabel(event) {
@@ -860,7 +913,7 @@ function recordedOperation(event,index,expanded=false) {
  const spent=Number.isInteger(event.bonesSpent)?'本次花骨 '+event.bonesSpent+' 根。 ':'';
  const reaction=PipJournalReactions.forRecord(event,{risk:PipJournalStrategy.riskOf(event)});
  const actionLine=reaction.actionLine?'<p class="record-action-line">'+escapeHTML(reaction.actionLine)+'</p>':'';
- return '<li class="record-row"><details class="record-detail" data-record-id="'+escapeHTML(event.id)+'"'+(expanded?' open':'')+'><summary><span class="record-index">'+String(index+1).padStart(2,'0')+'</span><span class="record-title"><strong>'+escapeHTML(recordedOutcome(event))+'</strong><span class="record-reaction">'+escapeHTML(reaction.headline)+'</span><small>'+escapeHTML(event.source)+' · '+when+'</small></span><span class="record-probability'+(!(event.probability>0)?' is-unavailable':'')+'">'+escapeHTML(chance)+'</span></summary><div class="record-body">'+actionLine+recordedFaces(event)+'<dl class="record-board"><div><dt>Yard</dt><dd>'+before.yard+' → '+after.yard+'</dd></div><div><dt>当时骰子</dt><dd>'+before.dice+' 颗</dd></div><div><dt>骨头</dt><dd>'+before.bones+' → '+after.bones+'</dd></div></dl><p class="record-note">'+escapeHTML(spent+recordedProbabilityNote(event))+'</p></div></details></li>';
+ return '<li class="record-row"><details class="record-detail" data-record-id="'+escapeHTML(event.id)+'"'+(expanded?' open':'')+'><summary><span class="record-index">'+String(index+1).padStart(2,'0')+'</span><span class="record-title"><strong>'+escapeHTML(recordedOutcome(event))+'</strong>'+(reaction.headline?'<span class="record-reaction">'+escapeHTML(reaction.headline)+'</span>':'')+'<small>'+escapeHTML(event.source)+' · '+when+'</small></span><span class="record-probability'+(!(event.probability>0)?' is-unavailable':'')+'">'+escapeHTML(chance)+'</span></summary><div class="record-body">'+actionLine+recordedFaces(event)+'<dl class="record-board"><div><dt>Yard</dt><dd>'+before.yard+' → '+after.yard+'</dd></div><div><dt>当时骰子</dt><dd>'+before.dice+' 颗</dd></div><div><dt>骨头</dt><dd>'+before.bones+' → '+after.bones+'</dd></div></dl><p class="record-note">'+escapeHTML(spent+recordedProbabilityNote(event))+'</p></div></details></li>';
 }
 function openJournal(finish=false) {
  if(pending)return;
@@ -871,7 +924,8 @@ function renderJournal() {
  const summary=Game.summarize(table),ended=!!table.endedAt,highlight=summary.highlight;
  const strategy=PipJournalStrategy.summarize(table.records);
  $('strategySection').hidden=table.records.length===0;
- $('strategyTitle').textContent=strategy.title;
+ $('strategyTitle').textContent=strategy.title||'';
+ $('strategyTitle').hidden=!strategy.title;
  $('strategyDescription').textContent=strategy.text;
  $('strategyDescription').hidden=!strategy.text;
  $('strategyBasis').textContent=strategy.basis;
@@ -881,6 +935,7 @@ function renderJournal() {
  $('journalDate').textContent=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}).format(new Date(table.startedAt));
  $('awardSection').hidden=!highlight;
  $('awardTitle').textContent=highlight?PipJournalReactions.forRecord(highlight,{risk:PipJournalStrategy.riskOf(highlight)}).headline:'';
+ $('awardTitle').hidden=!$('awardTitle').textContent;
  $('awardProbability').textContent=highlight?displayProbability(highlight.probability):'';
  $('awardRarity').textContent=summary.rarityLabel||'';
  $('awardEvent').textContent=highlight?recordedOutcome(highlight)+' · '+highlight.source:'';
@@ -919,7 +974,12 @@ function setupGameUI() {
   if(slot){changeTable('校正狗牌',s=>Game.toggleSpot(s,slot.dataset.dog,+slot.dataset.slot));return;}
   const remove=event.target.closest('[data-remove]');if(remove){changeTable('移除狗牌',s=>Game.removeDog(s,remove.dataset.remove),'狗牌已移除');}
  });
- $('bankDogs').onclick=()=>{if(changeTable('计分狗牌',s=>Game.scoreDogs(s),'完整狗牌已计分')&&table.cards.length<6)$('openBuilder').focus({preventScroll:true});};
+ $('bankDogs').onclick=()=>{
+  if(!changeTable('计分狗牌',s=>Game.scoreDogs(s),'收狗回家'))return;
+  const target=[$('dogs').querySelector('.card-slot:not(.is-filled):not(:disabled)'),$('openBuilder'),$('endSession')]
+   .find(button=>button&&!button.hidden&&!button.disabled&&button.getClientRects().length);
+  target?.focus({preventScroll:true});
+ };
  $('undoButton').onclick=undoLast;$('toastUndo').onclick=undoLast;
  $('openJournal').onclick=()=>openJournal(false);$('endSession').onclick=()=>openJournal(true);
  $('journalFinish').onclick=()=>{if(!table.endedAt){rememberChange('结束本局');table=Game.endGame(table);syncBoard();renderDogs();recalc();}renderJournal();$('journalBack').focus({preventScroll:true});};
@@ -942,7 +1002,26 @@ function setupGameUI() {
  $('settlementFaces').addEventListener('click',event=>{const b=event.target.closest('[data-settle-face]');if(!b||b.disabled||!pending)return;pending.face=+b.dataset.settleFace;updateSettlement();});
  $('spentBones').oninput=()=>{if(!pending)return;pending.spent=+$('spentBones').value;updateSettlement();};
  document.querySelectorAll('.outcomes').forEach(host=>host.addEventListener('click',event=>{const b=event.target.closest('button[data-outcome]');if(!b||b.disabled)return;openSettlement(b.dataset.outcome,b.dataset.mode,b);}));
- $('yard').addEventListener('click',event=>{const b=event.target.closest('[data-y]');if(!b||b.disabled)return;const value=+b.dataset.y;changeTable('调整 Yard',s=>Game.amend(s,{yard:value}));});
+ const yardRange=$('yardRange'),yardKeys=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown']);
+ let yardGesture=null;
+ const beginYardGesture=(kind,id)=>{historyGroup=null;yardGesture={kind,id};};
+ const finishYardGesture=()=>{yardGesture=null;if(historyGroup?.key==='yard-drag')historyGroup=null;};
+ yardRange.addEventListener('pointerdown',event=>{if(event.button===0&&event.isPrimary!==false)beginYardGesture('pointer',event.pointerId);});
+ yardRange.addEventListener('keydown',event=>{
+  if(yardKeys.has(event.key)&&(!event.repeat||yardGesture?.kind!=='key'||yardGesture.id!==event.key))beginYardGesture('key',event.key);
+ });
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,event=>{
+  if(yardGesture?.kind==='pointer'&&yardGesture.id===event.pointerId)finishYardGesture();
+ });
+ window.addEventListener('keyup',event=>{if(yardGesture?.kind==='key'&&yardGesture.id===event.key)finishYardGesture();});
+ yardRange.addEventListener('change',()=>{if(yardGesture?.kind==='pointer')finishYardGesture();});
+ yardRange.addEventListener('blur',finishYardGesture);
+ window.addEventListener('blur',finishYardGesture);
+ yardRange.addEventListener('input',event=>{
+  const value=+event.target.value;if(value===table.yard)return;
+  // A held pointer or key is one undo step, even when movement pauses.
+  if(changeTable('调整 Yard',s=>Game.amend(s,{yard:value}),'',yardGesture?'yard-drag':'')&&yardGesture&&historyGroup?.key==='yard-drag')historyGroup.until=Infinity;
+ });
  $('zero').onclick=()=>changeTable('清空 Yard',s=>Game.amend(s,{yard:0}));
  for(const [id,key,delta,lo,hi] of [['dicePlus','dice',1,1,12],['diceMinus','dice',-1,1,12],['bonesPlus','bones',1,0,99],['bonesMinus','bones',-1,0,99]])$(id).onclick=()=>changeTable('调整'+(key==='dice'?'骰子':'骨头'),s=>Game.amend(s,{[key]:Math.max(lo,Math.min(hi,s[key]+delta))}));
  $('chooseSpots').onclick=()=>{const first=$('dogs').querySelector('.card-slot:not(.is-filled)');if(first)first.focus();else{openDogBuilder($('openBuilder'));}};
@@ -1367,7 +1446,8 @@ function paintOutcome(prefix,mode){
  get('bustLine').hidden=isResource||(!!prefix&&d.invalid);get('resourceResult').hidden=!isResource;
  get('unknownNote').hidden=isResource||d.invalid||d.unknown<1e-12;
  get('unknownNote').textContent='补新牌后继续 · '+displayProbability(d.unknown)+' ↗';
- get('eventDefinition').textContent=isResource?'骨头变化':isReward?'安全 · 获得骨头':'安全 · 恰好填上';
+ get('eventDefinition').textContent=isReward?'获得骨头':'';
+ get('eventDefinition').hidden=!isReward;
  if(isResource){get('resourceTitle').textContent='行动结束后的骨头总数';paintMetric(get('resourceValue'),d.resource+' 根',' 根');setOutcomeButton(get('resourceResult'),'resource',1,mode);}
  else{
   for(let i=1;i<=4;i++){get('fillLabel'+i).textContent=i+(isReward?' 根':' 颗');paintMetric(get('fill'+i),d.invalid?'—':displayProbability(d.fills[i]),'%');setOutcomeButton(get('recordFill'+i),String(i),d.invalid?null:d.fills[i],mode);}
@@ -1520,6 +1600,10 @@ function renderYardScene(){
  status.setAttribute('aria-label','庭院总点数 '+yard+'，上限 7');
  $('yardTotal').textContent=yard;
  $('yard').dataset.level=level;
+ $('yardMeter').setAttribute('aria-valuenow',String(yard));
+ $('yardMeter').setAttribute('aria-valuetext',yard+' / 7');
+ $('yardMeter').style.setProperty('--yard-progress',(yard/7*100)+'%');
+ $('yardMeter').style.setProperty('--yard-depth',String(.65+yard*.05));
  scene.dataset.previous=lastYard===null?'':String(lastYard);
  scene.dataset.points=yard;scene.dataset.pair=Math.floor(yard/2);scene.dataset.level=level;scene.dataset.activity=state.activity;
  scene.setAttribute('aria-label','后院 '+yard+' 点，'+state.name);
@@ -1530,11 +1614,14 @@ function renderYardScene(){
 function recalc(){
  renderYardScene();
  const need=getNeed(),total=sumNeed(need);
- document.querySelectorAll('#yard button').forEach(x=>{x.setAttribute('aria-pressed',String(+x.dataset.y===yard));x.classList.toggle('is-filled',+x.dataset.y<=yard);});
+ $('yardRange').value=String(yard);
+ $('yardRange').style.setProperty('--yard-progress',(yard/7*100)+'%');
+ document.querySelectorAll('[data-yard-tick]').forEach(x=>x.setAttribute('aria-current',String(+x.dataset.yardTick===yard)));
  $('diceN').textContent=dice;$('bonesN').textContent=bones;
+ renderResourceArt('dice',dice);renderResourceArt('bones',bones);
  paintOutcome('', 'normal');
- $('generalEmpty').hidden=total>0;
- $('generalEmpty').textContent=table.cards.length?(table.cards.every(c=>c.scored)?'等下一位伙伴加入。':'狗牌已填满。'):'添加你的狗牌，开始这一局。';
+ $('generalEmpty').hidden=true;
+ $('generalEmpty').textContent='';
  if(total===0){$('fillGrid').hidden=true;$('otherValues').hidden=true;}
  $('scope').hidden=total===0;
  if(!table.cards.length&&yard===0)$('bustLine').hidden=true;
@@ -1611,9 +1698,5 @@ $('backToCards').onclick=()=>{
 };
 setupGameUI();
 renderCategories();renderActionPanel();
-$('yard').replaceChildren(...Array.from({length:8},(_,i)=>{
- const btn=document.createElement('button');btn.type='button';btn.className='num';btn.dataset.y=i;
- btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','庭院 '+i+' 点');btn.textContent=i;return btn;
-}));
 bindActionControls();recalc();})();
 </script></body></html>

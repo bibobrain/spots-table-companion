@@ -60,20 +60,69 @@ test('full but unscored dogs are still lost on a bust; scored dogs survive', () 
   assert.deepEqual(G.summarize(result).filled, 0);
 });
 
-test('yard 7 is safe; scoring only happens after a successful settlement', () => {
+test('a safe final fill remains unscored until scoring is explicitly recorded', () => {
   let s = start([[1], [2]]);
   s = G.amend(s, { yard: 7 });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   const safe = settle(s, 's1', [ref(s, 1, 0)], 1, 1 / 6);
-  assert.ok(safe.cards.every(c => c.scored));
+  assert.ok(safe.cards.every(c => c.filled.every(Boolean) && !c.scored));
+  assert.ok(safe.records[0].afterBoard.cards.every(c => !c.scored));
   assert.equal(safe.yard, 7);
   assert.equal(s.cards[0].scored, false);
   assert.deepEqual(G.needs(safe), [0, 0, 0, 0, 0, 0]);
-  // Placing the last slot in the UI is not yet safe resolution of the whole batch.
+  const scored = G.scoreDogs(safe);
+  assert.ok(scored.cards.every(c => c.scored));
+  assert.deepEqual(scored.records, safe.records, 'recording a score does not rewrite the roll or invent a roll record');
+  const busted = G.bust(safe, event('b-before-score', 'bust', null, 0.1));
+  assert.ok(busted.cards.every(c => !c.scored && c.filled.every(v => !v)));
+  // Direct corrections and confirmed settlements use the same explicit-score boundary.
   const visuallyFull = G.toggleSpot(s, s.cards[1].id, 0);
   assert.ok(visuallyFull.cards.every(c => !c.scored));
-  const busted = G.bust(visuallyFull, event('b-after-last-slot', 'bust', null, 0.1));
-  assert.ok(busted.cards.every(c => !c.scored && c.filled.every(v => !v)));
+});
+
+test('reward, resource and unknown settlements do not silently bank completed dogs', () => {
+  let partial = start([[1], [2]]);
+  partial = G.toggleSpot(partial, partial.cards[0].id, 0);
+  partial = G.scoreDogs(partial);
+  const full = G.toggleSpot(partial, partial.cards[1].id, 0);
+  const cases = [
+    { kind: 'reward', before: full, filled: [], yardAfter: 2, bonesAfter: 2,
+      extra: { actualFilled: 0, rewardBones: 2, buriedFace: 2 } },
+    { kind: 'resource', before: full, filled: [], yardAfter: 0, bonesAfter: 1,
+      extra: { actualFilled: 0 } },
+    { kind: 'unknown', before: partial, filled: [ref(partial, 1, 0)], yardAfter: 0, bonesAfter: 0,
+      extra: { actualFilled: 1 } }
+  ];
+  for (const scenario of cases) {
+    const before = frozen(G.clone(scenario.before));
+    const after = G.settle(before, {
+      event: event('no-auto-score-' + scenario.kind, scenario.kind, null, null, scenario.extra),
+      filled: scenario.filled, yardAfter: scenario.yardAfter, bonesAfter: scenario.bonesAfter
+    });
+    assert.deepEqual(after.cards.map(c => c.scored), [true, false], scenario.kind);
+    assert.ok(after.cards.every(c => c.filled.every(Boolean)), scenario.kind);
+    assert.deepEqual(after.records[0].afterBoard.cards.map(c => c.scored), [true, false], scenario.kind);
+    assert.equal(after.bones, scenario.bonesAfter);
+    assert.equal(after.yard, scenario.yardAfter);
+    assert.equal(after.records[0].actualFilled, scenario.filled.length);
+  }
+});
+
+test('restore preserves complete unscored cards and scores already present in legacy saves', () => {
+  const before = start([[3]]);
+  const complete = settle(before, 'saved-last-fill', [ref(before, 0, 0)], 1, 1 / 6);
+  const restored = G.restore(JSON.stringify(complete));
+  assert.deepEqual(restored, complete);
+  assert.equal(restored.cards[0].scored, false);
+  // Older saved settlements could include an automatic score; its origin cannot be inferred.
+  const legacy = G.clone(complete);
+  legacy.cards[0].scored = true;
+  legacy.records[0].afterBoard.cards[0].scored = true;
+  const restoredLegacy = G.restore(JSON.stringify(legacy));
+  assert.deepEqual(restoredLegacy, legacy);
+  const afterBust = G.bust(restoredLegacy, event('legacy-bust', 'bust', null, 0.2));
+  assert.equal(afterBust.cards[0].scored, true);
+  assert.deepEqual(afterBust.cards[0].filled, [true]);
 });
 
 test('scoreDogs scores every completed dog but preserves yard and partial dogs', () => {

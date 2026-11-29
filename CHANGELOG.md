@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.19 — 2026-11-29
+
+- **Yard in three layers:** a thin read-only risk line above the existing backyard scene, followed by a full-width 0–7 slider. A continuous drag creates one undo step even when paused before release.
+- **One place to add a dog:** a single + beside Dogs opens the compact builder to the right, with viewport-aware placement on narrow screens. Removed duplicated add-dog prompts.
+- **Clear quantities and placed dice:** Dice and Bones use large illustrated quantity cards with explicit counts and separate +/− controls. Dashed empty dog-card spaces are distinct from dark, solid placed dice.
+- **Scoring is explicit:** filling a dog, recording a result, or settling a later resource/reward/new-card event leaves completed dogs unscored. Use 计分 (Score) when ready. Undo can reverse scoring, and scoring at the six-card limit moves focus to an available control.
+- **Approved remarks only:** runtime reactions use only accepted short lines in their matching contexts; other situations keep their factual details without unreviewed copy. “万中无一的黑” remains restricted to matched positive BUST probabilities at most 0.0001. The private copy-review page is outside the public app and offline package.
+- Existing saved games, scored cards, the paired backyard scenes, palette, original illustration atlases, and settlement feasibility model are retained.
+
 ## 1.0.0-rc.18 — 2026-11-29
 
 - **Yard in one row:** eight segments from 0 to 7 span the backyard. Select the total directly; the filled segments progress from green through yellow to red. Selecting the current value keeps it in place.

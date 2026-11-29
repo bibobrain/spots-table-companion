@@ -127,12 +127,13 @@ check('numeric roundoff is tolerated without accepting substantially invalid mas
 check('one record gives a scoped conclusion without requiring any dog cards', () => {
   for (const risk of [0.1, 0.35, 0.8]) {
     const result = Strategy.summarize([record(risk)]);
-    assert.match(result.title, /^这一手/);
+    assert.equal(result.title, risk >= 0.5 ? '悬崖边遛狗' : '');
     assert.equal(result.recordCount, 1);
     assert.equal(result.knownRiskCount, 1);
     assert.match(result.basis, /1 笔已记录/);
   }
-  assert.equal(Strategy.summarize([record(0.35)]).title, '这一手，留半步余地');
+  assert.equal(Strategy.summarize([record(0.35)]).title, '');
+  assert.equal(Strategy.summarize([record(0.8)]).title, '悬崖边遛狗');
 });
 
 check('majorities, mixed extremes and middle plans produce bounded descriptive styles', () => {
@@ -143,7 +144,8 @@ check('majorities, mixed extremes and middle plans produce bounded descriptive s
   assert.equal(key([0.1, 0.4]), 'measured');
   assert.equal(key([0.4, 0.8]), 'measured');
   assert.equal(key([0.21, 0.49]), 'measured');
-  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, '留半步余地');
+  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, '');
+  assert.equal(Strategy.summarize([record(0.5), record(0.8)]).title, '悬崖边遛狗');
 });
 
 check('only comparable records vote, with visible scope for the remaining records', () => {
@@ -151,7 +153,7 @@ check('only comparable records vote, with visible scope for the remaining record
     record(0.1), record(0.9, { probability: null }), { kind: 'resource' }, { kind: 'unknown' }
   ]);
   assert.equal(result.key, 'steady');
-  assert.match(result.title, /^这一手/);
+  assert.equal(result.title, '');
   assert.equal(result.recordCount, 4);
   assert.equal(result.knownRiskCount, 1);
   assert.match(result.basis, /4 笔已记录 · 1 次方案可比/);
@@ -183,8 +185,10 @@ check('resource-only, new-card, legacy and empty journals have readable honest f
     assert.equal(result.key, key);
     assert.equal(result.recordCount, records.length);
     assert.equal(result.knownRiskCount, 0);
-    for (const field of ['title', 'basis']) assert.ok(result[field].length > 0);
-    assert.equal(Boolean(result.text), key !== 'resources', 'Only missing-evidence fallbacks need an explanatory body');
+    assert.equal(result.title, '');
+    assert.equal(result.text, '');
+    assert.ok(result.basis.length > 0, 'record scope and missing-evidence facts remain visible');
+    if (key === 'unrated') assert.match(result.basis, /暂无可比的事前风险/);
   }
   assert.equal(Strategy.summarize(null).key, 'empty');
   assert.equal(Strategy.summarize([null, false, []]).key, 'empty');
