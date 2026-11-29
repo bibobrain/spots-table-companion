@@ -132,6 +132,7 @@ check('one record gives a scoped conclusion without requiring any dog cards', ()
     assert.equal(result.knownRiskCount, 1);
     assert.match(result.basis, /1 笔已记录/);
   }
+  assert.equal(Strategy.summarize([record(0.35)]).title, '这一手，留半步余地');
 });
 
 check('majorities, mixed extremes and middle plans produce bounded descriptive styles', () => {
@@ -142,6 +143,7 @@ check('majorities, mixed extremes and middle plans produce bounded descriptive s
   assert.equal(key([0.1, 0.4]), 'measured');
   assert.equal(key([0.4, 0.8]), 'measured');
   assert.equal(key([0.21, 0.49]), 'measured');
+  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, '留半步余地');
 });
 
 check('only comparable records vote, with visible scope for the remaining records', () => {

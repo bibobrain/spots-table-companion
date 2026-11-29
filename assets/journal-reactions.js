@@ -25,9 +25,10 @@
     highRiskScore: ['虎口牵狗', '悬崖边收队', '险路送到家'],
     highRiskZero: ['刀尖上空转', '空手凯旋', '虚惊一场'],
     bust: ['体面散场', '此处省略战报', '计划赶不上骰子', '后院谢幕'],
-    rareBust: ['反向欧皇', '冷门砸中了', '精准踩雷'],
-    veryRareBust: ['反向欧皇', '概率刺客', '天谴局'],
-    highRiskBust: ['胆子够大，动静也够大', '风度留在起跳时', '常在河边走'],
+    rareBust: ['冷门有埋伏', '概率刺客', '偏偏这一颗'],
+    veryRareBust: ['冷门留了座', '概率刺客', '天谴局'],
+    ultraRareBust: ['万中无一的黑', '概率刺客'],
+    highRiskBust: ['胆子够大，动静也够大', '风度留在起跳时', '狗在河边走'],
     reward: ['骨头另算', '换个计量单位'],
     rewardGain: ['骨头到手', '口粮到账', '有骨为证'],
     rewardBig: ['一捧收下', '大份到账', '口粮很有分量'],
@@ -123,7 +124,7 @@
     },
     beg: {
       safe: ['眼神递申请', '碗已就位'],
-      gain: ['眼神获批', '这眼神管用']
+      gain: ['眼神获批', '准予加餐']
     },
     chew: {
       safe: ['细嚼慢算', '慢慢嚼账'],
@@ -136,10 +137,10 @@
       loss: ['吃到账本上', '库存下了肚']
     },
     playdead: {
-      safe: ['躺得很有想法', '眼闭耳开'],
+      safe: ['闭目候场', '眼闭耳开'],
       bust: ['这下躺实了', '躺也没躲过'],
-      placed: ['躺着把格填了', '躺着也有进展'],
-      gain: ['躺着领骨头', '骨头送到枕边'],
+      placed: ['不动声色', '闭眼落子'],
+      gain: ['闭目收礼', '骨头送到枕边'],
       zero: ['躺着没领到', '骨头没来']
     },
     stay: {
@@ -218,11 +219,11 @@
   }
 
   function headlineKey(record, facts) {
-    const { qualified, rare, veryRare, highRisk, count, gained, delta } = facts;
+    const { qualified, rare, veryRare, ultraRare, highRisk, count, gained, delta } = facts;
     if (record.kind === 'unknown') return 'checkpoint';
     if (record.kind === 'resource') return delta === null ? 'resource' :
       delta > 0 ? 'resourceGain' : delta < 0 ? 'resourceLoss' : 'resourceZero';
-    if (record.kind === 'bust') return veryRare ? 'veryRareBust' : rare ? 'rareBust' :
+    if (record.kind === 'bust') return ultraRare ? 'ultraRareBust' : veryRare ? 'veryRareBust' : rare ? 'rareBust' :
       highRisk ? 'highRiskBust' : 'bust';
     if (record.kind === 'reward') {
       if (gained === null) return 'reward';
@@ -295,6 +296,9 @@
       qualified,
       rare: probability !== null && probability <= 0.05,
       veryRare: probability !== null && probability <= 0.01,
+      // Reserve the one-in-ten-thousand phrase for matched positive odds.
+      // This selects copy only; the displayed rarity bands are unchanged.
+      ultraRare: probability !== null && probability <= 0.0001,
       highRisk: qualified && risk >= 0.5,
       count: integer(record.actualFilled, 0, 24) ? record.actualFilled : null,
       gained: integer(record.rewardBones, 0, 99) ? record.rewardBones : null,

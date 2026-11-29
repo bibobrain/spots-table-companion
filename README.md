@@ -1,15 +1,15 @@
 # Pip & Paw · A Spots companion
 
-**1.0.0-rc.17**
+**1.0.0-rc.18**
 
-**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.17/PipAndPaw_1.0.0-rc17.zip)**
+**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.18/PipAndPaw_1.0.0-rc18.zip)**
 
-A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section names, bilingual dog and Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
+A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section and dog names, bilingual Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
 
 ## At the table
 
 1. **Build your dogs.** Open **添加狗牌** for a compact palette that unfolds to the left of the button when space permits. Choose 1–4 die faces, then confirm to create a dog. Repeated faces are separate spaces: choosing 4 twice creates two 4-point spaces. Closing the palette keeps your selection for the next opening, and the table stays in place. Keep up to six dog cards in the game, including scored cards.
-2. **Match the table.** Tap a space on a dog to mark it filled or empty. This corrects the displayed board without recording a roll. Set **Yard** to the total buried points, and set **Dice** and **Bones**. A horizontal bar above the backyard fills from green through yellow to red as the total rises. The backyard forms four pairs: clean at 0–1, one dirt mound at 2–3, three at 4–5, and five at 6–7. The dog stands still as a small butterfly visits at 0, naps at 1, sniffs at 2, digs at 3, looks back restlessly at 4, crouches forward at 5, lies exhausted at 6, and plays dead among scattered bones at 7. Every scene settles within two seconds. Seven points remains a valid total.
+2. **Match the table.** Tap a space on a dog to mark it filled or empty. This corrects the displayed board without recording a roll. Set **Yard** to the total buried points, and set **Dice** and **Bones**. Choose 0–7 directly on the full-width row above the backyard. Its eight segments fill green at 0–3, yellow at 4–6 and red at 7. Selecting the current number keeps that value; select 0 to clear it. The backyard forms four pairs: clean at 0–1, one dirt mound at 2–3, three at 4–5, and five at 6–7. The dog stands still as a small butterfly visits at 0, naps at 1, sniffs at 2, digs at 3, looks back restlessly at 4, crouches forward at 5, lies exhausted at 6, and plays dead among scattered bones at 7. Every scene settles within two seconds. Seven points remains a valid total.
 3. **Choose a plan.** **Roll** calculates an ordinary roll. In **Action**, choose **Fixed / Adjust / Filter / Chain / Bones**, then a card. Adjust its sliders or segmented choices beside the short calculation note. Both panels use your board; changing an Action setting leaves the ordinary Roll plan unchanged.
 4. **Record the result.** After rolling at the table, click the observed outcome in Roll or Action before changing the displayed board: 0, 1–4, or 5+ safe fills, or **BUST**. The app freezes that plan and its outcome probability. Confirm the actual spaces filled, the resulting Yard total, and any bones spent. Some Actions instead record a bone change or a point where a new dog card is needed.
 5. **Settle a bust.** Click **BUST**, then confirm. The result is recorded and the Yard and unscored dogs' placed dice are cleared. Your dog templates and scored cards remain ready for the next play.
@@ -18,7 +18,7 @@ A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog car
 
 ## 中文使用说明
 
-点「添加狗牌」，在向左展开的小组件里选 1–4 颗骰面，再确认生成狗牌；窄屏会贴着按钮调整位置。关掉后，已选骰面会留到下次打开，牌桌保持原位。同一点数可以重复选择，每一颗都对应一个独立空位，一局最多保留六张狗牌。十二种斑点狗姿态各有一句中英双语的性格名字；普通狗牌、已计分栏和结算里都能认出同一只狗。后院上方的横条随总点数填充，由绿变黄、再变红。0–1 是干净后院，2–3 一个土包，4–5 三个土包，6–7 五个土包并散落更多骨头。0 点狗站定、小蝴蝶飞近，1 点打盹，2 点闻嗅，3 点刨坑，4 点烦躁回望，5 点俯身探动，6 点疲倦伏卧，7 点侧躺装死。所有小动作在两秒内定格；7 点仍未爆掉。
+点「添加狗牌」，在向左展开的小组件里选 1–4 颗骰面，再确认生成狗牌；窄屏会贴着按钮调整位置。关掉后，已选骰面会留到下次打开，牌桌保持原位。同一点数可以重复选择，每一颗都对应一个独立空位，一局最多保留六张狗牌。十二种斑点狗姿态各有一句英文名字；普通狗牌、已计分栏和结算里都能认出同一只狗。后院上方的 0–7 八段刻度横铺整行，直接点选总点数；0–3 为绿，4–6 转黄，7 转红。再次点当前数值会保留它，点 0 可清空。0–1 是干净后院，2–3 一个土包，4–5 三个土包，6–7 五个土包并散落更多骨头。0 点狗站定、小蝴蝶飞近，1 点打盹，2 点闻嗅，3 点刨坑，4 点烦躁回望，5 点俯身探动，6 点疲倦伏卧，7 点侧躺装死。所有小动作在两秒内定格；7 点仍未爆掉。
 
 直接点狗身上的空位用于校正实体桌面。实际掷完后，先点 Roll 或 Action 中对应的结果，再确认填入的位置、后院总点数和消耗的骨头。确认 BUST 会记录本次结果，并清空后院与未计分狗牌上的骰子，保留狗牌和已计分的狗。误操作可撤销。
 
@@ -26,26 +26,26 @@ A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog car
 
 ## Meet the dogs
 
-| Pose | English | 中文 |
-|---|---|---|
-| Curious stand | Life’s too short to bark at everybody. | 人生苦短，何必逢人就汪。 |
-| Patient sit | I shall regret this after lunch. | 等吃过午饭，我会反省的。 |
-| Lounging | I could watch you work all day. | 你忙你的，我能看一整天。 |
-| Play bow | Shall we misbehave? | 要不，闯点小祸？ |
-| Leaping | I hadn’t planned the landing. | 起跳时，倒没想过落地。 |
-| Looking back at its tail | We’ve met before, haven’t we? | 阁下，咱们是不是见过？ |
-| Cautious raised paw | After you. I insist. | 您先。一定得您先。 |
-| Sniffing | The evidence was delicious. | 证物，味道不错。 |
-| Asking with a paw | I believe you have my biscuit. | 想必您拿的是我的饼干。 |
-| Stretching | Mornings are best postponed. | 早晨，还是晚点再说。 |
-| Sleeping | I shall sleep on it. | 这事，容我睡一觉再议。 |
-| Strolling | I know a longer way home. | 回家，我知道一条远路。 |
+| Pose | English |
+|---|---|
+| Curious stand | Life’s too short to bark at everybody. |
+| Patient sit | I shall regret this after lunch. |
+| Lounging | I could watch you work all day. |
+| Play bow | Shall we misbehave? |
+| Leaping | I hadn’t planned the landing. |
+| Looking back at its tail | We’ve met before, haven’t we? |
+| Cautious raised paw | After you. I insist. |
+| Sniffing | The evidence was delicious. |
+| Asking with a paw | I believe you have my biscuit. |
+| Stretching | Mornings are best postponed. |
+| Sleeping | I shall sleep on it. |
+| Strolling | I know a longer way home. |
 
-The first line shortens a remark made by the dog in P. G. Wodehouse’s [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog’s line adapts the narrator’s fondness for watching work in Jerome K. Jerome’s [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter’s line is newly written, inspired by Algernon calmly eating muffins amid trouble in Oscar Wilde’s [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The remaining lines and all Chinese versions were written for these poses, using ordinary conversational turns and idioms.
+The first line shortens a remark made by the dog in P. G. Wodehouse’s [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog’s line adapts the narrator’s fondness for watching work in Jerome K. Jerome’s [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter’s line is newly written, inspired by Algernon calmly eating muffins amid trouble in Oscar Wilde’s [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The remaining lines were written for these poses, using ordinary conversational turns and idioms.
 
 ## Screenshots
 
-[Backyard](assets/preview-desktop.jpg) · [Narrow layouts](assets/mobile.jpg) · [Recorded-result journal](assets/game-report.jpg)
+[Desktop](assets/preview-desktop.jpg) · [390 px dog card](assets/mobile.jpg) · [Recorded-result journal](assets/game-report.jpg)
 
 ## Probability scope
 

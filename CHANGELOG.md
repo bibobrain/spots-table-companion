@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.18 — 2026-11-29
+
+- **Yard in one row:** eight segments from 0 to 7 span the backyard. Select the total directly; the filled segments progress from green through yellow to red. Selecting the current value keeps it in place.
+- **Closer controls and results:** Dice and Bones sit beside Roll as compact controls. Desktop shows BUST beside the four fill probabilities; narrow screens keep its title and percentage together in a short row. Resource-only Actions leave no empty probability grid.
+- **A softer palette:** lavender, mist blue and light apricot in the sky; mint grass, an apricot doghouse and a warm pink roof; dog cards share the pastel colors.
+- **English dog cards:** removed the Chinese name line and its reserved space throughout the cards and journal controls. The low-sniff dog's three dice now follow its broad flank.
+- **Brief table talk:** adopted “狗在河边走” and “留半步余地”; retained “概率刺客”, “眼神获批”, “全是技术” and “悬崖边遛狗”. Removed the rejected blunt and repetitive lines. “万中无一的黑” is available only for matched BUST events with probability at most 0.01%.
+
 ## 1.0.0-rc.17 — 2026-11-29
 
 - **One line is enough:** strategy titles such as “悬崖边遛狗” stand alone. The rarest recorded result uses its own short reaction as the title, with the percentage, rarity and result beside it.

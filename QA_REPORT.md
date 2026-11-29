@@ -1,4 +1,37 @@
-# Validation — 1.0.0-rc.17 (2026-11-29)
+# Validation — 1.0.0-rc.18 (2026-11-29)
+
+## Layout and interaction
+
+Chrome displayed the candidate at a 1240 px desktop viewport and in 390 px and 320 px frames. The desktop was also inspected at the browser's normal 2287 px width. The full-width Yard row stays on one line at every tested width. Direct clicks covered 0–7 and their four scene pairs; Enter on the selected 7 preserved 7. The existing finite scene animation rules are unchanged.
+
+| Frame width | Client / scroll width | Yard segments | Dice spaces and steppers |
+|---|---|---|---|
+| 390 px | 375 / 375 px | 8, all on one row; at least 38.1 × 44 px | 44 × 44 px; no overlapping spaces |
+| 320 px | 305 / 305 px | 8, all on one row; at least 30.9 × 44 px | 44 × 44 px; no overlapping spaces |
+
+The low-sniff dog was inspected with its three spaces empty and filled. The dice sit inside the flank, arranged along a shallow arc. Dog cards, settlement names and scored-card rendering use the same English-only helpers. The original atlas pixels and all other slot coordinates are unchanged.
+
+The model-valid screenshot fixture uses faces 6, 5 and 3, Yard 7, Dice 2 and Bones 0. Roll showed 16.7% for two safe fills and 83.3% BUST. Increasing Dice to 3 gave 2.8% for three fills and 97.2% BUST. Returning to two dice and adding one bone gave 30.6% / 69.4%; these controls also updated correctly in the 320 px frame. Selecting two spaces in the settlement dialog created one record and two filled spaces while keeping Yard 7.
+
+Howl showed its separate 50% / 50% result while ordinary Roll remained 16.7% / 83.3%. Beg hid its fill and BUST controls, displayed the resource result, and left a zero-height probability wrapper. Empty and fully filled dog states also rendered without a vacant result grid.
+
+A fresh game was created through the actual app entrypoint on an isolated localhost origin. After adding a three-space dog, selecting Yard 3, Dice 3 and Bones 1, a reload restored all four values and the English dog name. These were Chrome responsive checks. The published site's saved game was not used for test records.
+
+## Short reactions
+
+The mixed journal showed “牵绳时松时紧” and one rarest-event card, “冷门留了座”, beside 0.077%, 极罕见 and BUST · Roll. A single settled move showed “这一手，悬崖边遛狗” and its recorded-plan basis without an explanatory tail. No full-game data was required.
+
+The reaction checks cover “万中无一的黑” at and below the matched positive BUST threshold of 0.0001, just above that threshold, zero probability, non-BUST outcomes, malformed distributions, unmatched events and unknown branches. Probability qualification and stable event-based selection retain their rc.17 implementations.
+
+## Checks and screenshots
+
+The final source passed 16 strategy checks, 20 reaction checks and 8 release checks. Release preparation repeats the release checks against the extracted ZIP and compares all 26 members to the frozen source. Game and settlement model files are byte-identical to rc.17; the index diff changes presentation, English dog naming and direct Yard selection, with no probability formula changes.
+
+The screenshots show this candidate in Chrome: [desktop](assets/preview-desktop.jpg), [390 px filled dog card](assets/mobile.jpg), and [recorded-result journal](assets/game-report.jpg). The desktop export joins two static captures of the same page at their matching overlap; the other exports crop the relevant browser regions. Viewport-override and full-page capture calls timed out, so image inspection used the normal browser viewport and actual narrow frames. Console errors observed during the checks came from the Zotero extension, not the app URL.
+
+---
+
+## Earlier validation — 1.0.0-rc.17 (2026-11-29)
 
 ## One short remark per card
 

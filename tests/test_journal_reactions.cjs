@@ -97,6 +97,56 @@ check('a known rare result beside an unknown branch retains rarity but not risk'
   assert.doesNotMatch(react(event).headline, /激进|冒险|胆子|悬崖|栏杆|扶手/);
 });
 
+check('one-in-ten-thousand BUST wording is confined to its positive matched probability boundary', () => {
+  const special = '万中无一的黑';
+  for (const risk of [0.00001, 0.0001, 0.0001000001, 0.001, 0]) {
+    const headlines = new Set();
+    for (let i = 0; i < 16; i++) {
+      headlines.add(react({ ...odds({ kind: 'bust', risk }), id: 'tiny-bust-' + i }).headline);
+    }
+    assert.equal(headlines.has(special), risk > 0 && risk <= 0.0001, String(risk));
+  }
+  for (const kind of ['fill', 'reward', 'resource', 'unknown']) {
+    const event = odds({ kind, probability: 0.0001 });
+    for (let i = 0; i < 16; i++) {
+      assert.notEqual(react({ ...event, id: 'tiny-other-' + i }).headline, special, kind);
+    }
+  }
+});
+
+check('tiny raw odds cannot bypass the original distribution qualification', () => {
+  const event = odds({ kind: 'bust', risk: 0.0001 });
+  const invalid = [
+    ...[null, undefined, 0, -0.1, NaN, Infinity, '0.0001'].map(probability => ({ ...event, probability })),
+    { ...event, calculationSnapshot: undefined },
+    { ...odds({ kind: 'bust', risk: 0.001 }), probability: 0.0001 },
+    ...[{ invalid: true }, { resource: 0 }, { fills: [0, 0] }, { bust: 0 }].map(patch => ({
+      ...event, calculationSnapshot: { ...event.calculationSnapshot,
+        distribution: { ...event.calculationSnapshot.distribution, ...patch } }
+    }))
+  ];
+  for (const bad of invalid) for (let i = 0; i < 16; i++) {
+    const saved = { ...bad, id: 'invalid-tiny-' + i };
+    assert.equal(react(saved).headline, react({ ...saved, probability: null }).headline);
+  }
+});
+
+check('a qualified tiny BUST stays stable beside an unknown branch without creating a strategy', () => {
+  const complete = odds({ kind: 'bust', risk: 0.0001 });
+  const event = odds({ kind: 'bust', risk: 0.0001, unknown: 0.3 });
+  assert.equal(Strategy.riskOf(event), null);
+  assert.equal(Strategy.summarize([event]).key, 'unrated');
+  const before = JSON.stringify(event);
+  for (let i = 0; i < 16; i++) {
+    const saved = { ...event, id: 'stable-tiny-' + i };
+    const result = react(saved);
+    assert.equal(result.headline, react({ ...complete, id: saved.id }).headline);
+    assert.deepEqual(result, react(copy(saved)));
+    assert.deepEqual(result, react({ ...saved, sequence: 99, createdAt: 1800000000000, source: 'renamed' }));
+  }
+  assert.equal(JSON.stringify(event), before);
+});
+
 check('only qualified pre-action risk at or above one half invokes high-risk wording', () => {
   const high = odds({ probability: 0.3, risk: 0.5 });
   const low = odds({ probability: 0.3, risk: 0.499 });
@@ -157,11 +207,11 @@ check('Play Dead distinguishes zero reward, gross reward and actual placement', 
   assert.match(zero.actionLine, /没领到|没来/);
   const reward = { ...event, bucket: 2, rewardBones: 2, probability: null,
     bonesSpent: 3, beforeBoard: { cards: [], yard: 0, bones: 5 }, afterBoard: { cards: [], yard: 2, bones: 4 } };
-  assert.match(react(reward).actionLine, /领骨头|骨头送到/);
+  assert.match(react(reward).actionLine, /闭目收礼|骨头送到/);
   assert.doesNotMatch(react(reward).headline, /骨头添|攒了|余粮/);
   const placed = odds({ mode: 'playdead' });
-  assert.match(react(placed).actionLine, /把格填了|有进展/);
-  assert.doesNotMatch(react({ ...placed, actualFilled: 0, probability: null }).actionLine, /把格填了|有进展/);
+  assert.match(react(placed).actionLine, /不动声色|闭眼落子/);
+  assert.doesNotMatch(react({ ...placed, actualFilled: 0, probability: null }).actionLine, /不动声色|闭眼落子/);
 });
 
 check('scoring copy requires an existing unscored dog to become scored in this record', () => {

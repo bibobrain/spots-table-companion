@@ -128,7 +128,7 @@
         return card('bold', '这一手，悬崖边遛狗',
           '', basis);
       }
-      return card('measured', '这一手，半坡遛狗',
+      return card('measured', '这一手，留半步余地',
         '', basis);
     }
 
@@ -149,7 +149,7 @@
         '',
         scope + ' · 低风险 ' + lowCount + ' 次，高风险 ' + highCount + ' 次');
     }
-    return card('measured', '半坡遛狗',
+    return card('measured', '留半步余地',
       '',
       scope + ' · 事前爆掉风险 ' + percent(risks.reduce((a, b) => Math.min(a, b))) + '—' +
         percent(risks.reduce((a, b) => Math.max(a, b))));
