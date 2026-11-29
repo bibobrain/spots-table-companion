@@ -1,3 +1,30 @@
+# Validation — 1.0.0-rc.17 (2026-11-29)
+
+## One short remark per card
+
+Chrome displayed the final candidate on desktop and in 390 px and 320 px frames. “悬崖边遛狗” stood alone above the recorded-plan basis. The mixed journal showed “反向欧皇” as its rarest-result title beside 0.077%, 极罕见 and BUST · Roll; the former second paragraph was absent. The narrow documents measured 375/375 and 305/305 px for client width/scroll width, and the 320 px journal body measured 273/273 px.
+
+Keyboard Enter expanded Beg to “眼神获批” and the actual 0→3 bone change. A separate rare-success fixture showed “这一手，半坡遛狗” for a 41.7% pre-action BUST risk, independently of its 2.8% successful result, “借了点东风”. A single recorded move retained its one-move scope. Older records retained the necessary missing-risk explanation. Empty journals hid both cards.
+
+These checks used model-valid isolated fixtures. The published site's saved game received no test records. The two updated screenshots show the final candidate in Chrome. A scroll transport timeout was resolved by inspecting a fresh screenshot; an unsuccessful clipped capture was excluded. The observed console errors came from Zotero extension URLs.
+
+## Copy selection
+
+A real Gemini 3.1 Pro response was compared with the candidate and the requested tone. Adopted suggestions include “半坡遛狗”, “常在河边走” and “借了点东风”. Phrases implying an unsupported probability, deliberate greed or optimal play were discarded. The familiar gaming expressions “全是技术” and “反向欧皇” were also checked in public community usage:
+
+- [Bilibili: 没有运气，全是技术](https://www.bilibili.com/list/158653621?bvid=BV1UMhBzJEkM&oid=115119065400797)
+- [Bilibili: 反向欧皇](https://www.bilibili.com/video/BV1fD4y1v7VM/)
+
+The final copy received a separate fresh-context collaborative review. The outcome and Action pools keep their original factual conditions and stable event-based selection. Rare-result odds, complete-plan risk, resource changes and new-card checkpoints remain distinct.
+
+## Verification scope
+
+The 16 strategy checks and 17 reaction checks passed against the current modules. Existing checks now recognize the revised wording while retaining their original invalid-data, risk, zero-reward, 5+, optional-step and per-Action cases. Release preparation checks the final source and extracted offline ZIP with the existing eight-check release suite and compares all 26 archive members with source.
+
+Only the short copy, its journal presentation, corresponding wording assertions, documentation and two screenshots changed. The probability and settlement models, current-game storage, backyard scenes and original illustration atlases retain their rc.16 bytes.
+
+---
+
 # Validation — 1.0.0-rc.16 (2026-11-28)
 
 ## Copy and scope

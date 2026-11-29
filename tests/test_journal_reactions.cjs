@@ -112,7 +112,7 @@ check('zero-fill, a single fill, many fills, 5+ and BUST have different result r
   const events = [0, 1, 3, 6].map(count => odds({ count, probability: 0.3 }));
   events.push(odds({ kind: 'bust', risk: 0.2 }));
   assert.equal(new Set(events.map(event => react(event).headline)).size, events.length);
-  assert.match(react(events[0]).headline, /没|空|只散了步/);
+  assert.match(react(events[0]).headline, /没|空|白忙/);
 });
 
 check('5+ rarity remains the aggregate bucket even when six dice were actually placed', () => {
@@ -135,9 +135,9 @@ check('resource commentary follows the actual bone delta, not an inconsistent re
   const zero = react({ ...event, rewardBones: 7 });
   const loss = react({ ...event, afterBoard: { ...event.afterBoard, bones: 2 } });
   assert.equal(new Set([gain.headline, zero.headline, loss.headline]).size, 3);
-  assert.match(gain.headline, /添|攒|余粮/);
-  assert.match(zero.headline, /没变|还是|没添/);
-  assert.match(loss.headline, /花出去|库存|少了/);
+  assert.match(gain.headline, /添|入库|存粮/);
+  assert.match(zero.headline, /没变|未动|如常/);
+  assert.match(loss.headline, /花骨|库存|出库/);
   const missing = { ...event, beforeBoard: undefined, afterBoard: undefined, rewardBones: undefined };
   assert.notEqual(react(missing).headline, zero.headline, 'missing facts do not imply zero change');
 });
@@ -153,15 +153,15 @@ check('resource and new-card checkpoints never inherit fake rare-result odds', (
 check('Play Dead distinguishes zero reward, gross reward and actual placement', () => {
   const event = odds({ mode: 'playdead', kind: 'reward', count: 0, probability: 0.3 });
   const zero = react({ ...event, rewardBones: 0 });
-  assert.match(zero.headline, /没|口粮没到/);
-  assert.match(zero.actionLine, /没领着|没来/);
+  assert.match(zero.headline, /没|空碗|缺席/);
+  assert.match(zero.actionLine, /没领到|没来/);
   const reward = { ...event, bucket: 2, rewardBones: 2, probability: null,
     bonesSpent: 3, beforeBoard: { cards: [], yard: 0, bones: 5 }, afterBoard: { cards: [], yard: 2, bones: 4 } };
-  assert.match(react(reward).actionLine, /骨头递来|骨头收下/);
+  assert.match(react(reward).actionLine, /领骨头|骨头送到/);
   assert.doesNotMatch(react(reward).headline, /骨头添|攒了|余粮/);
   const placed = odds({ mode: 'playdead' });
-  assert.match(react(placed).actionLine, /斑点|有了位置/);
-  assert.doesNotMatch(react({ ...placed, actualFilled: 0, probability: null }).actionLine, /斑点照样|有了位置/);
+  assert.match(react(placed).actionLine, /把格填了|有进展/);
+  assert.doesNotMatch(react({ ...placed, actualFilled: 0, probability: null }).actionLine, /把格填了|有进展/);
 });
 
 check('scoring copy requires an existing unscored dog to become scored in this record', () => {
@@ -178,16 +178,16 @@ check('scoring copy requires an existing unscored dog to become scored in this r
 
 check('optional-step jokes do not invent a later stage of an interrupted or unmatched move', () => {
   const walk = odds({ mode: 'walk', params: { walkExtra: 1 } });
-  assert.match(react(walk).actionLine, /打算多走一步|回家稍晚一步/);
+  assert.match(react(walk).actionLine, /惦记着远路|归程多留一步/);
   const interrupted = odds({ mode: 'walk', kind: 'bust', params: { walkExtra: 1 } });
   assert.equal(react(interrupted).actionLine, react({ ...interrupted,
     calculationSnapshot: { ...interrupted.calculationSnapshot, params: { walkExtra: 0 } } }).actionLine);
-  assert.doesNotMatch(react({ ...walk, probability: null }).actionLine, /原就打算|打算里|只打算|没另添/);
+  assert.doesNotMatch(react({ ...walk, probability: null }).actionLine, /惦记着远路|归程多留一步|到此收绳|不加这一程/);
   const dogpile = odds({ mode: 'dogpile', params: { source: 'yard' } });
-  assert.match(react(dogpile).actionLine, /旧骰/);
-  assert.doesNotMatch(react({ ...dogpile, probability: null }).actionLine, /旧骰/);
+  assert.match(react(dogpile).actionLine, /旧骰|新旧同桌/);
+  assert.doesNotMatch(react({ ...dogpile, probability: null }).actionLine, /旧骰|新旧同桌/);
   const ambiguous = { ...dogpile, calculationSnapshot: { ...dogpile.calculationSnapshot, params: { source: 'choose' } } };
-  assert.doesNotMatch(react(ambiguous).actionLine, /旧骰/);
+  assert.doesNotMatch(react(ambiguous).actionLine, /旧骰|新旧同桌/);
 });
 
 check('special expenditure and doubling lines require the corresponding actual facts', () => {
@@ -195,14 +195,14 @@ check('special expenditure and doubling lines require the corresponding actual f
   assert.notEqual(react({ ...track, bonesSpent: 1 }).actionLine, react(track).actionLine);
   const chew = record({ kind: 'resource', probability: null,
     calculationSnapshot: { mode: 'chew', params: {} }, afterBoard: { cards: [], yard: 0, bones: 7 } });
-  assert.match(react(chew).actionLine, /翻/);
-  assert.doesNotMatch(react({ ...chew, afterBoard: { cards: [], yard: 0, bones: 5 } }).actionLine, /翻/);
+  assert.match(react(chew).actionLine, /翻倍|两份/);
+  assert.doesNotMatch(react({ ...chew, afterBoard: { cards: [], yard: 0, bones: 5 } }).actionLine, /翻倍|两份/);
   const rollover = odds({ mode: 'rollover' });
   const emptied = { ...rollover, beforeBoard: { ...rollover.beforeBoard, yard: 6 }, afterBoard: { ...rollover.afterBoard, yard: 2 } };
   assert.notEqual(react(emptied).actionLine, react(rollover).actionLine);
 });
 
-check('all 22 exact Action keys have original action lines; unknown strings are not echoed', () => {
+check('all 22 exact Action keys have distinct action lines; unknown strings are not echoed', () => {
   const modes = ['howl', 'rollover', 'dig', 'retrieve', 'track', 'trot', 'walk', 'fetch', 'guard', 'hunt', 'scavenge', 'search', 'bolt', 'chase', 'dogpile', 'run', 'sprint', 'beg', 'chew', 'gobble', 'playdead', 'stay'];
   const seen = new Set();
   for (const mode of modes) {

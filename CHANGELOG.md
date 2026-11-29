@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.17 — 2026-11-29
+
+- **One line is enough:** strategy titles such as “悬崖边遛狗” stand alone. The rarest recorded result uses its own short reaction as the title, with the percentage, rarity and result beside it.
+- **Table talk:** rare results, BUSTs and all Action quips use compact remarks, including “全是技术”, “反向欧皇” and “翻倍还带零头”. Each saved operation keeps a stable selection from its relevant set.
+- **Recorded moves:** the strategy basis and expandable operation details remain visible; a partial journal is enough.
+
 ## 1.0.0-rc.16 — 2026-11-28
 
 - Rewrote the journal reactions as brief, understated asides in the dogs’ voice. Concrete scenes, quiet reversals and polite excuses replace cheers and repeated exclamations across every outcome group and all 22 Actions.

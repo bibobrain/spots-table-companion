@@ -181,7 +181,8 @@ check('resource-only, new-card, legacy and empty journals have readable honest f
     assert.equal(result.key, key);
     assert.equal(result.recordCount, records.length);
     assert.equal(result.knownRiskCount, 0);
-    for (const field of ['title', 'text', 'basis']) assert.ok(result[field].length > 0);
+    for (const field of ['title', 'basis']) assert.ok(result[field].length > 0);
+    assert.equal(Boolean(result.text), key !== 'resources', 'Only missing-evidence fallbacks need an explanatory body');
   }
   assert.equal(Strategy.summarize(null).key, 'empty');
   assert.equal(Strategy.summarize([null, false, []]).key, 'empty');

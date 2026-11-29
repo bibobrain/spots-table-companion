@@ -103,8 +103,7 @@
     if (knownRiskCount === 0) {
       if (resourceCount === recordCount) {
         return card('resources', recordCount === 1 ? '这一手，先管骨头' : '骨头管家',
-          recordCount === 1 ? '账本归你，骨头归狗。' :
-            '账本归你，骨头归狗。',
+          '',
           recordCount + ' 笔已记录 · 都是骨头操作');
       }
       if (newCardCount === recordCount) {
@@ -123,35 +122,35 @@
       const basis = scope + ' · 事前爆掉风险 ' + percent(risk);
       if (lowRisk(risk)) {
         return card('steady', '这一手，走平路',
-          '沿途还顾得上闻花。', basis);
+          '', basis);
       }
       if (highRisk(risk)) {
         return card('bold', '这一手，悬崖边遛狗',
-          '狗倒像是来散步的。', basis);
+          '', basis);
       }
-      return card('measured', '这一手，带点悬念',
-        '狗倒先打了个哈欠。', basis);
+      return card('measured', '这一手，半坡遛狗',
+        '', basis);
     }
 
     const lowCount = risks.filter(lowRisk).length;
     const highCount = risks.filter(highRisk).length;
     if (lowCount * 3 >= knownRiskCount * 2) {
       return card('steady', '平路遛狗',
-        '闻花也不必赶。',
+        '',
         scope + ' · ' + lowCount + ' 次事前爆掉风险 ≤20%');
     }
     if (highCount * 3 >= knownRiskCount * 2) {
       return card('bold', '悬崖边遛狗',
-        '狗倒像是来散步的。',
+        '',
         scope + ' · ' + highCount + ' 次事前爆掉风险 ≥50%');
     }
     if (lowCount > 0 && highCount > 0) {
       return card('varied', '牵绳时松时紧',
-        '狗暂且不问目的地。',
+        '',
         scope + ' · 低风险 ' + lowCount + ' 次，高风险 ' + highCount + ' 次');
     }
-    return card('measured', '带着悬念走',
-      '狗倒先打了个哈欠。',
+    return card('measured', '半坡遛狗',
+      '',
       scope + ' · 事前爆掉风险 ' + percent(risks.reduce((a, b) => Math.min(a, b))) + '—' +
         percent(risks.reduce((a, b) => Math.max(a, b))));
   }
