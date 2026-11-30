@@ -84,7 +84,8 @@
    * Derive a journal card from the records currently present. There is no
    * persistent counter: undo, restore and omitted actions need no special path.
    * Stable keys: empty, steady, bold, varied, measured, resources, new-card,
-   * unrated. Scope remains in the factual basis even when a title awaits review.
+   * unrated. Reviewed titles retain their scope in the factual basis. The empty journal
+   * title remains hidden by the page; missing risk never becomes a risk style.
    */
   function summarize(input) {
     const records = Array.isArray(input) ? input.filter(object) : [];
@@ -98,20 +99,20 @@
     const card = (key, title, text, basis) => ({ key, title, text, basis, ...counts });
 
     if (recordCount === 0) {
-      return card('empty', '', '', '只评价已记录的操作');
+      return card('empty', '跃跃欲试', '', '只评价已记录的操作');
     }
     if (knownRiskCount === 0) {
       if (resourceCount === recordCount) {
-        return card('resources', '',
+        return card('resources', recordCount === 1 ? '零花钱' : '吃货',
           '',
           recordCount + ' 笔已记录 · 都是骨头操作');
       }
       if (newCardCount === recordCount) {
-        return card('new-card', '',
+        return card('new-card', recordCount === 1 ? "Who's There?" : 'The more the merrier',
           '',
           recordCount + ' 笔已记录 · 都是补新狗牌的节点');
       }
-      return card('unrated', '',
+      return card('unrated', recordCount === 1 ? 'Hmm' : '我再想想',
         '',
         recordCount + ' 笔已记录 · 暂无可比的事前风险');
     }
@@ -120,21 +121,21 @@
       const risk = risks[0];
       const basis = scope + ' · 事前爆掉风险 ' + percent(risk);
       if (lowRisk(risk)) {
-        return card('steady', '',
+        return card('steady', 'Safety first',
           '', basis);
       }
       if (highRisk(risk)) {
         return card('bold', '悬崖边遛狗',
           '', basis);
       }
-      return card('measured', '',
+      return card('measured', 'Cross your paws',
         '', basis);
     }
 
     const lowCount = risks.filter(lowRisk).length;
     const highCount = risks.filter(highRisk).length;
     if (lowCount * 3 >= knownRiskCount * 2) {
-      return card('steady', '',
+      return card('steady', '稳如老狗',
         '',
         scope + ' · ' + lowCount + ' 次事前爆掉风险 ≤20%');
     }
@@ -144,11 +145,11 @@
         scope + ' · ' + highCount + ' 次事前爆掉风险 ≥50%');
     }
     if (lowCount > 0 && highCount > 0) {
-      return card('varied', '',
+      return card('varied', '每样来一点',
         '',
         scope + ' · 低风险 ' + lowCount + ' 次，高风险 ' + highCount + ' 次');
     }
-    return card('measured', '',
+    return card('measured', 'Suits me',
       '',
       scope + ' · 事前爆掉风险 ' + percent(risks.reduce((a, b) => Math.min(a, b))) + '—' +
         percent(risks.reduce((a, b) => Math.max(a, b))));

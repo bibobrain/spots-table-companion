@@ -5,148 +5,149 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  // Only wording explicitly approved by the user is active. Empty pools retain
-  // their event identity while the remaining choices await review.
+  // Round 18 wording combines retained user approvals with the primary lines
+  // adopted by the user-requested editorial review. Alternatives stay outside
+  // the runtime; result and Action qualification remain unchanged.
   const LINES = {
-    recorded: [],
-    fillZero: [],
-    fillOne: [],
-    fillMany: [],
-    fillLots: [],
+    recorded: ["留个爪"],
+    fillZero: ["空手而归"],
+    fillOne: ["见面礼"],
+    fillMany: ["各就各位"],
+    fillLots: ["大狗嚼嚼嚼"],
     scored: ["收狗回家"],
-    scoredMany: [],
+    scoredMany: ["成群结队"],
     rareFill: ["全是技术"],
-    veryRareFill: [],
-    rareLots: [],
-    veryRareLots: [],
-    rareScore: [],
-    rareZero: [],
-    highRiskFill: [],
-    highRiskScore: [],
-    highRiskZero: [],
-    bust: [],
+    veryRareFill: ["我要验牌"],
+    rareLots: ["unbelievable"],
+    veryRareLots: ["extraordinary"],
+    rareScore: ["冷门到家"],
+    rareZero: ["这把不算"],
+    highRiskFill: ["Phew"],
+    highRiskScore: ["终于到家了"],
+    highRiskZero: ["就当散步"],
+    bust: ["nope"],
     rareBust: ["概率刺客"],
     veryRareBust: ["概率刺客"],
     ultraRareBust: ["万中无一的黑", "概率刺客"],
     highRiskBust: ["胆子够大，动静也够大", "狗在河边走"],
-    reward: [],
-    rewardGain: [],
-    rewardBig: [],
-    rewardZero: [],
+    reward: ["开饭了吗"],
+    rewardGain: ["小零食"],
+    rewardBig: ["自助餐"],
+    rewardZero: ["闻闻也行"],
     rareReward: ["全是技术"],
-    veryRareReward: [],
-    rareRewardZero: [],
-    highRiskReward: [],
-    resource: [],
-    resourceGain: [],
-    resourceZero: [],
-    resourceLoss: [],
-    checkpoint: []
+    veryRareReward: ["给我的？"],
+    rareRewardZero: ["饭呢"],
+    highRiskReward: ["越危险越美味"],
+    resource: ["Just Business"],
+    resourceGain: ["狗粮到位"],
+    resourceZero: ["变了好像没变"],
+    resourceLoss: ["伙食费"],
+    checkpoint: ["Bring A Friend"]
   };
 
   const ACTIONS = {
     normal: {
-      safe: [],
-      bust: []
+      safe: ["我来露一手"],
+      bust: ["No dice"]
     },
     howl: {
-      safe: [],
-      bust: []
+      safe: ["呼朋唤友"],
+      bust: ["对方已静音"]
     },
     rollover: {
-      safe: [],
-      bust: [],
-      cleared: []
+      safe: ["滚一身泥"],
+      bust: ["天旋地转"],
+      cleared: ["Take a Load Off"]
     },
     dig: {
-      safe: [],
-      bust: []
+      safe: ["挖呀挖呀挖"],
+      bust: ["mess is my passion"]
     },
     retrieve: {
-      safe: [],
-      bust: []
+      safe: ["失物招领"],
+      bust: ["Empty Paws"]
     },
     track: {
-      safe: [],
-      bust: [],
-      spent: []
+      safe: ["这是什么味儿？"],
+      bust: ["Something Smells"],
+      spent: ["刷我的卡"]
     },
     trot: {
-      safe: [],
-      bust: []
+      safe: ["活蹦乱跳"],
+      bust: ["一个趔趄"]
     },
     walk: {
-      safe: [],
-      bust: [],
-      extra: [],
-      stopped: []
+      safe: ["遛个弯"],
+      bust: ["狗在河边走"],
+      extra: ["还没玩够"],
+      stopped: ["No thanks"]
     },
     fetch: {
-      safe: [],
-      bust: []
+      safe: ["Catch!"],
+      bust: ["没叼着"]
     },
     guard: {
-      safe: [],
-      bust: []
+      safe: ["看家本领"],
+      bust: ["后院失火"]
     },
     hunt: {
-      safe: [],
-      bust: []
+      safe: ["垂涎三尺"],
+      bust: ["其实不是很饿"]
     },
     scavenge: {
-      safe: [],
-      bust: []
+      safe: ["Dumpster Diver"],
+      bust: ["小拆怡情"]
     },
     search: {
-      safe: [],
-      bust: []
+      safe: ["我就看看"],
+      bust: ["好奇心喂饱了"]
     },
     bolt: {
-      safe: [],
-      bust: []
+      safe: ["一溜烟"],
+      bust: ["急刹车"]
     },
     chase: {
-      safe: [],
-      bust: []
+      safe: ["别跑啊"],
+      bust: ["只剩风声"]
     },
     dogpile: {
-      safe: [],
-      bust: [],
-      oldDie: []
+      safe: ["狐朋狗友"],
+      bust: ["鸡飞狗跳"],
+      oldDie: ["又见面了"]
     },
     run: {
-      safe: [],
-      bust: []
+      safe: ["撒欢"],
+      bust: ["Dog-tired"]
     },
     sprint: {
-      safe: [],
-      bust: []
+      safe: ["急着回家吃饭！"],
+      bust: ["Oof!"]
     },
     beg: {
-      safe: [],
-      gain: ['眼神获批']
+      safe: ["星星眼"],
+      gain: ["眼神获批"]
     },
     chew: {
-      safe: [],
-      gain: [],
-      doubled: [],
-      zero: []
+      safe: ["细嚼慢咽"],
+      gain: ["加餐了"],
+      doubled: ["Basic math."],
+      zero: ["当磨牙了"]
     },
     gobble: {
-      safe: [],
-      loss: []
+      safe: ["啊呜一口"],
+      loss: ["Compliments to the Chef"]
     },
     playdead: {
-      safe: [],
-      bust: [],
-      placed: [],
-      gain: [],
-      zero: []
+      safe: ["我装的"],
+      bust: ["穿帮了"],
+      placed: ["不动声色"],
+      gain: ["睡后收入"],
+      zero: ["再睡一觉"]
     },
     stay: {
-      safe: [],
-      gain: [],
-      zero: []
+      safe: ["请勿打扰"],
+      gain: ["坐享其成"],
+      zero: ["Still Hungry"]
     }
   };
 
@@ -277,8 +278,8 @@
   }
 
   /**
-   * Return approved plain-text reactions and stable event keys for one record.
-   * An empty reaction means that event's wording has not been approved.
+   * Return reviewed plain-text reactions and stable event keys for one record.
+   * Unknown Action identities keep an empty action line instead of echoing input.
    * options.risk must be the number|null returned by PipJournalStrategy.riskOf.
    * Rarity independently checks the observed outcome against its frozen bucket;
    * risk is the complete plan's pre-action BUST probability. Neither is inferred

@@ -1,4 +1,49 @@
-# Validation — 1.0.0-rc.19 (2026-11-29)
+# Validation — 1.0.0-rc.20 (2026-11-30)
+
+## Scope and editorial review
+
+This revision applies the user's latest Yard correction: seven short, separately filled lights above the original backyard, and eight pale 0–7 point buttons below it. Zero leaves all seven lights gray. The number buttons replace the slider; selecting the current number or clearing an already empty Yard adds no Undo step. The original game model, settlement model, probability core, saved-game schema and illustration atlases retain their rc.19 bytes.
+
+The 105-scenario editorial review retains all 11 user-selected primary phrases and the frozen 1,000-item source pool. Five primary selections improve their fit: B05 becomes “滚一身泥”, B13 “Something Smells”, B21 “Catch!”, A29 “越危险越美味”, and C13 “每样来一点”. Six weak alternatives and two alternatives promoted to primary were removed from the alternative lists. The review distinguishes the user's own selections from choices finalized through delegated editorial review. It does not claim a new thousand-source search or an external human verdict.
+
+The runtime applies 34 outcome mappings and 57 Action mappings, plus qualified strategy titles. Context boundaries and result probabilities remain distinct. Repeated identical outcome/Action remarks are shown once within a record. Explicit scoring says “收狗回家” for one dog and “成群结队” for multiple dogs; scoring still adds no result-probability record. Inactive D scenarios remain inactive.
+
+## Observed browser verification
+
+The actual candidate entrypoint ran in Chrome on an isolated loopback origin. Selecting Yard 0, 4 and 7 displayed respectively 0, 4 and 7 filled lights, matching the selected pale number button and original scene. Seven remained a valid Yard total. The desktop meter was about 268 px wide against an approximately 803 px former available line, consistent with the requested one-third length.
+
+Selecting 7 twice and using Undo restored 4, confirming the second click added no change. Selecting 0, then pressing the clear control, then Undo restored 7, confirming the already-empty clear added no change. Enter selected 3; Space selected 4; reloading retained 4 and its four lights. Ending the game disabled all eight Yard buttons and the clear control. Continuing the game re-enabled them.
+
+| Browser viewport | Document scroll width | Point buttons | Seven-light indicator |
+|---|---:|---|---|
+| 320 × 900 px | 305 px | One row, approximately 30.0 × 44 px, consistent 7 px corners | 70 px total; seven visible segments |
+| 390 × 740 px | 375 px | One row, approximately 37.3 × 44 px | 70 px total; four filled and three gray at Yard 4 |
+
+Neither narrow page overflowed horizontally. These measurements describe Chrome viewport emulation, not physical phones. Fresh desktop and mobile full-page screenshots show this revision. Several screenshot attempts on inactive temporary tabs timed out; after closing those tabs, the active desktop and mobile captures succeeded. The viewport override was reset after verification. The older `game-report.jpg` remains an explicitly labeled rc.19 journal example.
+
+The actual app entrypoint also retained two filled, unscored one-space dogs after reload. Explicit Score produced “成群结队”, moved both dogs to the scored gallery, and left the journal count at zero. Undo restored the two pending dogs. A model-valid one-dog fixture produced “收狗回家” without adding a journal record. Filling and scoring remain separate operations.
+
+Model-valid isolated fixtures exercised the reviewed copy: five actual fills displayed “大狗嚼嚼嚼”; zero bone reward displayed “闻闻也行”; Track BUST displayed “Something Smells”; Fetch displayed “Catch!”; Roll Over displayed “滚一身泥”; Howl displayed “呼朋唤友”; a high-risk bone reward displayed “越危险越美味”. The mixed comparable-plan title was “每样来一点”. The journal was also checked at 320 px and 390 px without horizontal overflow. After the final Yard edit, the seven-record journal was reloaded and its result headings and strategy title checked again against the current runtime. Public saved-game data received no test records.
+
+## Source and package gates
+
+The final release workflow requires all 81 module checks and the eight existing release checks before staging the candidate:
+
+| Suite | Checks | Scope |
+|---|---:|---|
+| `tests/test_game_model.cjs` | 19 | Current-game state and explicit scoring |
+| `tests/test_settlement_model.cjs` | 23 | Settlement feasibility against the page probability code |
+| `tests/test_journal_strategy.cjs` | 17 | Recorded-plan qualification and reviewed titles |
+| `tests/test_journal_reactions.cjs` | 22 | Context, rarity, zero reward, 5+ and Action boundaries |
+| `tests/test_release.py` | 8 | Package structure and JavaScript syntax |
+
+Preparation repeats the eight release checks on the extracted offline ZIP and compares all 26 archive members byte for byte. The frozen manifest covers all 35 tracked files, with only 10 intended files permitted to differ from rc.19. Browser evidence is bound to the exact seven runtime files and slot metadata. Game and settlement modules, the two inline probability regions, and both illustration atlases must equal the baseline.
+
+The publication workflow downloads and verifies the draft release asset before publishing that same release ID. It then reads back main, the tag, the original Pages deployment, public runtime assets and the downloadable ZIP before adopting the release in the canonical project. These publication receipts are separate from browser and source checks.
+
+---
+
+## Earlier validation — 1.0.0-rc.19 (2026-11-29)
 
 ## Scope of this candidate
 

@@ -164,7 +164,7 @@ check('zero-fill, a single fill, many fills, 5+ and BUST retain distinct event k
   const events = [0, 1, 3, 6].map(count => odds({ count, probability: 0.3 }));
   events.push(odds({ kind: 'bust', risk: 0.2 }));
   assert.deepEqual(events.map(event => react(event).resultKey), ['fillZero', 'fillOne', 'fillMany', 'fillLots', 'bust']);
-  for (const event of events) assert.equal(react(event).headline, '', 'unapproved event copy stays inactive');
+  assert.deepEqual(events.map(event => react(event).headline), ['空手而归', '见面礼', '各就各位', '大狗嚼嚼嚼', 'nope']);
 });
 
 check('5+ rarity remains the aggregate bucket even when six dice were actually placed', () => {
@@ -188,7 +188,7 @@ check('resource commentary follows the actual bone delta, not an inconsistent re
   const zero = react({ ...event, rewardBones: 7 });
   const loss = react({ ...event, afterBoard: { ...event.afterBoard, bones: 2 } });
   assert.deepEqual([gain.resultKey, zero.resultKey, loss.resultKey], ['resourceGain', 'resourceZero', 'resourceLoss']);
-  for (const value of [gain, zero, loss]) assert.equal(value.headline, '');
+  assert.deepEqual([gain.headline, zero.headline, loss.headline], ['狗粮到位', '变了好像没变', '伙食费']);
   const missing = { ...event, beforeBoard: undefined, afterBoard: undefined, rewardBones: undefined };
   assert.equal(react(missing).resultKey, 'resource', 'missing facts do not imply zero change');
 });
@@ -260,13 +260,13 @@ check('special expenditure and doubling lines require the corresponding actual f
   assert.equal(react(rollover).actionKey, 'rollover:safe');
 });
 
-check('all 22 exact Action identities survive pending copy; unknown strings are not echoed', () => {
+check('all 22 exact Action identities use reviewed copy; unknown strings are not echoed', () => {
   const modes = ['howl', 'rollover', 'dig', 'retrieve', 'track', 'trot', 'walk', 'fetch', 'guard', 'hunt', 'scavenge', 'search', 'bolt', 'chase', 'dogpile', 'run', 'sprint', 'beg', 'chew', 'gobble', 'playdead', 'stay'];
   const seen = new Set();
   for (const mode of modes) {
     const result = react(odds({ mode }));
     assert.ok(result.actionKey.startsWith(mode + ':'), mode);
-    assert.equal(result.actionLine, '', 'an unapproved safe line is not displayed');
+    assert.ok(result.actionLine.length > 0, 'the reviewed matching line is displayed');
     seen.add(result.actionKey);
   }
   assert.equal(seen.size, 22);
@@ -277,8 +277,23 @@ check('all 22 exact Action identities survive pending copy; unknown strings are 
   for (const input of [null, undefined, [], 'not a record']) assert.equal(typeof Reactions.forRecord(input).headline, 'string');
 });
 
-check('only approved context-matched wording can appear and prohibited claims remain absent', () => {
-  const approved = new Set(['', '概率刺客', '眼神获批', '万中无一的黑', '全是技术', '狗在河边走', '收狗回家', '胆子够大，动静也够大']);
+check('only the editorially adopted context-matched wording can appear and prohibited claims remain absent', () => {
+  // Frozen from the Round 18 human-review primary choices and retained approvals.
+  // This is independent of the runtime pools, so accidental alternatives cannot ship.
+  const approved = new Set([
+    "", "留个爪", "空手而归", "见面礼", "各就各位", "大狗嚼嚼嚼", "成群结队", "我要验牌",
+    "unbelievable", "extraordinary", "冷门到家", "这把不算", "Phew", "终于到家了", "就当散步", "nope",
+    "开饭了吗", "小零食", "自助餐", "闻闻也行", "给我的？", "饭呢", "越危险越美味", "Just Business",
+    "狗粮到位", "变了好像没变", "伙食费", "Bring A Friend", "我来露一手", "No dice", "呼朋唤友", "对方已静音",
+    "滚一身泥", "天旋地转", "Take a Load Off", "挖呀挖呀挖", "mess is my passion", "失物招领", "Empty Paws", "这是什么味儿？",
+    "Something Smells", "刷我的卡", "活蹦乱跳", "一个趔趄", "遛个弯", "狗在河边走", "还没玩够", "No thanks",
+    "Catch!", "没叼着", "看家本领", "后院失火", "垂涎三尺", "其实不是很饿", "Dumpster Diver", "小拆怡情",
+    "我就看看", "好奇心喂饱了", "一溜烟", "急刹车", "别跑啊", "只剩风声", "狐朋狗友", "鸡飞狗跳",
+    "又见面了", "撒欢", "Dog-tired", "急着回家吃饭！", "Oof!", "星星眼", "细嚼慢咽", "加餐了",
+    "Basic math.", "当磨牙了", "啊呜一口", "Compliments to the Chef", "我装的", "穿帮了", "不动声色", "睡后收入",
+    "再睡一觉", "请勿打扰", "坐享其成", "Still Hungry", "收狗回家", "全是技术", "概率刺客", "万中无一的黑",
+    "胆子够大，动静也够大", "眼神获批"
+  ]);
   const source = fs.readFileSync(path.join(__dirname, '../assets/journal-reactions.js'), 'utf8');
   const pools = JSON.parse(vm.runInNewContext(source.slice(source.indexOf('  const LINES = {'), source.indexOf('  function object(')) + '\nJSON.stringify({ LINES, ACTIONS });'));
   assert.equal(Object.keys(pools.LINES).length, 34);
@@ -288,7 +303,7 @@ check('only approved context-matched wording can appear and prohibited claims re
   }
   const beg = record({ kind: 'resource', probability: null, calculationSnapshot: { mode: 'beg', params: {} }, afterBoard: { cards: [], yard: 0, bones: 4 } });
   assert.equal(react(beg).actionLine, '眼神获批');
-  assert.equal(react({ ...beg, afterBoard: beg.beforeBoard }).actionLine, '');
+  assert.equal(react({ ...beg, afterBoard: beg.beforeBoard }).actionLine, '星星眼');
   const rareFill = odds({ probability: 0.03 });
   assert.equal(react(rareFill).headline, '全是技术');
   assert.equal(react({ ...rareFill, kind: 'reward', rewardBones: 1 }).headline, '全是技术');
@@ -303,6 +318,36 @@ check('only approved context-matched wording can appear and prohibited claims re
     assert.ok(approved.has(result.headline));
     assert.ok(approved.has(result.actionLine));
   }
+});
+
+check('reviewed rare-result wording stays attached to the right count and risk boundary', () => {
+  assert.equal(react(odds({ count: 1, probability: 0.03 })).headline, '全是技术');
+  assert.equal(react(odds({ count: 1, probability: 0.01 })).headline, '我要验牌');
+  assert.equal(react(odds({ count: 6, probability: 0.03 })).headline, 'unbelievable');
+  assert.equal(react(odds({ count: 6, probability: 0.01 })).headline, 'extraordinary');
+  const reward = { ...odds({ kind: 'reward', count: 1, probability: 0.3, risk: 0.5 }), rewardBones: 1 };
+  assert.equal(react(reward).headline, '越危险越美味');
+  assert.equal(react({ ...reward, probability: null }).headline, '小零食');
+  const empty = { ...odds({ kind: 'reward', count: 0, probability: 0.3 }), rewardBones: 0 };
+  assert.equal(react(empty).headline, '闻闻也行');
+  assert.notEqual(react({ ...empty, kind: 'bust', probability: null }).headline, '闻闻也行');
+});
+
+check('reviewed Action replacements preserve safe, bust and optional-step identities', () => {
+  assert.equal(react(odds({ mode: 'rollover' })).actionLine, '滚一身泥');
+  assert.equal(react(odds({ mode: 'rollover', kind: 'bust' })).actionLine, '天旋地转');
+  assert.equal(react(odds({ mode: 'track', kind: 'bust' })).actionLine, 'Something Smells');
+  assert.equal(react(odds({ mode: 'track' })).actionLine, '这是什么味儿？');
+  assert.equal(react(odds({ mode: 'fetch' })).actionLine, 'Catch!');
+  assert.equal(react(odds({ mode: 'fetch', kind: 'bust' })).actionLine, '没叼着');
+  assert.equal(react(odds({ mode: 'walk' })).actionLine, '遛个弯');
+  assert.equal(react(odds({ mode: 'walk', kind: 'bust' })).actionLine, '狗在河边走');
+  assert.equal(react(odds({ mode: 'walk', params: { walkExtra: 1 } })).actionLine, '还没玩够');
+  const scored = odds({ count: 2 });
+  scored.beforeBoard.cards = [{ id: 'dog-a', scored: false }, { id: 'dog-b', scored: false }];
+  scored.afterBoard.cards = [{ id: 'dog-a', scored: true }, { id: 'dog-b', scored: true }];
+  assert.equal(react(scored).headline, '成群结队');
+  assert.equal(react({ ...scored, beforeBoard: scored.afterBoard }).headline, '各就各位');
 });
 
 console.log(number + ' journal reaction checks passed');

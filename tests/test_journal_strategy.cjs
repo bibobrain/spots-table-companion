@@ -127,12 +127,12 @@ check('numeric roundoff is tolerated without accepting substantially invalid mas
 check('one record gives a scoped conclusion without requiring any dog cards', () => {
   for (const risk of [0.1, 0.35, 0.8]) {
     const result = Strategy.summarize([record(risk)]);
-    assert.equal(result.title, risk >= 0.5 ? '悬崖边遛狗' : '');
+    assert.equal(result.title, risk >= 0.5 ? '悬崖边遛狗' : risk <= 0.2 ? 'Safety first' : 'Cross your paws');
     assert.equal(result.recordCount, 1);
     assert.equal(result.knownRiskCount, 1);
     assert.match(result.basis, /1 笔已记录/);
   }
-  assert.equal(Strategy.summarize([record(0.35)]).title, '');
+  assert.equal(Strategy.summarize([record(0.35)]).title, 'Cross your paws');
   assert.equal(Strategy.summarize([record(0.8)]).title, '悬崖边遛狗');
 });
 
@@ -144,7 +144,7 @@ check('majorities, mixed extremes and middle plans produce bounded descriptive s
   assert.equal(key([0.1, 0.4]), 'measured');
   assert.equal(key([0.4, 0.8]), 'measured');
   assert.equal(key([0.21, 0.49]), 'measured');
-  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, '');
+  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, 'Suits me');
   assert.equal(Strategy.summarize([record(0.5), record(0.8)]).title, '悬崖边遛狗');
 });
 
@@ -153,7 +153,7 @@ check('only comparable records vote, with visible scope for the remaining record
     record(0.1), record(0.9, { probability: null }), { kind: 'resource' }, { kind: 'unknown' }
   ]);
   assert.equal(result.key, 'steady');
-  assert.equal(result.title, '');
+  assert.equal(result.title, 'Safety first');
   assert.equal(result.recordCount, 4);
   assert.equal(result.knownRiskCount, 1);
   assert.match(result.basis, /4 笔已记录 · 1 次方案可比/);
@@ -173,19 +173,20 @@ check('bone spending, Yard, event labels and fills do not invent strategy eviden
 });
 
 check('resource-only, new-card, legacy and empty journals have readable honest fallbacks', () => {
-  for (const [records, key] of [
-    [[{ kind: 'resource', source: 'Beg' }], 'resources'],
-    [[{ kind: 'resource' }, { kind: 'resource' }], 'resources'],
-    [[{ kind: 'unknown', probability: 0.1 }], 'new-card'],
-    [[{ kind: 'fill', probability: 0.001, calculationSnapshot: {} }], 'unrated'],
-    [[{ kind: 'resource' }, { kind: 'bust', probability: 0.1 }], 'unrated'],
-    [[], 'empty']
+  for (const [records, key, title] of [
+    [[{ kind: 'resource', source: 'Beg' }], 'resources', '零花钱'],
+    [[{ kind: 'resource' }, { kind: 'resource' }], 'resources', '吃货'],
+    [[{ kind: 'unknown', probability: 0.1 }], 'new-card', "Who's There?"],
+    [[{ kind: 'unknown' }, { kind: 'unknown' }], 'new-card', 'The more the merrier'],
+    [[{ kind: 'fill', probability: 0.001, calculationSnapshot: {} }], 'unrated', 'Hmm'],
+    [[{ kind: 'resource' }, { kind: 'bust', probability: 0.1 }], 'unrated', '我再想想'],
+    [[], 'empty', '跃跃欲试']
   ]) {
     const result = Strategy.summarize(records);
     assert.equal(result.key, key);
     assert.equal(result.recordCount, records.length);
     assert.equal(result.knownRiskCount, 0);
-    assert.equal(result.title, '');
+    assert.equal(result.title, title);
     assert.equal(result.text, '');
     assert.ok(result.basis.length > 0, 'record scope and missing-evidence facts remain visible');
     if (key === 'unrated') assert.match(result.basis, /暂无可比的事前风险/);
@@ -242,6 +243,18 @@ check('browser and CommonJS exports agree and expose a frozen API', () => {
   assert.equal(context.PipJournalStrategy.riskOf(record(0)), 0);
   assert.deepEqual(clone(context.PipJournalStrategy.summarize([record(0.75)])),
     Strategy.summarize([record(0.75)]));
+});
+
+check('reviewed strategy titles distinguish comparable scope without changing classification', () => {
+  const summary = risks => Strategy.summarize(risks.map(risk => record(risk)));
+  assert.equal(summary([0.1]).title, 'Safety first');
+  assert.equal(summary([0.1, 0.2]).title, '稳如老狗');
+  assert.equal(summary([0.1, 0.9]).title, '每样来一点');
+  assert.equal(summary([0.1, 0.1, 0.9]).title, '稳如老狗', 'a two-thirds majority precedes the mixed title');
+  assert.equal(summary([0.5, 0.8, 0.1]).title, '悬崖边遛狗');
+  assert.equal(summary([0.1, 0.4]).title, 'Suits me', 'the remainder is not a claim every plan was middle-risk');
+  assert.equal(Strategy.summarize([record(0.1), { kind: 'resource' }]).title, 'Safety first');
+  assert.equal(Strategy.summarize([record(0.1, { probability: null }), { kind: 'resource' }]).title, '我再想想');
 });
 
 console.log('Journal strategy: ' + number + ' checks passed.');

@@ -289,32 +289,28 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 @keyframes yard-wing-beat-left{0%,100%{transform:scaleX(.55) rotate(-12deg)}50%{transform:scaleX(1) rotate(5deg)}}
 @keyframes yard-wing-beat-right{0%,100%{transform:scaleX(.55) rotate(12deg)}50%{transform:scaleX(1) rotate(-5deg)}}
 @keyframes yard-sprig-breeze{0%,100%{transform:rotate(0)}40%{transform:rotate(3deg)}70%{transform:rotate(-1deg)}}
-@media(max-width:650px){.yard-scene{aspect-ratio:2.35}.yard-scene .yard-story{width:100%;height:100%;left:0}.yard-heading{gap:10px}.yard-status{gap:8px}.yard-meter{width:clamp(104px,25vw,154px)}}
-@media(prefers-reduced-motion:reduce){.yard-story *{animation:none!important;transition:none!important}.yard-story .yard-dirt-flight{display:none}.yard-meter .yard-meter-fill{transition:none}}
+@media(max-width:650px){.yard-scene{aspect-ratio:2.35}.yard-scene .yard-story{width:100%;height:100%;left:0}.yard-heading{gap:10px}.yard-status{gap:8px}}
+@media(prefers-reduced-motion:reduce){.yard-story *{animation:none!important;transition:none!important}.yard-story .yard-dirt-flight{display:none}}
 
 
-/* Yard is a quiet gauge above the scene, with its adjustment underneath. */
+/* Seven quiet lights above the scene; direct point choices below. */
 .yard-section .head{gap:12px;margin-bottom:10px}
 .yard-heading{flex:1;gap:14px}
 .yard-status{flex:1;gap:13px}
 .yard-status .status-value{flex:none}
-.yard-meter{display:block;flex:1;height:5px;min-width:28px;border-radius:4px;background:#e7e9e2;overflow:hidden}
-.yard-meter .yard-meter-fill{display:block;width:var(--yard-progress,0%);height:100%;border-radius:inherit;background:currentColor;opacity:var(--yard-depth,.65);transition:width .13s ease-out,background .18s,opacity .18s}
-.yard-scene{margin-bottom:8px}
-.yard{display:block;margin:0 0 2px;padding:0 8px;--yard-edge:#5d8074;--yard-fill:#d6e9de;--yard-ink:#365e50}
+.yard-meter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 1 calc((100% - 54px)/3);gap:4px;min-width:70px;height:8px;background:transparent;border-radius:0;overflow:visible}
+.yard-meter span{display:block;width:auto;height:7px;border-radius:2px;background:#e2e5e4}
+.yard-meter span.is-filled{background:currentColor}
+.yard-scene{margin-bottom:12px}
+.yard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 2px;padding:0;--yard-edge:#5d8074;--yard-fill:#d6e9de;--yard-ink:#365e50}
 .yard[data-level=caution]{--yard-edge:#a18138;--yard-fill:#f1e6bf;--yard-ink:#76602e}
 .yard[data-level=full]{--yard-edge:#b26352;--yard-fill:#f2d5cd;--yard-ink:#914d41}
-.yard-range{display:block;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:ew-resize;touch-action:pan-y;--yard-progress:0%}
-.yard-range::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--yard-edge) 0 var(--yard-progress),#e4e8e1 var(--yard-progress) 100%)}
-.yard-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border:3px solid var(--paper);border-radius:50%;background:var(--yard-edge);box-shadow:0 0 0 1px var(--yard-edge),0 2px 5px #3f59431a}
-.yard-range::-moz-range-track{height:5px;border-radius:5px;background:#e4e8e1}
-.yard-range::-moz-range-progress{height:5px;border-radius:5px;background:var(--yard-edge)}
-.yard-range::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--paper);border-radius:50%;background:var(--yard-edge);box-shadow:0 0 0 1px var(--yard-edge)}
-.yard-range:focus-visible{outline:2px solid var(--yard-edge);outline-offset:2px;border-radius:8px}
-.yard-range:disabled{cursor:default;opacity:.45}
-.yard-scale{display:flex;justify-content:space-between;gap:0;margin:-4px 1px 0;color:#869086;font:400 14px/1.5 Georgia,serif;pointer-events:none}
-.yard-scale span{width:20px;text-align:center}
-.yard-scale span[aria-current=true]{color:var(--yard-ink);font-weight:700}
+.yard .num,.yard .num:nth-child(n+5){grid-column:auto;min-width:0;min-height:48px;padding:8px 0;border:1px solid transparent;border-radius:7px;background:#f1f4f1;color:#6c7a71;font:400 18px/1.2 Georgia,serif}
+.yard .num.is-filled{background:var(--yard-fill);color:var(--yard-ink)}
+.yard .num[aria-pressed=true]{background:var(--yard-fill);border-color:var(--yard-edge);box-shadow:inset 0 -3px var(--yard-edge);color:var(--yard-ink);font-weight:600}
+.yard .num:hover{border-color:var(--yard-edge)}
+.yard .num:focus-visible{outline:2px solid var(--yard-edge);outline-offset:3px}
+.yard .num:disabled{cursor:default;opacity:.45}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
 /* One entrance, beside its subject. */
 .dogs-identity{display:flex;align-items:center;gap:8px}
@@ -370,7 +366,7 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .result-matrix:has(>.fill-grid[hidden]) .bust-line{grid-column:1;grid-row:auto;flex-direction:row;gap:16px;min-height:64px}
 .fill-item{justify-content:center;min-height:104px}
 @media(max-width:650px){
- .yard-heading{gap:10px}.yard-status{gap:10px}.yard-meter{width:auto}.yard{margin:0 0 2px;padding:0 5px}.yard-scale{font-size:13px}
+ .yard-heading{gap:10px}.yard-status{gap:10px}.yard{gap:4px;margin:0 0 2px;padding:0}.yard .num,.yard .num:nth-child(n+5){min-height:44px;font-size:16px}
  .dog-builder .create-dog{width:44px}.dog-builder .draft-selection{gap:3px}.dog-builder .draft-slots{gap:3px}
  .controlrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-bottom:16px}
  .valuebox{height:180px;min-height:0;border-radius:15px;padding:0;display:block}
@@ -385,17 +381,17 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
  .result-matrix .bust-line output{font-size:30px}.result-matrix .bust-reset{position:static;font-size:17px}.fill-item{min-height:88px}
 }
 @media(max-width:380px){
- .yard-heading{gap:8px}.yard-status{gap:8px}.yard-scale{font-size:12px}
+ .yard-heading{gap:8px}.yard-status{gap:8px}
  .valuebox{height:173px}.valuebox label{left:8px;font-size:10px}.valuebox .stepper button{font-size:22px}.valuebox .stepper button:first-child{right:44px}.valuebox .stepper button:last-child{right:0}
  .resource-art{inset:49px 0 34px;transform:scale(.76)}
  .dog-builder .draft-chip,.dog-builder .draft-placeholder{width:38px;height:44px}.dog-builder .draft-chip .die-art{width:38px;height:42px}
  .result-matrix .bust-line{gap:10px;padding:10px 7px}.result-matrix .bust-line output{font-size:28px}
 }
-@media(prefers-reduced-motion:reduce){.yard-meter-fill{transition:none}}
+
 
 </style></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院风险" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span class="yard-meter-fill"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard"><input class="yard-range" id="yardRange" type="range" min="0" max="7" step="1" value="0" aria-label="庭院点数"><div class="yard-scale" aria-hidden="true"><span data-yard-tick="0">0</span><span data-yard-tick="1">1</span><span data-yard-tick="2">2</span><span data-yard-tick="3">3</span><span data-yard-tick="4">4</span><span data-yard-tick="5">5</span><span data-yard-tick="6">6</span><span data-yard-tick="7">7</span></div></div></div>
+<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard" role="group" aria-label="庭院点数"><button type="button" class="num" data-y="0" aria-label="庭院0点" aria-pressed="false">0</button><button type="button" class="num" data-y="1" aria-label="庭院1点" aria-pressed="false">1</button><button type="button" class="num" data-y="2" aria-label="庭院2点" aria-pressed="false">2</button><button type="button" class="num" data-y="3" aria-label="庭院3点" aria-pressed="false">3</button><button type="button" class="num" data-y="4" aria-label="庭院4点" aria-pressed="false">4</button><button type="button" class="num" data-y="5" aria-label="庭院5点" aria-pressed="false">5</button><button type="button" class="num" data-y="6" aria-label="庭院6点" aria-pressed="false">6</button><button type="button" class="num" data-y="7" aria-label="庭院7点" aria-pressed="false">7</button></div></div>
 <div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>计分</button></div></div>
 <div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
 <div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
@@ -736,7 +732,7 @@ function renderSessionControls() {
  $('undoButton').disabled=undoStack.length===0||!!pending;
  $('tableEnded').hidden=!table.endedAt;
  for(const id of ['dicePlus','diceMinus','bonesPlus','bonesMinus','zero'])$(id).disabled=!!table.endedAt;
- $('yardRange').disabled=!!table.endedAt;
+ $('yard').querySelectorAll('[data-y]').forEach(button=>button.disabled=!!table.endedAt);
  $('diceMinus').disabled=!!table.endedAt||dice<=1;$('dicePlus').disabled=!!table.endedAt||dice>=12;
  $('bonesMinus').disabled=!!table.endedAt||bones<=0;$('bonesPlus').disabled=!!table.endedAt||bones>=99;
 }
@@ -912,7 +908,7 @@ function recordedOperation(event,index,expanded=false) {
  const chance=displayProbability(event.probability);
  const spent=Number.isInteger(event.bonesSpent)?'本次花骨 '+event.bonesSpent+' 根。 ':'';
  const reaction=PipJournalReactions.forRecord(event,{risk:PipJournalStrategy.riskOf(event)});
- const actionLine=reaction.actionLine?'<p class="record-action-line">'+escapeHTML(reaction.actionLine)+'</p>':'';
+ const actionLine=reaction.actionLine&&reaction.actionLine!==reaction.headline?'<p class="record-action-line">'+escapeHTML(reaction.actionLine)+'</p>':'';
  return '<li class="record-row"><details class="record-detail" data-record-id="'+escapeHTML(event.id)+'"'+(expanded?' open':'')+'><summary><span class="record-index">'+String(index+1).padStart(2,'0')+'</span><span class="record-title"><strong>'+escapeHTML(recordedOutcome(event))+'</strong>'+(reaction.headline?'<span class="record-reaction">'+escapeHTML(reaction.headline)+'</span>':'')+'<small>'+escapeHTML(event.source)+' · '+when+'</small></span><span class="record-probability'+(!(event.probability>0)?' is-unavailable':'')+'">'+escapeHTML(chance)+'</span></summary><div class="record-body">'+actionLine+recordedFaces(event)+'<dl class="record-board"><div><dt>Yard</dt><dd>'+before.yard+' → '+after.yard+'</dd></div><div><dt>当时骰子</dt><dd>'+before.dice+' 颗</dd></div><div><dt>骨头</dt><dd>'+before.bones+' → '+after.bones+'</dd></div></dl><p class="record-note">'+escapeHTML(spent+recordedProbabilityNote(event))+'</p></div></details></li>';
 }
 function openJournal(finish=false) {
@@ -975,7 +971,8 @@ function setupGameUI() {
   const remove=event.target.closest('[data-remove]');if(remove){changeTable('移除狗牌',s=>Game.removeDog(s,remove.dataset.remove),'狗牌已移除');}
  });
  $('bankDogs').onclick=()=>{
-  if(!changeTable('计分狗牌',s=>Game.scoreDogs(s),'收狗回家'))return;
+  const scoredCount=table.cards.filter(card=>!card.scored&&card.filled.every(Boolean)).length;
+  if(!changeTable('计分狗牌',s=>Game.scoreDogs(s),scoredCount>1?'成群结队':'收狗回家'))return;
   const target=[$('dogs').querySelector('.card-slot:not(.is-filled):not(:disabled)'),$('openBuilder'),$('endSession')]
    .find(button=>button&&!button.hidden&&!button.disabled&&button.getClientRects().length);
   target?.focus({preventScroll:true});
@@ -1002,27 +999,12 @@ function setupGameUI() {
  $('settlementFaces').addEventListener('click',event=>{const b=event.target.closest('[data-settle-face]');if(!b||b.disabled||!pending)return;pending.face=+b.dataset.settleFace;updateSettlement();});
  $('spentBones').oninput=()=>{if(!pending)return;pending.spent=+$('spentBones').value;updateSettlement();};
  document.querySelectorAll('.outcomes').forEach(host=>host.addEventListener('click',event=>{const b=event.target.closest('button[data-outcome]');if(!b||b.disabled)return;openSettlement(b.dataset.outcome,b.dataset.mode,b);}));
- const yardRange=$('yardRange'),yardKeys=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown']);
- let yardGesture=null;
- const beginYardGesture=(kind,id)=>{historyGroup=null;yardGesture={kind,id};};
- const finishYardGesture=()=>{yardGesture=null;if(historyGroup?.key==='yard-drag')historyGroup=null;};
- yardRange.addEventListener('pointerdown',event=>{if(event.button===0&&event.isPrimary!==false)beginYardGesture('pointer',event.pointerId);});
- yardRange.addEventListener('keydown',event=>{
-  if(yardKeys.has(event.key)&&(!event.repeat||yardGesture?.kind!=='key'||yardGesture.id!==event.key))beginYardGesture('key',event.key);
+ $('yard').addEventListener('click',event=>{
+  const button=event.target.closest('[data-y]');if(!button||button.disabled)return;
+  const value=+button.dataset.y;if(value===table.yard)return;
+  changeTable('调整 Yard',s=>Game.amend(s,{yard:value}));
  });
- for(const type of ['pointerup','pointercancel'])window.addEventListener(type,event=>{
-  if(yardGesture?.kind==='pointer'&&yardGesture.id===event.pointerId)finishYardGesture();
- });
- window.addEventListener('keyup',event=>{if(yardGesture?.kind==='key'&&yardGesture.id===event.key)finishYardGesture();});
- yardRange.addEventListener('change',()=>{if(yardGesture?.kind==='pointer')finishYardGesture();});
- yardRange.addEventListener('blur',finishYardGesture);
- window.addEventListener('blur',finishYardGesture);
- yardRange.addEventListener('input',event=>{
-  const value=+event.target.value;if(value===table.yard)return;
-  // A held pointer or key is one undo step, even when movement pauses.
-  if(changeTable('调整 Yard',s=>Game.amend(s,{yard:value}),'',yardGesture?'yard-drag':'')&&yardGesture&&historyGroup?.key==='yard-drag')historyGroup.until=Infinity;
- });
- $('zero').onclick=()=>changeTable('清空 Yard',s=>Game.amend(s,{yard:0}));
+ $('zero').onclick=()=>{if(table.yard!==0)changeTable('清空 Yard',s=>Game.amend(s,{yard:0}));};
  for(const [id,key,delta,lo,hi] of [['dicePlus','dice',1,1,12],['diceMinus','dice',-1,1,12],['bonesPlus','bones',1,0,99],['bonesMinus','bones',-1,0,99]])$(id).onclick=()=>changeTable('调整'+(key==='dice'?'骰子':'骨头'),s=>Game.amend(s,{[key]:Math.max(lo,Math.min(hi,s[key]+delta))}));
  $('chooseSpots').onclick=()=>{const first=$('dogs').querySelector('.card-slot:not(.is-filled)');if(first)first.focus();else{openDogBuilder($('openBuilder'));}};
  renderBuilder();renderDogs();
@@ -1602,8 +1584,7 @@ function renderYardScene(){
  $('yard').dataset.level=level;
  $('yardMeter').setAttribute('aria-valuenow',String(yard));
  $('yardMeter').setAttribute('aria-valuetext',yard+' / 7');
- $('yardMeter').style.setProperty('--yard-progress',(yard/7*100)+'%');
- $('yardMeter').style.setProperty('--yard-depth',String(.65+yard*.05));
+ $('yardMeter').querySelectorAll('span').forEach((light,index)=>light.classList.toggle('is-filled',index<yard));
  scene.dataset.previous=lastYard===null?'':String(lastYard);
  scene.dataset.points=yard;scene.dataset.pair=Math.floor(yard/2);scene.dataset.level=level;scene.dataset.activity=state.activity;
  scene.setAttribute('aria-label','后院 '+yard+' 点，'+state.name);
@@ -1614,9 +1595,10 @@ function renderYardScene(){
 function recalc(){
  renderYardScene();
  const need=getNeed(),total=sumNeed(need);
- $('yardRange').value=String(yard);
- $('yardRange').style.setProperty('--yard-progress',(yard/7*100)+'%');
- document.querySelectorAll('[data-yard-tick]').forEach(x=>x.setAttribute('aria-current',String(+x.dataset.yardTick===yard)));
+ $('yard').querySelectorAll('[data-y]').forEach(button=>{
+  const value=+button.dataset.y;button.setAttribute('aria-pressed',String(value===yard));
+  button.classList.toggle('is-filled',value<=yard);
+ });
  $('diceN').textContent=dice;$('bonesN').textContent=bones;
  renderResourceArt('dice',dice);renderResourceArt('bones',bones);
  paintOutcome('', 'normal');

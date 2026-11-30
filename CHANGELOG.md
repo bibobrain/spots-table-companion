@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.20 — 2026-11-30
+
+- **Yard lights and direct choices:** seven short indicator blocks above the original backyard occupy about one third of the former line's width. Unfilled blocks remain gray and filled blocks light up with the current point level. Eight pale 0–7 buttons sit below the scene for direct selection, with no dragging. Each changed selection is one Undo step; choosing the current value has no effect. Native Enter and Space activation remains available.
+- Added the reviewed outcome, Action and strategy remarks from the 105-scenario catalog, including 大狗嚼嚼嚼, 闻闻也行, 呼朋唤友, 狐朋狗友, nope and mess is my passion.
+- Refined five selections for their actual contexts: 滚一身泥, Something Smells, Catch!, 越危险越美味 and 每样来一点.
+- Explicit scoring says 收狗回家 for one dog and 成群结队 for two or more. Scoring still does not create a roll record or probability.
+- Suppressed an identical Action remark when the operation headline already says the same thing.
+- Preserved the probability calculations, manual scoring rules, saved-game format and historical-award visibility.
+
 ## 1.0.0-rc.19 — 2026-11-29
 
 - **Yard in three layers:** a thin read-only risk line above the existing backyard scene, followed by a full-width 0–7 slider. A continuous drag creates one undo step even when paused before release.
