@@ -174,6 +174,17 @@
     });
     return out;
   }
+  // Printed bonuses belong to the whole card: 1–2 spots give 0, 3 give 1,
+  // and 4 give 2. Placed dice do not cover or consume that bonus.
+  function bonusForDog(card) {
+    if (!plain(card)) error('狗牌数据不完整。');
+    facesValid(card.faces);
+    return Math.max(0, card.faces.length - 2);
+  }
+  function totalBonus(state) {
+    boardValid(state);
+    return state.cards.reduce((sum, card) => sum + (card.scored ? 0 : bonusForDog(card)), 0);
+  }
   function addDog(state, faces, pose = 0) {
     editable(state); facesValid(faces);
     integer(pose, 0, Number.MAX_SAFE_INTEGER - 1, '狗狗姿态编号无效。');
@@ -327,5 +338,5 @@
     } catch (_) { return null; }
   }
 
-  return Object.freeze({ newGame, clone, board, needs, addDog, removeDog, toggleSpot, scoreDogs, amend, bust, settle, endGame, resumeGame, summarize, restore });
+  return Object.freeze({ newGame, clone, board, needs, bonusForDog, totalBonus, addDog, removeDog, toggleSpot, scoreDogs, amend, bust, settle, endGame, resumeGame, summarize, restore });
 }));

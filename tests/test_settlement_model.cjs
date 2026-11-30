@@ -6,7 +6,7 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),
 let core=html.slice(html.indexOf('function getNeed(){'),html.indexOf('function percent('))+html.slice(html.indexOf('function sumNeed(a)'),html.indexOf('function paintMetric('));
 // Exercise the integrated policy tracing; no instrumented substitute solver.
 assert.ok(core.includes('traceTrackPolicy'));
-const trackSupports=new Map(),context={params:{},SV,PipSettlement:SV,trackSupports,trackSupportCache:trackSupports};vm.createContext(context);vm.runInContext(core,context);
+const trackSupports=new Map(),context={params:{},Game,SV,PipSettlement:SV,trackSupports,trackSupportCache:trackSupports};vm.createContext(context);vm.runInContext(core,context);
 const integratedTrackCache=vm.runInContext('trackSupportCache',context);
 const engine={needs:Game.needs,hist:context.hist,process:context.process,autoGuard:context.autoGuard,trackSupport:(n,y,b)=>trackSupports.get(n.join(',')+'|'+y+'|'+b)||integratedTrackCache.get(n.join(',')+'|'+y+'|'+b)};
 const baseParams={paws:0,threshold:0,fetch:0,top:1,rounds:2,walkExtra:1,rolloverExtra:0,buried:0,boltRolls:3,source:'none',src:1,supply:-1};
@@ -117,6 +117,56 @@ check('Dogpile can reopen a complete unscored template by taking its actual die'
 check('Dogpile cannot claim there are no old dice when a dog slot is occupied',()=>{
  let g=game([[1,2]]);g=Game.toggleSpot(g,g.cards[0].id,0);setCoreBoard(g,{source:'none'});
  assert.equal(context.compute('dogpile').invalid,true);
+});
+check('Hunt pair enumeration preserves the former subset results and tie order',()=>{
+ function formerHunt(counts,need,yard){
+  const pool=[],kept=Math.min(2,counts.reduce((sum,n)=>sum+n,0));
+  context.chooseSub(counts,subset=>{
+   if(subset.reduce((sum,n)=>sum+n,0)===kept)pool.push(context.placement(subset,need,yard));
+  });
+  return context.best(pool);
+ }
+ const needs=[
+  [0,0,0,0,0,0], [1,1,1,1,1,1], [2,0,1,0,2,1],
+  [0,2,1,3,0,1], [24,0,0,0,0,0]
+ ];
+ // All small roll histograms, plus concentrated and balanced fourteen-die
+ // rolls, cover duplicate faces, forced burials, safe matches and tied pairs.
+ const rolls=[];
+ for(let n=0;n<=6;n++)for(const row of engine.hist(n))rolls.push(row.c);
+ rolls.push([14,0,0,0,0,0],[0,0,0,0,0,14],[7,0,0,0,0,7],[3,3,2,2,2,2],[0,4,4,0,3,3]);
+ for(const counts of rolls)for(const need of needs)for(const yard of [0,4,7]){
+  assert.deepEqual(engine.process(counts,need,yard,'hunt',{}),formerHunt(counts,need,yard),
+   JSON.stringify({counts,need,yard}));
+ }
+ const tied=engine.process([1,1,1,1,1,1],[1,1,1,1,1,1],0,'hunt',{});
+ assert.equal(tied.hit,2);assert.equal(tied.yr,0);
+ assert.deepEqual(Array.from(tied.need),[1,1,1,1,0,0],
+  'equally safe two-fill pairs keep the original first choice: five and six');
+});
+check('six four-spot dogs use fourteen Hunt dice in both probability and settlement',()=>{
+ const g=game(Array.from({length:6},()=>[1,1,1,1])),paws=Game.totalBonus(g);
+ assert.equal(paws,12);setCoreBoard(g,{paws});
+ const d=context.compute('hunt'),expected=1-(5/6)**14-14*(1/6)*(5/6)**13;
+ assert.equal(d.invalid,false);
+ assert.ok(Math.abs(d.fills[2]-expected)<1e-12,'two matches follow the fourteen-die binomial probability');
+ assert.ok(Math.abs(d.fills.reduce((sum,p)=>sum+p,0)+d.bust+d.unknown-1)<1e-12);
+ const p=pending(g,{mode:'hunt',type:'2',params:{paws},selected:[ref(g,0,0),ref(g,0,1)],yardAfter:0,probability:d.fills[2],d});
+ const used=[];
+ const result=SV.analyze(p,p.work,{...engine,hist:n=>{used.push(n);return engine.hist(n);}});
+ assert.deepEqual(used,[14],'settlement must not silently clamp Hunt to twelve dice');
+ assert.deepEqual(result.compatibleYards,[0]);
+ assert.equal(SV.matchesProbability(p,result),true);
+ assert.equal(p.probability,d.fills[2],'endpoint validation retains the frozen probability');
+});
+check('the extended Hunt limit does not accept oversized or unrelated batches',()=>{
+ const g=game([[1,2,3,4]]);
+ for(const paws of [-1,13,1.5]){
+  const p=pending(g,{mode:'hunt',params:{paws},selected:[ref(g,0,0)]});
+  assert.deepEqual(examine(p).yards,[],String(paws));
+ }
+ const p=pending(g,{before:{...g,dice:13},selected:[ref(g,0,0)]});
+ assert.deepEqual(examine(p).yards,[],'ordinary Roll remains limited to twelve dice');
 });
 check('twelve sequential rolls with repeated faces keep distinct multi-digit states',()=>{
  const d=context.sequenceDist(Array.from({length:12},()=>[1,'normal',{}]),[11,10,0,0,0,0],0,0);

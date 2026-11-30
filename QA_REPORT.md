@@ -1,4 +1,79 @@
-# Validation — 1.0.0-rc.20 (2026-11-30)
+# Validation — 1.0.0-rc.21 (2026-12-01)
+
+## Scope and review
+
+This revision implements the requested deselect-to-zero Yard controls, individual point gradients and automatic dog-card Bonus. The baseline is [rc.20 commit 38d1955](https://github.com/bibobrain/spots-table-companion/commit/38d19550acf2ff53fc5e23fa6e13370f82009335). The ten owned files are the page, game and settlement models, their two regression suites, README, CHANGELOG, this report, and two current screenshots. Journal modules, their tests, the original atlases, pose metadata and all other tracked files are protected by the release comparison.
+
+A bounded current-executor Human Review inspected the integrated behavior and actual desktop/mobile screens. A separate read-only collaborative review checked state synchronization, frozen settlement parameters, Hunt tie ordering and release boundaries. This records implementation and usability review, rather than independent human acceptance.
+
+The base-card mapping is 1–2 spaces → 0 Bonus, three → 1 and four → 2, based on the whole template. Its basis is the [publisher photographs](https://www.cmyk.games/products/spots), [publisher-authored rulebook](https://desktopgames.com.ua/games/8094/spots_rules_eng.pdf) and [physical-card photograph containing four-space DOOG](https://geekdad.com/wp-content/uploads/2022/11/Spots-dogcards.jpg). The tabletop rule counts printed pawprints on face-up cards. The implementation covers this app's current base-card templates; the evidence is not an inventory of every promotional or later card.
+
+## Actual browser observations
+
+Chrome ran the current page and its actual runtime assets from the complete checkout on an isolated loopback origin. Model-valid fixtures used separate saved-game keys. Each fixture seeds only when its own key is absent, so reloads tested persistence rather than replacing the board. The runtime and pose-metadata hashes are bound in the release's browser evidence. Public saved-game data received no test records.
+
+| Area | Observed result |
+|---|---|
+| Yard colors | At 6, the first two filled points were green, the next three yellow and the sixth red; the seventh remained gray. Every filled number block and corresponding upper light had its own computed linear gradient. Selecting 7 also filled its separate red gradient. |
+| Yard zero and Undo | Clicking the selected 6 cleared all pressed states and all seven lights to zero. One Undo restored 6. Space on selected 3 cleared it; Enter selected 3 again, and reload retained it. There is no separate zero button in the main Yard group. |
+| Empty and new cards | The empty board showed zero with no selected point. Keyboard selection created a one-space dog with Bonus 0. Creating a four-space dog added Bonus 2, and Beg immediately displayed a derived total of 2. |
+| Full but unscored dogs | A three-space, four-space and two-space board contributed 1 + 2 + 0 = 3. Filling all three spaces of the first dog left Bonus 3 and showed 待计分. Reload retained the full, unscored card. |
+| Explicit Score and Undo | Score removed the three-space dog's contribution, changing Bonus to 2, and focused the next dog's first usable space. Undo restored the full pending card and Bonus 3. Removing the four-space card reduced the total to 1; Undo restored 3. |
+| BUST | Confirming BUST cleared Yard and unscored placed dice while retaining Bonus 3. Undo restored Yard, bones and the filled pending dog. |
+| Beg | With two Bones and Bonus 3, the result preview and confirmation showed 2 → 6. Bones changed only after Record and Receive; Undo restored two. |
+| Hunt | Bonus 3 displayed five dice, keep two. At the software maximum of six four-space dogs, Bonus 12 displayed fourteen dice, keep two. A board of only one-point spaces showed 70.4% for two safe fills, agreeing with the independently checked binomial result. |
+| Dig | Bonus 3 displayed three optional one-pip adjustments. The separate actual-Yard choice remained unchanged until selected; no automatic Yard reduction occurred. |
+| Bolt | Setting aside six dice and planning three was valid at Bonus 3. Scoring the three-space dog changed Bonus to 2 and immediately showed the unmet stopping condition. Undo restored the valid plan at Bonus 3. |
+| Current versus historical parameters | A legacy save with manually stored paws = 8 loaded the current three-point Bonus from its board. Its earlier Beg entry still displayed the original 0 → 9 Bones. New Beg used the current total and showed 9 → 13. Model regressions also verify the original frozen parameter snapshot remains 8. |
+| End and resume | Ending the fixture disabled all seven Yard buttons and the clear control. Continuing re-enabled all seven and retained Yard 2. |
+
+The first synthetic legacy fixture incorrectly supplied an object where the journal's source label is a string. Its generator was corrected, and a new isolated fixture key was used for the recorded-history observation above. This was a fixture correction; no runtime or user journal repair was needed.
+
+## Responsive and visual inspection
+
+| Browser viewport | Document scroll width | Observation |
+|---|---:|---|
+| 1440 × 1280 px | 1425 px | Seven short lights, original scene, seven pale number blocks, and dog-card Bonus badges were visually inspected. |
+| 390 × 950 px | 375 px | Seven number blocks remain on one row. The filled dog, Bonus badge and pending-score label fit within the card. |
+| 320 × 850 px | 305 px | No horizontal overflow. Number controls measure about 36.6 × 48 px; the seven-light indicator is 98 px wide. |
+
+At 390 px the automatic Bonus parameter row measured approximately 295.3 px and remained inside the viewport. All inspected dog-card badges fit. These are Chrome viewport-emulation checks, not physical-phone tests. Some screenshot transport calls timed out after changing the viewport; reloading at the explicit target size produced the retained desktop and mobile captures. The viewport override was reset afterward. The inspected error-log sample contained only Zotero extension connection errors, with no application-script error observed.
+
+Current captures:
+
+| File | SHA-256 |
+|---|---|
+| `assets/preview-desktop.jpg` | `bfc40192ebc29c92301417c47d550fc6db1d667021f56a69b8a4884bc1089c20` |
+| `assets/mobile.jpg` | `f8ee858e74b656984ed2d2099dff139a54e080fa98791d8de54f61f03bd1abae` |
+
+The existing `game-report.jpg` remains the labeled rc.19 journal example.
+
+## Source checks
+
+The complete host checkout passed all 88 module checks and the eight release checks:
+
+| Command | Passed |
+|---|---:|
+| `node tests/test_game_model.cjs` | 23 |
+| `node tests/test_settlement_model.cjs` | 26 |
+| `node tests/test_journal_strategy.cjs` | 17 |
+| `node tests/test_journal_reactions.cjs` | 22 |
+| `python3 tests/test_release.py` | 8 |
+
+Hunt's pair-enumeration regression makes 13,935 comparisons against the previous exhaustive-subset selection: all histograms from zero through six dice plus five concentrated/balanced fourteen-die vectors, combined with five need patterns and Yard 0, 4 and 7. It compares complete placement outcomes, including ties. The supported fourteen-die probability is also compared with an independent binomial formula, and the settlement model is checked for the actual fourteen-die stage. Oversized Hunt inputs and unrelated oversized batches remain rejected.
+
+An implementation-stage local measurement of the maximum Hunt fixture was approximately 205 ms for probability and 182 ms for settlement with the final pair branch, compared with roughly 960 ms and 937 ms using the previous subset branch. These are individual development measurements, not a browser performance benchmark or latency guarantee.
+
+## Exact change and release boundary
+
+The probability core changes in exactly three places: factorials extend through 14; Hunt uses `2 + P` without a twelve-die clamp; and the Hunt branch enumerates only two-die choices in the previous tie order. Reversing those exact reviewed changes must reproduce both rc.20 probability regions byte for byte. The separate settlement model permits Hunt's pool through 14 while retaining the former range for other batches. The frozen release diff is reviewed in full.
+
+Release preparation repeats the source gates, checks all 35 tracked files against the baseline, and permits only the ten owned changes. It creates the established 26-member offline ZIP, runs the eight release checks on the extracted archive, and compares every member with the frozen source. The draft release asset is downloaded and checked before publishing that same release identity. Public main, tag, Pages deployment, runtime assets and downloadable ZIP are then read back before canonical adoption. Those final archive and publication observations are retained in the release receipts; source checks and screenshots do not substitute for them.
+
+
+---
+
+## Earlier validation — 1.0.0-rc.20 (2026-11-30)
 
 ## Scope and editorial review
 

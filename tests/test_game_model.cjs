@@ -37,6 +37,70 @@ test('repeated faces are distinct slots, including four identical faces', () => 
   assert.equal(one.cards[0].scored, false);
 });
 
+test('printed bonuses use the whole dog template, never its remaining vacancies', () => {
+  const initial = frozen(start([[6], [1, 5], [1, 2, 5], [1, 1, 1, 1]]));
+  assert.deepEqual(initial.cards.map(G.bonusForDog), [0, 0, 1, 2]);
+  assert.equal(G.totalBonus(initial), 3);
+  let filled = G.toggleSpot(initial, initial.cards[2].id, 0);
+  assert.equal(G.totalBonus(filled), 3);
+  for (let slot = 1; slot < 3; slot++) filled = G.toggleSpot(filled, filled.cards[2].id, slot);
+  for (let slot = 0; slot < 4; slot++) filled = G.toggleSpot(filled, filled.cards[3].id, slot);
+  assert.ok(filled.cards.slice(2).every(card => card.filled.every(Boolean) && !card.scored));
+  assert.equal(G.totalBonus(filled), 3, 'full but unscored dogs still supply their printed bonuses');
+  const scored = G.scoreDogs(filled);
+  assert.equal(G.totalBonus(scored), 0);
+  assert.equal(G.bonusForDog(scored.cards[3]), 2, 'the printed value is separate from eligibility');
+  assert.ok(initial.cards.every(card => card.filled.every(value => !value)));
+});
+
+test('bonus restores with the board while legacy action snapshots remain frozen', () => {
+  const initial = start([[1, 2, 3], [4, 5, 6, 6]]);
+  const legacyEvent = event('bonus-snapshot', 'fill', 3, 0.2, {
+    calculationSnapshot: { mode: 'hunt', params: { paws: 8 }, distribution: { fills: [0.8, 0, 0, 0.2], bust: 0 } }
+  });
+  const full = G.settle(initial, { event: legacyEvent, filled: [0, 1, 2].map(slot => ref(initial, 0, slot)), yardAfter: 0 });
+  const undoBoard = frozen(G.clone(full));
+  const scored = G.scoreDogs(full);
+  assert.equal(G.totalBonus(full), 3);
+  assert.equal(G.totalBonus(scored), 2);
+  assert.deepEqual(scored.records, undoBoard.records, 'scoring adds no record and rewrites no old plan');
+  assert.equal(G.totalBonus(G.clone(undoBoard)), 3, 'restoring the UI Undo board restores its bonus');
+  const restored = G.restore(JSON.stringify(undoBoard));
+  assert.deepEqual(restored, undoBoard);
+  assert.equal(G.totalBonus(restored), 3);
+  assert.equal(restored.records[0].calculationSnapshot.params.paws, 8);
+  assert.equal(restored.records[0].probability, 0.2);
+  assert.equal(G.totalBonus(G.restore(JSON.stringify(scored))), 2);
+});
+
+test('BUST clears dice without removing bonuses from unscored dogs', () => {
+  let s = start([[1, 2, 3, 4], [1, 2, 3], [4, 5, 6]]);
+  for (let slot = 0; slot < 4; slot++) s = G.toggleSpot(s, s.cards[0].id, slot);
+  s = G.scoreDogs(s);
+  for (let slot = 0; slot < 3; slot++) s = G.toggleSpot(s, s.cards[1].id, slot);
+  s = G.toggleSpot(s, s.cards[2].id, 0);
+  s = G.amend(s, { yard: 7 });
+  assert.equal(G.totalBonus(s), 2);
+  const busted = G.bust(frozen(s), event('bonus-bust', 'bust', null, 0.2));
+  assert.equal(G.totalBonus(busted), 2);
+  assert.equal(busted.yard, 0);
+  assert.ok(busted.cards[0].scored && busted.cards[0].filled.every(Boolean));
+  assert.ok(busted.cards.slice(1).every(card => !card.scored && card.filled.every(value => !value)));
+});
+
+test('bonus totals support the model maximum and reject invalid card inputs', () => {
+  const maximum = frozen(start(Array.from({ length: 6 }, () => [1, 2, 3, 4])));
+  assert.equal(G.totalBonus(maximum), 12);
+  assert.equal(G.totalBonus(G.removeDog(maximum, maximum.cards[0].id)), 10);
+  assert.equal(G.totalBonus(G.newGame(1000)), 0);
+  assert.throws(() => G.bonusForDog(null), /狗牌/);
+  assert.throws(() => G.bonusForDog({ faces: [] }), /1–4/);
+  assert.throws(() => G.bonusForDog({ faces: [1, 2, 3, 4, 5] }), /1–4/);
+  assert.throws(() => G.bonusForDog({ faces: [7] }), /1–6/);
+  const invalid = G.clone(maximum); invalid.cards[0].scored = 'false';
+  assert.throws(() => G.totalBonus(invalid), /记分状态/);
+});
+
 test('full but unscored dogs are still lost on a bust; scored dogs survive', () => {
   let s = start([[1], [2], [3, 4]]);
   s = G.amend(s, { yard: 7, bones: 8 });

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.21 — 2026-12-01
+
+- **Seven graduated Yard points:** 1–7 each has its own gradient, with green at 1–2, yellow at 3–5 and red at 6–7. The seven upper lights fill in the same order and retain each point's color. Selecting the current number again returns to zero, with no separate 0 button in the main Yard control.
+- **Bonuses belong to whole dog cards:** 1–2 spaces contribute 0, three contribute 1 and four contribute 2. Filled but unscored dogs keep their Bonus until explicit Score; Undo restores it with the board.
+- **Four Actions use the current total automatically:** Beg, Hunt, Dig and Bolt no longer need a separately entered pawprint total. Dig remains optional and does not automatically alter Yard; adding a dog does not award Bones.
+- **Hunt supports the model's full range:** probability and settlement support a 14-die choice pool for six four-space templates, while still keeping exactly two dice. Pair selection enumerates only the possible two-die choices and preserves the previous tie order.
+- Current Bonus is derived from the restored board. Historical recorded Action parameters, probabilities and board snapshots stay frozen. Manual scoring, journal phrases, original illustrations and the settlement dialog's explicit zero choice are retained.
+
+
 ## 1.0.0-rc.20 — 2026-11-30
 
 - **Yard lights and direct choices:** seven short indicator blocks above the original backyard occupy about one third of the former line's width. Unfilled blocks remain gray and filled blocks light up with the current point level. Eight pale 0–7 buttons sit below the scene for direct selection, with no dragging. Each changed selection is one Undo step; choosing the current value has no effect. Native Enter and Space activation remains available.

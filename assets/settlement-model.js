@@ -21,7 +21,7 @@
 
   function stagesFor(p, work) {
     const par = p.params, mode = p.mode;
-    const ordinary = {normal:p.before.dice,fetch:8,guard:4,hunt:Math.min(12,2+par.paws),search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:par.source==='none'?2:3,playdead:1};
+    const ordinary = {normal:p.before.dice,fetch:8,guard:4,hunt:2+par.paws,search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:par.source==='none'?2:3,playdead:1};
     if (Object.hasOwn(ordinary, mode)) return [[ordinary[mode], ['fetch','guard','hunt','search','scavenge'].includes(mode) ? mode : 'normal']];
     if (mode === 'sprint') return [[work.cards.filter(c => !c.scored && c.filled.some(v => !v)).length, 'normal']];
     if (mode === 'walk') return [[2,'normal'], ...(par.walkExtra ? [[1,'normal']] : [])];
@@ -91,7 +91,9 @@
     const target = need.map((n,i) => n-counts[i]);
     if (target.some(n => n < 0)) return finish(invalid('所选点面超出了当前缺口。'));
     const stages = stagesFor(p, work);
-    if (!stages || stages.some(([n]) => !Number.isInteger(n) || n < 1 || n > 12)) return finish(invalid('当前行动无法核对结算位置，请按实际牌面校正。'));
+    // Six four-spot templates can supply twelve bonus dice to Hunt. Other
+    // batches retain their existing twelve-die limit.
+    if (!stages || stages.some(([n, mode]) => !Number.isInteger(n) || n < (mode === 'hunt' ? 2 : 1) || n > (mode === 'hunt' ? 14 : 12))) return finish(invalid('当前行动无法核对结算位置，请按实际牌面校正。'));
     const par = {...p.params, originalYard:p.before.yard};
     if (p.mode === 'guard' && par.threshold === 0) par.threshold = engine.autoGuard(need, baseYard, budget);
     const rawCache = new Map();

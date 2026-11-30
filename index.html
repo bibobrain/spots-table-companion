@@ -293,23 +293,28 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 @media(prefers-reduced-motion:reduce){.yard-story *{animation:none!important;transition:none!important}.yard-story .yard-dirt-flight{display:none}}
 
 
-/* Seven quiet lights above the scene; direct point choices below. */
+/* Seven point colors stay fixed; the filled prefix and selected endpoint are distinct. */
 .yard-section .head{gap:12px;margin-bottom:10px}
 .yard-heading{flex:1;gap:14px}
 .yard-status{flex:1;gap:13px}
 .yard-status .status-value{flex:none}
-.yard-meter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 1 calc((100% - 54px)/3);gap:4px;min-width:70px;height:8px;background:transparent;border-radius:0;overflow:visible}
+.yard-section [data-yard-point="1"]{--yard-surface:linear-gradient(135deg,#e6f0e3,#cfe2ca);--yard-light:linear-gradient(135deg,#9fb891,#7f9f72);--yard-ink:#35502e}
+.yard-section [data-yard-point="2"]{--yard-surface:linear-gradient(135deg,#dcebcf,#bdd6a5);--yard-light:linear-gradient(135deg,#8eaa70,#6e8e52);--yard-ink:#354e28}
+.yard-section [data-yard-point="3"]{--yard-surface:linear-gradient(135deg,#f5efca,#e8db98);--yard-light:linear-gradient(135deg,#c4b266,#a99543);--yard-ink:#625021}
+.yard-section [data-yard-point="4"]{--yard-surface:linear-gradient(135deg,#f5e5b3,#e6ca78);--yard-light:linear-gradient(135deg,#c9a45b,#af883b);--yard-ink:#62451a}
+.yard-section [data-yard-point="5"]{--yard-surface:linear-gradient(135deg,#f2d59b,#ddb364);--yard-light:linear-gradient(135deg,#c39650,#a9762f);--yard-ink:#573c17}
+.yard-section [data-yard-point="6"]{--yard-surface:linear-gradient(135deg,#f0ccbf,#dda08c);--yard-light:linear-gradient(135deg,#c88d77,#ad6b56);--yard-ink:#592d24}
+.yard-section [data-yard-point="7"]{--yard-surface:linear-gradient(135deg,#e9bbb3,#cc877b);--yard-light:linear-gradient(135deg,#bc796c,#9d574c);--yard-ink:#48231f}
+.yard-meter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 1 clamp(98px,28vw,264px);gap:4px;min-width:98px;height:8px;background:transparent;border-radius:0;overflow:visible}
 .yard-meter span{display:block;width:auto;height:7px;border-radius:2px;background:#e2e5e4}
-.yard-meter span.is-filled{background:currentColor}
+.yard-meter span.is-filled{background:var(--yard-light)}
 .yard-scene{margin-bottom:12px}
-.yard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 2px;padding:0;--yard-edge:#5d8074;--yard-fill:#d6e9de;--yard-ink:#365e50}
-.yard[data-level=caution]{--yard-edge:#a18138;--yard-fill:#f1e6bf;--yard-ink:#76602e}
-.yard[data-level=full]{--yard-edge:#b26352;--yard-fill:#f2d5cd;--yard-ink:#914d41}
+.yard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 2px;padding:0}
 .yard .num,.yard .num:nth-child(n+5){grid-column:auto;min-width:0;min-height:48px;padding:8px 0;border:1px solid transparent;border-radius:7px;background:#f1f4f1;color:#6c7a71;font:400 18px/1.2 Georgia,serif}
-.yard .num.is-filled{background:var(--yard-fill);color:var(--yard-ink)}
-.yard .num[aria-pressed=true]{background:var(--yard-fill);border-color:var(--yard-edge);box-shadow:inset 0 -3px var(--yard-edge);color:var(--yard-ink);font-weight:600}
-.yard .num:hover{border-color:var(--yard-edge)}
-.yard .num:focus-visible{outline:2px solid var(--yard-edge);outline-offset:3px}
+.yard .num.is-filled{background:var(--yard-surface);color:var(--yard-ink)}
+.yard .num[aria-pressed=true]{background:var(--yard-surface);border-color:var(--yard-ink);box-shadow:inset 0 -3px var(--yard-ink);color:var(--yard-ink);font-weight:600}
+.yard .num:hover{border-color:var(--yard-ink)}
+.yard .num:focus-visible{outline:2px solid var(--yard-ink);outline-offset:3px}
 .yard .num:disabled{cursor:default;opacity:.45}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
 /* One entrance, beside its subject. */
@@ -366,7 +371,7 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .result-matrix:has(>.fill-grid[hidden]) .bust-line{grid-column:1;grid-row:auto;flex-direction:row;gap:16px;min-height:64px}
 .fill-item{justify-content:center;min-height:104px}
 @media(max-width:650px){
- .yard-heading{gap:10px}.yard-status{gap:10px}.yard{gap:4px;margin:0 0 2px;padding:0}.yard .num,.yard .num:nth-child(n+5){min-height:44px;font-size:16px}
+ .yard-heading{gap:10px}.yard-status{gap:10px}.yard{gap:4px;margin:0 0 2px;padding:0}.yard .num,.yard .num:nth-child(n+5){min-height:48px;font-size:16px}
  .dog-builder .create-dog{width:44px}.dog-builder .draft-selection{gap:3px}.dog-builder .draft-slots{gap:3px}
  .controlrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-bottom:16px}
  .valuebox{height:180px;min-height:0;border-radius:15px;padding:0;display:block}
@@ -381,7 +386,7 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
  .result-matrix .bust-line output{font-size:30px}.result-matrix .bust-reset{position:static;font-size:17px}.fill-item{min-height:88px}
 }
 @media(max-width:380px){
- .yard-heading{gap:8px}.yard-status{gap:8px}
+ .yard-heading{gap:8px}.yard-status{gap:8px}.yard{gap:2px}
  .valuebox{height:173px}.valuebox label{left:8px;font-size:10px}.valuebox .stepper button{font-size:22px}.valuebox .stepper button:first-child{right:44px}.valuebox .stepper button:last-child{right:0}
  .resource-art{inset:49px 0 34px;transform:scale(.76)}
  .dog-builder .draft-chip,.dog-builder .draft-placeholder{width:38px;height:44px}.dog-builder .draft-chip .die-art{width:38px;height:42px}
@@ -389,9 +394,19 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 }
 
 
+
+/* Dog-card paw bonuses are read from the complete, unscored templates. */
+.paw-mark{width:18px;height:18px;flex:none;fill:currentColor}
+.pack-card-status{display:flex;align-items:center;gap:13px}
+.dog-bonus{display:inline-flex;align-items:center;gap:5px;color:#5c725c;font:500 13px/1.2 Georgia,serif}
+.dog-bonus .paw-mark{width:16px;height:16px}
+.action-parameter[data-param-kind=derived]{grid-template-columns:minmax(0,1fr) auto;gap:16px}
+.ap-derived{justify-self:end}
+.bonus-total{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;background:#e9efe5;color:#405d42;font:500 24px/1.1 Georgia,serif}
+.bonus-total .paw-mark{width:23px;height:23px}
 </style></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard" role="group" aria-label="庭院点数"><button type="button" class="num" data-y="0" aria-label="庭院0点" aria-pressed="false">0</button><button type="button" class="num" data-y="1" aria-label="庭院1点" aria-pressed="false">1</button><button type="button" class="num" data-y="2" aria-label="庭院2点" aria-pressed="false">2</button><button type="button" class="num" data-y="3" aria-label="庭院3点" aria-pressed="false">3</button><button type="button" class="num" data-y="4" aria-label="庭院4点" aria-pressed="false">4</button><button type="button" class="num" data-y="5" aria-label="庭院5点" aria-pressed="false">5</button><button type="button" class="num" data-y="6" aria-label="庭院6点" aria-pressed="false">6</button><button type="button" class="num" data-y="7" aria-label="庭院7点" aria-pressed="false">7</button></div></div>
+<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard" role="group" aria-label="庭院点数"><button type="button" class="num" data-y="1" data-yard-point="1" aria-label="庭院1点" aria-pressed="false">1</button><button type="button" class="num" data-y="2" data-yard-point="2" aria-label="庭院2点" aria-pressed="false">2</button><button type="button" class="num" data-y="3" data-yard-point="3" aria-label="庭院3点" aria-pressed="false">3</button><button type="button" class="num" data-y="4" data-yard-point="4" aria-label="庭院4点" aria-pressed="false">4</button><button type="button" class="num" data-y="5" data-yard-point="5" aria-label="庭院5点" aria-pressed="false">5</button><button type="button" class="num" data-y="6" data-yard-point="6" aria-label="庭院6点" aria-pressed="false">6</button><button type="button" class="num" data-y="7" data-yard-point="7" aria-label="庭院7点" aria-pressed="false">7</button></div></div>
 <div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>计分</button></div></div>
 <div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
 <div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
@@ -415,7 +430,7 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 <script src="assets/journal-strategy.js"></script>
 <script src="assets/journal-reactions.js"></script>
 <script>
-(()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,paws=0,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',buried:0,rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,after:-1,facedown:2,reroll:1,playdead:'bury',verified:0,supply:-1},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
+(()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',buried:0,rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,after:-1,facedown:2,reroll:1,playdead:'bury',verified:0,supply:-1},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
 const DEFAULT_PARAMS=JSON.parse(JSON.stringify(params));
 const labels={normal:['普通掷骰','全部掷出，匹配的填上狗牌，其余埋入庭院。'],fetch:['叼回 Fetch','掷 8 颗，只保留一种点数的全部骰子；其余弃回供应。'],guard:['守卫 Guard','先报 1–6，掷 4 颗；弃掉大于报数的骰子。'],hunt:['狩猎 Hunt','掷 2＋爪印数，选择其中 2 颗留下。'],search:['寻找 Search','掷 7 颗，只选择点数和恰好为 8 的子集；找不到就不放。'],scavenge:['搜刮 Scavenge','掷 4 颗，可弃掉小于原庭院点数的骰子。'],track:['追踪 Track','掷 3 颗，可以花骨头只重掷其中几颗。'],walk:['散步 Walk','先掷并结算 2 颗，再自己决定要不要追加 1 颗。'],run:['奔跑 Run','先掷 3 颗，再可逐颗追加。'],chase:['追逐 Chase','先掷 1 颗，下一批 2 颗，再下一批 3 颗……'],bolt:['飞奔 Bolt','先留出 3–12 颗；逐颗掷、逐颗放置或埋下。只有剩余数量不多于爪印数时才能提前停。'],sprint:['冲刺 Sprint','每张未完成狗牌掷 1 颗，可以重复。'],dogpile:['叠叠乐 Dogpile','先拿供应区 2 颗；若自己狗牌或庭院有骰子，必须再拿 1 颗，一起重掷。可重复整个行动。'],rollover:['翻滚 Roll Over','把庭院的全部骰子拿回重掷、结算；然后可再掷 1 颗。庭院无骰时跳过第一步。'],dig:['挖掘 Dig','每个爪印可把埋骰点数调整 ±1；然后掷 2 颗。'],retrieve:['找回 Retrieve','看牌堆最上面的狗牌，从供应区拿 1 颗骰子设成牌上任一数字；先放置或埋下，再掷 2 颗。'],trot:['小跑 Trot','可移动自己狗牌上一个骰子到另一空位，然后掷 2 颗。'],howl:['嚎叫 Howl','先补 1 张狗牌（若未达 6 张），再掷 1 颗。'],beg:['乞食 Beg','先拿 1 根骨头，再按未得分狗牌上的爪印数额外拿骨头。'],chew:['咀嚼 Chew','现有骨头翻倍后再加 1 根。'],gobble:['大口吞 Gobble','先拿 7 根骨头；再按最高未填空位的点数归还骨头。没有未填空位便跳过归还；如果先拿骨头后仍不足以整额归还，也跳过无法执行的这一步。'],playdead:['装死 Play Dead','掷 1 颗；若选择埋入庭院且没爆掉，就按骰面点数领骨头。放在狗牌上则不领骨头。'],stay:['不动 Stay','每张其他背面行动牌给予 1 根骨头。']};
 const category={howl:'red',rollover:'red',beg:'green',chew:'green',gobble:'green',playdead:'green',stay:'green',fetch:'blue',guard:'blue',hunt:'blue',scavenge:'blue',search:'blue',dig:'yellow',retrieve:'yellow',track:'yellow',trot:'yellow',walk:'yellow',bolt:'purple',chase:'purple',dogpile:'purple',run:'purple',sprint:'purple'};
@@ -523,6 +538,7 @@ function displayProbability(p) {
 }
 function syncBoard() {
  yard = table.yard; dice = table.dice; bones = table.bones; dogs = table.cards.length;
+ params.paws = Game.totalBonus(table);
  spots = table.cards.map(card => {
   const a = [0,0,0,0,0,0];
   if (!card.scored) card.faces.forEach((face,i) => { if (!card.filled[i]) a[face-1]++; });
@@ -551,7 +567,8 @@ function loadTable() {
   if(!restored)return;
   table = restored; builderOpen = false;
   if(saved.params && typeof saved.params==='object') {
-   const ranges={threshold:[0,6],paws:[0,8],rounds:[0,5],fetch:[0,6],src:[1,6],buried:[0,7],rolloverExtra:[0,1],walkExtra:[0,1],boltSet:[3,12],boltRolls:[1,12],top:[1,6],after:[-1,7],facedown:[0,5],reroll:[0,1],verified:[0,1],supply:[-1,Number.MAX_SAFE_INTEGER]};
+   // Paws are derived from the restored cards, never from an old manual value.
+   const ranges={threshold:[0,6],rounds:[0,5],fetch:[0,6],src:[1,6],buried:[0,7],rolloverExtra:[0,1],walkExtra:[0,1],boltSet:[3,12],boltRolls:[1,12],top:[1,6],after:[-1,7],facedown:[0,5],reroll:[0,1],verified:[0,1],supply:[-1,Number.MAX_SAFE_INTEGER]};
    for(const [key,[lo,hi]] of Object.entries(ranges)) {const v=saved.params[key];if(Number.isInteger(v)&&v>=lo&&v<=hi)params[key]=v;}
    if(['choose','none','yard','dog'].includes(saved.params.source))params.source=saved.params.source;
    if(['bury','place'].includes(saved.params.playdead))params.playdead=saved.params.playdead;
@@ -706,6 +723,13 @@ function renderBuilder() {
  }else{closeBuilder(false);}
 }
 
+function pawMark() {
+ return '<svg class="paw-mark" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="9" rx="2.4" ry="3.2" transform="rotate(-25 5 9)"/><ellipse cx="9.5" cy="5.2" rx="2.2" ry="3" transform="rotate(-8 9.5 5.2)"/><ellipse cx="15" cy="5.5" rx="2.2" ry="3" transform="rotate(12 15 5.5)"/><ellipse cx="19.3" cy="9.7" rx="2.3" ry="3.1" transform="rotate(27 19.3 9.7)"/><path d="M6.2 16.3c1.2-2.2 2.6-5.1 5.5-5.1s4.7 3 6 5.2c1.3 2.4-.2 4.5-2.5 4.3-1.8-.2-2.4-1-3.5-1s-2.1.9-3.6 1c-2.6.2-3.3-2.1-1.9-4.4z"/></svg>';
+}
+function dogBonusMarkup(card) {
+ const count=Game.bonusForDog(card);
+ return '<span class="dog-bonus" aria-label="Bonus '+count+'，'+card.faces.length+'格狗牌" title="'+card.faces.length+'格狗牌 · Bonus '+count+'">'+pawMark()+'<span>'+count+'</span></span>';
+}
 function renderDogs() {
  const key=JSON.stringify(table.cards)+'|'+!!table.endedAt;
  renderBuilder();
@@ -715,7 +739,7 @@ function renderDogs() {
  $('dogs').innerHTML=unscored.map(card=>{
   const storedPose=DOG_ART.poses[card.pose],pose=storedPose?.slots[String(card.faces.length)]?storedPose:DOG_ART.poses.find(p=>p.slots[String(card.faces.length)]),positions=pose.slots[String(card.faces.length)];
   const complete=card.filled.every(Boolean),name=dogNameText(card.pose);
-  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card.pose)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-figure" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" style="--slot-x:'+positions[i][0]*100+'%;--slot-y:'+positions[i][1]*100+'%" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span>'+(complete?'待计分':'')+'</span></div></article>';
+  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card.pose)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-figure" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" style="--slot-x:'+positions[i][0]*100+'%;--slot-y:'+positions[i][1]*100+'%" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span class="pack-card-status">'+dogBonusMarkup(card)+(complete?'<span>待计分</span>':'')+'</span></div></article>';
  }).join('');
  $('dogs').classList.toggle('one-dog',unscored.length===1);
  $('scoredDogs').hidden=scored.length===0;
@@ -1001,8 +1025,8 @@ function setupGameUI() {
  document.querySelectorAll('.outcomes').forEach(host=>host.addEventListener('click',event=>{const b=event.target.closest('button[data-outcome]');if(!b||b.disabled)return;openSettlement(b.dataset.outcome,b.dataset.mode,b);}));
  $('yard').addEventListener('click',event=>{
   const button=event.target.closest('[data-y]');if(!button||button.disabled)return;
-  const value=+button.dataset.y;if(value===table.yard)return;
-  changeTable('调整 Yard',s=>Game.amend(s,{yard:value}));
+  const value=+button.dataset.y,nextYard=value===table.yard?0:value;
+  changeTable(nextYard===0?'清空 Yard':'调整 Yard',s=>Game.amend(s,{yard:nextYard}));
  });
  $('zero').onclick=()=>{if(table.yard!==0)changeTable('清空 Yard',s=>Game.amend(s,{yard:0}));};
  for(const [id,key,delta,lo,hi] of [['dicePlus','dice',1,1,12],['diceMinus','dice',-1,1,12],['bonesPlus','bones',1,0,99],['bonesMinus','bones',-1,0,99]])$(id).onclick=()=>changeTable('调整'+(key==='dice'?'骰子':'骨头'),s=>Game.amend(s,{[key]:Math.max(lo,Math.min(hi,s[key]+delta))}));
@@ -1011,7 +1035,7 @@ function setupGameUI() {
 }
 
 function getNeed(){let a=[0,0,0,0,0,0];for(let i=0;i<dogs;i++)for(let j=0;j<6;j++)a[j]+=spots[i][j];return a}
-const fact=[1];for(let i=1;i<=12;i++)fact[i]=fact[i-1]*i;const hcache=new Map();function hist(n){if(hcache.has(n))return hcache.get(n);const out=[],c=[0,0,0,0,0,0],tot=6**n;function walk(i,left,den){if(i===5){c[5]=left;out.push({c:[...c],p:fact[n]/(den*fact[left]*tot)});return}for(let k=0;k<=left;k++){c[i]=k;walk(i+1,left-k,den*fact[k])}}walk(0,n,1);hcache.set(n,out);return out}
+const fact=[1];for(let i=1;i<=14;i++)fact[i]=fact[i-1]*i;const hcache=new Map();function hist(n){if(hcache.has(n))return hcache.get(n);const out=[],c=[0,0,0,0,0,0],tot=6**n;function walk(i,left,den){if(i===5){c[5]=left;out.push({c:[...c],p:fact[n]/(den*fact[left]*tot)});return}for(let k=0;k<=left;k++){c[i]=k;walk(i+1,left-k,den*fact[k])}}walk(0,n,1);hcache.set(n,out);return out}
 function flatten(c){return c.flatMap((x,i)=>Array(x).fill(i+1))}
 function chooseSub(c,callback){const x=[0,0,0,0,0,0];function rec(i){if(i===6){callback(x);return}for(let t=0;t<=c[i];t++){x[i]=t;rec(i+1)}}rec(0)}
 function placement(c,need,yr){let next=need.slice(),newyard=yr,hit=0;for(let i=0;i<6;i++){let k=Math.min(next[i],c[i]);next[i]-=k;hit+=k;newyard+=(c[i]-k)*(i+1)}return {hit,yr:newyard,need:next,bust:newyard>7}}
@@ -1019,7 +1043,17 @@ function objective(st){return [st.bust?0:1,st.bust?0:st.hit>0?1:0,st.bust?0:st.h
 function best(list){if(!list.length)return null;return list.reduce((a,b)=>{const x=objective(a),y=objective(b);for(let j=0;j<x.length;j++){if(y[j]>x[j])return b;if(y[j]<x[j])return a}return a})}
 function process(c,need,yr,mode,par){if(mode==='fetch'){const pool=[];const pinned=par.fetch>0&&c[par.fetch-1]>0;for(let f=0;f<6;f++)if(c[f]&&(!pinned||par.fetch===f+1)){let r=[0,0,0,0,0,0];r[f]=c[f];pool.push(placement(r,need,yr))}return best(pool)||placement([0,0,0,0,0,0],need,yr)}
 if(mode==='guard'){const a=c.map((v,i)=>i<par.threshold?v:0);return placement(a,need,yr)}
-if(mode==='hunt'){let pool=[];chooseSub(c,x=>{if(x.reduce((a,b)=>a+b,0)===Math.min(2,c.reduce((a,b)=>a+b,0)))pool.push(placement(x,need,yr))});return best(pool)}
+if(mode==='hunt'){
+ if(c.reduce((a,b)=>a+b,0)<2)return placement(c,need,yr);
+ const pool=[];
+ // Only pairs can be kept. Preserve the former subset order for tied choices.
+ for(let first=5;first>=0;first--)for(let second=5;second>=first;second--){
+  if(!c[first]||!c[second]||(first===second&&c[first]<2))continue;
+  const pair=[0,0,0,0,0,0];pair[first]++;pair[second]++;
+  pool.push(placement(pair,need,yr));
+ }
+ return best(pool);
+}
 if(mode==='search'){let pool=[];chooseSub(c,x=>{if(x.reduce((a,b,i)=>a+b*(i+1),0)===8)pool.push(placement(x,need,yr))});return best(pool)||{hit:0,yr,need:need.slice(),bust:false}}
 if(mode==='scavenge'){let pool=[];chooseSub(c,x=>{if(x.every((v,i)=>i+1<par.originalYard||v===c[i]))pool.push(placement(x,need,yr))});return best(pool)}
 return placement(c,need,yr)}
@@ -1070,9 +1104,9 @@ function actionParameterFields() {
       hunt: '按掷 ' + (2 + params.paws) + ' 颗、保留 2 颗计算。',
       dig: '可调整 ' + params.paws + ' 次埋骰点数。',
       bolt: '剩余不超过 ' + params.paws + ' 颗时，可以停手。',
-      beg: '按额外领取 ' + params.paws + ' 根骨头计算。'
+      beg: '领取 1 + ' + params.paws + ' 根骨头，仍受公共供应限制。'
     };
-    slide('paws', '未得分狗牌的爪印', 0, 8, n(' 个'), notes[active]);
+    fields.push({key:'paws',kind:'derived',title:'Bonus · 自动',note:notes[active]});
   }
   // Sprint uses the actual count of unfinished dogs. Its old paws input was inert.
   if (active === 'run') slide('rounds', '再追加几颗', 0, 5, n(' 颗'),
@@ -1149,6 +1183,16 @@ function createActionParameterRow(definition) {
     ends.append(first, last);
     control.append(output, input, ends);
     Object.assign(row.ap, {input, output, first, last});
+  } else if (definition.kind === 'derived') {
+    control.className = 'ap-derived';
+    const output = document.createElement('output');
+    output.className = 'bonus-total';
+    output.setAttribute('aria-labelledby', title.id);
+    output.title = '未计分狗牌爪印合计：1–2格为0，3格为1，4格为2。';
+    const value = document.createElement('span');
+    output.innerHTML = pawMark();
+    output.append(value); control.append(output);
+    Object.assign(row.ap, {output, value});
   } else {
     control.setAttribute('role', 'group');
     control.setAttribute('aria-labelledby', title.id);
@@ -1175,6 +1219,8 @@ function updateActionParameterRow(row, definition) {
     nodes.last.textContent = definition.ends[1];
     const progress = Math.max(0, Math.min(100, (value - definition.min) / (definition.max - definition.min) * 100));
     nodes.input.style.setProperty('--ap-fill', progress + '%');
+  } else if (definition.kind === 'derived') {
+    nodes.value.textContent = String(value);
   } else {
     const keep = new Set();
     definition.options.forEach(([option, label], index) => {
@@ -1216,7 +1262,7 @@ function updateExtra() {
 
 function applyActionParameter(key, rawValue) {
   const field = actionParameterFields().find(item => item.key === key);
-  if (!field) return;
+  if (!field || field.kind === 'derived') return;
   const value = ['source', 'playdead'].includes(key) ? rawValue : Number(rawValue);
   if (field.kind === 'range' && (!Number.isInteger(value) || value < field.min || value > field.max)) return;
   if (field.kind === 'choice' && !field.options.some(([candidate]) => String(candidate) === String(value))) return;
@@ -1347,7 +1393,7 @@ function compute(mode=active){
  }
  if(active==='playdead'&&p.playdead==='bury')return playDeadBurial(yard,bones);
  if(N===0&&!(active==='dogpile'&&p.source==='dog'&&table.cards.some(c=>!c.scored&&c.faces.some((f,i)=>f===p.src&&c.filled[i]))))return fail('点亮狗狗身上还缺的数字');
- let n=({normal:dice,fetch:8,guard:4,hunt:Math.min(12,2+p.paws),search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:['none','choose'].includes(p.source)?2:3,playdead:1})[active];
+ let n=({normal:dice,fetch:8,guard:4,hunt:2+p.paws,search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:['none','choose'].includes(p.source)?2:3,playdead:1})[active];
  if(n!==undefined){
   let mode=active,need2=need.slice(),yard2=yard,note='';
   if(['track','trot','howl','dig','retrieve','dogpile','rollover','playdead'].includes(mode))mode='normal';
@@ -1462,7 +1508,7 @@ function renderActionRule(){
   const p=document.createElement('p');p.textContent=body;
   head.append(title,tag);div.append(head,p);li.append(n,div);return li;
  }));
- $('actionSettings').hidden=!$('specialExtra').querySelector('[data-p]');
+ $('actionSettings').hidden=!$('specialExtra').querySelector('[data-param-key]');
 }
 let lastYard=null;
 // A single coordinate system keeps the paw, pit and loose earth in contact.
@@ -1577,7 +1623,7 @@ const yardStates=[
 function renderYardScene(){
  if(lastYard===yard)return;
  const state=yardStates[yard],status=$('yardStatus'),scene=$('yardScene');
- const level=yard===7?'full':yard>=4?'caution':'calm';
+ const level=yard>=6?'full':yard>=3?'caution':'calm';
  status.dataset.level=level;
  status.setAttribute('aria-label','庭院总点数 '+yard+'，上限 7');
  $('yardTotal').textContent=yard;
