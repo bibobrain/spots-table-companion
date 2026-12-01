@@ -1,15 +1,15 @@
 # Pip & Paw · A Spots companion
 
-**1.0.0-rc.22**
+**1.0.0-rc.23**
 
-**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.22/PipAndPaw_1.0.0-rc22.zip)**
+**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.23/PipAndPaw_1.0.0-rc23.zip)**
 
 A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section and dog names, bilingual Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
 
 ## At the table
 
 1. **Build your dogs.** Open the single **+** beside **Dogs** for a compact palette that unfolds to the right when space permits. On narrower screens, it stays within the viewport. Choose 1–4 die faces, then confirm to create a dog. Repeated faces are separate spaces: choosing 4 twice creates two 4-point spaces. Closing the palette keeps your selection for the next opening, and the table stays in place. Keep up to six dog cards in the game, including scored cards.
-2. **Match the table.** Tap a space on a dog to mark it filled or empty. Dashed empty spaces and solid placed dice show different states. These corrections do not record a roll. Use the six die faces below **Yard** to bury actual dice, one click per die. Tap a buried die to take that one back; an empty Yard is zero. The original backyard and seven short upper lights show the point sum: 1–2 green, 3–5 yellow, and 6–7 red, with a separate gradient for each filled light and gray for unfilled lights. Seven ones are safe; six ones and a two total eight and open a BUST confirmation. Cancel leaves the board unchanged; confirm clears the Yard and unscored placed dice. Manual Yard overflow does not borrow the current Roll probability. Set **Dice** and **Bones** using their illustrated quantity cards; the number and +/− controls remain visible beside each object.
+2. **Match the table.** Tap a dog space to mark it filled or empty; these corrections do not record a roll. Dice share cream-and-ivory bodies and clear dark pips, with stronger depth and shadows on placed dice. Use the six 1–6 faces below **Yard** to add actual dice to the garden ground. Tap a placed die to take that one back. An empty Yard is zero and leaves the ground clear. The seven upper lights follow the point sum: 1–2 green, 3–5 yellow, 6–7 red, with individual gradients and gray unfilled lights. Seven ones are safe; a sum above seven opens a BUST confirmation. Cancel keeps the board; confirm clears Yard and unscored placed dice. Manual overflow has no borrowed Roll probability. Set **Dice** and **Bones** with their illustrated quantity cards and +/− controls.
 3. **Choose a plan.** **Roll** calculates an ordinary roll. In **Action**, choose **Fixed / Adjust / Filter / Chain / Bones**, then a card. Adjust its parameters beside the short calculation note. Both panels use your board; changing an Action setting leaves the ordinary Roll plan unchanged. **Beg, Hunt, Dig and Bolt** automatically use the Bonus total from your current unscored dog cards.
 4. **Record the result.** After rolling at the table, click the observed outcome in Roll or Action before changing the displayed board: 0, 1–4, or 5+ safe fills, or **BUST**. The app freezes that plan and its outcome probability. Confirm the actual spaces filled, add the faces of the dice newly buried, and record any bones spent. The preserved Yard dice are shown separately. A result must match both the faces and number of dice; an equal point sum alone is insufficient. Some Actions instead record a bone change or a point where a new dog card is needed. Completing a dog leaves it marked **待计分**; this applies both to manual corrections and recorded settlements.
 5. **Score when ready.** Click **计分** (**Score**) to move all currently complete, unscored dogs into the scored gallery. Filling the last space does not score a dog, and later settlements do not score it either. Until you choose Score, a complete dog is still unscored and its placed dice can be cleared by BUST.
@@ -46,7 +46,7 @@ The mapping above applies to this app's current 1–4-space templates and follow
 
 点 Dogs 旁唯一的「+」，在向右展开的小组件里选 1–4 颗骰面，再确认生成狗牌；窄屏会贴着按钮调整位置。关掉后，已选骰面会留到下次打开，牌桌保持原位。同一点数可以重复选择，每一颗都对应一个独立空位，一局最多保留六张狗牌。十二种斑点狗姿态各有一句英文名字；普通狗牌、已计分栏和结算里都能认出同一只狗。
 
-Yard 保留「顶部七个短灯块 → 原后院场景」，下面改为已埋骰子与 1–6 六个骰面。每点一次埋入一颗，同一点数可反复添加；点已经埋下的某颗骰子，只取出这一颗。空庭院就是 0，无需单独选择零。灯块按总点数亮起：1–2 为绿、3–5 为黄、6–7 为红，每格有自己的渐变，未填为灰。七个 1 合计 7 点仍安全；六个 1 加一个 2 合计 8 点，会先出现 BUST 确认，取消则保留原桌面。确认后的清空和记录可以一步撤销。场景与动作沿用原画面；Dice / Bones 继续用大图标、明确数字和加减按钮设置数量。
+Yard 保留顶部七个短灯块和原后院场景，埋下的骰子直接落在庭院延伸的地面上，空庭院不留空槽。全站骰子采用同一套奶油象牙色骰身与深色点洞；庭院和狗牌上的实骰加深轮廓、厚度与落地阴影，点数更清楚。点击下方 1–6 骰面，每次埋入一颗；点地上已有的某颗骰子，只取出这一颗。桌面宽屏轻微错落排开，窄屏分成四颗加三颗，便于逐颗点击。空庭院就是 0。灯块按总点数亮起：1–2 为绿、3–5 为黄、6–7 为红，每格有自己的渐变，未填为灰。七个 1 合计 7 点仍安全；六个 1 加一个 2 合计 8 点，会先出现 BUST 确认，取消或按 Escape 保留原桌面，确认后的清空和记录可以一步撤销。Dice / Bones 继续用大图标、明确数字和加减按钮设置数量。
 
 Roll Over 自动取回庭院全部实骰并按真实颗数重掷；Dogpile 只能从已记录的庭院骰或狗牌已填骰中选择来源；Dig 逐颗加减并计算已用次数，1 减到 0 就移除，6 不能变成 7。调整过程中本人庭院超过 7 点便立即 BUST，不再掷后面的两颗。所有调整在确认实际结果前都是行动方案，取消结算不会改动桌面。
 

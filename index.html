@@ -316,15 +316,56 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .yard .num:hover{border-color:var(--yard-ink)}
 .yard .num:focus-visible{outline:2px solid var(--yard-ink);outline-offset:3px}
 .yard .num:disabled{cursor:default;opacity:.45}
-.yard .yard-add{display:grid;place-items:center;min-height:54px;min-width:0;padding:4px;border:1px solid #dce5dd;border-radius:8px;background:linear-gradient(135deg,#f1f5ee,#e6eee5)}
-.yard-add .die-art{width:43px;height:43px}
-.yard-burials,.buried-dice{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:44px;margin:0 0 9px;clear:both}
-.buried-die{display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;border:1px solid #ded7c5;border-radius:9px;background:linear-gradient(135deg,#f8f2e8,#ede4d2)}
-.buried-die .die-art,.buried-die>svg{width:40px;height:40px}
-button.buried-die:hover{border-color:#8c9e8c;background:#e9eee2}
-.buried-die.is-base{opacity:.68;border-style:dashed}
-.yard-empty-slot{flex:0 1 32px;width:32px;height:26px;border-bottom:2px solid #e8e5da;border-radius:0 0 8px 8px}
-.yard-repair{min-height:44px;padding:6px 12px;border:1px dashed #bbc7ba;border-radius:9px;background:var(--quiet);font-size:13px;color:var(--muted)}
+.yard .yard-add{display:grid;place-items:center;min-height:58px;min-width:0;padding:3px;border:1px solid #e3e2d8;border-radius:8px;background:linear-gradient(145deg,#f6f7f1,#ecefe7)}
+.yard-add .die-art{width:48px;height:52px}
+.yard-add:hover{background:#e8eee2;border-color:#acb7a2}
+.yard-add:focus-visible{outline:2px solid #4f6757;outline-offset:2px}
+.buried-dice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:48px;margin:0 0 9px;clear:both}
+.buried-die{display:grid;place-items:center;flex:0 0 48px;width:48px;min-height:52px;padding:0;border:0;border-radius:9px;background:transparent}
+.buried-die .die-art,.buried-die>svg{width:46px;height:50px}
+button.buried-die:hover{background:#eee8db}
+button.buried-die:focus-visible{outline:2px solid #596d57;outline-offset:1px}
+.buried-die.is-base{opacity:1}
+/* The dice share the garden's ground; the artwork and controls are siblings. */
+.yard-garden{position:relative;isolation:isolate;overflow:hidden;margin-bottom:12px;padding-bottom:42px;border-radius:14px;background:#e9d4c8}
+.yard-garden .yard-scene{margin:0;border-radius:0}
+.yard-ground{position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#e9d4c800,#e6cebc);pointer-events:none}
+.yard-ground svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.yard-burials{position:absolute;inset:auto 0 4px;height:82px;pointer-events:none}
+.yard-burials .yard-die{--garden-x:59%;--garden-y:6px;--die-turn:-3deg;position:absolute;left:var(--garden-x);top:var(--garden-y);transform:translateX(-50%);display:grid;place-items:center;width:64px;height:70px;padding:0;border:0;border-radius:14px;background:transparent;pointer-events:auto;touch-action:manipulation}
+.yard-die:nth-child(2){--garden-x:47%;--garden-y:13px;--die-turn:4deg}
+.yard-die:nth-child(3){--garden-x:72%;--garden-y:12px;--die-turn:2deg}
+.yard-die:nth-child(4){--garden-x:34%;--garden-y:3px;--die-turn:-5deg}
+.yard-die:nth-child(5){--garden-x:85%;--garden-y:0px;--die-turn:-3deg}
+.yard-die:nth-child(6){--garden-x:21%;--garden-y:14px;--die-turn:3deg}
+.yard-die:nth-child(7){--garden-x:8%;--garden-y:4px;--die-turn:-2deg}
+.yard-die-object{position:relative;z-index:1;display:block;width:60px;height:65px;transform:rotate(var(--die-turn));transform-origin:50% 88%;pointer-events:none}
+.yard-die-object .die-art{display:block;width:100%;height:100%;filter:drop-shadow(1px 3px 1.5px #72593b40)}
+.yard-die-earth{position:absolute;left:1px;bottom:-1px;width:62px;height:24px;overflow:visible;pointer-events:none}
+button.yard-die:hover .yard-die-object{filter:brightness(1.04);translate:0 -3px}
+button.yard-die:active .yard-die-object{translate:0 1px}
+button.yard-die:focus-visible{outline:2px solid #4e6550;outline-offset:0;background:#fff5da30}
+.yard-die.is-arriving .yard-die-object{animation:garden-die-land .38s cubic-bezier(.2,.7,.25,1) both}
+.yard-die.is-arriving .yard-soil-crumbs{animation:garden-soil-settle .42s ease-out both;transform-origin:32px 16px}
+@keyframes garden-die-land{0%{opacity:0;translate:0 -25px;rotate:-12deg;scale:.86}60%{opacity:1;translate:0 2px;rotate:2deg;scale:1.04 .96}82%{translate:0 -3px;rotate:-1deg;scale:1}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@keyframes garden-soil-settle{0%,30%{opacity:0;transform:scale(.4)}60%{opacity:.8;transform:translateY(-3px) scale(1.08)}100%{opacity:.65;transform:scale(1)}}
+.yard-repair{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);min-height:44px;padding:6px 14px;border:1px dashed #a68c70;border-radius:9px;background:#fff8e9;color:#66523e;font-size:13px;white-space:nowrap;pointer-events:auto}
+@media(max-width:650px){
+ .yard-garden{padding-bottom:96px}
+ .yard-ground{height:108px}
+ .yard-burials{height:122px;bottom:5px}
+ .yard-burials .yard-die{width:52px;height:56px;--garden-x:61%;--garden-y:0px}
+ .yard-die:nth-child(2){--garden-x:39%;--garden-y:4px}
+ .yard-die:nth-child(3){--garden-x:83%;--garden-y:2px}
+ .yard-die:nth-child(4){--garden-x:17%;--garden-y:0px}
+ .yard-die:nth-child(5){--garden-x:50%;--garden-y:66px}
+ .yard-die:nth-child(6){--garden-x:28%;--garden-y:64px}
+ .yard-die:nth-child(7){--garden-x:72%;--garden-y:65px}
+ .yard-die-object{width:49px;height:53px}
+ .yard-die-earth{width:52px;height:20px;left:0;bottom:-1px}
+ .yard-repair{bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){.yard-die.is-arriving .yard-die-object,.yard-die.is-arriving .yard-soil-crumbs{animation:none}button.yard-die:hover .yard-die-object,button.yard-die:active .yard-die-object{translate:none}}
 .dice-entry{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .dice-entry button{min-height:48px;min-width:0;padding:3px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#f2f6ee,#e9efe5)}
 .dice-entry .die-art,.dice-entry button>svg{display:block;width:40px;height:40px;margin:auto}
@@ -360,13 +401,10 @@ button.buried-die:hover{border-color:#8c9e8c;background:#e9eee2}
 .card-slot .vacant-face{width:29px;height:29px}
 .card-slot .vacant-face rect{fill:#fffef74d;stroke:#87917f;stroke-width:1.15;stroke-dasharray:2 2.6}
 .card-slot .vacant-face circle{fill:#78836f;opacity:.72}
-.card-slot.is-filled .die-art{width:46px;height:52px;filter:drop-shadow(0 3px 2px #263e392b)}
-.die-art--placed>path:nth-of-type(1){fill:#76998a;stroke:#3f6555}
-.die-art--placed>path:nth-of-type(2){fill:#28483e;stroke:#203b33}
-.die-art--placed>rect:first-of-type{fill:#3e6958;stroke:#254e3e;stroke-width:2}
-.die-art--placed>rect:nth-of-type(2){stroke:#a0bcaa;opacity:.5}
-.die-art--placed g[data-pip] circle{fill:#fffdf1}
-.die-art--placed g[data-pip] path{stroke:#c8d7c8;stroke-opacity:.45}
+.card-slot.is-filled .die-art{width:48px;height:53px;filter:drop-shadow(1px 3px 1.6px #72593b4a)}
+.die-art .die-face{stroke-width:1.35}
+.die-art--placed .die-face{stroke:#8d795e;stroke-width:2.05}
+.die-art--placed .die-side{stroke:#927b59;stroke-width:1.5}
 /* Quantity is expressed by the pieces, with one clear number and two controls. */
 #outcomes>.outcome-heading{margin-bottom:12px}
 .controlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px);margin:0 auto 20px;justify-content:stretch}
@@ -431,7 +469,7 @@ button.buried-die:hover{border-color:#8c9e8c;background:#e9eee2}
 .bonus-total .paw-mark{width:23px;height:23px}
 </style></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-burials" id="yardDice" role="group" aria-label="庭院里的骰子"></div><div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
+<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div class="yard-garden"><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-ground" aria-hidden="true"><svg viewBox="0 0 820 75" preserveAspectRatio="none"><g fill="none" stroke="#9eaa83" stroke-width="1.5" stroke-linecap="round" opacity=".65"><path d="M79 15l-4-7m4 7 5-10M749 14l-5-8m5 8 4-11M165 60l-4-6m4 6 4-8"/></g><g fill="#c4a98d" opacity=".5"><ellipse cx="106" cy="47" rx="4" ry="1.5"/><ellipse cx="706" cy="56" rx="3" ry="1.2"/><ellipse cx="299" cy="24" rx="2" ry="1.2"/></g><path d="M0 70q120-7 211 1t206-1 206 2 197-5" fill="none" stroke="#f1dec9" stroke-width="2" opacity=".5"/></svg></div><div class="yard-burials" id="yardDice" role="group" aria-label="已埋骰子"></div></div><div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
 <div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>计分</button></div></div>
 <div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
 <div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
@@ -467,9 +505,8 @@ function puppy(index,extra=''){
  return `<span class="puppy ${extra}" aria-hidden="true" style="--puppy-x:${col*20}%;--puppy-y:${row*100/3}%"></span>`;
 }
 const DOG_ART={"version":2,"asset":"dalmatian-poses.webp","source":"dalmatian-poses.png","width":1448,"height":1086,"columns":4,"rows":3,"coordinateSystem":"Normalized inside each pose cropRect; use backgroundSize and backgroundPosition, not the nominal atlas grid. Each crop is square, independently fitted to the real visible object.","rendering":{"aspectRatio":"1 / 1","minimumCanvasCssPixels":280,"hitTargetCssPixels":44,"recommendedVisibleSlotCssPixels":28,"notes":"Point centers follow real white flank/chest. Distinct per-pose crops include full tails and paws. clipInsets is zero because these square crop windows contain no other dog. Pose 10 extends below source canvas into transparent space; CSS background-repeat must be no-repeat.","smallestSeparatingAxisCssPixels":44.8},"poses":[{"id":0,"name":"curious-stand","label":"歪头站立","maxSpots":4,"objectBounds":[60,67,328,334],"cropRect":[52.0,58.5,284,284],"backgroundSize":[509.859155,382.394366],"backgroundPosition":[4.467354,7.294264],"clipInsets":[0,0,0,0],"slots":{"1":[[0.566901,0.536972]],"2":[[0.397887,0.522887],[0.609155,0.522887]],"3":[[0.309859,0.505282],[0.492958,0.505282],[0.676056,0.505282]],"4":[[0.309859,0.455986],[0.471831,0.455986],[0.309859,0.617958],[0.471831,0.617958]]}},{"id":1,"name":"proud-sit","label":"仰头端坐","maxSpots":3,"objectBounds":[425,51,620,335],"cropRect":[372.5,43.0,300,300],"backgroundSize":[482.666667,362.0],"backgroundPosition":[32.447735,5.470738],"clipInsets":[0,0,0,0],"slots":{"1":[[0.528333,0.713333]],"2":[[0.485,0.603333],[0.568333,0.783333]],"3":[[0.478333,0.566667],[0.645,0.65],[0.485,0.746667]]}},{"id":2,"name":"easy-recline","label":"舒展趴卧","maxSpots":3,"objectBounds":[744,119,1044,328],"cropRect":[736.0,65.5,316,316],"backgroundSize":[458.227848,343.670886],"backgroundPosition":[65.017668,8.506494],"clipInsets":[0,0,0,0],"slots":{"1":[[0.411392,0.678797]],"2":[[0.316456,0.678797],[0.525316,0.678797]],"3":[[0.246835,0.685127],[0.411392,0.685127],[0.575949,0.685127]]}},{"id":3,"name":"play-bow","label":"俯身邀玩","maxSpots":4,"objectBounds":[1132,83,1413,334],"cropRect":[1124.0,60.0,297,297],"backgroundSize":[487.542088,365.656566],"backgroundPosition":[97.654214,7.604563],"clipInsets":[0,0,0,0],"slots":{"1":[[0.713805,0.488215]],"2":[[0.643098,0.40404],[0.740741,0.585859]],"3":[[0.609428,0.40404],[0.79798,0.40404],[0.707071,0.592593]],"4":[[0.636364,0.393939],[0.79798,0.393939],[0.636364,0.555556],[0.79798,0.555556]]}},{"id":4,"name":"little-leap","label":"轻快跃起","maxSpots":2,"objectBounds":[33,440,365,649],"cropRect":[25.0,370.5,348,348],"backgroundSize":[416.091954,312.068966],"backgroundPosition":[2.272727,50.203252],"clipInsets":[0,0,0,0],"slots":{"1":[[0.445402,0.547414]],"2":[[0.33046,0.556034],[0.517241,0.561782]]}},{"id":5,"name":"look-back","label":"回望尾巴","maxSpots":4,"objectBounds":[455,423,663,680],"cropRect":[422.5,415.0,273,273],"backgroundSize":[530.40293,397.802198],"backgroundPosition":[35.957447,51.04551],"clipInsets":[0,0,0,0],"slots":{"1":[[0.481685,0.641026]],"2":[[0.335165,0.586081],[0.53663,0.699634]],"3":[[0.338828,0.516484],[0.510989,0.604396],[0.338828,0.714286]],"4":[[0.338828,0.556777],[0.5,0.556777],[0.338828,0.717949],[0.5,0.717949]]}},{"id":6,"name":"raised-step","label":"抬爪张望","maxSpots":3,"objectBounds":[758,412,1030,679],"cropRect":[750.0,401.5,288,288],"backgroundSize":[502.777778,377.083333],"backgroundPosition":[64.655172,50.313283],"clipInsets":[0,0,0,0],"slots":{"1":[[0.454861,0.543403]],"2":[[0.309028,0.519097],[0.569444,0.522569]],"3":[[0.295139,0.529514],[0.479167,0.529514],[0.663194,0.529514]]}},{"id":7,"name":"low-sniff","label":"低头寻香","maxSpots":4,"objectBounds":[1109,431,1410,669],"cropRect":[1101.0,391.5,317,317],"backgroundSize":[456.782334,342.586751],"backgroundPosition":[97.34748,50.910273],"clipInsets":[0,0,0,0],"slots":{"1":[[0.637224,0.468454]],"2":[[0.55205,0.468454],[0.744479,0.468454]],"3":[[0.45,0.49],[0.62,0.445],[0.79,0.49]],"4":[[0.55836,0.373817],[0.719243,0.373817],[0.55836,0.5347],[0.719243,0.5347]]}},{"id":8,"name":"gentle-wave","label":"抬爪问好","maxSpots":2,"objectBounds":[54,767,281,1047],"cropRect":[19.5,759.0,296,296],"backgroundSize":[489.189189,366.891892],"backgroundPosition":[1.692708,96.075949],"clipInsets":[0,0,0,0],"slots":{"1":[[0.494932,0.64527]],"2":[[0.501689,0.503378],[0.467905,0.709459]]}},{"id":9,"name":"long-stretch","label":"伸个懒腰","maxSpots":2,"objectBounds":[373,796,689,1027],"cropRect":[365.0,745.5,332,332],"backgroundSize":[436.144578,327.108434],"backgroundPosition":[32.706093,98.872679],"clipInsets":[0,0,0,0],"slots":{"1":[[0.35241,0.561747]],"2":[[0.231928,0.52259],[0.421687,0.603916]]}},{"id":10,"name":"peaceful-sleep","label":"安然小憩","maxSpots":4,"objectBounds":[738,886,1067,1016],"cropRect":[730.0,778.5,345,345],"backgroundSize":[419.710145,314.782609],"backgroundPosition":[66.183137,105.060729],"clipInsets":[0,0,0,0],"slots":{"1":[[0.655072,0.485507]],"2":[[0.550725,0.482609],[0.724638,0.482609]],"3":[[0.455072,0.497101],[0.62029,0.497101],[0.785507,0.497101]],"4":[[0.550725,0.392754],[0.713043,0.392754],[0.550725,0.555072],[0.713043,0.555072]]}},{"id":11,"name":"happy-walk","label":"摇尾漫步","maxSpots":3,"objectBounds":[1126,793,1415,1024],"cropRect":[1118.0,756.0,305,305],"backgroundSize":[474.754098,356.065574],"backgroundPosition":[97.812773,96.798976],"clipInsets":[0,0,0,0],"slots":{"1":[[0.580328,0.537705]],"2":[[0.429508,0.518033],[0.67541,0.518033]],"3":[[0.393443,0.518033],[0.57377,0.518033],[0.754098,0.518033]]}}]};
-// Exact, original vector dice. Decorative SVG: label the containing control.
-// API: dieArt(face, { className: '', quiet: false } = {}) -> SVG string.
-// The only numbered face is the front. Side bevels have no additional pips.
+// Original vector dice: one ivory body and recessed dark pips in every context.
+// Only the front is numbered. Placed dice use the same art with a firmer edge.
 let dieArtworkSerial = 0;
 function dieArt(face, options = {}) {
   const number = Number(face);
@@ -477,30 +514,30 @@ function dieArt(face, options = {}) {
   const id = 'pp-die-' + (++dieArtworkSerial);
   const className = String(options.className || '').replace(/[^a-zA-Z0-9_ -]/g, '') + (options.placed ? ' die-art--placed' : '');
   const points = {
-    1: [[45, 54]],
-    2: [[29, 37], [61, 71]],
-    3: [[29, 37], [45, 54], [61, 71]],
-    4: [[29, 37], [61, 37], [29, 71], [61, 71]],
-    5: [[29, 37], [61, 37], [45, 54], [29, 71], [61, 71]],
-    6: [[29, 37], [61, 37], [29, 54], [61, 54], [29, 71], [61, 71]]
+    1: [[44,58]], 2: [[27,41],[61,75]],
+    3: [[27,41],[44,58],[61,75]],
+    4: [[27,41],[61,41],[27,75],[61,75]],
+    5: [[27,41],[61,41],[44,58],[27,75],[61,75]],
+    6: [[27,41],[61,41],[27,58],[61,58],[27,75],[61,75]]
   };
-  const pips = points[number].map(([x, y]) =>
-    `<g data-pip="true"><circle cx="${x}" cy="${y + .7}" r="4.55" fill="#fffef5" opacity=".9"/><circle cx="${x}" cy="${y}" r="4.15" fill="url(#${id}-pip)"/><path d="M${x - 2.1} ${y + 2.1}q2.1 1.4 4.2 0" fill="none" stroke="#91a18c" stroke-opacity=".38" stroke-width=".8" stroke-linecap="round"/></g>`
+  const pips = points[number].map(([x,y]) =>
+    `<g data-pip="true"><circle cx="${x}" cy="${y+.85}" r="5.5" fill="#fffdf6"/><circle class="die-pip" cx="${x}" cy="${y}" r="5.2" fill="url(#${id}-pip)"/><path d="M${x-2.7} ${y+2.8}q2.7 1.6 5.4 0" fill="none" stroke="#8a8172" stroke-opacity=".38" stroke-width=".8" stroke-linecap="round"/></g>`
   ).join('');
-  return `<svg class="die-art ${options.quiet ? 'die-art--quiet ' : ''}${className}" data-face="${number}" viewBox="${options.placed ? '7 4 84 94' : '0 0 100 104'}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="die-art ${options.quiet ? 'die-art--quiet ' : ''}${className}" data-face="${number}" viewBox="4 4 94 102" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="${id}-top" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fffffb"/><stop offset="1" stop-color="#ece7d8"/></linearGradient>
-      <linearGradient id="${id}-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0d8c6"/><stop offset="1" stop-color="#b6aa91"/></linearGradient>
-      <radialGradient id="${id}-face" cx=".28" cy=".16" r="1.12"><stop stop-color="#fffef9"/><stop offset=".62" stop-color="#f5f0e2"/><stop offset="1" stop-color="#dfd5bd"/></radialGradient>
-      <radialGradient id="${id}-pip" cx=".5" cy=".85" r=".95"><stop stop-color="#4d6857"/><stop offset="1" stop-color="#263f33"/></radialGradient>
-      <radialGradient id="${id}-shadow"><stop stop-color="#79765e" stop-opacity=".19"/><stop offset="1" stop-color="#79765e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}-top" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#eee3cf"/></linearGradient>
+      <linearGradient id="${id}-side" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#d7c7aa"/><stop offset="1" stop-color="#ad9674"/></linearGradient>
+      <radialGradient id="${id}-face" cx=".22" cy=".12" r="1.16"><stop stop-color="#fffef9"/><stop offset=".63" stop-color="#faf3e4"/><stop offset="1" stop-color="#ead9b9"/></radialGradient>
+      <radialGradient id="${id}-pip" cx=".5" cy=".9" r=".95"><stop stop-color="#433c33"/><stop offset=".7" stop-color="#28251f"/><stop offset="1" stop-color="#191914"/></radialGradient>
+      <radialGradient id="${id}-shadow"><stop stop-color="#685139" stop-opacity=".32"/><stop offset="1" stop-color="#685139" stop-opacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="50" cy="95" rx="39" ry="7" fill="url(#${id}-shadow)"/>
-    <path d="M18 26 29 13q4-5 12-5h32q13 0 15 11L77 33V35H18Z" fill="url(#${id}-top)" stroke="#c9c2ae" stroke-width=".9" stroke-linejoin="round"/>
-    <path d="m77 30 11-12v44q0 7-5 14L72 89 69 67Z" fill="url(#${id}-side)" stroke="#b8b09a" stroke-width=".9" stroke-linejoin="round"/>
-    <rect x="13" y="20" width="64" height="68" rx="14" fill="url(#${id}-face)" stroke="#bfc0a8" stroke-width="1"/>
-    <rect x="16.5" y="23.5" width="57" height="61" rx="11" fill="none" stroke="#fffef7" stroke-width="1.2" opacity=".8"/>
-    <path d="M27 12h43q9 0 11 5M17 39v29" fill="none" stroke="#fffef9" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="50" cy="97" rx="42" ry="8" fill="url(#${id}-shadow)"/>
+    <path class="die-top" d="M14 27 26 14q4-5 12-5h35q13 0 16 11L77 35H14Z" fill="url(#${id}-top)" stroke="#b4a083" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="die-side" d="m76 29 13-11v47q0 8-5 13L72 92 68 69Z" fill="url(#${id}-side)" stroke="#a28b69" stroke-width="1.1" stroke-linejoin="round"/>
+    <rect class="die-face" x="10" y="24" width="68" height="68" rx="12" fill="url(#${id}-face)" stroke="#a49174" stroke-width="1.35"/>
+    <rect x="13" y="27" width="62" height="62" rx="9.5" fill="none" stroke="#fffef9" stroke-width="1.4" opacity=".82"/>
+    <path d="M23 87h42q9 0 9-9" fill="none" stroke="#c5b18b" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>
+    <path d="M28 13h43q9 0 12 5M15 38v31" fill="none" stroke="#fffefa" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
     ${pips}
   </svg>`;
 }
@@ -590,12 +627,23 @@ const diceKey=values=>values.slice().sort((a,b)=>a-b).join(',');
 let yardDraft=null;
 function dicePalette(attribute,label){return [1,2,3,4,5,6].map(face=>'<button type="button" '+attribute+'="'+face+'" aria-label="'+label+face+'点骰子">'+dieArt(face)+'</button>').join('');}
 function buriedMarkup(values,attribute='',base=false){return values.map((face,index)=>attribute?'<button type="button" class="buried-die" '+attribute+'="'+index+'" aria-label="取出第'+(index+1)+'颗，'+face+'点" title="取出这颗骰子">'+dieArt(face,{placed:true})+'</button>':'<span class="buried-die'+(base?' is-base':'')+'" aria-label="'+(base?'原有':'本次')+face+'点骰子">'+dieArt(face,{placed:true})+'</span>').join('');}
+let lastRenderedYardDice=null;
+function gardenDieMarkup(face,index,arriving){
+ const tag=table.endedAt?'span':'button';
+ const control=table.endedAt?' role="img"':' type="button" data-yard-remove="'+index+'" title="取出这颗骰子"';
+ const label=table.endedAt?'第'+(index+1)+'颗，'+face+'点':'取出第'+(index+1)+'颗，'+face+'点';
+ const earth='<svg class="yard-die-earth" viewBox="0 0 64 24" aria-hidden="true" focusable="false"><ellipse cx="31" cy="16" rx="25" ry="5" fill="#b49b78" opacity=".24"/><path d="M8 18q12 5 30 1" fill="none" stroke="#b79873" stroke-width="1.2" opacity=".65"/><g class="yard-soil-crumbs" fill="#b2946c" opacity=".65"><ellipse cx="4" cy="17" rx="2.5" ry="1.2"/><ellipse cx="54" cy="14" rx="2" ry="1.3"/><ellipse cx="60" cy="20" rx="1.4" ry=".9"/></g><path d="m49 19 2-5m-2 5-3-4" fill="none" stroke="#919b73" stroke-width="1.25" stroke-linecap="round"/></svg>';
+ return '<'+tag+' class="yard-die'+(arriving?' is-arriving':'')+'"'+control+' aria-label="'+label+'">'+earth+'<span class="yard-die-object">'+dieArt(face,{placed:true})+'</span></'+tag+'>';
+}
 function renderYardDice(){
  const host=$('yardDice'),known=Array.isArray(table.yardDice);
  const signature=JSON.stringify([table.yardDice,yard,!!table.endedAt]);
  if(host.dataset.diceSignature===signature)return;
  host.dataset.diceSignature=signature;
- host.innerHTML=known?(table.yardDice.length?buriedMarkup(table.yardDice,table.endedAt?'':'data-yard-remove'):Array.from({length:7},()=>'<span class="yard-empty-slot" aria-hidden="true"></span>').join('')):'<button type="button" class="yard-repair" id="repairYard" '+(table.endedAt?'disabled':'')+'>'+yard+' 点 · 补录骰面</button>';
+ const previous=lastRenderedYardDice;
+ const added=known&&previous!==null&&table.yardDice.length>previous.length&&previous.every((face,index)=>table.yardDice[index]===face);
+ host.innerHTML=known?table.yardDice.map((face,index)=>gardenDieMarkup(face,index,added&&index>=previous.length)).join(''):'<button type="button" class="yard-repair" id="repairYard" '+(table.endedAt?'disabled':'')+'>'+yard+' 点 · 补录骰面</button>';
+ lastRenderedYardDice=known?table.yardDice.slice():null;
  $('yardStatus').setAttribute('aria-label',known?table.yardDice.length+'颗骰子，共'+yard+'点，最多7点':'庭院'+yard+'点，骰面待补录');
 }
 function openYardDraft(kind,values,trigger){

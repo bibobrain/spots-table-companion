@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.23 — 2026-12-01
+
+- **One dice family:** cream-and-ivory bodies, larger dark recessed pips and a shared shape throughout the app. Placed Yard and dog-card dice use stronger outlines, thickness and shadows so their faces remain easy to read.
+- **Dice on the garden ground:** buried dice now sit within an extension of the original backyard scene, with small grass and soil details and a short landing motion. An empty Yard has no reserved empty slots.
+- **Room to pick up each die:** desktop dice form a lightly scattered row; at widths up to 650 px they use a staggered four-plus-three arrangement. The six 1–6 add buttons remain below the scene, and tapping a placed die takes back that individual die.
+- **Reversible table play:** the revised scene retains the greater-than-seven BUST draft, cancellation, confirmation and Undo, along with legacy face repair and explicit manual scoring.
+- **Readable after ending a game:** static Yard dice retain accessible face labels through image semantics; continuing the game restores the interactive controls.
+
 ## 1.0.0-rc.22 — 2026-12-01
 
 - **Actual Yard dice:** six 1–6 face buttons add individual dice; buried dice can be removed individually. The original scene and seven gradient lights still follow the total. An empty list is zero. Overflow opens a reversible BUST confirmation and never attaches an unrelated Roll probability.

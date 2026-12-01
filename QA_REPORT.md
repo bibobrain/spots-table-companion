@@ -1,3 +1,61 @@
+# Validation — 1.0.0-rc.23 (2026-12-01)
+
+## Scope and review
+
+This revision unifies the dice artwork and places the actual Yard dice on extended ground inside the original backyard. Cream-and-ivory bodies, larger dark recessed pips and stronger placed-die edges and shadows replace the separate green placed-die treatment. Grass and soil details and a short landing motion accompany the Yard dice; an empty Yard has no empty-slot placeholders. Desktop uses a lightly scattered row, while widths up to 650 px use a staggered four-plus-three arrangement.
+
+The baseline is [rc.22](https://github.com/bibobrain/spots-table-companion/tree/v1.0.0-rc.22). The change scope is the page, README, CHANGELOG, this report and the two current screenshots. The four runtime modules and their tests, both inline probability regions, the original illustration atlases and pose metadata are protected byte for byte. This visual revision does not replace reaction phrases, Action mappings or the state and settlement rules.
+
+The current executor reviewed the actual Chrome interface; a separate collaborative read-only code review checked the integration. That review identified the ended-game Yard dice lacking image semantics. Static dice now use `role="img"` with readable face labels, and that state was checked again. These are implementation and usability reviews, not independent human acceptance.
+
+The observed page SHA-256 is `fe4fcfc7b4934c51f89cbd2179739ec2aa5219f1533205e05efc914ce000d535`.
+
+## Actual browser observations
+
+Chrome loaded the current candidate and runtime assets. The retained desktop and phone-sized captures use fixed-size, same-origin frames; the narrowest layout was also inspected at 320 × 850 px. The observations below belong to this revision, separately from the retained earlier reports.
+
+| Area | Observed result |
+|---|---|
+| Dice appearance | Cream-and-ivory bodies and dark, larger pips form one visual family. Placed Yard and dog-card dice have stronger edges and shadows. Yard dice sit on the garden ground; an empty list leaves no empty slots. |
+| Adding and taking back dice | The six 1–6 controls add actual faces. Clicking an existing Yard die removes that indexed die. The scene and seven upper lights update with the remaining point sum. |
+| Seven safe dice | Seven ones remain a stable seven-point board. Adding the eighth creates only a pending BUST draft; it does not commit an unsafe Yard. |
+| BUST cancellation and confirmation | Cancel and Escape keep the previous board. Confirming the overflow clears the relevant Yard and unscored placements; Undo restores the prior state. |
+| Legacy unknown faces | An old six-point Yard with unknown faces remains unknown until supplemented. Entering [6] and saving makes the actual die visible; Undo restores the unknown six-point state. |
+| Explicit scoring | Filling the last dog space leaves the dog pending manual Score. Explicit Score moves it to the scored state. Two successive Undos restored the preceding table states. |
+| End and resume | Ended-game Yard dice are static, labeled images. Continuing the game restores the usable dice controls. |
+
+## Responsive and capture evidence
+
+| Inspected content size | Observed result |
+|---|---|
+| 1440 × 1280 px | Desktop capture shows the original backyard, its extended ground, the scattered dice row and the matching dog-card dice. |
+| 390 × 950 px | Phone-sized capture shows Yard faces [1,3] on the garden ground, the six face controls below the scene and matching dice on the first dog card. |
+| 320 × 850 px | All seven Yard dice remain visible and individually clickable. Each placed-die target measures 52 × 56 px. Document client and scroll widths both measure 305 px, with no horizontal page overflow. |
+
+Viewport overrides and clipped screenshot attempts timed out. The browser was restored to its default viewport, and the successful captures used fixed-size same-origin frames. These are actual Chrome browser inspections at defined content sizes, not physical-phone tests. The retained JPEGs are `assets/preview-desktop.jpg` (2030 × 1143 pixels) and `assets/mobile.jpg` (390 × 951 pixels); these output-image sizes differ from the inspected frame sizes. Their final digests belong to the release freeze. The existing `game-report.jpg` remains the labeled rc.19 journal example.
+
+## Automated checks
+
+The final source checks completed with exit code 0 on 2026-12-01. They used the exact page identity above and the complete 35-file candidate checkout.
+
+| Check | Checks | rc.23 status |
+|---|---:|---|
+| `node tests/test_game_model.cjs` | 29 | Passed |
+| `node tests/test_settlement_model.cjs` | 35 | Passed |
+| `node tests/test_journal_strategy.cjs` | 17 | Passed |
+| `node tests/test_journal_reactions.cjs` | 25 | Passed |
+| `python3 tests/test_release.py` | 8 | Passed |
+
+The four module suites contain 106 checks in total. These are current rc.23 runs, separately from rc.22's retained results. Both inline probability regions and all four runtime modules remain byte-identical to rc.22; this revision does not claim a new run of the older browser probability suites. A bounded render-function review also checked exact pip patterns, empty and repeated dice, addition-only animation, same-total composition changes, legacy repair, ended-game labels and reduced-motion styling.
+
+## Release boundary
+
+Final preparation must bind the reviewed page, protected runtime and illustration bytes, current screenshots and complete diff to the candidate being packaged. Package, publication, public-page readback and canonical adoption results are recorded by the release workflow; this report does not predeclare those external outcomes.
+
+## Previous release evidence
+
+The following report belongs to rc.22 and is retained in full as history. Its checks, screenshots and publication boundary do not certify rc.23.
+
 # Validation — 1.0.0-rc.22 (2026-12-01)
 
 ## Scope and review
