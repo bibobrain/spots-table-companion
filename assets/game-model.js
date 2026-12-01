@@ -8,6 +8,7 @@
 
   const MAX_CARDS = 6;
   const MAX_SPOTS = 4;
+  const MAX_RESOURCE = Number.MAX_SAFE_INTEGER;
   const MAX_RECORDS = 2000;
   const MAX_TEXT = 512;
   const KINDS = new Set(['fill', 'bust', 'reward', 'resource', 'unknown']);
@@ -49,6 +50,21 @@
     if (!Array.isArray(faces) || faces.length < 1 || faces.length > MAX_SPOTS) error('每张狗牌请选择 1–4 个点面。');
     for (let i = 0; i < faces.length; i++) integer(faces[i], 1, 6, '骰子点面必须是 1–6。');
   }
+  function yardDiceTotal(dice, allowBust = false, maxDice = 7) {
+    if (!Array.isArray(dice) || dice.length > maxDice) error('请记录庭院里实际的骰子，最多 ' + maxDice + ' 颗。');
+    let total = 0;
+    for (let i = 0; i < dice.length; i++) total += integer(dice[i], 1, 6, '庭院骰面必须是 1–6。');
+    if (!allowBust && total > 7) error('安全庭院的总点数不能超过 7；超过时请记录 BUST。');
+    return total;
+  }
+  function knownYardDice(value) {
+    if (Object.prototype.hasOwnProperty.call(value, 'yardDice')) return value.yardDice;
+    return value.yard === 0 ? [] : null;
+  }
+  function sameDice(a, b) {
+    const left = a.slice().sort((x, y) => x - y), right = b.slice().sort((x, y) => x - y);
+    return left.length === right.length && left.every((face, i) => face === right[i]);
+  }
   function cardsValid(cards) {
     if (!Array.isArray(cards) || cards.length > MAX_CARDS) error('已记分和未记分的狗牌合计最多 6 张。');
     const ids = new Set();
@@ -68,8 +84,11 @@
     if (!plain(value)) error('桌面数据不完整。');
     cardsValid(value.cards);
     integer(value.yard, 0, 7, 'Yard 必须在 0–7 点之间。');
+    // Missing faces belong to legacy snapshots. Null explicitly preserves an
+    // unknown composition; a positive total never invents one or more dice.
+    if (Object.prototype.hasOwnProperty.call(value, 'yardDice') && value.yardDice !== null && yardDiceTotal(value.yardDice) !== value.yard) error('庭院骰面与总点数不一致。');
     integer(value.dice, 1, 12, '骰子数量必须在 1–12 颗之间。');
-    integer(value.bones, 0, 99, '骨头数量必须在 0–99 根之间。');
+    integer(value.bones, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
   }
   function probability(value) {
     if (value === null || value === undefined || value === 0) return null;
@@ -86,7 +105,7 @@
   }
   function rewardValid(event) {
     if (event.actualFilled !== 0) error('埋骰奖励不能同时记作填入狗牌。');
-    integer(event.rewardBones, 0, 99, '实际获得的骨头数量无效。');
+    integer(event.rewardBones, 0, MAX_RESOURCE, '实际获得的骨头数量无效。');
     integer(event.buriedFace, 1, 6, '埋入的骰面必须是 1–6。');
   }
   function referenceValid(ref, cards) {
@@ -107,6 +126,21 @@
       seen.add(key);
     }
   }
+  function burialSnapshotValid(record) {
+    if (Object.prototype.hasOwnProperty.call(record, 'attemptedYardDice')) {
+      // A safe seven-die yard plus a twelve-die batch can exist only as the
+      // transient cause of BUST, never as the stored board after settlement.
+      if (record.kind !== 'bust' || yardDiceTotal(record.attemptedYardDice, true, 19) <= 7) error('BUST 前的实际庭院总点数必须超过 7。');
+    }
+    const hasBase = Object.prototype.hasOwnProperty.call(record, 'yardBaseDice');
+    const hasBurials = Object.prototype.hasOwnProperty.call(record, 'buriedDice');
+    if (!hasBase && !hasBurials) return;
+    if (record.kind === 'bust') error('BUST 后清空的庭院不能当作本次埋骰记录。');
+    if (!hasBase || !hasBurials) error('本次埋骰记录缺少前置庭院或新增骰面。');
+    yardDiceTotal(record.yardBaseDice); yardDiceTotal(record.buriedDice);
+    const after = knownYardDice(record.afterBoard);
+    if (!Array.isArray(after) || !sameDice(record.yardBaseDice.concat(record.buriedDice), after)) error('本次埋骰与结算后的庭院不一致。');
+  }
   function recordValid(record) {
     if (!plain(record)) error('结算记录不完整。');
     text(record.id, '结算记录缺少编号。');
@@ -121,6 +155,7 @@
     timestamp(record.createdAt, '结算时间无效。');
     boardValid(record.beforeBoard);
     boardValid(record.afterBoard);
+    burialSnapshotValid(record);
     refsValid(record.placements, record.beforeBoard.cards);
     refsValid(record.removals, record.beforeBoard.cards);
     if (record.kind !== 'bust' && record.placements.length !== record.actualFilled) error('结算点面与实际颗数不一致。');
@@ -160,11 +195,11 @@
   function next(state) { const out = clone(state); out.revision += 1; return out; }
   function board(state) {
     boardValid(state);
-    return clone({ cards: state.cards, yard: state.yard, dice: state.dice, bones: state.bones });
+    return clone({ cards: state.cards, yard: state.yard, yardDice: knownYardDice(state), dice: state.dice, bones: state.bones });
   }
   function newGame(now = Date.now()) {
     timestamp(now, '对局开始时间无效。');
-    return { schema: 1, id: 'game-' + now.toString(36), startedAt: now, endedAt: null, revision: 0, nextDogId: 1, nextEventId: 1, cards: [], yard: 0, dice: 2, bones: 0, records: [] };
+    return { schema: 1, id: 'game-' + now.toString(36), startedAt: now, endedAt: null, revision: 0, nextDogId: 1, nextEventId: 1, cards: [], yard: 0, yardDice: [], dice: 2, bones: 0, records: [] };
   }
   function needs(state) {
     boardValid(state);
@@ -184,6 +219,26 @@
   function totalBonus(state) {
     boardValid(state);
     return state.cards.reduce((sum, card) => sum + (card.scored ? 0 : bonusForDog(card)), 0);
+  }
+  function applyDig(dice, steps, bonus) {
+    yardDiceTotal(dice);
+    integer(bonus, 0, MAX_CARDS * (MAX_SPOTS - 2), 'Dig 的可用爪印数无效。');
+    if (!Array.isArray(steps) || steps.length > bonus) error('Dig 的调整次数超过可用爪印。');
+    const out = dice.slice();
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i];
+      if (!plain(step) || ![-1, 1].includes(step.delta)) error('每次 Dig 只能把一颗骰子调整加一或减一。');
+      integer(step.index, 0, out.length - 1, 'Dig 选择的庭院骰子已不存在。');
+      const face = out[step.index] + step.delta;
+      if (face > 6) error('六点骰子不能再增加点数。');
+      if (face === 0) out.splice(step.index, 1);
+      else out[step.index] = face;
+      if (yardDiceTotal(out, true) > 7) {
+        if (i !== steps.length - 1) error('Dig 已使庭院 BUST，不能继续调整或掷骰。');
+        return { dice: out, used: i + 1, bust: true };
+      }
+    }
+    return { dice: out, used: steps.length, bust: false };
   }
   function addDog(state, faces, pose = 0) {
     editable(state); facesValid(faces);
@@ -220,9 +275,20 @@
   function amend(state, patch) {
     editable(state);
     if (!plain(patch)) error('桌面调整数据无效。');
-    if (Object.keys(patch).some(k => !['yard', 'dice', 'bones'].includes(k))) error('只能调整 Yard、骰子和骨头。');
+    if (Object.keys(patch).some(k => !['yard', 'yardDice', 'dice', 'bones'].includes(k))) error('只能调整 Yard、骰子和骨头。');
     const out = next(state);
-    Object.keys(patch).forEach(key => { out[key] = patch[key]; });
+    for (const key of ['dice', 'bones']) if (Object.prototype.hasOwnProperty.call(patch, key)) out[key] = patch[key];
+    if (Object.prototype.hasOwnProperty.call(patch, 'yardDice')) {
+      const total = yardDiceTotal(patch.yardDice);
+      if (Object.prototype.hasOwnProperty.call(patch, 'yard') && patch.yard !== total) error('庭院骰面与总点数不一致。');
+      out.yardDice = patch.yardDice.slice(); out.yard = total;
+    } else if (Object.prototype.hasOwnProperty.call(patch, 'yard')) {
+      integer(patch.yard, 0, 7, 'Yard 必须在 0–7 点之间。');
+      // Compatibility for callers that only know a total: never split it into
+      // fictional dice, and do not discard known faces for an unchanged total.
+      out.yardDice = patch.yard === state.yard ? clone(knownYardDice(state)) : patch.yard === 0 ? [] : null;
+      out.yard = patch.yard;
+    }
     boardValid(out); return out;
   }
   function eventValid(state, event, allowed) {
@@ -250,26 +316,40 @@
     record.afterBoard = board(out);
     record.placements = clone(placements);
     record.removals = clone(removals);
+    burialSnapshotValid(record);
     out.records.push(record);
     out.nextEventId += 1;
     return out;
   }
   function bust(state, event, bonesAfter = state.bones) {
     editable(state); eventValid(state, event, ['bust']);
-    integer(bonesAfter, 0, 99, '骨头数量必须在 0–99 根之间。');
+    integer(bonesAfter, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
     const out = next(state);
     out.cards.forEach(card => { if (!card.scored) card.filled.fill(false); });
-    out.yard = 0; out.bones = bonesAfter;
+    out.yard = 0; out.yardDice = []; out.bones = bonesAfter;
     return appendRecord(state, out, event, 0, [], []);
   }
   function settle(state, options) {
     editable(state);
     if (!plain(options)) error('本次结算数据无效。');
-    const { event, filled = [], emptied = [], yardAfter, bonesAfter = state.bones } = options;
+    const { event, filled = [], emptied = [], bonesAfter = state.bones } = options;
     eventValid(state, event, ['fill', 'reward', 'resource', 'unknown']);
     refsValid(filled, state.cards); refsValid(emptied, state.cards);
-    integer(yardAfter, 0, 7, '安全结算后的 Yard 必须在 0–7 点之间。');
-    integer(bonesAfter, 0, 99, '骨头数量必须在 0–99 根之间。');
+    const beforeDice = knownYardDice(state);
+    let yardDiceAfter, yardAfter;
+    if (event.kind === 'resource') {
+      yardDiceAfter = clone(beforeDice); yardAfter = state.yard;
+      if (Object.prototype.hasOwnProperty.call(options, 'yardDiceAfter')) {
+        const supplied = options.yardDiceAfter;
+        if (supplied === null ? beforeDice !== null : !Array.isArray(beforeDice) || yardDiceTotal(supplied) !== state.yard || !sameDice(supplied, beforeDice)) error('骨头操作不能改变庭院骰子。');
+      }
+    } else {
+      if (!Array.isArray(beforeDice)) error('请先补录当前庭院的实际骰面，再结算掷骰。');
+      yardAfter = yardDiceTotal(options.yardDiceAfter);
+      yardDiceAfter = options.yardDiceAfter.slice();
+    }
+    if (Object.prototype.hasOwnProperty.call(options, 'yardAfter') && options.yardAfter !== yardAfter) error('庭院骰面与结算总点数不一致。');
+    integer(bonesAfter, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
     if (event.kind === 'fill') {
       bucketValid(event.bucket, filled.length);
       if (event.actualFilled !== undefined && event.actualFilled !== filled.length) error('实际填入颗数与所选点面不一致。');
@@ -291,7 +371,7 @@
       if (card.filled[ref.slot]) error('这个位置已经放有骰子。');
       card.filled[ref.slot] = true;
     });
-    out.yard = yardAfter; out.bones = bonesAfter;
+    out.yard = yardAfter; out.yardDice = yardDiceAfter; out.bones = bonesAfter;
     return appendRecord(state, out, event, filled.length, filled, emptied);
   }
   function endGame(state) {
@@ -332,11 +412,14 @@
       if (typeof json !== 'string' || json.length > 10000000) return null;
       const state = JSON.parse(json);
       valid(state);
+      // Migrate only the live board. Historical snapshots retain exactly the
+      // evidence they originally held, including absent Yard faces.
+      if (!Object.prototype.hasOwnProperty.call(state, 'yardDice')) state.yardDice = state.yard === 0 ? [] : null;
       // Zero is an unavailable probability, never an infinitely rare achievement.
       state.records.forEach(record => { record.probability = probability(record.probability); });
       return clone(state);
     } catch (_) { return null; }
   }
 
-  return Object.freeze({ newGame, clone, board, needs, bonusForDog, totalBonus, addDog, removeDog, toggleSpot, scoreDogs, amend, bust, settle, endGame, resumeGame, summarize, restore });
+  return Object.freeze({ newGame, clone, board, needs, bonusForDog, totalBonus, applyDig, addDog, removeDog, toggleSpot, scoreDogs, amend, bust, settle, endGame, resumeGame, summarize, restore });
 }));

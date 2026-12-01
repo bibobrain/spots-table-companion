@@ -309,13 +309,38 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .yard-meter span{display:block;width:auto;height:7px;border-radius:2px;background:#e2e5e4}
 .yard-meter span.is-filled{background:var(--yard-light)}
 .yard-scene{margin-bottom:12px}
-.yard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 2px;padding:0}
+.yard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 2px;padding:0}
 .yard .num,.yard .num:nth-child(n+5){grid-column:auto;min-width:0;min-height:48px;padding:8px 0;border:1px solid transparent;border-radius:7px;background:#f1f4f1;color:#6c7a71;font:400 18px/1.2 Georgia,serif}
 .yard .num.is-filled{background:var(--yard-surface);color:var(--yard-ink)}
 .yard .num[aria-pressed=true]{background:var(--yard-surface);border-color:var(--yard-ink);box-shadow:inset 0 -3px var(--yard-ink);color:var(--yard-ink);font-weight:600}
 .yard .num:hover{border-color:var(--yard-ink)}
 .yard .num:focus-visible{outline:2px solid var(--yard-ink);outline-offset:3px}
 .yard .num:disabled{cursor:default;opacity:.45}
+.yard .yard-add{display:grid;place-items:center;min-height:54px;min-width:0;padding:4px;border:1px solid #dce5dd;border-radius:8px;background:linear-gradient(135deg,#f1f5ee,#e6eee5)}
+.yard-add .die-art{width:43px;height:43px}
+.yard-burials,.buried-dice{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:44px;margin:0 0 9px;clear:both}
+.buried-die{display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;border:1px solid #ded7c5;border-radius:9px;background:linear-gradient(135deg,#f8f2e8,#ede4d2)}
+.buried-die .die-art,.buried-die>svg{width:40px;height:40px}
+button.buried-die:hover{border-color:#8c9e8c;background:#e9eee2}
+.buried-die.is-base{opacity:.68;border-style:dashed}
+.yard-empty-slot{flex:0 1 32px;width:32px;height:26px;border-bottom:2px solid #e8e5da;border-radius:0 0 8px 8px}
+.yard-repair{min-height:44px;padding:6px 12px;border:1px dashed #bbc7ba;border-radius:9px;background:var(--quiet);font-size:13px;color:var(--muted)}
+.dice-entry{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.dice-entry button{min-height:48px;min-width:0;padding:3px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#f2f6ee,#e9efe5)}
+.dice-entry .die-art,.dice-entry button>svg{display:block;width:40px;height:40px;margin:auto}
+.dice-entry-total{font-size:12px;color:var(--muted);margin:8px 0}
+.yard-draft-total{font-size:24px;margin-bottom:14px;color:var(--danger)}
+.dig-dice{display:flex;flex-wrap:wrap;gap:10px}
+.dig-die{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--quiet)}
+.dig-die>span{display:block;width:40px;height:40px}
+.dig-die .die-art{width:40px;height:40px}
+.dig-die button{width:44px;height:44px;border:0;background:transparent;font-size:22px;color:var(--accent)}
+.dig-tools{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.dig-tools button{min-height:44px;border:0;border-radius:7px;padding:6px 9px;background:var(--quiet);font-size:12px}
+.ap-options .ap-die{display:flex;align-items:center;gap:6px;min-width:48px;padding:3px 6px}
+.ap-die .die-art{width:40px;height:40px}.ap-die small{font-size:11px}
+.record-yard-dice{margin:8px 0}.record-yard-dice .record-faces{margin:0}.record-yard-dice small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+@media(max-width:380px){.yard{gap:4px;margin-inline:-10px}.yard .yard-add{min-height:48px}.yard-add .die-art{width:40px;height:40px}.game-dialog .dice-entry{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
 /* One entrance, beside its subject. */
 .dogs-identity{display:flex;align-items:center;gap:8px}
@@ -406,7 +431,7 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 .bonus-total .paw-mark{width:23px;height:23px}
 </style></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard" id="yard" role="group" aria-label="庭院点数"><button type="button" class="num" data-y="1" data-yard-point="1" aria-label="庭院1点" aria-pressed="false">1</button><button type="button" class="num" data-y="2" data-yard-point="2" aria-label="庭院2点" aria-pressed="false">2</button><button type="button" class="num" data-y="3" data-yard-point="3" aria-label="庭院3点" aria-pressed="false">3</button><button type="button" class="num" data-y="4" data-yard-point="4" aria-label="庭院4点" aria-pressed="false">4</button><button type="button" class="num" data-y="5" data-yard-point="5" aria-label="庭院5点" aria-pressed="false">5</button><button type="button" class="num" data-y="6" data-yard-point="6" aria-label="庭院6点" aria-pressed="false">6</button><button type="button" class="num" data-y="7" data-yard-point="7" aria-label="庭院7点" aria-pressed="false">7</button></div></div>
+<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-burials" id="yardDice" role="group" aria-label="庭院里的骰子"></div><div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
 <div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="bankDogs" hidden>计分</button></div></div>
 <div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
 <div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
@@ -422,7 +447,8 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 <div class="action-settings" id="actionSettings"><div id="specialExtra" class="special-extra"></div></div>
 <div class="outcomes action-outcome" id="actionOutcomes" aria-live="polite"><div class="outcome-heading"><h2 id="actionActiveName">Action</h2><span class="event-definition" id="actionEventDefinition" hidden></span></div><div class="result-matrix"><div class="fill-grid" id="actionFillGrid"><button type="button" class="fill-item" id="actionRecordFill1"><span id="actionFillLabel1">1 颗</span><output id="actionFill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill2"><span id="actionFillLabel2">2 颗</span><output id="actionFill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill3"><span id="actionFillLabel3">3 颗</span><output id="actionFill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill4"><span id="actionFillLabel4">4 颗</span><output id="actionFill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><div class="other-values" id="actionOtherValues"><button type="button" id="actionZeroNote">0 颗 —</button><button type="button" id="actionMoreNote">5 颗以上 —</button></div><button type="button" class="unknown-note" id="actionUnknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="actionBustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="actionBust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="actionResourceResult" hidden><span id="actionResourceTitle">行动后骨头总数</span><output id="actionResourceValue">—</output></button><div class="context-note" id="actionScope" role="status"></div><button class="choose-spots" id="chooseSpots" type="button" hidden>Choose spots ↑</button></div></div></section>
 <footer class="release-footer"><div class="foot-title">Pip &amp; Paw · Free, unofficial Spots companion</div><a href="https://www.cmyk.games/products/spots" target="_blank" rel="noopener noreferrer">Spots</a> · <a href="https://www.rulespal.com/spots/rulebook" target="_blank" rel="noopener noreferrer">Rules</a></footer></main>
-<dialog id="settlementDialog" class="game-dialog" aria-labelledby="settlementTitle"><div class="dialog-header"><div><h2 id="settlementTitle">本次结算</h2><small id="settlementOrigin"></small></div><button type="button" class="icon-button" id="settlementClose" aria-label="取消结算">×</button></div><div class="dialog-body"><div class="settlement-chance"><strong id="settlementProbability"></strong><span>当时方案概率</span></div><p class="settlement-note" id="settlementNote"></p><div class="settle-resource" id="settleResource" hidden></div><div class="settlement-section" id="settleSource" hidden><div class="settle-section-head">取回哪一个旧骰</div><div class="settle-source-choices" id="settleSourceChoices"></div></div><div id="settleSlots"><div class="settle-section-head"><strong>这次填上的位置</strong><span id="settleCount"></span></div><div id="settlementDogs"></div></div><fieldset class="settlement-section" id="settleYardGroup"><legend>结算后 Yard · 总点数</legend><div class="settlement-yards" id="settlementYards"></div></fieldset><fieldset class="settlement-section" id="settleFaceGroup" hidden><legend>本次埋下的骰面</legend><div class="settlement-faces" id="settlementFaces"></div></fieldset><fieldset class="settlement-section" id="settleBoneGroup" hidden><legend>这次重掷用掉的骨头</legend><div class="spent-bones-row"><input id="spentBones" type="range" min="0" max="10" value="0" step="1" aria-label="这次用掉的骨头"><output id="spentBonesValue">0 根</output></div></fieldset><p id="settlementWarning" class="settlement-warning" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="cancelSettlement">取消</button><button type="button" class="primary-button" id="confirmSettlement">确认结算</button></div></dialog>
+<dialog id="settlementDialog" class="game-dialog" aria-labelledby="settlementTitle"><div class="dialog-header"><div><h2 id="settlementTitle">本次结算</h2><small id="settlementOrigin"></small></div><button type="button" class="icon-button" id="settlementClose" aria-label="取消结算">×</button></div><div class="dialog-body"><div class="settlement-chance"><strong id="settlementProbability"></strong><span>当时方案概率</span></div><p class="settlement-note" id="settlementNote"></p><div class="settle-resource" id="settleResource" hidden></div><div class="settlement-section" id="settleSource" hidden><div class="settle-section-head">取回哪一个旧骰</div><div class="settle-source-choices" id="settleSourceChoices"></div></div><div id="settleSlots"><div class="settle-section-head"><strong>这次填上的位置</strong><span id="settleCount"></span></div><div id="settlementDogs"></div></div><fieldset class="settlement-section" id="settleYardGroup"><legend>这次埋入 Yard 的骰子</legend><div class="buried-dice" id="settlementBurials"></div><div class="dice-entry" id="settlementYards" role="group" aria-label="本次埋入的骰面"></div><p class="dice-entry-total" id="settlementYardTotal"></p></fieldset><fieldset class="settlement-section" id="settleFaceGroup" hidden><legend>本次埋下的骰面</legend><div class="settlement-faces" id="settlementFaces"></div></fieldset><fieldset class="settlement-section" id="settleBoneGroup" hidden><legend>这次重掷用掉的骨头</legend><div class="spent-bones-row"><input id="spentBones" type="range" min="0" max="10" value="0" step="1" aria-label="这次用掉的骨头"><output id="spentBonesValue">0 根</output></div></fieldset><p id="settlementWarning" class="settlement-warning" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="cancelSettlement">取消</button><button type="button" class="primary-button" id="confirmSettlement">确认结算</button></div></dialog>
+<dialog id="yardEditDialog" class="game-dialog" aria-labelledby="yardEditTitle"><div class="dialog-header"><div><h2 id="yardEditTitle">补录庭院骰面</h2><small id="yardEditNote"></small></div><button type="button" class="icon-button" id="yardEditClose" aria-label="取消庭院调整">×</button></div><div class="dialog-body"><p id="yardEditTotal" class="yard-draft-total"></p><div id="yardEditDice" class="buried-dice"></div><div id="yardEditPalette" class="dice-entry" role="group" aria-label="补录庭院骰面"></div><p id="yardEditMessage" class="settlement-note"></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="yardEditCancel">取消</button><button type="button" class="primary-button" id="yardEditConfirm">保存骰面</button></div></dialog>
 <dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局手记</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div class="dialog-body"><section class="journal-strategy" id="strategySection" aria-label="已记录操作的策略" hidden><div class="strategy-copy"><div class="strategy-eyebrow">这几手的路数</div><h3 id="strategyTitle"></h3><p id="strategyDescription"></p><small id="strategyBasis"></small></div><div class="strategy-art" id="strategyArt" aria-hidden="true"></div></section><section class="journal-award" id="awardSection" aria-label="已记录的最罕见结果" hidden><div class="award-copy"><div class="award-eyebrow">已记录 · 最罕见的一次</div><div class="award-heading"><h3 id="awardTitle"></h3><div class="award-odds"><output class="award-probability" id="awardProbability" aria-label="当时方案概率"></output><span class="award-rarity" id="awardRarity"></span></div></div><div class="award-event" id="awardEvent"></div></div><div class="award-art" id="awardArt" aria-hidden="true"></div></section><div class="record-heading"><h3>已记录的操作</h3><span id="recordCount"></span></div><p class="record-empty" id="recordEmpty">还没有记录。</p><ol class="records-list" id="recordsList"></ol><p class="report-footnote" id="reportFootnote" hidden>路数只看已记录的方案；稀有度只比较其中有效的结果。记几手，也算数。</p></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
 <script src="assets/game-model.js"></script>
@@ -430,9 +456,9 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 <script src="assets/journal-strategy.js"></script>
 <script src="assets/journal-reactions.js"></script>
 <script>
-(()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',buried:0,rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,after:-1,facedown:2,reroll:1,playdead:'bury',verified:0,supply:-1},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
+(()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',sourceIndex:0,buried:0,digSteps:[],digAnchor:'',rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,facedown:2,reroll:1,playdead:'bury'},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
 const DEFAULT_PARAMS=JSON.parse(JSON.stringify(params));
-const labels={normal:['普通掷骰','全部掷出，匹配的填上狗牌，其余埋入庭院。'],fetch:['叼回 Fetch','掷 8 颗，只保留一种点数的全部骰子；其余弃回供应。'],guard:['守卫 Guard','先报 1–6，掷 4 颗；弃掉大于报数的骰子。'],hunt:['狩猎 Hunt','掷 2＋爪印数，选择其中 2 颗留下。'],search:['寻找 Search','掷 7 颗，只选择点数和恰好为 8 的子集；找不到就不放。'],scavenge:['搜刮 Scavenge','掷 4 颗，可弃掉小于原庭院点数的骰子。'],track:['追踪 Track','掷 3 颗，可以花骨头只重掷其中几颗。'],walk:['散步 Walk','先掷并结算 2 颗，再自己决定要不要追加 1 颗。'],run:['奔跑 Run','先掷 3 颗，再可逐颗追加。'],chase:['追逐 Chase','先掷 1 颗，下一批 2 颗，再下一批 3 颗……'],bolt:['飞奔 Bolt','先留出 3–12 颗；逐颗掷、逐颗放置或埋下。只有剩余数量不多于爪印数时才能提前停。'],sprint:['冲刺 Sprint','每张未完成狗牌掷 1 颗，可以重复。'],dogpile:['叠叠乐 Dogpile','先拿供应区 2 颗；若自己狗牌或庭院有骰子，必须再拿 1 颗，一起重掷。可重复整个行动。'],rollover:['翻滚 Roll Over','把庭院的全部骰子拿回重掷、结算；然后可再掷 1 颗。庭院无骰时跳过第一步。'],dig:['挖掘 Dig','每个爪印可把埋骰点数调整 ±1；然后掷 2 颗。'],retrieve:['找回 Retrieve','看牌堆最上面的狗牌，从供应区拿 1 颗骰子设成牌上任一数字；先放置或埋下，再掷 2 颗。'],trot:['小跑 Trot','可移动自己狗牌上一个骰子到另一空位，然后掷 2 颗。'],howl:['嚎叫 Howl','先补 1 张狗牌（若未达 6 张），再掷 1 颗。'],beg:['乞食 Beg','先拿 1 根骨头，再按未得分狗牌上的爪印数额外拿骨头。'],chew:['咀嚼 Chew','现有骨头翻倍后再加 1 根。'],gobble:['大口吞 Gobble','先拿 7 根骨头；再按最高未填空位的点数归还骨头。没有未填空位便跳过归还；如果先拿骨头后仍不足以整额归还，也跳过无法执行的这一步。'],playdead:['装死 Play Dead','掷 1 颗；若选择埋入庭院且没爆掉，就按骰面点数领骨头。放在狗牌上则不领骨头。'],stay:['不动 Stay','每张其他背面行动牌给予 1 根骨头。']};
+const labels={normal:['普通掷骰','全部掷出，匹配的填上狗牌，其余埋入庭院。'],fetch:['叼回 Fetch','掷 8 颗，只保留一种点数的全部骰子；其余弃回供应。'],guard:['守卫 Guard','先报 1–6，掷 4 颗；弃掉大于报数的骰子。'],hunt:['狩猎 Hunt','掷 2＋爪印数，选择其中 2 颗留下。'],search:['寻找 Search','掷 7 颗，只选择点数和恰好为 8 的子集；找不到就不放。'],scavenge:['搜刮 Scavenge','掷 4 颗，可弃掉小于原庭院点数的骰子。'],track:['追踪 Track','掷 3 颗，可以花骨头只重掷其中几颗。'],walk:['散步 Walk','先掷并结算 2 颗，再自己决定要不要追加 1 颗。'],run:['奔跑 Run','先掷 3 颗，再可逐颗追加。'],chase:['追逐 Chase','先掷 1 颗，下一批 2 颗，再下一批 3 颗……'],bolt:['飞奔 Bolt','先留出 3–12 颗；逐颗掷、逐颗放置或埋下。只有剩余数量不多于爪印数时才能提前停。'],sprint:['冲刺 Sprint','每张未完成狗牌掷 1 颗，可以重复。'],dogpile:['叠叠乐 Dogpile','先拿供应区 2 颗；若自己狗牌或庭院有骰子，必须再拿 1 颗，一起重掷。可重复整个行动。'],rollover:['翻滚 Roll Over','把庭院的全部骰子拿回重掷、结算；然后可再掷 1 颗。庭院无骰时跳过第一步。'],dig:['挖掘 Dig','每个爪印可把埋骰点数调整 ±1；然后掷 2 颗。'],retrieve:['找回 Retrieve','看牌堆最上面的狗牌，从供应区拿 1 颗骰子设成牌上任一数字；先放置或埋下，再掷 2 颗。'],trot:['小跑 Trot','可移动自己狗牌上一个骰子到另一空位，然后掷 2 颗。'],howl:['嚎叫 Howl','先补 1 张狗牌（若未达 6 张），再掷 1 颗。'],beg:['乞食 Beg','先拿 1 根骨头，再按未得分狗牌上的爪印数额外拿骨头。'],chew:['咀嚼 Chew','现有骨头翻倍后再加 1 根。'],gobble:['大口吞 Gobble','先拿 7 根骨头；再按最高未填空位的点数归还骨头。没有未填空位便跳过归还。'],playdead:['装死 Play Dead','掷 1 颗；若选择埋入庭院且没爆掉，就按骰面点数领骨头。放在狗牌上则不领骨头。'],stay:['不动 Stay','每张其他背面行动牌给予 1 根骨头。']};
 const category={howl:'red',rollover:'red',beg:'green',chew:'green',gobble:'green',playdead:'green',stay:'green',fetch:'blue',guard:'blue',hunt:'blue',scavenge:'blue',search:'blue',dig:'yellow',retrieve:'yellow',track:'yellow',trot:'yellow',walk:'yellow',bolt:'purple',chase:'purple',dogpile:'purple',run:'purple',sprint:'purple'};
 // Original puppy illustrations share one transparent 6 × 4 atlas.
 // Each image is decorative; values and rules remain native text controls.
@@ -539,6 +565,18 @@ function displayProbability(p) {
 function syncBoard() {
  yard = table.yard; dice = table.dice; bones = table.bones; dogs = table.cards.length;
  params.paws = Game.totalBonus(table);
+ const anchor=JSON.stringify(table.yardDice)+'|'+params.paws;
+ if(params.digAnchor!==anchor){params.digSteps=[];params.digAnchor=anchor;}
+ if(Array.isArray(table.yardDice)){
+  params.buried=table.yardDice.length;
+  try{Game.applyDig(table.yardDice,params.digSteps,params.paws);}catch{params.digSteps=[];}
+  if(params.source==='yard'){
+   if(!table.yardDice.length)params.source='choose';
+   else{if(!Number.isInteger(params.sourceIndex)||params.sourceIndex>=table.yardDice.length)params.sourceIndex=0;params.src=table.yardDice[params.sourceIndex];}
+  }
+ }
+ if(yard===0&&!table.cards.some(c=>!c.scored&&c.filled.some(Boolean)))params.source='none';
+ else if(params.source==='none')params.source='choose';
  spots = table.cards.map(card => {
   const a = [0,0,0,0,0,0];
   if (!card.scored) card.faces.forEach((face,i) => { if (!card.filled[i]) a[face-1]++; });
@@ -547,6 +585,50 @@ function syncBoard() {
  while(spots.length < 6) spots.push([0,0,0,0,0,0]);
 }
 function uiSnapshot() { return {table:copy(table),params:copy(params),rounds:copy(roundsByAction)}; }
+const diceSum=values=>values.reduce((sum,face)=>sum+face,0);
+const diceKey=values=>values.slice().sort((a,b)=>a-b).join(',');
+let yardDraft=null;
+function dicePalette(attribute,label){return [1,2,3,4,5,6].map(face=>'<button type="button" '+attribute+'="'+face+'" aria-label="'+label+face+'点骰子">'+dieArt(face)+'</button>').join('');}
+function buriedMarkup(values,attribute='',base=false){return values.map((face,index)=>attribute?'<button type="button" class="buried-die" '+attribute+'="'+index+'" aria-label="取出第'+(index+1)+'颗，'+face+'点" title="取出这颗骰子">'+dieArt(face,{placed:true})+'</button>':'<span class="buried-die'+(base?' is-base':'')+'" aria-label="'+(base?'原有':'本次')+face+'点骰子">'+dieArt(face,{placed:true})+'</span>').join('');}
+function renderYardDice(){
+ const host=$('yardDice'),known=Array.isArray(table.yardDice);
+ const signature=JSON.stringify([table.yardDice,yard,!!table.endedAt]);
+ if(host.dataset.diceSignature===signature)return;
+ host.dataset.diceSignature=signature;
+ host.innerHTML=known?(table.yardDice.length?buriedMarkup(table.yardDice,table.endedAt?'':'data-yard-remove'):Array.from({length:7},()=>'<span class="yard-empty-slot" aria-hidden="true"></span>').join('')):'<button type="button" class="yard-repair" id="repairYard" '+(table.endedAt?'disabled':'')+'>'+yard+' 点 · 补录骰面</button>';
+ $('yardStatus').setAttribute('aria-label',known?table.yardDice.length+'颗骰子，共'+yard+'点，最多7点':'庭院'+yard+'点，骰面待补录');
+}
+function openYardDraft(kind,values,trigger){
+ if(table.endedAt||pending||yardDraft)return;
+ yardDraft={kind,dice:values.slice(),revision:table.revision,target:yard};
+ $('yardEditTitle').textContent=kind==='bust'?'确认 BUST':'补录庭院骰面';
+ $('yardEditNote').textContent=kind==='bust'?'Yard':'原记录 '+yard+' 点';
+ $('yardEditPalette').hidden=kind==='bust';
+ $('yardEditConfirm').textContent=kind==='bust'?'确认爆掉 · 清空':'保存骰面';
+ $('yardEditMessage').textContent=kind==='bust'?'清空未计分狗牌上的骰子与 Yard。':'按桌面补齐这 '+yard+' 点。';
+ renderYardDraft();dialogOpen($('yardEditDialog'),trigger);renderSessionControls();
+}
+function renderYardDraft(){
+ if(!yardDraft)return;const d=yardDraft,total=diceSum(d.dice);
+ $('yardEditTotal').textContent=d.kind==='bust'?d.target+' → '+total+' 点':total+' / '+d.target+' 点';
+ $('yardEditDice').innerHTML=buriedMarkup(d.dice,d.kind==='repair'?'data-repair-remove':'');
+ $('yardEditPalette').querySelectorAll('[data-repair-face]').forEach(b=>b.disabled=total+Number(b.dataset.repairFace)>d.target);
+ $('yardEditConfirm').disabled=d.kind==='repair'&&total!==d.target;
+}
+function closeYardDraft(){yardDraft=null;dialogClose($('yardEditDialog'));renderSessionControls();}
+function confirmYardDraft(){
+ if(!yardDraft||$('yardEditConfirm').disabled)return;
+ const draft=yardDraft;
+ if(draft.revision!==table.revision){closeYardDraft();notifyTable('牌面已变化，请重新填写');return;}
+ let next;
+ try{
+  next=draft.kind==='repair'?Game.amend(table,{yardDice:draft.dice}):Game.bust(table,{id:table.id+'-yard-'+Date.now()+'-'+(++pendingSerial),kind:'bust',probability:null,source:'Yard',createdAt:Date.now(),actualFilled:0,attemptedYardDice:draft.dice,bonesSpent:0,calculationSnapshot:{mode:'manual-yard',yard:table.yard,yardDice:copy(table.yardDice)}});
+ }catch(error){notifyTable(error.message);return;}
+ yardDraft=null;rememberChange(draft.kind==='repair'?'补录庭院骰面':'庭院爆掉');table=next;
+ dialogClose($('yardEditDialog'));syncBoard();renderDogs();recalc();
+ if(!$('yardEditDialog').returnTarget?.isConnected)$('yard').querySelector('button')?.focus({preventScroll:true});
+ if(draft.kind==='bust')notifyTable(PipJournalReactions.forRecord(table.records.at(-1)).headline);
+}
 function rememberChange(label, group = '') {
  const now = Date.now();
  if (!group || !historyGroup || historyGroup.key !== group || now > historyGroup.until) {
@@ -568,10 +650,11 @@ function loadTable() {
   table = restored; builderOpen = false;
   if(saved.params && typeof saved.params==='object') {
    // Paws are derived from the restored cards, never from an old manual value.
-   const ranges={threshold:[0,6],rounds:[0,5],fetch:[0,6],src:[1,6],buried:[0,7],rolloverExtra:[0,1],walkExtra:[0,1],boltSet:[3,12],boltRolls:[1,12],top:[1,6],after:[-1,7],facedown:[0,5],reroll:[0,1],verified:[0,1],supply:[-1,Number.MAX_SAFE_INTEGER]};
+   const ranges={threshold:[0,6],rounds:[0,5],fetch:[0,6],src:[1,6],sourceIndex:[0,6],rolloverExtra:[0,1],walkExtra:[0,1],boltSet:[3,12],boltRolls:[1,12],top:[1,6],facedown:[0,5],reroll:[0,1]};
    for(const [key,[lo,hi]] of Object.entries(ranges)) {const v=saved.params[key];if(Number.isInteger(v)&&v>=lo&&v<=hi)params[key]=v;}
    if(['choose','none','yard','dog'].includes(saved.params.source))params.source=saved.params.source;
    if(['bury','place'].includes(saved.params.playdead))params.playdead=saved.params.playdead;
+   if(Array.isArray(saved.params.digSteps)&&typeof saved.params.digAnchor==='string'){params.digSteps=copy(saved.params.digSteps);params.digAnchor=saved.params.digAnchor;}
   }
   if(saved.rounds)for(const [key,lo,hi] of [['run',0,5],['chase',1,4]])if(Number.isInteger(saved.rounds[key])&&saved.rounds[key]>=lo&&saved.rounds[key]<=hi)roundsByAction[key]=saved.rounds[key];
  } catch { /* A damaged save never breaks the table. */ }
@@ -586,14 +669,13 @@ function changeTable(label, transform, message='', group='') {
  try {
   const next=transform(table);
   rememberChange(label,group);
-  if(next.yard!==table.yard||JSON.stringify(next.cards)!==JSON.stringify(table.cards))params.verified=0;
   table=next; syncBoard(); renderDogs(); recalc();
   if(message)notifyTable(message);
   return true;
  } catch(error) {notifyTable(error.message||'这一步未能完成'); return false;}
 }
 function undoLast() {
- if(pending)return;
+ if(pending||yardDraft)return;
  const old=undoStack.pop();if(!old)return;
  table=old.table;params=old.params;Object.assign(roundsByAction,old.rounds);historyGroup=null;
  if(active==='run'||active==='chase')params.rounds=roundsByAction[active];
@@ -753,12 +835,12 @@ function renderDogs() {
 function renderSessionControls() {
  $('journalCount').textContent=table.records.length;
  $('endSession').textContent=table.endedAt?'本局战绩':'结束本局';
- $('undoButton').disabled=undoStack.length===0||!!pending;
+ $('undoButton').disabled=undoStack.length===0||!!pending||!!yardDraft;
  $('tableEnded').hidden=!table.endedAt;
  for(const id of ['dicePlus','diceMinus','bonesPlus','bonesMinus','zero'])$(id).disabled=!!table.endedAt;
- $('yard').querySelectorAll('[data-y]').forEach(button=>button.disabled=!!table.endedAt);
+ $('yard').querySelectorAll('[data-yard-add]').forEach(button=>button.disabled=!!table.endedAt);
  $('diceMinus').disabled=!!table.endedAt||dice<=1;$('dicePlus').disabled=!!table.endedAt||dice>=12;
- $('bonesMinus').disabled=!!table.endedAt||bones<=0;$('bonesPlus').disabled=!!table.endedAt||bones>=99;
+ $('bonesMinus').disabled=!!table.endedAt||bones<=0;$('bonesPlus').disabled=!!table.endedAt||bones>=Number.MAX_SAFE_INTEGER;
 }
 function setOutcomeButton(button,type,probability,mode) {
  button.dataset.outcome=type;button.dataset.mode=mode;
@@ -785,27 +867,30 @@ function getEventProbability(d,type) {
 function sourceLabel(mode){return mode==='normal'?'Roll':labels[mode][0];}
 function openSettlement(type,mode,trigger) {
  if(table.endedAt){openJournal(true);return;}
- if(pending)return;
+ if(pending||yardDraft)return;
  const d=copy(compute(mode));
  if(d.invalid&&type!=='bust'){notifyTable(d.note);return;}
  const p=normalizedProbability(getEventProbability(d,type));
  if(type!=='bust'&&type!=='resource'&&(!Number.isFinite(p)||p<=0)){notifyTable('这个结果不在当前方案中');return;}
  const reward=d.reward==='treat',before=copy(table),par=copy(params);
+ if(type!=='bust'&&type!=='resource'&&!Array.isArray(before.yardDice)){
+  openYardDraft('repair',[],trigger);return;
+ }
  const work=Game.board(table);
- let firstHit=0,baseYard=yard,sourceCandidates=[];
- if(mode==='dig'&&par.after>=0)baseYard=par.after;
- if(mode==='rollover')baseYard=0;
+ let firstHit=0,baseYard=yard,baseYardDice=Array.isArray(before.yardDice)?before.yardDice.slice():null,sourceCandidates=[];
+ if(mode==='dig'&&baseYardDice){baseYardDice=Game.applyDig(baseYardDice,par.digSteps,par.paws).dice;baseYard=diceSum(baseYardDice);}
+ if(mode==='rollover'){baseYard=0;baseYardDice=[];}
  if(mode==='retrieve') {
   firstHit=getNeed()[par.top-1]>0?1:0;
-  if(!firstHit)baseYard+=par.top;
+  if(!firstHit){baseYard+=par.top;if(baseYardDice)baseYardDice.push(par.top);}
  }
- if(mode==='dogpile'&&par.source==='yard')baseYard-=par.src;
+ if(mode==='dogpile'&&par.source==='yard'&&baseYardDice){const i=baseYardDice.indexOf(par.src);if(i<0)return;baseYardDice.splice(i,1);baseYard=diceSum(baseYardDice);}
  if(mode==='dogpile'&&par.source==='dog'){
   for(const card of work.cards)if(!card.scored)card.faces.forEach((face,slot)=>{if(face===par.src&&card.filled[slot])sourceCandidates.push({dogId:card.id,slot});});
   if(!sourceCandidates.length&&type!=='bust'){notifyTable('狗牌上没有这颗已放骰子，请先校正牌面');return;}
  }
- pending={id:table.id+'-pending-'+Date.now()+'-'+(++pendingSerial),revision:table.revision,before,work,mode,type,d,probability:p,params:par,selected:[],sourceCandidates,sourcePick:sourceCandidates.length===1||(type==='bust'&&sourceCandidates.length)?sourceCandidates[0]:null,firstHit,baseYard,reward,spent:(type==='bust'||(type==='0'&&!reward))?bones:0,yardAfter:null,face:null};
- if(mode==='retrieve'&&type==='bust'&&baseYard>7)pending.spent=0;
+ pending={id:table.id+'-pending-'+Date.now()+'-'+(++pendingSerial),revision:table.revision,before,work,mode,type,d,probability:p,params:par,selected:[],sourceCandidates,sourcePick:sourceCandidates.length===1||(type==='bust'&&sourceCandidates.length)?sourceCandidates[0]:null,firstHit,baseYard,baseYardDice,buriedDice:[],reward,spent:(type==='bust'||(type==='0'&&!reward))?bones:0,yardAfter:baseYard,face:null};
+ if(['retrieve','dig'].includes(mode)&&type==='bust'&&baseYard>7)pending.spent=0;
  if(mode==='track'&&type==='bust'){
   const support=trackSupportCache.get(Game.needs(before).join(',')+'|'+yard+'|'+bones);
   if(support?.bust.size===1)pending.spent=[...support.bust][0];
@@ -815,11 +900,11 @@ function openSettlement(type,mode,trigger) {
  $('settlementProbability').parentElement.hidden=type==='resource';
  $('settlementOrigin').textContent=sourceLabel(mode)+' · Yard '+yard+(mode==='normal'?' · '+dice+' 骰':'')+' · '+bones+' 骨头';
  $('settlementDialog').dataset.kind=type==='bust'?'bust':'safe';
- $('settlementNote').textContent=type==='bust'?'清空未计分狗牌上的骰子与 Yard。':type==='resource'?'按当前牌面和公共供应结算。':type==='unknown'?'记到需要补牌的节点；后续另算。':reward?'选择实际埋下的骰面。':'选出这次填上的空位。';
+ $('settlementNote').textContent=type==='bust'?'清空未计分狗牌上的骰子与 Yard。':type==='resource'?'按当前牌面结算。':type==='unknown'?'记到需要补牌的节点；后续另算。':reward?'选择实际埋下的骰面。':'选出这次填上的空位，再点入埋下的骰子。';
  $('settleSlots').hidden=type==='bust'||type==='resource'||reward;
  $('settleYardGroup').hidden=type==='bust'||type==='resource'||reward;
  $('settleFaceGroup').hidden=!reward||type==='bust';
- $('settleBoneGroup').hidden=bones===0||type==='resource';
+ $('settleBoneGroup').hidden=bones===0||type==='resource'||baseYard>7;
  $('spentBones').max=String(bones);$('spentBones').value=String(pending.spent);
  $('settleResource').hidden=type!=='resource';
  $('settleResource').textContent=type==='resource'?bones+' → '+d.resource+' 根':'';
@@ -840,7 +925,7 @@ function renderSettlementSlots() {
 }
 function settlementReport() {
  return PipSettlement.analyze(pending,pendingWork(),{
-  needs:Game.needs,hist,process,autoGuard,
+  needs:Game.needs,hist,process,autoGuard,applyDig:Game.applyDig,
   trackSupport:(n,y,b)=>trackSupportCache.get(n.join(',')+'|'+y+'|'+b)
  });
 }
@@ -854,18 +939,24 @@ function updateSettlement() {
  let valid=p.sourceCandidates.length<=1||!!p.sourcePick,warning='';
  if(p.type!=='bust'&&p.type!=='resource'&&!p.reward){
   valid=valid&&(p.type==='5+'?count>=5:p.type==='unknown'?count===Number(required):count===Number(p.type));
-  const yards=valid?allowedYards():[];
-  if(!yards.includes(p.yardAfter))p.yardAfter=yards.length===1?yards[0]:null;
-  $('settlementYards').innerHTML=Array.from({length:8},(_,y)=>'<button type="button" class="settle-yard" data-settle-yard="'+y+'" aria-label="结算后庭院'+y+'点" aria-pressed="'+(p.yardAfter===y)+'" '+(!yards.includes(y)?'disabled':'')+'>'+y+'</button>').join('');
-  if(valid&&yards.length===0)warning='这些点面无法组成当前方案的结果，请重新选择。';
-  else if(valid&&p.yardAfter===null)warning='选择桌面上实际的 Yard 总点数。';
-  valid=valid&&p.yardAfter!==null;
+  const report=valid?settlementReport():null;
+  p.yardAfter=p.baseYard+diceSum(p.buriedDice);
+  $('settlementBurials').innerHTML=buriedMarkup(p.baseYardDice||[],'',true)+buriedMarkup(p.buriedDice,'data-burial-remove');
+  $('settlementYardTotal').textContent=(p.baseYardDice?.length||0)+' 颗原有 ＋ '+p.buriedDice.length+' 颗新埋 · '+p.yardAfter+' / 7 点';
+  $('settlementYards').querySelectorAll('[data-burial-face]').forEach(button=>button.disabled=p.yardAfter+Number(button.dataset.burialFace)>7);
+  const fits=valid&&PipSettlement.matchesBurial(p,report);
+  if(valid&&!fits){
+   const chosen=[0,0,0,0,0,0];p.buriedDice.forEach(face=>chosen[face-1]++);
+   const partial=report.burials.some(values=>{const available=[0,0,0,0,0,0];values.forEach(face=>available[face-1]++);return chosen.every((n,i)=>n<=available[i]);});
+   warning=partial?'继续补入这次埋下的骰子。':'这组骰面无法对应所选填位，请核对。';
+  }
+  valid=!!fits;
  }
  if(p.reward&&p.type!=='bust') {
-  const stock=p.params.supply<0?Infinity:p.params.supply+p.spent;
-  const choices=Array.from({length:6},(_,i)=>i+1).filter(f=>p.baseYard+f<=7&&(p.type==='5+'?Math.min(f,stock)>=5:Math.min(f,stock)===Number(p.type)));
+  const choices=Array.from({length:6},(_,i)=>i+1).filter(f=>p.baseYard+f<=7&&(p.type==='5+'?f>=5:f===Number(p.type)));
   if(!choices.includes(p.face))p.face=choices.length===1?choices[0]:null;
   $('settlementFaces').innerHTML=Array.from({length:6},(_,i)=>i+1).map(f=>'<button type="button" class="settle-face" data-settle-face="'+f+'" aria-label="本次埋下'+f+'点" aria-pressed="'+(p.face===f)+'" '+(!choices.includes(f)?'disabled':'')+'>'+dieArt(f)+'</button>').join('');
+  p.buriedDice=p.face===null?[]:[p.face];p.yardAfter=p.baseYard+(p.face||0);
   valid=valid&&p.face!==null;
  }
  const report=settlementReport();
@@ -882,18 +973,18 @@ function confirmSettlement() {
  const p=pending;if(p.revision!==table.revision){cancelSettlement();notifyTable('牌面已变化，请重新选择结果');return;}
  let probability=p.probability;
  if(!Number.isFinite(probability)||probability<=0||!PipSettlement.matchesProbability(p,settlementReport()))probability=null;
- const event={id:p.id,kind:p.type==='bust'?'bust':p.type==='resource'?'resource':p.reward?'reward':p.type==='unknown'?'unknown':'fill',bucket:p.type==='5+'?'5+':/^\d+$/.test(p.type)?Number(p.type):null,probability,source:sourceLabel(p.mode),actualFilled:p.selected.length,createdAt:Date.now(),calculationSnapshot:{mode:p.mode,dice:p.before.dice,bones:p.before.bones,yard:p.before.yard,need:Game.needs(p.before),params:p.params,distribution:p.d,note:p.d.note||'匹配即放；无法安全填格时按设置上限重掷整批'},bonesSpent:p.spent};
- let afterBones=p.before.bones-p.spent,afterYard=p.yardAfter;
- if(p.type==='resource'){afterBones=p.d.resource;afterYard=p.before.yard;event.rewardBones=afterBones-p.before.bones;}
- if(p.reward&&p.type!=='bust'){const gain=Math.min(p.face,p.params.supply<0?Infinity:p.params.supply+p.spent);afterBones+=gain;afterYard=p.baseYard+p.face;event.rewardBones=gain;event.buriedFace=p.face;}
+ const event={id:p.id,kind:p.type==='bust'?'bust':p.type==='resource'?'resource':p.reward?'reward':p.type==='unknown'?'unknown':'fill',bucket:p.type==='5+'?'5+':/^\d+$/.test(p.type)?Number(p.type):null,probability,source:sourceLabel(p.mode),actualFilled:p.selected.length,createdAt:Date.now(),calculationSnapshot:{mode:p.mode,dice:p.before.dice,bones:p.before.bones,yard:p.before.yard,yardDice:copy(p.before.yardDice),need:Game.needs(p.before),params:p.params,distribution:p.d,note:p.d.note||'匹配即放；无法安全填格时按设置上限重掷整批'},bonesSpent:p.spent};
+ let afterBones=p.before.bones-p.spent,afterYard=p.yardAfter,afterDice=p.baseYardDice? [...p.baseYardDice,...p.buriedDice]:null;
+ if(p.type!=='bust'&&p.type!=='resource'){event.buriedDice=p.buriedDice.slice();event.yardBaseDice=p.baseYardDice.slice();}
+ if(p.type==='bust'&&p.baseYard>7&&Array.isArray(p.baseYardDice))event.attemptedYardDice=p.baseYardDice.slice();
+ if(p.type==='resource'){afterBones=p.d.resource;afterYard=p.before.yard;afterDice=copy(p.before.yardDice);event.rewardBones=afterBones-p.before.bones;}
+ if(p.reward&&p.type!=='bust'){const gain=p.face;afterBones+=gain;afterYard=p.baseYard+p.face;event.rewardBones=gain;event.buriedFace=p.face;}
  let next;
  try {
-  next=p.type==='bust'?Game.bust(table,event,afterBones):Game.settle(table,{event,filled:p.selected,emptied:p.sourcePick?[p.sourcePick]:[],yardAfter:afterYard,bonesAfter:afterBones});
+  next=p.type==='bust'?Game.bust(table,event,afterBones):Game.settle(table,{event,filled:p.selected,emptied:p.sourcePick?[p.sourcePick]:[],yardAfter:afterYard,yardDiceAfter:afterDice,bonesAfter:afterBones});
  } catch(error) {notifyTable(error.message);return;}
  pending=null; // Consume before any DOM update; a double click cannot record twice.
  rememberChange(p.type==='bust'?'爆掉结算':'本次结算');table=next;
- params.verified=0;
- if(p.params.supply>=0)params.supply=Math.max(0,p.params.supply+p.spent-(event.rewardBones||0));
  dialogClose($('settlementDialog'));syncBoard();renderDogs();recalc();
  if(p.type==='bust'){$('yardScene').classList.remove('just-busted');void $('yardScene').offsetWidth;$('yardScene').classList.add('just-busted');setTimeout(()=>$('yardScene').classList.remove('just-busted'),500);}
  const recorded=table.records[table.records.length-1];
@@ -914,6 +1005,11 @@ function recordedFaces(event) {
  if(!faces.length)return '';
  return '<span class="record-faces" aria-label="'+(event.kind==='reward'?'埋下':'填入')+'：'+faces.map(f=>f+'点').join('、')+'">'+faces.slice(0,8).map(f=>dieArt(f)).join('')+(faces.length>8?'<small>＋'+(faces.length-8)+'</small>':'')+'</span>';
 }
+function recordedYardDice(event){
+ const values=Array.isArray(event.attemptedYardDice)?event.attemptedYardDice:event.buriedDice;
+ if(!Array.isArray(values)||!values.length)return '';
+ return '<div class="record-yard-dice"><small>'+(event.attemptedYardDice?'爆掉时的 Yard':'本次埋入 Yard')+'</small><span class="record-faces" aria-label="'+values.map(face=>face+'点').join('、')+'">'+values.map(face=>dieArt(face)).join('')+'</span></div>';
+}
 function recordedOutcome(event) {
  if(event.kind==='fill'&&event.bucket==='5+')return '安全填上 5 颗以上（这次 '+event.actualFilled+' 颗）';
  if(event.kind==='reward'&&event.bucket==='5+')return '获得 5 根以上骨头（这次 '+event.rewardBones+' 根）';
@@ -933,7 +1029,7 @@ function recordedOperation(event,index,expanded=false) {
  const spent=Number.isInteger(event.bonesSpent)?'本次花骨 '+event.bonesSpent+' 根。 ':'';
  const reaction=PipJournalReactions.forRecord(event,{risk:PipJournalStrategy.riskOf(event)});
  const actionLine=reaction.actionLine&&reaction.actionLine!==reaction.headline?'<p class="record-action-line">'+escapeHTML(reaction.actionLine)+'</p>':'';
- return '<li class="record-row"><details class="record-detail" data-record-id="'+escapeHTML(event.id)+'"'+(expanded?' open':'')+'><summary><span class="record-index">'+String(index+1).padStart(2,'0')+'</span><span class="record-title"><strong>'+escapeHTML(recordedOutcome(event))+'</strong>'+(reaction.headline?'<span class="record-reaction">'+escapeHTML(reaction.headline)+'</span>':'')+'<small>'+escapeHTML(event.source)+' · '+when+'</small></span><span class="record-probability'+(!(event.probability>0)?' is-unavailable':'')+'">'+escapeHTML(chance)+'</span></summary><div class="record-body">'+actionLine+recordedFaces(event)+'<dl class="record-board"><div><dt>Yard</dt><dd>'+before.yard+' → '+after.yard+'</dd></div><div><dt>当时骰子</dt><dd>'+before.dice+' 颗</dd></div><div><dt>骨头</dt><dd>'+before.bones+' → '+after.bones+'</dd></div></dl><p class="record-note">'+escapeHTML(spent+recordedProbabilityNote(event))+'</p></div></details></li>';
+ return '<li class="record-row"><details class="record-detail" data-record-id="'+escapeHTML(event.id)+'"'+(expanded?' open':'')+'><summary><span class="record-index">'+String(index+1).padStart(2,'0')+'</span><span class="record-title"><strong>'+escapeHTML(recordedOutcome(event))+'</strong>'+(reaction.headline?'<span class="record-reaction">'+escapeHTML(reaction.headline)+'</span>':'')+'<small>'+escapeHTML(event.source)+' · '+when+'</small></span><span class="record-probability'+(!(event.probability>0)?' is-unavailable':'')+'">'+escapeHTML(chance)+'</span></summary><div class="record-body">'+actionLine+recordedFaces(event)+recordedYardDice(event)+'<dl class="record-board"><div><dt>Yard</dt><dd>'+before.yard+' → '+after.yard+'</dd></div><div><dt>当时骰子</dt><dd>'+before.dice+' 颗</dd></div><div><dt>骨头</dt><dd>'+before.bones+' → '+after.bones+'</dd></div></dl><p class="record-note">'+escapeHTML(spent+recordedProbabilityNote(event))+'</p></div></details></li>';
 }
 function openJournal(finish=false) {
  if(pending)return;
@@ -1018,18 +1114,36 @@ function setupGameUI() {
   if(index>=0)pending.selected.splice(index,1);else {const cap=['5+','unknown'].includes(pending.type)?24:Number(pending.type);if(pending.selected.length>=cap)return;pending.selected.push(x);}
   renderSettlementSlots();updateSettlement();
  });
- $('settleSourceChoices').addEventListener('click',event=>{const b=event.target.closest('[data-source-pick]');if(!b||!pending)return;pending.sourcePick=pending.sourceCandidates[+b.dataset.sourcePick];pending.selected=[];pending.yardAfter=null;renderSettlementSlots();updateSettlement();});
- $('settlementYards').addEventListener('click',event=>{const b=event.target.closest('[data-settle-yard]');if(!b||b.disabled||!pending)return;pending.yardAfter=+b.dataset.settleYard;updateSettlement();});
+ $('settleSourceChoices').addEventListener('click',event=>{const b=event.target.closest('[data-source-pick]');if(!b||!pending)return;pending.sourcePick=pending.sourceCandidates[+b.dataset.sourcePick];pending.selected=[];pending.buriedDice=[];renderSettlementSlots();updateSettlement();});
+ $('settlementYards').innerHTML=dicePalette('data-burial-face','本次埋入一颗');
+ $('settlementYards').addEventListener('click',event=>{const b=event.target.closest('[data-burial-face]');if(!b||b.disabled||!pending)return;pending.buriedDice.push(Number(b.dataset.burialFace));updateSettlement();});
+ $('settlementBurials').addEventListener('click',event=>{const b=event.target.closest('[data-burial-remove]');if(!b||!pending)return;pending.buriedDice.splice(Number(b.dataset.burialRemove),1);updateSettlement();const next=$('settlementBurials').querySelector('[data-burial-remove]')||$('settlementYards').querySelector('button:not(:disabled)');next?.focus({preventScroll:true});});
  $('settlementFaces').addEventListener('click',event=>{const b=event.target.closest('[data-settle-face]');if(!b||b.disabled||!pending)return;pending.face=+b.dataset.settleFace;updateSettlement();});
  $('spentBones').oninput=()=>{if(!pending)return;pending.spent=+$('spentBones').value;updateSettlement();};
  document.querySelectorAll('.outcomes').forEach(host=>host.addEventListener('click',event=>{const b=event.target.closest('button[data-outcome]');if(!b||b.disabled)return;openSettlement(b.dataset.outcome,b.dataset.mode,b);}));
+ $('yard').innerHTML=dicePalette('data-yard-add','埋入一颗');
+ $('yard').querySelectorAll('button').forEach(button=>button.className='yard-add');
  $('yard').addEventListener('click',event=>{
-  const button=event.target.closest('[data-y]');if(!button||button.disabled)return;
-  const value=+button.dataset.y,nextYard=value===table.yard?0:value;
-  changeTable(nextYard===0?'清空 Yard':'调整 Yard',s=>Game.amend(s,{yard:nextYard}));
+  const button=event.target.closest('[data-yard-add]');if(!button||button.disabled)return;
+  if(!Array.isArray(table.yardDice)){openYardDraft('repair',[],button);return;}
+  const values=[...table.yardDice,Number(button.dataset.yardAdd)];
+  if(diceSum(values)>7){openYardDraft('bust',values,button);return;}
+  changeTable('埋入骰子',state=>Game.amend(state,{yardDice:values}));
  });
- $('zero').onclick=()=>{if(table.yard!==0)changeTable('清空 Yard',s=>Game.amend(s,{yard:0}));};
- for(const [id,key,delta,lo,hi] of [['dicePlus','dice',1,1,12],['diceMinus','dice',-1,1,12],['bonesPlus','bones',1,0,99],['bonesMinus','bones',-1,0,99]])$(id).onclick=()=>changeTable('调整'+(key==='dice'?'骰子':'骨头'),s=>Game.amend(s,{[key]:Math.max(lo,Math.min(hi,s[key]+delta))}));
+ $('yardDice').addEventListener('click',event=>{
+  const repair=event.target.closest('#repairYard');if(repair){openYardDraft('repair',[],repair);return;}
+  const button=event.target.closest('[data-yard-remove]');if(!button)return;
+  const index=Number(button.dataset.yardRemove),values=table.yardDice.slice();values.splice(index,1);
+  if(changeTable('取出庭院骰子',state=>Game.amend(state,{yardDice:values}))){const items=$('yardDice').querySelectorAll('[data-yard-remove]');(items[Math.min(index,items.length-1)]||$('yard').querySelector('button')).focus({preventScroll:true});}
+ });
+ $('yardEditPalette').innerHTML=dicePalette('data-repair-face','补录一颗');
+ $('yardEditPalette').addEventListener('click',event=>{const b=event.target.closest('[data-repair-face]');if(!b||b.disabled||!yardDraft)return;yardDraft.dice.push(Number(b.dataset.repairFace));renderYardDraft();});
+ $('yardEditDice').addEventListener('click',event=>{const b=event.target.closest('[data-repair-remove]');if(!b||!yardDraft)return;yardDraft.dice.splice(Number(b.dataset.repairRemove),1);renderYardDraft();$('yardEditPalette').querySelector('button:not(:disabled)')?.focus({preventScroll:true});});
+ $('yardEditConfirm').onclick=confirmYardDraft;
+ $('yardEditCancel').onclick=$('yardEditClose').onclick=closeYardDraft;
+ $('yardEditDialog').addEventListener('cancel',event=>{event.preventDefault();closeYardDraft();});
+ $('zero').onclick=()=>{if(table.yard!==0)changeTable('清空 Yard',state=>Game.amend(state,{yardDice:[]}));};
+ for(const [id,key,delta,lo,hi] of [['dicePlus','dice',1,1,12],['diceMinus','dice',-1,1,12],['bonesPlus','bones',1,0,Number.MAX_SAFE_INTEGER],['bonesMinus','bones',-1,0,Number.MAX_SAFE_INTEGER]])$(id).onclick=()=>changeTable('调整'+(key==='dice'?'骰子':'骨头'),state=>Game.amend(state,{[key]:Math.max(lo,Math.min(hi,state[key]+delta))}));
  $('chooseSpots').onclick=()=>{const first=$('dogs').querySelector('.card-slot:not(.is-filled)');if(first)first.focus();else{openDogBuilder($('openBuilder'));}};
  renderBuilder();renderDogs();
 }
@@ -1038,7 +1152,7 @@ function getNeed(){let a=[0,0,0,0,0,0];for(let i=0;i<dogs;i++)for(let j=0;j<6;j+
 const fact=[1];for(let i=1;i<=14;i++)fact[i]=fact[i-1]*i;const hcache=new Map();function hist(n){if(hcache.has(n))return hcache.get(n);const out=[],c=[0,0,0,0,0,0],tot=6**n;function walk(i,left,den){if(i===5){c[5]=left;out.push({c:[...c],p:fact[n]/(den*fact[left]*tot)});return}for(let k=0;k<=left;k++){c[i]=k;walk(i+1,left-k,den*fact[k])}}walk(0,n,1);hcache.set(n,out);return out}
 function flatten(c){return c.flatMap((x,i)=>Array(x).fill(i+1))}
 function chooseSub(c,callback){const x=[0,0,0,0,0,0];function rec(i){if(i===6){callback(x);return}for(let t=0;t<=c[i];t++){x[i]=t;rec(i+1)}}rec(0)}
-function placement(c,need,yr){let next=need.slice(),newyard=yr,hit=0;for(let i=0;i<6;i++){let k=Math.min(next[i],c[i]);next[i]-=k;hit+=k;newyard+=(c[i]-k)*(i+1)}return {hit,yr:newyard,need:next,bust:newyard>7}}
+function placement(c,need,yr){let next=need.slice(),newyard=yr,hit=0,buriedDice=[];for(let i=0;i<6;i++){let k=Math.min(next[i],c[i]);next[i]-=k;hit+=k;newyard+=(c[i]-k)*(i+1);for(let j=k;j<c[i];j++)buriedDice.push(i+1)}return {hit,yr:newyard,need:next,bust:newyard>7,buriedDice}}
 function objective(st){return [st.bust?0:1,st.bust?0:st.hit>0?1:0,st.bust?0:st.hit, -st.yr]}
 function best(list){if(!list.length)return null;return list.reduce((a,b)=>{const x=objective(a),y=objective(b);for(let j=0;j<x.length;j++){if(y[j]>x[j])return b;if(y[j]<x[j])return a}return a})}
 function process(c,need,yr,mode,par){if(mode==='fetch'){const pool=[];const pinned=par.fetch>0&&c[par.fetch-1]>0;for(let f=0;f<6;f++)if(c[f]&&(!pinned||par.fetch===f+1)){let r=[0,0,0,0,0,0];r[f]=c[f];pool.push(placement(r,need,yr))}return best(pool)||placement([0,0,0,0,0,0],need,yr)}
@@ -1054,7 +1168,7 @@ if(mode==='hunt'){
  }
  return best(pool);
 }
-if(mode==='search'){let pool=[];chooseSub(c,x=>{if(x.reduce((a,b,i)=>a+b*(i+1),0)===8)pool.push(placement(x,need,yr))});return best(pool)||{hit:0,yr,need:need.slice(),bust:false}}
+if(mode==='search'){let pool=[];chooseSub(c,x=>{if(x.reduce((a,b,i)=>a+b*(i+1),0)===8)pool.push(placement(x,need,yr))});return best(pool)||{hit:0,yr,need:need.slice(),bust:false,buriedDice:[]}}
 if(mode==='scavenge'){let pool=[];chooseSub(c,x=>{if(x.every((v,i)=>i+1<par.originalYard||v===c[i]))pool.push(placement(x,need,yr))});return best(pool)}
 return placement(c,need,yr)}
 // A distribution records mutually exclusive final outcomes: safe fills 0..18 or busted.
@@ -1104,7 +1218,7 @@ function actionParameterFields() {
       hunt: '按掷 ' + (2 + params.paws) + ' 颗、保留 2 颗计算。',
       dig: '可调整 ' + params.paws + ' 次埋骰点数。',
       bolt: '剩余不超过 ' + params.paws + ' 颗时，可以停手。',
-      beg: '领取 1 + ' + params.paws + ' 根骨头，仍受公共供应限制。'
+      beg: '领取 ' + (1 + params.paws) + ' 根骨头。'
     };
     fields.push({key:'paws',kind:'derived',title:'Bonus · 自动',note:notes[active]});
   }
@@ -1116,7 +1230,7 @@ function actionParameterFields() {
   if (active === 'walk') choice('walkExtra', '最后一颗', [[0, '停在 2 颗'], [1, '再掷 1 颗']],
     '先结算前 2 颗，再决定是否追加。');
   if (active === 'rollover') {
-    slide('buried', '拿回多少颗埋骰', 0, 7, n(' 颗'), '按庭院里真实的骰子颗数重掷。');
+    fields.push({key:'buried',kind:'readout',title:'重掷庭院骰子',valueText:Array.isArray(table.yardDice)?table.yardDice.length+' 颗':'补录骰面',repair:!Array.isArray(table.yardDice)});
     choice('rolloverExtra', '重掷之后', [[0, '到此结束'], [1, '再掷 1 颗']], '追加的一颗单独结算。');
   }
   if (active === 'bolt') {
@@ -1127,25 +1241,22 @@ function actionParameterFields() {
   }
   if (active === 'playdead') choice('playdead', '这颗骰子放哪里', [['bury', '埋后院'], ['place', '填狗牌']],
     params.playdead === 'bury' ? '没爆掉时，按骰面领取骨头。' : '填上空位，不领取骨头。');
-  if (active === 'dig') slide('after', '调整后的 Yard', -1, 7,
-    value => value === -1 ? '不变' : value + ' 点',
-    params.after === -1 ? '按当前 ' + yard + ' 点计算。' : '按实际调整后的 ' + params.after + ' 点计算。', ['不变', '7']);
+  if (active === 'dig') fields.push({key:'digSteps',kind:'dig',title:'逐颗调整庭院',note:'已用 '+params.digSteps.length+' / '+params.paws+' 次'});
   if (active === 'retrieve') slide('top', '取回哪一点', 1, 6, n(' 点'), '选牌堆顶狗牌上确有的点数。');
   if (active === 'dogpile') {
-    choice('source', '旧骰从哪里拿', [['choose', '待核对'], ['none', '都没有'], ['yard', '后院'], ['dog', '狗牌']],
-      params.source === 'choose' ? '查看桌面后选择来源。' : params.source === 'none' ? '确认狗牌和后院都没有已放骰子。' : '另拿供应区 2 颗，一起重掷。');
-    if (!['choose', 'none'].includes(params.source)) {
-      slide('src', '拿回骰子的点数', 1, 6, n(' 点'), '按实际拿回的这一颗计算。');
-      if(params.source==='yard')choice('verified', '核对这颗骰子', [[0, '待核对'], [1, '确有此骰']],
-        '后院上确有一颗 ' + params.src + ' 点骰子。');
+    const placed=table.cards.filter(c=>!c.scored).flatMap(c=>c.faces.filter((_,i)=>c.filled[i]));
+    const sources=[['choose','选择旧骰']];
+    if(yard>0)sources.push(['yard','后院']);
+    if(placed.length)sources.push(['dog','狗牌']);
+    if(yard===0&&!placed.length)sources.splice(0,sources.length,['none','没有旧骰']);
+    choice('source','旧骰从哪里拿',sources,'另拿 2 颗新骰，一起重掷。');
+    if(params.source==='yard'){
+      if(Array.isArray(table.yardDice))fields.push({key:'sourceIndex',kind:'dice',title:'取回哪一颗',options:table.yardDice.map((face,index)=>[index,face])});
+      else fields.push({key:'yardRepair',kind:'readout',title:'庭院骰面',valueText:'补录骰面',repair:true});
     }
+    if(params.source==='dog')fields.push({key:'src',kind:'dice',title:'取回哪一点',options:[...new Set(placed)].sort().map(face=>[face,face])});
   }
   if (active === 'stay') slide('facedown', '其他翻面的行动牌', 0, 5, n(' 张'), '每张对应 1 根骨头。');
-  if (['beg', 'chew', 'gobble', 'stay'].includes(active) || (active === 'playdead' && params.playdead === 'bury')) {
-    slide('supply', '公共区剩余骨头', -1, Math.max(20, params.supply),
-      value => value === -1 ? '充足' : value + ' 根',
-      params.supply === -1 ? '按供应充足计算。' : '最多从公共区领取 ' + params.supply + ' 根。', ['充足', String(Math.max(20, params.supply))]);
-  }
   return fields;
 }
 
@@ -1183,6 +1294,8 @@ function createActionParameterRow(definition) {
     ends.append(first, last);
     control.append(output, input, ends);
     Object.assign(row.ap, {input, output, first, last});
+  } else if (definition.kind === 'dig' || definition.kind === 'readout') {
+    control.className='ap-custom';
   } else if (definition.kind === 'derived') {
     control.className = 'ap-derived';
     const output = document.createElement('output');
@@ -1219,6 +1332,12 @@ function updateActionParameterRow(row, definition) {
     nodes.last.textContent = definition.ends[1];
     const progress = Math.max(0, Math.min(100, (value - definition.min) / (definition.max - definition.min) * 100));
     nodes.input.style.setProperty('--ap-fill', progress + '%');
+  } else if (definition.kind === 'readout') {
+    nodes.control.innerHTML=definition.repair?'<button type="button" class="yard-repair" data-repair-yard>补录骰面</button>':'<output class="bonus-total">'+definition.valueText+'</output>';
+  } else if (definition.kind === 'dig') {
+    if(!Array.isArray(table.yardDice)){nodes.control.innerHTML='<button type="button" class="yard-repair" data-repair-yard>补录骰面</button>';return;}
+    const result=Game.applyDig(table.yardDice,params.digSteps,params.paws),locked=result.bust||result.used>=params.paws;
+    nodes.control.innerHTML='<div class="dig-dice">'+result.dice.map((face,index)=>'<div class="dig-die"><button type="button" data-dig-index="'+index+'" data-dig-delta="-1" aria-label="第'+(index+1)+'颗'+face+'点减一'+(face===1?'，移除骰子':'')+'" '+(locked?'disabled':'')+'>−</button><span>'+dieArt(face)+'</span><button type="button" data-dig-index="'+index+'" data-dig-delta="1" aria-label="第'+(index+1)+'颗'+face+'点加一" '+(locked||face===6?'disabled':'')+'>＋</button></div>').join('')+'</div><div class="dig-tools"><span class="micro">'+sumNeed(result.dice)+' / 7 点'+(result.bust?' · BUST':'')+'</span><button type="button" data-dig-back '+(!params.digSteps.length?'disabled':'')+'>回退一步</button><button type="button" data-dig-reset '+(!params.digSteps.length?'disabled':'')+'>重置调整</button></div>';
   } else if (definition.kind === 'derived') {
     nodes.value.textContent = String(value);
   } else {
@@ -1231,7 +1350,8 @@ function updateActionParameterRow(row, definition) {
         button.className = 'ap-option'; button.dataset.p = definition.key; button.dataset.value = key;
         nodes.buttons.set(key, button);
       }
-      button.textContent = label;
+      if(definition.kind==='dice'){button.className='ap-option ap-die';button.innerHTML=dieArt(Number(label));button.setAttribute('aria-label','取回'+(definition.key==='sourceIndex'?'第'+(index+1)+'颗，':'')+label+'点骰子');}
+      else button.textContent = label;
       button.setAttribute('aria-pressed', String(String(value) === key));
       if (nodes.control.children[index] !== button) nodes.control.insertBefore(button, nodes.control.children[index] || null);
     });
@@ -1262,22 +1382,20 @@ function updateExtra() {
 
 function applyActionParameter(key, rawValue) {
   const field = actionParameterFields().find(item => item.key === key);
-  if (!field || field.kind === 'derived') return;
+  if (!field || !['range','choice','dice'].includes(field.kind)) return;
   const value = ['source', 'playdead'].includes(key) ? rawValue : Number(rawValue);
   if (field.kind === 'range' && (!Number.isInteger(value) || value < field.min || value > field.max)) return;
-  if (field.kind === 'choice' && !field.options.some(([candidate]) => String(candidate) === String(value))) return;
+  if (['choice','dice'].includes(field.kind) && !field.options.some(([candidate]) => String(candidate) === String(value))) return;
   if (Object.is(params[key], value)) return;
   rememberChange("调整行动参数", "param:"+active+":"+key);
   params[key] = value;
   if (key === 'source') {
-    params.verified=0;
-    if(value==='dog') {
+       if(value==='dog') {
       const faces=table.cards.filter(c=>!c.scored).flatMap(c=>c.faces.filter((_,i)=>c.filled[i]));
       if(faces.length&&!faces.includes(params.src))params.src=faces[0];
     }
   }
-  // Confirmation is about this exact die, not whichever face is selected later.
-  if (key === 'src') params.verified = 0;
+  if((key==='source'&&value==='yard')||key==='sourceIndex'){if(Array.isArray(table.yardDice)){if(params.sourceIndex>=table.yardDice.length)params.sourceIndex=0;params.src=table.yardDice[params.sourceIndex];}}
   if (key === 'rounds' && Object.hasOwn(roundsByAction, active)) roundsByAction[active] = params.rounds;
   updateExtra();
   renderActionRule();
@@ -1294,6 +1412,17 @@ function bindActionControls() {
     if (input && host.contains(input)) applyActionParameter(input.dataset.p, input.value);
   });
   host.addEventListener('click', event => {
+    const repair=event.target.closest('[data-repair-yard]');if(repair){openYardDraft('repair',[],repair);return;}
+    const step=event.target.closest('[data-dig-delta]'),back=event.target.closest('[data-dig-back]'),reset=event.target.closest('[data-dig-reset]');
+    if(step||back||reset){
+      const target=step||back||reset;if(target.disabled||!Array.isArray(table.yardDice))return;
+      const steps=copy(params.digSteps);
+      if(step)steps.push({index:Number(step.dataset.digIndex),delta:Number(step.dataset.digDelta)});else if(back)steps.pop();else steps.length=0;
+      try{Game.applyDig(table.yardDice,steps,params.paws);}catch(error){notifyTable(error.message);return;}
+      rememberChange('调整 Dig 骰子');params.digSteps=steps;recalc();
+      const selector=step?'[data-dig-index="'+step.dataset.digIndex+'"][data-dig-delta="'+step.dataset.digDelta+'"]':back?'[data-dig-back]':'[data-dig-reset]';
+      (host.querySelector(selector+':not(:disabled)')||host.querySelector('[data-dig-back]:not(:disabled)')||$('actionBustLine')).focus({preventScroll:true});return;
+    }
     const button = event.target.closest('button[data-p][data-value]');
     if (button && host.contains(button)) applyActionParameter(button.dataset.p, button.dataset.value);
   });
@@ -1305,10 +1434,10 @@ function fail(msg){let d=distEmpty();d.invalid=true;d.note=msg;return d}
 // Rerolls consume the whole current single-die roll, until a safe burial occurs.
 function playDeadBurial(yr,B){
 const d=distEmpty(),safe=Math.max(0,Math.min(6,7-yr));
-  const unsafe=(6-safe)/6,stock=params.supply<0?Infinity:params.supply;
-  for(let r=0;r<=B;r++)for(let face=1;face<=safe;face++){const gained=Math.min(face,stock+r);d.fills[gained]+=Math.pow(unsafe,r)/6;}
+  const unsafe=(6-safe)/6;
+  for(let r=0;r<=B;r++)for(let face=1;face<=safe;face++)d.fills[face]+=Math.pow(unsafe,r)/6;
   d.bust=Math.pow(unsafe,B+1);
-  d.reward='treat';d.note='埋骰安全才拿骨头；每花1根重掷，该骨头回到公共供应';
+  d.reward='treat';d.note='埋骰安全才拿骨头';
  return d;
 }
 // Track: optimal selective reroll under one explicit decision criterion:
@@ -1384,12 +1513,18 @@ function compute(mode=active){
  const active=mode;
  const need=getNeed(),N=sumNeed(need),p=params;
  if(['beg','chew','gobble','stay'].includes(active)){
-  let d=distEmpty(),num=0,stock=p.supply<0?Infinity:p.supply;
-  if(active==='beg')num=bones+Math.min(1+p.paws,stock);
-  if(active==='chew')num=bones+Math.min(bones+1,stock);
-  if(active==='stay')num=bones+Math.min(p.facedown,stock);
-  if(active==='gobble'){let k=need.findLastIndex(v=>v>0)+1,gained=Math.min(7,stock);if(k>bones+gained){num=bones+gained;d.note='Gobble：从公共区只拿到'+gained+'根；手中'+num+'根不足以完整归还'+k+'根。规则书规定无法执行的步骤跳过，因此不执行归还，留下已取得的骨头。';}else num=bones+gained-k}
-  d.resource=num;if(!d.note)d.note=p.supply<0?'按公共骨头供应充足计算':'已按公共剩余骨头数量计算';return d;
+  const d=distEmpty();let num=0;
+  if(active==='beg')num=bones+1+p.paws;
+  if(active==='chew')num=2*bones+1;
+  if(active==='stay')num=bones+p.facedown;
+  if(active==='gobble')num=bones+7-(need.findLastIndex(v=>v>0)+1);
+  if(!Number.isSafeInteger(num))return fail('骨头数量超过了可记录范围');
+  d.resource=num;return d;
+ }
+ if(['dig','rollover'].includes(active)&&!Array.isArray(table.yardDice))return fail('先在 Yard 补录庭院骰面');
+ if(active==='dig'){
+  let adjusted;try{adjusted=Game.applyDig(table.yardDice,p.digSteps,p.paws);}catch(error){return fail(error.message);}
+  if(adjusted.bust){const d=distEmpty();d.bust=1;d.note='调整后的庭院超过 7 点，本次到此结束';return d;}
  }
  if(active==='playdead'&&p.playdead==='bury')return playDeadBurial(yard,bones);
  if(N===0&&!(active==='dogpile'&&p.source==='dog'&&table.cards.some(c=>!c.scored&&c.faces.some((f,i)=>f===p.src&&c.filled[i]))))return fail('点亮狗狗身上还缺的数字');
@@ -1397,7 +1532,7 @@ function compute(mode=active){
  if(n!==undefined){
   let mode=active,need2=need.slice(),yard2=yard,note='';
   if(['track','trot','howl','dig','retrieve','dogpile','rollover','playdead'].includes(mode))mode='normal';
-  if(active==='dig'){if(p.after>=0&&Math.abs(p.after-yard)>p.paws)return fail('Dig 不能凭空搬动庭院：'+p.paws+'个爪印最多使自己庭院总点数改变'+p.paws+'点；还要逐颗确认骰子合法。');yard2=p.after<0?yard:p.after;note=p.after<0?'没有修改自己的庭院；若调整过自己，请选调整后的点数':'按实际逐颗调整后的庭院点数计算；这里只核对爪印变化量的必要条件'}
+  if(active==='dig'){const adjusted=Game.applyDig(table.yardDice,p.digSteps,p.paws);yard2=sumNeed(adjusted.dice);note='已调整 '+adjusted.used+' 次，再掷 2 颗';}
     if(active==='retrieve'){
    const arr=[0,0,0,0,0,0];arr[p.top-1]=1;const first=placement(arr,need2,yard2);
    if(first.bust){let d=distEmpty();d.bust=1;d.note='取回的骰子已使庭院爆掉';return d;}
@@ -1411,8 +1546,8 @@ function compute(mode=active){
     if(yard>0||hasPlaced)return fail('桌面上已有旧骰，请选择来源');
     note='本次掷供应区2颗';
    }else if(p.source==='yard'){
-    if(!p.verified)return fail('核对后院确有这颗骰子');
-    if(yard2<p.src)return fail('这颗骰子超过了后院总点数');
+    if(!Array.isArray(table.yardDice))return fail('先在 Yard 补录庭院骰面');
+    if(!table.yardDice.includes(p.src))return fail('庭院里没有这颗骰子');
     yard2-=p.src;note='取回后院'+p.src+'点旧骰，与2颗新骰一起掷';
    }else{
     if(!table.cards.some(c=>!c.scored&&c.faces.some((f,i)=>f===p.src&&c.filled[i])))return fail('狗牌上没有这颗已放骰子');
@@ -1446,9 +1581,7 @@ function compute(mode=active){
   for(let i=0;i<p.boltRolls;i++)stages.push([1,'normal',p]);
  }
  if(active==='rollover'){
-  if(!p.buried&&yard>0)return fail('庭院有埋骰，请填写实际埋骰颗数');
-  if(p.buried>0&&(yard<p.buried||yard>6*p.buried))return fail('庭院总点数与所填埋骰颗数不相符');
-  if(p.buried>0)stages.push([p.buried,'normal',p]);
+  if(table.yardDice.length)stages.push([table.yardDice.length,'normal',p]);
   if(p.rolloverExtra)stages.push([1,'normal',p]);
   const d=sequenceDist(stages,need,0,bones);
   d.note='重掷全部已埋骰，逐批结算；追加1颗可不投。需补新狗牌的概率另列';return d;
@@ -1641,10 +1774,7 @@ function renderYardScene(){
 function recalc(){
  renderYardScene();
  const need=getNeed(),total=sumNeed(need);
- $('yard').querySelectorAll('[data-y]').forEach(button=>{
-  const value=+button.dataset.y;button.setAttribute('aria-pressed',String(value===yard));
-  button.classList.toggle('is-filled',value<=yard);
- });
+ renderYardDice();
  $('diceN').textContent=dice;$('bonesN').textContent=bones;
  renderResourceArt('dice',dice);renderResourceArt('bones',bones);
  paintOutcome('', 'normal');
@@ -1657,7 +1787,7 @@ function recalc(){
  renderSessionControls();saveTable();
 }
 // Official action order paraphrased for tabletop use; dog speech and examples are original writing.
-const lessons={"normal":{"steps":[["看缺口","狗牌的数字是你要找的点数。"],["投一批","把这批所有骰子一起掷出来。"],["安放","同数字的放到狗身上，剩余的埋庭院；超过7点就爆掉。"]]},"howl":{"steps":[["先看狗牌总数","少于6张狗牌时，摸牌堆最上方1张加入队伍。"],["掷1颗","再从供应区拿1颗骰子掷出。"],["放或埋","放到对应空位，否则埋庭院。"]]},"rollover":{"steps":[["取回整院","把庭院里的所有骰子拿回来（没有则跳过）。"],["全部重掷","一起掷，并决定是否花骨头重掷这批，然后放置或埋下。"],["想再赌一次？","第二步可以选择追加掷1颗；也可以停下。"]]},"walk":{"steps":[["掷2颗","从供应区拿2颗，投一批。"],["先结算","用骨头重掷或放置、埋好这两颗。"],["可选第3颗","愿意的话再掷1颗，单独结算。"]]},"dig":{"steps":[["数爪印","每个爪印允许一次调整：任意玩家庭院中某颗骰子点数加1或减1。"],["特殊的1","把1点减1，这颗骰子直接弃回供应区。"],["再掷2颗","完成选择性调整后，从供应区掷2颗并结算。"]]},"retrieve":{"steps":[["偷看牌堆顶","看最上面那张狗牌，有哪些数字空位。"],["取1颗新骰子","从供应区拿1颗骰子，设成上方狗牌任意一个数字，放自己狗牌或埋庭院。"],["再掷2颗","第一颗处理完后，再掷2颗并结算。"]]},"track":{"steps":[["掷3颗","从供应区掷3颗骰子。"],["挑要重掷的","花一根骨头后，可以只重掷其中一颗、两颗或三颗。"],["全部放好","最终骰子放狗牌或埋庭院。"]]},"trot":{"steps":[["选择已有骰子","可以从自己狗牌上拿一颗已放骰子。"],["移到另一空位","移到任意其他狗牌空位，可把骰面改成新位置的数字。"],["再掷2颗","完成移动后，再掷2颗并结算。"]]},"guard":{"steps":[["先报1–6","必须在掷骰之前宣布一个数字。"],["掷4颗","同时掷4颗骰子。"],["筛选","大于报数的弃回供应，其余必须放狗牌或埋庭院。"]]},"scavenge":{"steps":[["看原庭院","先记住投之前庭院全部骰子的点数总和。"],["掷4颗","掷出4颗骰子。"],["选择弃骰","可以弃掉任何小于原庭院总点数的骰子；剩下的都要放或埋。"]]},"search":{"steps":[["掷7颗","一次掷7颗骰子。"],["找恰好8","如果能找到某个子集点数总和恰好是8，就必须选一组。"],["安放/掩埋","选中的全部放狗牌或埋庭院；其他全部弃回供应。"]]},"hunt":{"steps":[["看爪印","先掷2颗，再按狗牌上的每个爪印多掷1颗。"],["挑2颗","从掷出的骰子里选择恰好2颗。"],["放或埋","这2颗必须放狗牌或埋庭院，其他全数弃回。"]]},"fetch":{"steps":[["掷8颗","一次投8颗骰子。"],["选一种点数","必须选实际掷出的一种数字。"],["整批处理","该点数的所有骰子都得放或埋，其他点数全部弃回。"]]},"run":{"steps":[["先掷3颗","第一批3颗是必须执行的。"],["先结算","骨头重掷、放狗牌或埋庭院都在这一批完成。"],["可选逐颗追加","每次再掷1颗，可反复，也可随时停手。"]]},"bolt":{"steps":[["留出3–12颗","先决定留几颗骰子，不用一口气全扔。"],["逐颗结算","每次只掷1颗、放置或埋下，再掷下一颗。"],["检查停手权","剩余待掷颗数不超过你的爪印数时，才允许提前停止。"]]},"dogpile":{"steps":[["取出本批骰子","从供应区取2颗。如果自己狗牌或庭院已有骰子，必须再取其中1颗加入。"],["一起掷出并结算","把拿到的骰子一起投，然后放到狗牌或埋入庭院。"],["再来一次？","可以重复整个取骰、投掷和结算过程，也可以结束此行动。"]]},"chase":{"steps":[["第1批1颗","先掷1颗并放好或埋好。"],["可选第2批2颗","愿意的话再掷2颗，也要先结算。"],["继续增加","再追便掷3、4……颗；你可以不继续。"]]},"sprint":{"steps":[["数未完成狗牌","每张仍有空位的狗牌给你1颗骰子的投掷名额。"],["一批掷出","按照这个数量掷骰并结算。"],["还想冲？","可以重复整个动作；每次根据当时未完成狗牌重新数数量。"]]},"beg":{"steps":[["先拿1根","从供应区取得1根骨头。"],["数未得分狗牌爪印","每个可见爪印再拿1根。"],["放在旁边","骨头用于此后掷骰重掷，供应不足时只能拿现有数量。"]]},"chew":{"steps":[["数现有骨头","看你现在有多少根。"],["先翻倍","从供应区拿同样数量，使总数翻倍。"],["再加1根","最后再额外拿1根。"]]},"gobble":{"steps":[["先取7根","从供应区拿7根骨头，实际能拿多少看供应。"],["找最高空位","在未填空位中找数字最大的一个。"],["归还等额骨头","归还该点数数量的骨头；如果没有未填空位，跳过这一步。"]]},"playdead":{"steps":[["掷1颗","掷出一颗骰子，可以先决定是否花骨头重掷。"],["放或埋","你可以匹配狗牌空位，也可以主动埋庭院。"],["领取骨头","如果选择埋庭院、又没有爆掉，骰面几点就领几根。"]]},"stay":{"steps":[["看行动牌","检查除 Stay 以外有哪些行动牌已经翻到背面。"],["数背面数目","每张其他背面行动牌价值1根骨头。"],["领取","从供应区拿相应数量骨头。"]]}};
+const lessons={"normal":{"steps":[["看缺口","狗牌的数字是你要找的点数。"],["投一批","把这批所有骰子一起掷出来。"],["安放","同数字的放到狗身上，剩余的埋庭院；超过7点就爆掉。"]]},"howl":{"steps":[["先看狗牌总数","少于6张狗牌时，摸牌堆最上方1张加入队伍。"],["掷1颗","再从供应区拿1颗骰子掷出。"],["放或埋","放到对应空位，否则埋庭院。"]]},"rollover":{"steps":[["取回整院","把庭院里的所有骰子拿回来（没有则跳过）。"],["全部重掷","一起掷，并决定是否花骨头重掷这批，然后放置或埋下。"],["想再赌一次？","第二步可以选择追加掷1颗；也可以停下。"]]},"walk":{"steps":[["掷2颗","从供应区拿2颗，投一批。"],["先结算","用骨头重掷或放置、埋好这两颗。"],["可选第3颗","愿意的话再掷1颗，单独结算。"]]},"dig":{"steps":[["数爪印","每个爪印允许一次调整：任意玩家庭院中某颗骰子点数加1或减1。"],["特殊的1","把1点减1，这颗骰子直接弃回供应区。"],["再掷2颗","完成选择性调整后，从供应区掷2颗并结算。"]]},"retrieve":{"steps":[["偷看牌堆顶","看最上面那张狗牌，有哪些数字空位。"],["取1颗新骰子","从供应区拿1颗骰子，设成上方狗牌任意一个数字，放自己狗牌或埋庭院。"],["再掷2颗","第一颗处理完后，再掷2颗并结算。"]]},"track":{"steps":[["掷3颗","从供应区掷3颗骰子。"],["挑要重掷的","花一根骨头后，可以只重掷其中一颗、两颗或三颗。"],["全部放好","最终骰子放狗牌或埋庭院。"]]},"trot":{"steps":[["选择已有骰子","可以从自己狗牌上拿一颗已放骰子。"],["移到另一空位","移到任意其他狗牌空位，可把骰面改成新位置的数字。"],["再掷2颗","完成移动后，再掷2颗并结算。"]]},"guard":{"steps":[["先报1–6","必须在掷骰之前宣布一个数字。"],["掷4颗","同时掷4颗骰子。"],["筛选","大于报数的弃回供应，其余必须放狗牌或埋庭院。"]]},"scavenge":{"steps":[["看原庭院","先记住投之前庭院全部骰子的点数总和。"],["掷4颗","掷出4颗骰子。"],["选择弃骰","可以弃掉任何小于原庭院总点数的骰子；剩下的都要放或埋。"]]},"search":{"steps":[["掷7颗","一次掷7颗骰子。"],["找恰好8","如果能找到某个子集点数总和恰好是8，就必须选一组。"],["安放/掩埋","选中的全部放狗牌或埋庭院；其他全部弃回供应。"]]},"hunt":{"steps":[["看爪印","先掷2颗，再按狗牌上的每个爪印多掷1颗。"],["挑2颗","从掷出的骰子里选择恰好2颗。"],["放或埋","这2颗必须放狗牌或埋庭院，其他全数弃回。"]]},"fetch":{"steps":[["掷8颗","一次投8颗骰子。"],["选一种点数","必须选实际掷出的一种数字。"],["整批处理","该点数的所有骰子都得放或埋，其他点数全部弃回。"]]},"run":{"steps":[["先掷3颗","第一批3颗是必须执行的。"],["先结算","骨头重掷、放狗牌或埋庭院都在这一批完成。"],["可选逐颗追加","每次再掷1颗，可反复，也可随时停手。"]]},"bolt":{"steps":[["留出3–12颗","先决定留几颗骰子，不用一口气全扔。"],["逐颗结算","每次只掷1颗、放置或埋下，再掷下一颗。"],["检查停手权","剩余待掷颗数不超过你的爪印数时，才允许提前停止。"]]},"dogpile":{"steps":[["取出本批骰子","从供应区取2颗。如果自己狗牌或庭院已有骰子，必须再取其中1颗加入。"],["一起掷出并结算","把拿到的骰子一起投，然后放到狗牌或埋入庭院。"],["再来一次？","可以重复整个取骰、投掷和结算过程，也可以结束此行动。"]]},"chase":{"steps":[["第1批1颗","先掷1颗并放好或埋好。"],["可选第2批2颗","愿意的话再掷2颗，也要先结算。"],["继续增加","再追便掷3、4……颗；你可以不继续。"]]},"sprint":{"steps":[["数未完成狗牌","每张仍有空位的狗牌给你1颗骰子的投掷名额。"],["一批掷出","按照这个数量掷骰并结算。"],["还想冲？","可以重复整个动作；每次根据当时未完成狗牌重新数数量。"]]},"beg":{"steps":[["先拿1根","从供应区取得1根骨头。"],["数未得分狗牌爪印","每个可见爪印再拿1根。"],["放在旁边","骨头用于此后掷骰重掷。"]]},"chew":{"steps":[["数现有骨头","看你现在有多少根。"],["先翻倍","从供应区拿同样数量，使总数翻倍。"],["再加1根","最后再额外拿1根。"]]},"gobble":{"steps":[["先取7根","从供应区拿7根骨头。"],["找最高空位","在未填空位中找数字最大的一个。"],["归还等额骨头","归还该点数数量的骨头；如果没有未填空位，跳过这一步。"]]},"playdead":{"steps":[["掷1颗","掷出一颗骰子，可以先决定是否花骨头重掷。"],["放或埋","你可以匹配狗牌空位，也可以主动埋庭院。"],["领取骨头","如果选择埋庭院、又没有爆掉，骰面几点就领几根。"]]},"stay":{"steps":[["看行动牌","检查除 Stay 以外有哪些行动牌已经翻到背面。"],["数背面数目","每张其他背面行动牌价值1根骨头。"],["领取","从供应区拿相应数量骨头。"]]}};
 const lawTags={
 normal:['must','optional','must'],howl:['conditional','must','must'],rollover:['conditional','must','optional'],walk:['must','must','optional'],
 dig:['optional','conditional','must'],retrieve:['must','must','must'],track:['must','optional','must'],trot:['optional','optional','must'],

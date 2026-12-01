@@ -193,6 +193,36 @@ check('resource commentary follows the actual bone delta, not an inconsistent re
   assert.equal(react(missing).resultKey, 'resource', 'missing facts do not imply zero change');
 });
 
+check('101-bone resource records keep their existing gain, zero and loss commentary', () => {
+  const event = record({ kind: 'resource', probability: null, rewardBones: 0 });
+  const changes = [[0, 101, 'resourceGain', '狗粮到位'],
+    [101, 101, 'resourceZero', '变了好像没变'], [101, 0, 'resourceLoss', '伙食费']];
+  for (const [before, after, key, headline] of changes) {
+    const result = react({ ...event,
+      beforeBoard: { ...event.beforeBoard, bones: before },
+      afterBoard: { ...event.afterBoard, bones: after } });
+    assert.equal(result.resultKey, key);
+    assert.equal(result.headline, headline);
+  }
+  const withoutBoards = { ...event, beforeBoard: undefined, afterBoard: undefined };
+  assert.equal(react({ ...withoutBoards, rewardBones: 101 }).resultKey, 'resourceGain');
+  assert.equal(react({ ...withoutBoards, rewardBones: -101 }).resultKey, 'resourceLoss');
+});
+
+check('bone commentary accepts safe integers and rejects unsafe or fractional values', () => {
+  const event = record({ kind: 'resource', probability: null, rewardBones: undefined,
+    beforeBoard: { cards: [], yard: 0, bones: 0 } });
+  const maximum = Number.MAX_SAFE_INTEGER;
+  assert.equal(react({ ...event, afterBoard: { cards: [], yard: 0, bones: maximum } }).resultKey, 'resourceGain');
+  for (const bones of [maximum + 1, Infinity, NaN, 101.5, -1]) {
+    assert.equal(react({ ...event, afterBoard: { cards: [], yard: 0, bones } }).resultKey, 'resource');
+  }
+  const withoutBoards = { ...event, beforeBoard: undefined, afterBoard: undefined };
+  for (const rewardBones of [maximum + 1, -(maximum + 1), Infinity, NaN, 101.5]) {
+    assert.equal(react({ ...withoutBoards, rewardBones }).resultKey, 'resource');
+  }
+});
+
 check('resource and new-card checkpoints never inherit fake rare-result odds', () => {
   for (const kind of ['resource', 'unknown']) {
     const event = odds({ probability: 0.01, risk: 0.6 });
@@ -258,6 +288,23 @@ check('special expenditure and doubling lines require the corresponding actual f
   const emptied = { ...rollover, beforeBoard: { ...rollover.beforeBoard, yard: 6 }, afterBoard: { ...rollover.afterBoard, yard: 2 } };
   assert.equal(react(emptied).actionKey, 'rollover:cleared');
   assert.equal(react(rollover).actionKey, 'rollover:safe');
+});
+
+check('Chew from 50 to 101 retains its existing doubled line and Track accepts 101 spent bones', () => {
+  const smaller = record({ kind: 'resource', probability: null,
+    calculationSnapshot: { mode: 'chew', params: {} },
+    beforeBoard: { cards: [], yard: 0, bones: 3 }, afterBoard: { cards: [], yard: 0, bones: 7 } });
+  const chew = { ...smaller, rewardBones: -101,
+    beforeBoard: { cards: [], yard: 0, bones: 50 }, afterBoard: { cards: [], yard: 0, bones: 101 } };
+  const result = react(chew);
+  assert.equal(result.resultKey, 'resourceGain');
+  assert.equal(result.headline, '狗粮到位');
+  assert.equal(result.actionKey, 'chew:doubled');
+  assert.equal(result.actionLine, react(smaller).actionLine);
+  const track = { ...odds({ mode: 'track' }), bonesSpent: 101,
+    beforeBoard: { cards: [], yard: 0, bones: 101 }, afterBoard: { cards: [], yard: 0, bones: 0 } };
+  assert.equal(react(track).actionKey, 'track:spent');
+  assert.equal(react({ ...track, bonesSpent: Number.MAX_SAFE_INTEGER + 1 }).actionKey, 'track:safe');
 });
 
 check('all 22 exact Action identities use reviewed copy; unknown strings are not echoed', () => {

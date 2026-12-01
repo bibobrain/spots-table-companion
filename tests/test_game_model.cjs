@@ -19,7 +19,7 @@ function event(id, kind, bucket, probability, extra = {}) {
   return { id, kind, bucket, probability, source: 'Roll', calculationSnapshot: { dice: 2, bones: 0, policy: 'fill-first', distribution: { fills: [0.1, 0.2, 0.3], bust: 0.4 } }, ...extra };
 }
 function settle(s, id, refs, bucket = refs.length, probability = 0.2, more = {}) {
-  return G.settle(s, { event: event(id, 'fill', bucket, probability), filled: refs, yardAfter: s.yard, bonesAfter: s.bones, ...more });
+  return G.settle(s, { event: event(id, 'fill', bucket, probability), filled: refs, yardDiceAfter: s.yardDice, bonesAfter: s.bones, ...more });
 }
 function frozen(value) {
   Object.freeze(value);
@@ -58,7 +58,7 @@ test('bonus restores with the board while legacy action snapshots remain frozen'
   const legacyEvent = event('bonus-snapshot', 'fill', 3, 0.2, {
     calculationSnapshot: { mode: 'hunt', params: { paws: 8 }, distribution: { fills: [0.8, 0, 0, 0.2], bust: 0 } }
   });
-  const full = G.settle(initial, { event: legacyEvent, filled: [0, 1, 2].map(slot => ref(initial, 0, slot)), yardAfter: 0 });
+  const full = G.settle(initial, { event: legacyEvent, filled: [0, 1, 2].map(slot => ref(initial, 0, slot)), yardDiceAfter: [] });
   const undoBoard = frozen(G.clone(full));
   const scored = G.scoreDogs(full);
   assert.equal(G.totalBonus(full), 3);
@@ -79,7 +79,7 @@ test('BUST clears dice without removing bonuses from unscored dogs', () => {
   s = G.scoreDogs(s);
   for (let slot = 0; slot < 3; slot++) s = G.toggleSpot(s, s.cards[1].id, slot);
   s = G.toggleSpot(s, s.cards[2].id, 0);
-  s = G.amend(s, { yard: 7 });
+  s = G.amend(s, { yardDice: [1, 6] });
   assert.equal(G.totalBonus(s), 2);
   const busted = G.bust(frozen(s), event('bonus-bust', 'bust', null, 0.2));
   assert.equal(G.totalBonus(busted), 2);
@@ -101,9 +101,106 @@ test('bonus totals support the model maximum and reject invalid card inputs', ()
   assert.throws(() => G.totalBonus(invalid), /记分状态/);
 });
 
+test('Yard stores actual dense dice arrays and keeps scalar compatibility explicitly unknown', () => {
+  const empty = frozen(start([[1, 2]]));
+  assert.deepEqual(empty.yardDice, []);
+  const faces = [1, 1, 1, 1, 1, 1, 1];
+  const seven = G.amend(empty, { yardDice: faces });
+  faces[0] = 6;
+  assert.equal(seven.yard, 7);
+  assert.deepEqual(seven.yardDice, Array(7).fill(1));
+  assert.deepEqual(G.amend(seven, { yard: 7 }).yardDice, seven.yardDice, 'an unchanged scalar preserves known faces');
+  assert.equal(G.amend(seven, { yard: 4 }).yardDice, null, 'a changed scalar cannot invent a composition');
+  assert.deepEqual(G.amend(seven, { yard: 0 }).yardDice, []);
+  for (const dice of [[7], [0], [1.5], [6, 2], Array(8).fill(1), new Array(1)]) {
+    assert.throws(() => G.amend(empty, { yardDice: dice }), /庭院/);
+  }
+  assert.throws(() => G.amend(empty, { yardDice: [2, 2], yard: 5 }), /不一致/);
+  assert.deepEqual(empty.yardDice, []);
+});
+
+test('legacy totals migrate only the live Yard and never invent historical dice', () => {
+  const initial = start([[1, 2]]);
+  const legacy = settle(initial, 'legacy-yard', [ref(initial, 0, 0)], 1, 0.2, { yardDiceAfter: [2, 2] });
+  delete legacy.yardDice;
+  delete legacy.records[0].beforeBoard.yardDice;
+  delete legacy.records[0].afterBoard.yardDice;
+  legacy.records[0].calculationSnapshot.params = { paws: 8, supply: 0 };
+  const oldRecords = G.clone(legacy.records);
+  const restored = G.restore(JSON.stringify(legacy));
+  assert.equal(restored.yard, 4); assert.equal(restored.yardDice, null);
+  assert.deepEqual(restored.records, oldRecords);
+  assert.throws(() => settle(restored, 'unresolved-yard', [], 0, 0.2, { yardDiceAfter: [4] }), /补录/);
+  const resource = G.settle(restored, { event: event('legacy-chew', 'resource', null, null, { actualFilled: 0 }), bonesAfter: 1 });
+  assert.equal(resource.yardDice, null); assert.equal(resource.yard, 4);
+  assert.deepEqual(resource.records[0], oldRecords[0]);
+  assert.equal(resource.records[1].beforeBoard.yardDice, null);
+  assert.equal(resource.records[1].afterBoard.yardDice, null);
+  const busted = G.bust(restored, event('legacy-cleared', 'bust', null, null));
+  assert.deepEqual(busted.yardDice, []); assert.equal(busted.yard, 0);
+  assert.equal(G.clone(restored).yardDice, null, 'the prior Undo board retains the unresolved state');
+  const oldEmpty = G.newGame(1000); delete oldEmpty.yardDice;
+  assert.deepEqual(G.restore(JSON.stringify(oldEmpty)).yardDice, []);
+});
+
+test('safe settlements freeze the actual base and new burials with their complete final Yard', () => {
+  const before = frozen(G.amend(start([[1, 2]]), { yardDice: [2] }));
+  const e = event('actual-burial', 'fill', 1, 0.2, { yardBaseDice: [2], buriedDice: [3] });
+  const afterFaces = [2, 3];
+  const after = G.settle(before, { event: e, filled: [ref(before, 0, 0)], yardDiceAfter: afterFaces });
+  e.buriedDice[0] = 4; afterFaces.push(1);
+  assert.equal(after.yard, 5); assert.deepEqual(after.yardDice, [2, 3]);
+  assert.deepEqual(after.records[0].beforeBoard.yardDice, [2]);
+  assert.deepEqual(after.records[0].afterBoard.yardDice, [2, 3]);
+  assert.deepEqual(after.records[0].buriedDice, [3]);
+  assert.deepEqual(G.restore(JSON.stringify(after)), after);
+  assert.throws(() => G.settle(before, { event: event('scalar-only', 'fill', 0, 0.2), yardAfter: 5 }), /实际的骰子/);
+  assert.throws(() => G.settle(before, { event: event('wrong-faces', 'fill', 0, 0.2, { yardBaseDice: [2], buriedDice: [4] }), yardDiceAfter: [2, 3] }), /不一致/);
+  assert.deepEqual(before.yardDice, [2]);
+});
+
+test('Dig replays individual current indices and charges every adjustment', () => {
+  const dice = frozen([1, 2, 3]);
+  assert.deepEqual(G.applyDig(dice, [{ index: 0, delta: -1 }, { index: 0, delta: 1 }], 2), { dice: [3, 3], used: 2, bust: false });
+  assert.deepEqual(dice, [1, 2, 3]);
+  assert.deepEqual(G.applyDig([1], [{ index: 0, delta: -1 }], 1), { dice: [], used: 1, bust: false });
+  assert.throws(() => G.applyDig([6], [{ index: 0, delta: 1 }], 1), /六点/);
+  assert.throws(() => G.applyDig([1], [{ index: 1, delta: -1 }], 1), /不存在/);
+  assert.throws(() => G.applyDig([2], [{ index: 0, delta: 2 }], 1), /加一或减一/);
+  assert.throws(() => G.applyDig([2], [{ index: 0, delta: -1 }, { index: 0, delta: 1 }], 1), /次数/);
+});
+
+test('Dig stops at its first BUST and cannot store the transient unsafe Yard', () => {
+  const steps = [{ index: 0, delta: 1 }];
+  assert.deepEqual(G.applyDig([3, 4], steps, 1), { dice: [4, 4], used: 1, bust: true });
+  assert.throws(() => G.applyDig([3, 4], [...steps, { index: 0, delta: -1 }], 2), /已使庭院 BUST/);
+  const s = G.amend(start([[1]]), { yardDice: [3, 4] });
+  assert.throws(() => G.amend(s, { yardDice: [4, 4] }), /不能超过 7/);
+  const busted = G.bust(s, event('dig-immediate-bust', 'bust', null, 1, { calculationSnapshot: { mode: 'dig', params: { digSteps: steps } }, bonesSpent: 0, attemptedYardDice: [4, 4] }));
+  assert.deepEqual(busted.yardDice, []); assert.equal(busted.yard, 0);
+  assert.deepEqual(busted.records[0].beforeBoard.yardDice, [3, 4]);
+  assert.deepEqual(busted.records[0].attemptedYardDice, [4, 4]);
+  assert.deepEqual(G.restore(JSON.stringify(busted)), busted);
+  assert.throws(() => G.bust(s, event('safe-is-not-bust', 'bust', null, null, { attemptedYardDice: [3, 4] })), /必须超过 7/);
+  assert.throws(() => G.bust(s, event('impossible-face', 'bust', null, null, { attemptedYardDice: [7, 1] })), /骰面/);
+});
+
+test('Chew can settle fifty held Bones to 101 without a public-supply cap', () => {
+  const s = G.amend(start([[1, 2]]), { bones: 50, yardDice: [2, 2] });
+  const e = event('chew-over-99', 'resource', null, null, { source: 'Chew', actualFilled: 0, rewardBones: 51, calculationSnapshot: { mode: 'chew', params: {} } });
+  const after = G.settle(s, { event: e, bonesAfter: 101 });
+  assert.equal(after.bones, 101);
+  assert.deepEqual(after.yardDice, [2, 2]);
+  assert.equal(after.records[0].beforeBoard.bones, 50);
+  assert.equal(after.records[0].afterBoard.bones, 101);
+  assert.deepEqual(G.restore(JSON.stringify(after)), after);
+  assert.equal(G.amend(s, { bones: Number.MAX_SAFE_INTEGER }).bones, Number.MAX_SAFE_INTEGER);
+  assert.throws(() => G.amend(s, { bones: Number.MAX_SAFE_INTEGER + 1 }), /安全整数/);
+});
+
 test('full but unscored dogs are still lost on a bust; scored dogs survive', () => {
   let s = start([[1], [2], [3, 4]]);
-  s = G.amend(s, { yard: 7, bones: 8 });
+  s = G.amend(s, { yardDice: [1, 6], bones: 8 });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   s = G.scoreDogs(s);
   s = G.toggleSpot(s, s.cards[1].id, 0);
@@ -126,7 +223,7 @@ test('full but unscored dogs are still lost on a bust; scored dogs survive', () 
 
 test('a safe final fill remains unscored until scoring is explicitly recorded', () => {
   let s = start([[1], [2]]);
-  s = G.amend(s, { yard: 7 });
+  s = G.amend(s, { yardDice: [1, 6] });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   const safe = settle(s, 's1', [ref(s, 1, 0)], 1, 1 / 6);
   assert.ok(safe.cards.every(c => c.filled.every(Boolean) && !c.scored));
@@ -150,18 +247,18 @@ test('reward, resource and unknown settlements do not silently bank completed do
   partial = G.scoreDogs(partial);
   const full = G.toggleSpot(partial, partial.cards[1].id, 0);
   const cases = [
-    { kind: 'reward', before: full, filled: [], yardAfter: 2, bonesAfter: 2,
+    { kind: 'reward', before: full, filled: [], yardAfter: 2, yardDiceAfter: [2], bonesAfter: 2,
       extra: { actualFilled: 0, rewardBones: 2, buriedFace: 2 } },
-    { kind: 'resource', before: full, filled: [], yardAfter: 0, bonesAfter: 1,
+    { kind: 'resource', before: full, filled: [], yardAfter: 0, yardDiceAfter: [], bonesAfter: 1,
       extra: { actualFilled: 0 } },
-    { kind: 'unknown', before: partial, filled: [ref(partial, 1, 0)], yardAfter: 0, bonesAfter: 0,
+    { kind: 'unknown', before: partial, filled: [ref(partial, 1, 0)], yardAfter: 0, yardDiceAfter: [], bonesAfter: 0,
       extra: { actualFilled: 1 } }
   ];
   for (const scenario of cases) {
     const before = frozen(G.clone(scenario.before));
     const after = G.settle(before, {
       event: event('no-auto-score-' + scenario.kind, scenario.kind, null, null, scenario.extra),
-      filled: scenario.filled, yardAfter: scenario.yardAfter, bonesAfter: scenario.bonesAfter
+      filled: scenario.filled, yardDiceAfter: scenario.yardDiceAfter, bonesAfter: scenario.bonesAfter
     });
     assert.deepEqual(after.cards.map(c => c.scored), [true, false], scenario.kind);
     assert.ok(after.cards.every(c => c.filled.every(Boolean)), scenario.kind);
@@ -190,7 +287,7 @@ test('restore preserves complete unscored cards and scores already present in le
 });
 
 test('scoreDogs scores every completed dog but preserves yard and partial dogs', () => {
-  let s = G.amend(start([[2], [3], [4, 4]]), { yard: 6 });
+  let s = G.amend(start([[2], [3], [4, 4]]), { yardDice: [6] });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   s = G.toggleSpot(s, s.cards[1].id, 0);
   s = G.toggleSpot(s, s.cards[2].id, 0);
@@ -217,7 +314,7 @@ test('5+ probability remains the frozen aggregate even when the actual count is 
 test('settlement metadata and before/after boards are deep immutable snapshots', () => {
   const s = start([[1, 2]]);
   const e = event('snapshot', 'fill', 1, 0.33333333333333);
-  const result = G.settle(s, { event: e, filled: [ref(s, 0, 0)], yardAfter: 4 });
+  const result = G.settle(s, { event: e, filled: [ref(s, 0, 0)], yardDiceAfter: [4] });
   e.calculationSnapshot.distribution.fills[1] = 999;
   s.cards[0].faces[0] = 6;
   assert.equal(result.records[0].calculationSnapshot.distribution.fills[1], 0.2);
@@ -252,7 +349,7 @@ test('old dice can be removed before placing new dice in the same slot', () => {
 
 test('0 safe fills are recordable; zero probability never becomes a rarity award', () => {
   const s = start([[1, 2]]);
-  const zero = settle(s, 'safe-zero', [], 0, 5 / 6, { yardAfter: 6 });
+  const zero = settle(s, 'safe-zero', [], 0, 5 / 6, { yardDiceAfter: [6] });
   assert.equal(zero.records[0].actualFilled, 0);
   assert.equal(G.summarize(zero).title, '波澜不惊');
   const unmodelled = G.bust(s, event('external-bust', 'bust', null, 0));
@@ -264,9 +361,9 @@ test('0 safe fills are recordable; zero probability never becomes a rarity award
 
 test('unknown and resource records require actual counts and cannot win a title', () => {
   const s = start([[1, 2]]);
-  assert.throws(() => G.settle(s, { event: event('missing-count', 'unknown', null, 0.000001), yardAfter: 0 }), /实际填入/);
-  const unknown = G.settle(s, { event: event('unknown', 'unknown', null, 0.000001, { actualFilled: 1 }), filled: [ref(s, 0, 0)], yardAfter: 0 });
-  const resource = G.settle(unknown, { event: event('resource', 'resource', null, 0.0000001, { actualFilled: 0 }), filled: [], yardAfter: 0, bonesAfter: 7 });
+  assert.throws(() => G.settle(s, { event: event('missing-count', 'unknown', null, 0.000001), yardDiceAfter: [] }), /实际填入/);
+  const unknown = G.settle(s, { event: event('unknown', 'unknown', null, 0.000001, { actualFilled: 1 }), filled: [ref(s, 0, 0)], yardDiceAfter: [] });
+  const resource = G.settle(unknown, { event: event('resource', 'resource', null, 0.0000001, { actualFilled: 0 }), filled: [], bonesAfter: 7 });
   assert.equal(G.summarize(resource).recorded, 2);
   assert.equal(G.summarize(resource).filled, 1);
   assert.equal(G.summarize(resource).title, null);
@@ -276,7 +373,7 @@ test('unknown and resource records require actual counts and cannot win a title'
 test('random burial rewards can win a title without inflating filled dog spots', () => {
   const s = start([[1, 2]]);
   const reward = event('reward', 'reward', '5+', 0.001, { actualFilled: 0, rewardBones: 6, buriedFace: 6 });
-  const result = G.settle(s, { event: reward, filled: [], yardAfter: 6, bonesAfter: 6 });
+  const result = G.settle(s, { event: reward, filled: [], yardDiceAfter: [6], bonesAfter: 6 });
   const summary = G.summarize(result);
   assert.equal(summary.filled, 0);
   assert.equal(summary.highlight.id, 'reward');
@@ -284,10 +381,10 @@ test('random burial rewards can win a title without inflating filled dog spots',
   assert.match(summary.description, /埋入 6 点骰子，获得 6 根骨头/);
   assert.deepEqual(result.cards[0].filled, [false, false]);
   assert.deepEqual(G.restore(JSON.stringify(result)), result);
-  const noGain = G.settle(s, { event: event('no-gain', 'reward', 0, 0.01, { actualFilled: 0, rewardBones: 0, buriedFace: 1 }), filled: [], yardAfter: 1, bonesAfter: 0 });
+  const noGain = G.settle(s, { event: event('no-gain', 'reward', 0, 0.01, { actualFilled: 0, rewardBones: 0, buriedFace: 1 }), filled: [], yardDiceAfter: [1], bonesAfter: 0 });
   assert.equal(G.summarize(noGain).title, '波澜不惊');
   for (const bad of [{ rewardBones: -1 }, { rewardBones: 1.5 }, { buriedFace: 0 }, { buriedFace: 7 }]) {
-    assert.throws(() => G.settle(s, { event: { ...reward, ...bad }, filled: [], yardAfter: 6 }), /骨头|骰面/);
+    assert.throws(() => G.settle(s, { event: { ...reward, ...bad }, filled: [], yardDiceAfter: [6] }), /骨头|骰面/);
   }
 });
 
@@ -312,7 +409,7 @@ test('card capacity counts scored cards; all public mutators return a new revisi
   const again = G.addDog(less, [6]);
   assert.equal(again.cards[5].id, 'dog-7');
   assert.throws(() => G.amend(s, { yard: 8 }), /Yard/);
-  assert.throws(() => G.amend(s, { bones: 100 }), /骨头/);
+  assert.throws(() => G.amend(s, { bones: Number.MAX_SAFE_INTEGER + 1 }), /骨头/);
   assert.throws(() => G.amend(s, { cards: [] }), /只能调整/);
 });
 
@@ -341,6 +438,8 @@ test('valid save restores independently, damaged schema/card/record data returns
   const corruptions = [
     x => { x.schema = 2; },
     x => { x.yard = 8; },
+    x => { x.yardDice = [2]; },
+    x => { x.records[0].afterBoard.yardDice = [7]; },
     x => { x.bones = -1; },
     x => { x.cards[0].faces.push(1, 2, 3); },
     x => { x.cards[0].faces[0] = 7; },

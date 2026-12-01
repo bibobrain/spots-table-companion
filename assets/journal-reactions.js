@@ -207,8 +207,8 @@
   function boneDelta(record) {
     const before = object(record.beforeBoard) && record.beforeBoard.bones;
     const after = object(record.afterBoard) && record.afterBoard.bones;
-    if (integer(before, 0, 99) && integer(after, 0, 99)) return after - before;
-    return integer(record.rewardBones, -99, 99) ? record.rewardBones : null;
+    if (integer(before, 0, Number.MAX_SAFE_INTEGER) && integer(after, 0, Number.MAX_SAFE_INTEGER)) return after - before;
+    return integer(record.rewardBones, -Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) ? record.rewardBones : null;
   }
 
   function newlyScored(record) {
@@ -255,12 +255,12 @@
       if (mode === 'chew' && delta > 0) {
         const before = object(record.beforeBoard) && record.beforeBoard.bones;
         const after = object(record.afterBoard) && record.afterBoard.bones;
-        if (integer(before, 0, 99) && integer(after, 0, 99) && after === 2 * before + 1) return 'doubled';
+        if (integer(before, 0, Number.MAX_SAFE_INTEGER) && integer(after, 0, Number.MAX_SAFE_INTEGER) && after === 2 * before + 1) return 'doubled';
       }
       if (delta !== null && delta > 0) return 'gain';
       if (delta === 0) return 'zero';
     }
-    if (mode === 'track' && integer(record.bonesSpent, 1, 99)) return 'spent';
+    if (mode === 'track' && integer(record.bonesSpent, 1, Number.MAX_SAFE_INTEGER)) return 'spent';
     if (mode === 'rollover') {
       const before = object(record.beforeBoard) && record.beforeBoard.yard;
       const after = object(record.afterBoard) && record.afterBoard.yard;
@@ -304,7 +304,7 @@
       ultraRare: probability !== null && probability <= 0.0001,
       highRisk: qualified && risk >= 0.5,
       count: integer(record.actualFilled, 0, 24) ? record.actualFilled : null,
-      gained: integer(record.rewardBones, 0, 99) ? record.rewardBones : null,
+      gained: integer(record.rewardBones, 0, Number.MAX_SAFE_INTEGER) ? record.rewardBones : null,
       delta: boneDelta(record)
     };
     const key = headlineKey(record, facts);

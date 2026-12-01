@@ -12,6 +12,22 @@
   const same = (a, b) => a.every((v, i) => v === b[i]);
   const through = n => n < 0 ? 0n : (1n << BigInt(n + 1)) - 1n;
   const has = (bits, n) => (bits & (1n << BigInt(n))) !== 0n;
+  const orderedDice = dice => Array.from(dice).sort((a, b) => a - b);
+  const burialKey = dice => orderedDice(dice).join(',');
+  const diceValid = (dice, maxTotal = 7) => Array.isArray(dice) && dice.length <= (maxTotal === Infinity ? 14 : 7) &&
+    Array.from(dice).every(face => Number.isInteger(face) && face >= 1 && face <= 6) && total(dice) <= maxTotal;
+  const sameBurial = (a, b) => burialKey(a) === burialKey(b);
+  function burialReport(baseYard, burials, compatibleBurials, reason = '', verified = true) {
+    const unique = values => [...new Map(values.map(dice => [burialKey(dice), orderedDice(dice)])).values()]
+      .sort((a, b) => total(a) - total(b) || a.length - b.length || burialKey(a).localeCompare(burialKey(b)));
+    burials = unique(burials); compatibleBurials = unique(compatibleBurials);
+    return {
+      burials, compatibleBurials,
+      yards: [...new Set(burials.map(dice => baseYard + total(dice)))].sort((a, b) => a - b),
+      compatibleYards: [...new Set(compatibleBurials.map(dice => baseYard + total(dice)))].sort((a, b) => a - b),
+      probabilityCompatible: compatibleBurials.length > 0, verified, reason
+    };
+  }
 
   function normalizedProbability(value) {
     if (!Number.isFinite(value) || value <= 0) return null;
@@ -28,7 +44,10 @@
     if (mode === 'run') return [[3,'normal'], ...Array.from({length:par.rounds}, () => [1,'normal'])];
     if (mode === 'chase') return Array.from({length:par.rounds}, (_, i) => [i+1,'normal']);
     if (mode === 'bolt') return Array.from({length:par.boltRolls}, () => [1,'normal']);
-    if (mode === 'rollover') return [...(par.buried ? [[par.buried,'normal']] : []), ...(par.rolloverExtra ? [[1,'normal']] : [])];
+    if (mode === 'rollover') {
+      if (!Array.isArray(p.before.yardDice)) return null;
+      return [...(p.before.yardDice.length ? [[p.before.yardDice.length,'normal']] : []), ...(par.rolloverExtra ? [[1,'normal']] : [])];
+    }
     return null;
   }
 
@@ -45,13 +64,32 @@
 
   function analyze(p, work, engine) {
     const counts = countsFor(p, work);
-    const invalid = reason => ({yards:[], compatibleYards:[], probabilityCompatible:false, verified:true, reason});
+    const invalid = (reason, verified = true) => burialReport(p.baseYard, [], [], reason, verified);
     if (!counts) return invalid('所选空位已变化，请重新选择。');
-    if (!Number.isInteger(p.spent) || p.spent < 0 || p.spent > p.before.bones) return invalid('本次花费的骨头数量无效。');
-    if (p.type === 'resource') return {yards:[p.before.yard],compatibleYards:[],probabilityCompatible:false,verified:true,reason:''};
+    if (!Number.isSafeInteger(p.spent) || p.spent < 0 || p.spent > p.before.bones) return invalid('本次花费的骨头数量无效。');
+    if (p.type === 'resource') return burialReport(p.before.yard, [[]], []);
     if (p.d && p.d.invalid) return invalid('当前方案没有有效概率，这次只记录结果。');
 
-    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + counts.join(',') + '|' + p.spent + '|' + p.face + '|' + p.type;
+    const beforeDice = Array.isArray(p.before.yardDice) ? p.before.yardDice :
+      (!Object.prototype.hasOwnProperty.call(p.before, 'yardDice') && p.before.yard === 0 ? [] : null);
+    let expectedBase = beforeDice && Array.from(beforeDice);
+    if (expectedBase) {
+      if (!diceValid(expectedBase) || total(expectedBase) !== p.before.yard) return invalid('原庭院骰面与总点数不一致。');
+      if (p.mode === 'rollover') expectedBase = [];
+      else if (p.mode === 'dig') {
+        if (typeof engine.applyDig !== 'function') return invalid('尚未核实 Dig 的逐骰调整。', false);
+        try { expectedBase = engine.applyDig(expectedBase, p.params.digSteps || [], p.params.paws).dice; }
+        catch (error) { return invalid(error.message); }
+      } else if (p.mode === 'dogpile' && p.params.source === 'yard') {
+        const index = expectedBase.indexOf(p.params.src);
+        if (index < 0) return invalid('庭院里没有所选的旧骰。');
+        expectedBase.splice(index, 1);
+      } else if (p.mode === 'retrieve' && !p.firstHit) expectedBase.push(p.params.top);
+      if (!diceValid(expectedBase, Infinity) || !diceValid(p.baseYardDice, Infinity) ||
+          !sameBurial(expectedBase, p.baseYardDice) || total(expectedBase) !== p.baseYard) return invalid('前置行动后的庭院骰面不一致，请重新选择结果。');
+    } else if (p.type !== 'bust') return invalid('请先补录当前庭院的实际骰面，再结算掷骰。', false);
+
+    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + (expectedBase ? burialKey(expectedBase) : '?') + '|' + counts.join(',') + '|' + p.spent + '|' + p.face + '|' + p.type;
     let cache = memo.get(p);
     if (!cache) { cache = new Map(); memo.set(p, cache); }
     if (cache.has(cacheKey)) return cache.get(cacheKey);
@@ -62,12 +100,10 @@
     if (p.reward) {
       const safe = Math.max(0, Math.min(6, 7-p.baseYard));
       const compatible = p.type === 'bust' ? p.spent === budget : (p.spent === 0 || safe < 6);
-      if (p.type === 'bust') return finish({yards:[],compatibleYards:[],probabilityCompatible:compatible,verified:true,reason:compatible?'':mismatchText});
-      const stock = p.params.supply < 0 ? Infinity : p.params.supply + p.spent;
-      const gain = Math.min(p.face, stock);
-      const rightBucket = p.type === '5+' ? gain >= 5 : gain === Number(p.type);
-      const yards = Number.isInteger(p.face) && p.face >= 1 && p.face <= safe && rightBucket ? [p.baseYard+p.face] : [];
-      return finish({yards,compatibleYards:compatible?yards:[],probabilityCompatible:compatible&&yards.length>0,verified:true,reason:compatible?'':mismatchText});
+      if (p.type === 'bust') return finish({...invalid(compatible?'':mismatchText),probabilityCompatible:compatible});
+      const rightBucket = p.type === '5+' ? p.face >= 5 : p.face === Number(p.type);
+      const burials = Number.isInteger(p.face) && p.face >= 1 && p.face <= safe && rightBucket ? [[p.face]] : [];
+      return finish(burialReport(p.baseYard, burials, compatible ? burials : [], compatible ? '' : mismatchText));
     }
 
     let need = engine.needs(work), baseYard = p.baseYard;
@@ -79,14 +115,15 @@
 
     if (p.type === 'bust') {
       let compatible;
-      if (p.mode === 'retrieve' && baseYard > 7) compatible = p.spent === 0;
+      if (['retrieve', 'dig'].includes(p.mode) && baseYard > 7) compatible = !!expectedBase && p.spent === 0;
       else if (p.mode === 'track' && budget > 0) {
         const support = engine.trackSupport?.(need, baseYard, budget);
-        if (!support) return finish({yards:[],compatibleYards:[],probabilityCompatible:false,verified:false,reason:'这次未核实 Track 的重掷路径，保留结果、不计稀有度。'});
+        if (!support) return finish(invalid('这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
         compatible = support.bust.has(p.spent);
       } else compatible = p.spent === budget;
-      return finish({yards:[],compatibleYards:[],probabilityCompatible:compatible,verified:true,reason:compatible?'':mismatchText});
+      return finish({...invalid(compatible?'':mismatchText),probabilityCompatible:compatible});
     }
+    if (!expectedBase || !diceValid(expectedBase)) return finish(invalid('请先确认安全庭院中的实际骰面。', false));
 
     const target = need.map((n,i) => n-counts[i]);
     if (target.some(n => n < 0)) return finish(invalid('所选点面超出了当前缺口。'));
@@ -100,31 +137,40 @@
     function outcomes(n, mode, fromNeed, fromYard) {
       const rawKey = n + '|' + mode + '|' + keyOf(fromNeed, fromYard);
       if (rawCache.has(rawKey)) return rawCache.get(rawKey);
-      const options = new Map(); let failure = false;
+      const options = new Map(); let failure = false, exact = true;
       for (const row of engine.hist(n)) {
         const result = engine.process(row.c, fromNeed, fromYard, mode, par);
         if (result.bust || result.hit === 0) failure = true;
-        if (!result.bust) options.set(keyOf(result.need,result.yr), result);
+        if (!result.bust) {
+          if (!diceValid(result.buriedDice) || fromYard + total(result.buriedDice) !== result.yr) { exact = false; continue; }
+          const buriedDice = orderedDice(result.buriedDice);
+          options.set(keyOf(result.need,result.yr) + '|' + burialKey(buriedDice), {...result, buriedDice});
+        }
       }
-      const result = {options:[...options.values()],failure};
+      const result = {options:[...options.values()],failure,exact};
       rawCache.set(rawKey,result); return result;
     }
 
     if (p.mode === 'track') {
-      const rows = outcomes(3,'normal',need,baseYard).options.filter(o => same(o.need,target));
-      const yards = [...new Set(rows.map(o => o.yr))].sort((a,b) => a-b);
-      if (budget === 0) return finish({yards,compatibleYards:yards,probabilityCompatible:true,verified:true,reason:''});
+      const raw = outcomes(3,'normal',need,baseYard);
+      if (!raw.exact) return finish(invalid('当前计算缺少实际埋骰信息，不能核实结算。', false));
+      const rows = raw.options.filter(o => same(o.need,target));
+      const burials = rows.map(row => row.buriedDice);
+      if (budget === 0) return finish(burialReport(baseYard, burials, burials));
       const support = engine.trackSupport?.(need,baseYard,budget);
-      if (!support) return finish({yards,compatibleYards:[],probabilityCompatible:false,verified:false,reason:'这次未核实 Track 的重掷路径，保留结果、不计稀有度。'});
-      const compatibleYards = yards.filter(y => support.safe.has(counts.join(',')+'|'+y+'|'+p.spent));
-      return finish({yards,compatibleYards,probabilityCompatible:compatibleYards.length>0,verified:true,reason:compatibleYards.length?'':mismatchText});
+      if (!support?.safeBurials) return finish(burialReport(baseYard, burials, [], '这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
+      const compatible = rows.filter(row => support.safeBurials.has(counts.join(',')+'|'+row.yr+'|'+burialKey(row.buriedDice)+'|'+p.spent)).map(row => row.buriedDice);
+      return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
     }
 
-    const yardMasks = new Map();
+    const burialMasks = new Map();
     function terminal(st) {
-      if (same(st.need,target)) yardMasks.set(st.yr,(yardMasks.get(st.yr)||0n)|st.used);
+      if (!same(st.need,target)) return;
+      const key = burialKey(st.buriedDice), existing = burialMasks.get(key);
+      if (existing) existing.used |= st.used;
+      else burialMasks.set(key,{dice:st.buriedDice,used:st.used});
     }
-    let states = new Map([[keyOf(need,baseYard),{need,yr:baseYard,used:1n}]]);
+    let states = new Map([[keyOf(need,baseYard)+'|',{need,yr:baseYard,buriedDice:[],used:1n}]]);
     for (const [n,mode] of stages) {
       const next = new Map();
       for (const state of states.values()) {
@@ -133,6 +179,7 @@
           continue;
         }
         const raw = outcomes(n,mode,state.need,state.yr);
+        if (!raw.exact) return finish(invalid('当前计算缺少实际埋骰信息，不能核实结算。', false));
         for (const out of raw.options) {
           if (out.need.some((v,i) => v < target[i])) continue;
           let used = state.used;
@@ -143,30 +190,35 @@
               used = through(p.spent) ^ through(first-1);
             }
           }
-          const key = keyOf(out.need,out.yr), existing = next.get(key);
+          const buriedDice = orderedDice(state.buriedDice.concat(out.buriedDice));
+          const key = keyOf(out.need,out.yr)+'|'+burialKey(buriedDice), existing = next.get(key);
           if (existing) existing.used |= used;
-          else next.set(key,{need:out.need,yr:out.yr,used});
+          else next.set(key,{need:out.need,yr:out.yr,buriedDice,used});
         }
       }
       states = next;
     }
     if (p.type !== 'unknown') for (const state of states.values()) terminal(state);
-    const yards = [...yardMasks.keys()].sort((a,b) => a-b);
-    const compatibleYards = yards.filter(y => has(yardMasks.get(y),p.spent));
-    return finish({yards,compatibleYards,probabilityCompatible:compatibleYards.length>0,verified:true,reason:compatibleYards.length?'':mismatchText});
+    const rows = [...burialMasks.values()], burials = rows.map(row => row.dice);
+    const compatible = rows.filter(row => has(row.used,p.spent)).map(row => row.dice);
+    return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
   }
 
+  function matchesBurial(p, result) {
+    if (p.type === 'resource' || p.type === 'bust') return true;
+    return diceValid(p.buriedDice) && result.burials.some(dice => sameBurial(dice,p.buriedDice));
+  }
   function matchesProbability(p, result) {
     if (p.type === 'resource') return false;
-    if (p.type === 'bust' || p.reward) return result.probabilityCompatible;
-    return result.compatibleYards.includes(p.yardAfter);
+    if (p.type === 'bust') return result.probabilityCompatible;
+    return diceValid(p.buriedDice) && result.compatibleBurials.some(dice => sameBurial(dice,p.buriedDice));
   }
 
   /* Called once after trackDist has chosen a mask at each cached state.
    * It walks those choices, without comparing or solving policies again.
    * policy key follows the existing trackDist: sorted.join('') + '|' + b. */
   function traceTrackPolicy(need, yard, budget, policy, hist, placement) {
-    const safe = new Set(), bust = new Set(), visited = new Set(), draws = new Map();
+    const safe = new Set(), safeBurials = new Set(), bust = new Set(), visited = new Set(), draws = new Map();
     function draw(n) {
       if (draws.has(n)) return draws.get(n);
       let rows=[[]]; for(let i=0;i<n;i++)rows=rows.flatMap(a=>[1,2,3,4,5,6].map(v=>[...a,v]));
@@ -181,7 +233,12 @@
         const counts=[0,0,0,0,0,0];sorted.forEach(v=>counts[v-1]++);
         const out=placement(counts,need,yard),spent=budget-left;
         if (out.bust) bust.add(spent);
-        else safe.add(need.map((v,i)=>v-out.need[i]).join(',')+'|'+out.yr+'|'+spent);
+        else {
+          if (!diceValid(out.buriedDice) || yard + total(out.buriedDice) !== out.yr) throw new Error('Track 的结算缺少实际埋骰信息。');
+          const placed = need.map((v,i)=>v-out.need[i]).join(',');
+          safe.add(placed+'|'+out.yr+'|'+spent);
+          safeBurials.add(placed+'|'+out.yr+'|'+burialKey(out.buriedDice)+'|'+spent);
+        }
         return;
       }
       if (left <= 0) throw new Error('Track 策略在没有骨头时要求重掷。');
@@ -192,8 +249,8 @@
       }
     }
     for (const row of hist(3)) visit(row.c.flatMap((n,i)=>Array(n).fill(i+1)),budget);
-    return {safe,bust};
+    return {safe,safeBurials,bust};
   }
 
-  return Object.freeze({analyze,matchesProbability,normalizedProbability,traceTrackPolicy});
+  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy});
 }));

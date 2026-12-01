@@ -1,3 +1,79 @@
+# Validation — 1.0.0-rc.22 (2026-12-01)
+
+## Scope and review
+
+Yard now stores individual die faces. Six 1–6 add buttons replace the seven total selectors, while the original backyard, seven upper gradient lights, dog-card Bonus and manual Score behavior remain. Settlements validate the newly buried multiset and retain actual faces in current saves and new event snapshots. Roll Over, Dogpile and Dig use the recorded dice. Public bone-stock limits are removed; the player's own Bones still limit rerolls.
+
+The baseline is [rc.21 commit ab3679e](https://github.com/bibobrain/spots-table-companion/commit/ab3679ec727befc552b3cefd40a5b4c45eb0798f). Twelve owned files change: the page; game and settlement models and their tests; the journal reaction numeric bounds and their tests; README, CHANGELOG, this report; and two screenshots. All other tracked files are protected byte for byte, including both original illustration atlases, pose metadata and the journal strategy module. The reaction vocabulary and Action mappings are also unchanged; exactly five validation lines accept safe integer bone counts instead of the former 99 limit.
+
+A current-executor usability review inspected the actual desktop and narrow-screen app. A separate read-only collaborative review checked the Yard/settlement/save seams, legacy data, public bone controls and preserved copy/scoring. It found a legacy Retrieve immediate-BUST null-array error, fixed and exercised below. This is implementation review, not a claim of external human acceptance.
+
+The current [publisher-authored rulebook](https://desktopgames.com.ua/games/8094/spots_rules_eng.pdf), page 11, states the own-Yard bust boundary as a sum above seven. Therefore seven ones are safe, six ones plus two bust, and the eighth one is only a pending BUST draft. A safe current board never stores more than seven dice or a sum above seven. The independent rule check also compared the photographed Roll Over, Dogpile and Dig cards with their implemented inputs. A Dig step that busts the player's own Yard ends the Action immediately; it cannot be reversed within that same plan or followed by its two-die roll.
+
+## Actual browser observations
+
+Chrome used the full candidate and its actual runtime assets on an isolated loopback origin. Model-valid fixtures had separate saved-game keys and seeded only absent keys, so reloads tested persistence. Test records were not added to the public site's current game. The release evidence binds the final runtime and pose metadata hashes. The final page SHA-256 is `a9d2e926690c3b3243d35f9050a94f8b43cd7a5e6ad22da6ec7830ac78eb2df4`.
+
+| Area | Observed result |
+|---|---|
+| Individual dice | Adding 1, 1 and 3 showed three dice and five filled lights. Removing the second one left 1 and 3, with four lights. Undo restored all three; reload retained their faces. |
+| Keyboard | Space added a one and Enter added a three. The resulting Yard showed two separate dice, sum four, with focus retained on the corresponding add button. |
+| Overflow cancellation | Six ones plus a two produced a seven-die BUST draft from six to eight points. Cancel kept the original six ones, Bones and record count. Adding an eighth one to seven ones likewise remained a draft; Escape kept the seven safe ones. |
+| Confirmed manual BUST | The final runtime accepted the eight-one draft, cleared Yard and unscored placed dice, retained the scored dog and both held Bones, and created one record. Undo restored seven ones, the previously filled unscored slot and zero records. Manual Yard BUST had no borrowed Roll probability. |
+| Exact settlement composition | From Yard [1], a two-die Roll filling one dog slot rejected two newly buried dice [1,4], even though their sum matched the valid single [5]. The invalid combination disabled confirmation. Selecting the one five allowed confirmation; the board became [1,5]. |
+| Cancel and recorded probability | Canceling that valid draft retained Yard [1], no filled slots and no record. Confirmation recorded the one filled slot, new five and the displayed 47.2% fill-category probability. The probability was not relabeled as the chance of that exact face combination. |
+| Dig | From [1,5] with Bonus 3, decreasing the one removed that die and used one step; stepping back restored it. Increasing five to six and one to two gave [2,6], used two steps, and immediately displayed BUST 100%. Further adjustments were disabled. Confirming cleared Yard without spending the held Bone; Undo restored the board. |
+| Roll Over | From [1,5], the Action derived two dice and removed both old Yard dice from its settlement base. One safe fill with a new one showed zero original plus one new die, and confirmation left [1]. Undo restored [1,5]. |
+| Dogpile | Yard source choices contained only the existing one and five. Selecting five removed that source from the base; two filled slots and a newly buried one produced [1,1]. No nonexistent face or manual verification switch was offered. |
+| Legacy repair | An old total-only Yard of four remained unknown until the player supplied its faces. A partial two-of-four repair could not save. Cancel kept the unknown total; two twos saved and survived reload. The old journal entry still showed its original Bones 0 → 9 and Yard 4 → 4. |
+| Legacy Retrieve BUST | An old total-only Yard of six, a dog missing one, and Retrieve face two produced immediate BUST. Confirmation now succeeded with Yard empty, Bones still two and one record. Undo restored the unknown six-point Yard and zero records. No old dice were invented. |
+| Bone amounts | A legacy supply value of zero did not cap current resource Actions. From 50 held Bones, Chew previewed and settled 101, recorded +51 and retained the existing “Basic math.” remark. Undo restored 50. |
+
+Two concrete issues found during review were corrected: a floated fieldset legend pushed the old-dice row outside a 320 px settlement dialog, and legacy Retrieve BUST tried to copy a null dice array. The final narrow-screen observation and legacy BUST/Undo observation above were repeated after those fixes. Earlier interrupted preview attempts were not counted as passes. A stopped local preview was restored with an exact task-owned PID and a durable launch receipt.
+
+## Responsive and visual inspection
+
+| Browser viewport | Document scroll width | Observation |
+|---|---:|---|
+| 1440 × 1280 px | 1425 px | Original scene, seven short lights, actual buried dice, six pale face buttons and dog cards visually inspected. |
+| 390 × 950 px | 375 px | Six face buttons fit on one row at approximately 51.1 × 54 px. Actual Yard dice and the first dog card remain visible. |
+| 320 × 850 px | 305 px | No page overflow. Main face buttons measure approximately 43.0 × 49.2 px. The settlement face palette wraps to three columns. After the fix, dialog client and scroll widths both measure 288 px. |
+
+These are Chrome viewport-emulation checks, not tests on physical phones. The viewport override was reset after inspection. Current screenshots use the final page and show Yard [1,3]:
+
+| File | SHA-256 |
+|---|---|
+| `assets/preview-desktop.jpg` | `e01eb75a0e4c3cd7130ffa6d9fb804d128a1555f40b142e6ba4b8f7a7ec96316` |
+| `assets/mobile.jpg` | `bb9937ac5fc2236869a48659ca1d33f8eec1031042b537adc65058451c8697ab` |
+
+The existing `game-report.jpg` remains the labeled rc.19 journal example.
+
+## Source and independent calculation checks
+
+All final source suites passed after the two last fixes:
+
+| Command | Passed |
+|---|---:|
+| `node tests/test_game_model.cjs` | 29 |
+| `node tests/test_settlement_model.cjs` | 35 |
+| `node tests/test_journal_strategy.cjs` | 17 |
+| `node tests/test_journal_reactions.cjs` | 25 |
+| `python3 tests/test_release.py` | 8 |
+
+The four JavaScript suites total 106 checks. They cover dense legal die arrays, total derivation, legacy unknown state and history preservation, exact burial compatibility, Dig step bounds and immediate bust, actual Roll Over / Dogpile sources, explicit scoring and bone counts beyond 99. Invalid, fractional and unsafe integer resources remain rejected.
+
+A separate 91-case calculation comparison also passed against the final page hash: 73 unchanged-baseline or independent-formula cases and 18 real-dice/public-supply boundaries. The comparison includes ordinary rolls, filtering, sequential Actions, Track, legacy aggregate-only ordinary calculations, seven ones versus six ones and two, duplicate Dogpile sources, Dig stopping at first bust, Roll Over's actual count, and Chew 50 → 101. It does not claim exhaustive whole-game strategy verification or a physical-device performance benchmark.
+
+## Exact release boundary
+
+Release preparation checks all 35 tracked files against rc.21, allows exactly the 12 owned files, repeats the source checks and makes the established 26-member offline ZIP. The extracted ZIP receives the eight release checks, and every archive member is compared with frozen source bytes. The complete staged patch, both probability regions, both state/settlement models, current screenshots and browser evidence are bound by hashes and reviewed before commit. Hash identity records which bytes were reviewed; it does not replace the review.
+
+The publication workflow downloads the draft release asset and verifies its size, digest and all 26 members before publishing that same release identity. It then reads back main, tag, Pages commit, public runtime/art/screenshots and the downloadable ZIP before adopting the canonical files. Actual package, publication and adoption outcomes are stored in the corresponding release receipts; this source report does not predeclare those external steps.
+
+## Previous release evidence
+
+The following report belongs to rc.21 and is retained as history; its checks do not certify the current candidate.
+
 # Validation — 1.0.0-rc.21 (2026-12-01)
 
 ## Scope and review

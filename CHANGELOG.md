@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.22 — 2026-12-01
+
+- **Actual Yard dice:** six 1–6 face buttons add individual dice; buried dice can be removed individually. The original scene and seven gradient lights still follow the total. An empty list is zero. Overflow opens a reversible BUST confirmation and never attaches an unrelated Roll probability.
+- **Face-aware settlement:** record newly buried faces alongside filled dog spaces. Validation preserves existing dice and checks exact combinations, including sequential Actions and Track, rather than only an equal total. Undo, saved games and new journal entries retain these faces.
+- **Actions read the actual Yard:** Roll Over derives its reroll count, Dogpile selects an existing die, and Dig replays individual ±1 steps against the automatic Bonus. Decreasing a one removes it; a six cannot increase. A Dig step that exceeds seven points immediately ends in BUST.
+- **Existing games remain recoverable:** nonzero aggregate-only Yard saves keep their total and historical records until the player supplies the actual faces. No composition is invented.
+- **Bones use the full Action amount:** removed the shared-stock parameter and shortage branches. The player's own Bones still determine reroll spending. Counts above 99, such as Chew from 50 to 101, remain valid and retain the existing matching remarks.
+- Original illustrations, seven-light colors, explicit scoring, dog-card Bonus mapping and all accepted reaction phrases remain in place.
+
 ## 1.0.0-rc.21 — 2026-12-01
 
 - **Seven graduated Yard points:** 1–7 each has its own gradient, with green at 1–2, yellow at 3–5 and red at 6–7. The seven upper lights fill in the same order and retain each point's color. Selecting the current number again returns to zero, with no separate 0 button in the main Yard control.
