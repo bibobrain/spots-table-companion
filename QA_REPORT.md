@@ -1,3 +1,80 @@
+# Validation — 1.0.0-rc.25 (2026-12-02)
+
+## Scope and evidence
+
+This revision fixes the relationship between a BUST plan, its displayed probability and its Bones spending; adds twelve evidence-based strategy detail types; and expands contextual reaction pools with a separate source ledger. The baseline is [rc.24, commit 2025ea5](https://github.com/bibobrain/spots-table-companion/commit/2025ea570054e2abab350e61c3fc95e9021cae63).
+
+The settlement model and journal modules intentionally change. `assets/game-model.js`, both inline probability regions, original artwork and pose metadata remain protected against changes. All 48 existing dog names and the 22 protected user-selected reaction pools are retained. The new details supplement the existing risk classification and rarest-result card; filling a dog still requires a separate Score action.
+
+The observations below were made in Chrome against the rc.25 candidate using isolated fixtures. The public site's saved current game was not changed. These are executed checks, browser observations and delegated editorial selections; they are not independent human acceptance or a claim that the user individually approved every new phrase.
+
+## Actual BUST interactions
+
+| Case | Observed result |
+|---|---|
+| Ordinary Roll, 91.9% BUST with two Bones | Cancel preserved the original board and two Bones. Confirm fixed spending at two, left zero Bones, cleared Yard and all unscored placed dice, and added exactly one record retaining the same 91.9% probability. |
+| Undo after that confirmation | Yard, dog placements, Bones and the record list all returned to their previous state. Reopening a safe-result settlement restored an enabled spending slider. |
+| Retrieve before the roll | The 100% BUST branch retained all three Bones; no reroll spending was invented. |
+| Track with no reachable reroll | The 100% BUST case fixed spending at zero and retained two Bones. |
+| Track with a reachable reroll policy | The 77.2% BUST case fixed spending at two and reduced Bones from two to zero. |
+| Manual Yard overflow | Adding one point to a seven-point Yard and confirming BUST retained all three Bones. This manual event did not borrow an ordinary Roll probability. |
+| Dig adjustment overflow | Starting from actual Yard dice 3 and 4, the UI's +1 control raised the total to eight. The resulting 100% BUST retained three Bones, before the later roll could occur. |
+
+These cases establish the listed candidate interactions. They do not claim that every possible whole-game history was exercised in the browser.
+
+## Strategy details and screenshot
+
+A seven-record fixture produced ten eligible detail items. The initial view showed four—**家底带出门**, **腾个地儿**, **Give paw**, and **Foot the bill**. Expanding the section revealed six more: **分头行动**, **满满当当**, **On the nose**, **到此为止**, **积少成多**, and **花样不少**. The separate rarest-result card showed **概率刺客** at **0.077%**.
+
+The implementation supports twelve detail types with fifteen titles; this browser fixture demonstrated ten eligible types, not all twelve. Details keep their recorded-plan or before/after-board basis. Planned extra throws are not counted as proof that every later stage occurred, and newly completed cards are not counted as manually scored cards.
+
+The Chrome interactions above were completed, and a screenshot showing all ten expanded details was displayed in the ongoing review session. After an interrupted export and a runtime reset, the new image bytes were not preserved for the repository; subsequent browser access was unavailable. No new screenshot is distributed for rc.25. `assets/game-report.jpg` remains the [rc.19 journal example](assets/game-report.jpg), while `assets/preview-desktop.jpg` and `assets/mobile.jpg` remain the rc.24 captures. These retained images are historical illustrations, not screenshots of the new rc.25 details. The interaction and frame-width observations above remain bounded observations from the review session.
+
+## Responsive observations
+
+| Nominal Chrome frame width | Document client width | Document scroll width | Result |
+|---|---:|---:|---|
+| 390 px | 375 px | 375 px | No horizontal page overflow |
+| 320 px | 305 px | 305 px | No horizontal page overflow |
+
+These were actual desktop Chrome frames, not physical phones. Their scrollbar-adjusted content widths are reported separately from the nominal frame widths. The observations do not establish physical-device or performance testing.
+
+## Source checks
+
+The six logic suites completed successfully, totaling **163 checks**:
+
+| Suite | Passed checks |
+|---|---:|
+| `node tests/test_game_model.cjs` | 29 |
+| `node tests/test_settlement_model.cjs` | 35 |
+| `node tests/test_journal_strategy.cjs` | 17 |
+| `node tests/test_journal_reactions.cjs` | 25 |
+| `node tests/test_bust_plan.cjs` | 32 |
+| `node tests/test_strategy_details.cjs` | 25 |
+| **Logic total** | **163** |
+
+The Python release suite has **8 separate checks**; those are not included in the 163 logic checks. Final release preparation repeats the six logic suites and the release checks against the final source and extracted ZIP, and binds the results to the frozen files. This report does not predeclare that later packaging run or the publication outcome.
+
+## Language collection, screening and adoption
+
+The source inventory contains **62,668 unique phrases**. A new review pool contains **10,000 items**, split into **5,000 English and 5,000 Chinese**. Of the **1,000 priority candidates**, **321 received line-by-line language screening** and **679 were only automatically ranked**. Collection, ranking, screening and adoption are separate stages; the full inventory, full review pool and full priority pool are not claimed to have been individually read or approved.
+
+The integrated reaction additions comprise **56 distinct phrases**, covering **55 contexts** and **70 pool placements**. The twelve strategy detail types use **15 titles: 7 existing expressions and 8 project-authored titles**. Three sourced titles overlap the reaction additions—**Foot the bill**, **Give paw**, and **轻装上阵**—so the adopted external material totals **60 unique source IDs**, with the eight original titles counted separately. The source ledger includes revision and meaning records for **44 English entries**.
+
+The [source ledger](assets/copy-provenance.json) records per-entry sources, revision identities, meanings and strategy-title origins. Wiktionary-derived material retains attribution to Wiktionary contributors and its CC BY-SA 4.0 / GFDL terms. Chinese adoption is restricted to traditional headwords and complete traditional 歇后语; modern dictionary definitions and examples are not copied. [NOTICE.md](NOTICE.md) separates those language-data terms from the original code and artwork's MIT license.
+
+## Release boundary
+
+The source ledger is static package and repository data, not an eighth runtime dependency. The seven-file runtime remains in use. Preparation must include both new test files and the ledger, preserve the true 35-file baseline, and distinguish newly added files from modified files instead of inventing baseline preimages.
+
+The final workflow binds actual browser evidence, protected bytes, all owned files, the complete staged diff and the ZIP to one candidate. Publication, online readback and canonical adoption are recorded by their own receipts. No public-site deployment result or independent human acceptance is asserted here.
+
+## Previous release evidence
+
+The rc.24 report and all earlier history below are retained in full. Their checks and captures describe those earlier versions and do not certify rc.25.
+
+---
+
 # Validation — 1.0.0-rc.24 (2026-12-01)
 
 ## Scope and review

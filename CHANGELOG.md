@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.25 — 2026-12-02
+
+- **BUST keeps one plan:** confirmation freezes the displayed BUST probability and the Bones spending belonging to that plan. Cancel leaves the board unchanged; confirm records that result and clears Yard and unscored placed dice; Undo restores the board, Bones and records together. Safe-result spending remains editable.
+- **Zero spending where no reroll occurs:** pre-roll Retrieve, a Dig adjustment that already busts, and manual Yard overflow preserve Bones. Track distinguishes a branch that cannot reach its reroll from a reachable policy instead of always spending the starting total.
+- **Twelve strategy detail types:** recorded plans and board changes can explain exposed dice, Bones, Yard, placements, completed dogs, extra-throw plans, Bonus, reused dice and Action variety. Up to four details appear initially; expand to see the remaining eligible items. The fifteen titles comprise seven existing expressions and eight project-authored titles. Filling a dog still does not score it.
+- **More contextual table talk:** 56 distinct new reaction phrases cover 55 contexts and 70 pool placements. The 22 protected user-selected pools and all 48 dog names remain unchanged. The static source ledger records entry links, revisions, meanings and title provenance; third-party language licenses remain separate from the code's MIT license.
+- The game model, both inline probability regions and original artwork retain their rc.24 bytes. Repository screenshots are retained from their labeled versions: the rc.19 journal example and the rc.24 desktop/mobile captures.
+
 ## 1.0.0-rc.24 — 2026-12-01
 
 - **Pawprints show their own count:** dog cards display one or two paws for their Bonus, with no badge or visible zero when there is none. Action totals also use individual paws, up to twelve.

@@ -249,6 +249,8 @@ main{max-width:1040px;padding-top:30px}.brand strong{font-size:32px}.brand small
 /* Recorded choices and a rare moment have different jobs in the journal. */
 .journal-strategy{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:14px;padding:22px 24px;border:1px solid #d7dfc9;border-radius:18px;background:linear-gradient(120deg,#e9eedc,#f2f1e3);margin-bottom:14px;overflow:hidden}
 .strategy-copy{min-width:0}.strategy-eyebrow{font-size:10px;letter-spacing:.12em;color:#69785a;margin-bottom:9px}.journal-strategy h3{font:500 28px/1.35 'Songti SC','Noto Serif CJK SC',Georgia,serif;letter-spacing:.055em;color:#415b36}.journal-strategy p{font-size:12px;line-height:1.8;color:#526746;margin:9px 0 7px}.journal-strategy small{display:block;margin-top:9px;font-size:10px;line-height:1.7;color:#728066}.strategy-art .new-puppy{width:112px}
+.strategy-details{margin:0 0 22px;padding:0 6px}.strategy-insights{list-style:none;padding:0;margin:0}.strategy-insight{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1.4fr);gap:10px 18px;align-items:baseline;padding:11px 0;border-bottom:1px solid #e5e8dd}.strategy-insight strong{font:400 16px/1.5 Georgia,'Songti SC','Noto Serif CJK SC',serif;color:#50633e;overflow-wrap:anywhere}.strategy-insight span{font-size:11px;line-height:1.75;color:#77816c}.strategy-more>summary{width:fit-content;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;color:#6a775c;list-style:none}.strategy-more>summary::-webkit-details-marker{display:none}.strategy-more>summary::before{content:'＋';font-size:15px}.strategy-more[open]>summary::before{content:'−'}
+@media(max-width:420px){.strategy-insight{grid-template-columns:1fr;gap:3px;padding:12px 0}.strategy-insight strong{font-size:16px}.strategy-details{padding:0 3px}}
 .journal-award{grid-template-columns:minmax(0,1fr) 78px;min-height:0;padding:17px 21px;margin-bottom:22px;background:#f8f5e9;border-color:#e6dfc9;border-radius:15px;gap:10px}.journal-award .award-eyebrow{margin-bottom:8px}.journal-award h3{font-size:24px;letter-spacing:.065em}.award-heading{gap:8px 14px}.award-art .new-puppy{width:78px}.award-event{margin-top:8px}.journal-award p{font-size:12px;line-height:1.7;margin-top:5px;color:#776444}.record-title .record-reaction{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.65;color:#546c45}.record-title small{margin-top:4px}.record-action-line{font-size:12px;color:#626f50;line-height:1.8;margin:0 0 11px}.record-detail>summary{padding-block:14px}
 @media(max-width:650px){.journal-strategy{grid-template-columns:minmax(0,1fr) 76px;padding:18px 16px;gap:8px}.journal-strategy h3{font-size:25px}.strategy-art .new-puppy{width:76px}.journal-award{grid-template-columns:minmax(0,1fr);padding:16px}.journal-award h3{font-size:23px}.award-art{display:none}.award-probability{font-size:30px}.journal-award p{font-size:12px}.record-title .record-reaction{font-size:12px}.record-detail>summary{grid-template-columns:18px minmax(0,1fr) auto 12px;gap:7px}}
 @media(max-width:380px){.journal-strategy{grid-template-columns:minmax(0,1fr);padding:17px 14px}.strategy-art{display:none}.journal-strategy h3{font-size:25px}.journal-award{padding:14px}.award-heading{gap:6px 12px}.award-probability{font-size:29px}.record-body{margin-left:0}.record-detail>summary{gap:5px}.record-probability{font-size:17px}}
@@ -506,7 +508,7 @@ button.yard-die:focus-visible{outline:2px solid #4e6550;outline-offset:0;backgro
 <footer class="release-footer"><div class="foot-title">Pip &amp; Paw · Free, unofficial Spots companion</div><a href="https://www.cmyk.games/products/spots" target="_blank" rel="noopener noreferrer">Spots</a> · <a href="https://www.rulespal.com/spots/rulebook" target="_blank" rel="noopener noreferrer">Rules</a></footer></main>
 <dialog id="settlementDialog" class="game-dialog" aria-labelledby="settlementTitle"><div class="dialog-header"><div><h2 id="settlementTitle">本次结算</h2><small id="settlementOrigin"></small></div><button type="button" class="icon-button" id="settlementClose" aria-label="取消结算">×</button></div><div class="dialog-body"><div class="settlement-chance"><strong id="settlementProbability"></strong><span>当时方案概率</span></div><p class="settlement-note" id="settlementNote"></p><div class="settle-resource" id="settleResource" hidden></div><div class="settlement-section" id="settleSource" hidden><div class="settle-section-head">取回哪一个旧骰</div><div class="settle-source-choices" id="settleSourceChoices"></div></div><div id="settleSlots"><div class="settle-section-head"><strong>这次填上的位置</strong><span id="settleCount"></span></div><div id="settlementDogs"></div></div><fieldset class="settlement-section" id="settleYardGroup"><legend>这次埋入 Yard 的骰子</legend><div class="buried-dice" id="settlementBurials"></div><div class="dice-entry" id="settlementYards" role="group" aria-label="本次埋入的骰面"></div><p class="dice-entry-total" id="settlementYardTotal"></p></fieldset><fieldset class="settlement-section" id="settleFaceGroup" hidden><legend>本次埋下的骰面</legend><div class="settlement-faces" id="settlementFaces"></div></fieldset><fieldset class="settlement-section" id="settleBoneGroup" hidden><legend>这次重掷用掉的骨头</legend><div class="spent-bones-row"><input id="spentBones" type="range" min="0" max="10" value="0" step="1" aria-label="这次用掉的骨头"><output id="spentBonesValue">0 根</output></div></fieldset><p id="settlementWarning" class="settlement-warning" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="cancelSettlement">取消</button><button type="button" class="primary-button" id="confirmSettlement">确认结算</button></div></dialog>
 <dialog id="yardEditDialog" class="game-dialog" aria-labelledby="yardEditTitle"><div class="dialog-header"><div><h2 id="yardEditTitle">补录庭院骰面</h2><small id="yardEditNote"></small></div><button type="button" class="icon-button" id="yardEditClose" aria-label="取消庭院调整">×</button></div><div class="dialog-body"><p id="yardEditTotal" class="yard-draft-total"></p><div id="yardEditDice" class="buried-dice"></div><div id="yardEditPalette" class="dice-entry" role="group" aria-label="补录庭院骰面"></div><p id="yardEditMessage" class="settlement-note"></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="yardEditCancel">取消</button><button type="button" class="primary-button" id="yardEditConfirm">保存骰面</button></div></dialog>
-<dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局手记</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div class="dialog-body"><section class="journal-strategy" id="strategySection" aria-label="已记录操作的策略" hidden><div class="strategy-copy"><div class="strategy-eyebrow">这几手的路数</div><h3 id="strategyTitle"></h3><p id="strategyDescription"></p><small id="strategyBasis"></small></div><div class="strategy-art" id="strategyArt" aria-hidden="true"></div></section><section class="journal-award" id="awardSection" aria-label="已记录的最罕见结果" hidden><div class="award-copy"><div class="award-eyebrow">已记录 · 最罕见的一次</div><div class="award-heading"><h3 id="awardTitle"></h3><div class="award-odds"><output class="award-probability" id="awardProbability" aria-label="当时方案概率"></output><span class="award-rarity" id="awardRarity"></span></div></div><div class="award-event" id="awardEvent"></div></div><div class="award-art" id="awardArt" aria-hidden="true"></div></section><div class="record-heading"><h3>已记录的操作</h3><span id="recordCount"></span></div><p class="record-empty" id="recordEmpty">还没有记录。</p><ol class="records-list" id="recordsList"></ol><p class="report-footnote" id="reportFootnote" hidden>路数只看已记录的方案；稀有度只比较其中有效的结果。记几手，也算数。</p></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
+<dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局手记</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div class="dialog-body"><section class="journal-strategy" id="strategySection" aria-label="已记录操作的策略" hidden><div class="strategy-copy"><div class="strategy-eyebrow">这几手的路数</div><h3 id="strategyTitle"></h3><p id="strategyDescription"></p><small id="strategyBasis"></small></div><div class="strategy-art" id="strategyArt" aria-hidden="true"></div></section><section class="strategy-details" id="strategyDetails" aria-label="具体路数" hidden><ul class="strategy-insights" id="strategyInsights"></ul><details class="strategy-more" id="strategyMore" hidden><summary id="strategyMoreLabel">再看几手</summary><ul class="strategy-insights" id="strategyMoreInsights"></ul></details></section><section class="journal-award" id="awardSection" aria-label="已记录的最罕见结果" hidden><div class="award-copy"><div class="award-eyebrow">已记录 · 最罕见的一次</div><div class="award-heading"><h3 id="awardTitle"></h3><div class="award-odds"><output class="award-probability" id="awardProbability" aria-label="当时方案概率"></output><span class="award-rarity" id="awardRarity"></span></div></div><div class="award-event" id="awardEvent"></div></div><div class="award-art" id="awardArt" aria-hidden="true"></div></section><div class="record-heading"><h3>已记录的操作</h3><span id="recordCount"></span></div><p class="record-empty" id="recordEmpty">还没有记录。</p><ol class="records-list" id="recordsList"></ol><p class="report-footnote" id="reportFootnote" hidden>路数只看已记录的方案；稀有度只比较其中有效的结果。记几手，也算数。</p></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
 <script src="assets/game-model.js"></script>
 <script src="assets/settlement-model.js"></script>
@@ -1030,21 +1032,22 @@ function openSettlement(type,mode,trigger) {
   if(!sourceCandidates.length&&type!=='bust'){notifyTable('狗牌上没有这颗已放骰子，请先校正牌面');return;}
  }
  pending={id:table.id+'-pending-'+Date.now()+'-'+(++pendingSerial),revision:table.revision,before,work,mode,type,d,probability:p,params:par,selected:[],sourceCandidates,sourcePick:sourceCandidates.length===1||(type==='bust'&&sourceCandidates.length)?sourceCandidates[0]:null,firstHit,baseYard,baseYardDice,buriedDice:[],reward,spent:(type==='bust'||(type==='0'&&!reward))?bones:0,yardAfter:baseYard,face:null};
- if(['retrieve','dig'].includes(mode)&&type==='bust'&&baseYard>7)pending.spent=0;
- if(mode==='track'&&type==='bust'){
-  const support=trackSupportCache.get(Game.needs(before).join(',')+'|'+yard+'|'+bones);
-  if(support?.bust.size===1)pending.spent=[...support.bust][0];
+ if(type==='bust'){
+  pending.bustPlan=PipSettlement.bustPlan(pending,pendingWork(),settlementEngine());
+  if(!pending.bustPlan.ok){const reason=pending.bustPlan.reason;pending=null;notifyTable(reason);return;}
+  pending.spent=pending.bustPlan.spent;
  }
  $('settlementTitle').textContent=type==='bust'?'确认 BUST':type==='resource'?'骨头入袋':type==='unknown'?'补新牌，接着来':reward?'获得 '+(type==='5+'?'5–6':type)+' 根骨头':'填上 '+(type==='5+'?'5 颗以上':type+' 颗');
  $('settlementProbability').textContent=displayProbability(p);
- $('settlementProbability').parentElement.hidden=type==='resource';
+ $('settlementProbability').parentElement.hidden=type==='resource'||(type==='bust'&&!pending.bustPlan.probabilityMatched);
  $('settlementOrigin').textContent=sourceLabel(mode)+' · Yard '+yard+(mode==='normal'?' · '+dice+' 骰':'')+' · '+bones+' 骨头';
  $('settlementDialog').dataset.kind=type==='bust'?'bust':'safe';
- $('settlementNote').textContent=type==='bust'?'清空未计分狗牌上的骰子与 Yard。':type==='resource'?'按当前牌面结算。':type==='unknown'?'记到需要补牌的节点；后续另算。':reward?'选择实际埋下的骰面。':'选出这次填上的空位，再点入埋下的骰子。';
+ $('settlementNote').textContent=type==='bust'?(pending.spent?'本次用掉 '+pending.spent+' 根骨头，剩余 '+pending.bustPlan.remaining+' 根。':'本次不花骨头，保留 '+pending.bustPlan.remaining+' 根。')+'清空未计分狗牌上的骰子与 Yard。':type==='resource'?'按当前牌面结算。':type==='unknown'?'记到需要补牌的节点；后续另算。':reward?'选择实际埋下的骰面。':'选出这次填上的空位，再点入埋下的骰子。';
  $('settleSlots').hidden=type==='bust'||type==='resource'||reward;
  $('settleYardGroup').hidden=type==='bust'||type==='resource'||reward;
  $('settleFaceGroup').hidden=!reward||type==='bust';
- $('settleBoneGroup').hidden=bones===0||type==='resource'||baseYard>7;
+ $('settleBoneGroup').hidden=type==='bust'||bones===0||type==='resource'||baseYard>7;
+ $('spentBones').disabled=type==='bust';
  $('spentBones').max=String(bones);$('spentBones').value=String(pending.spent);
  $('settleResource').hidden=type!=='resource';
  $('settleResource').textContent=type==='resource'?bones+' → '+d.resource+' 根':'';
@@ -1063,16 +1066,25 @@ function renderSettlementSlots() {
  $('settleSourceChoices').innerHTML=p.sourceCandidates.map((x,i)=>'<button type="button" class="source-pick" data-source-pick="'+i+'" aria-pressed="'+(p.sourcePick?.dogId===x.dogId&&p.sourcePick?.slot===x.slot)+'">'+dogNameMarkup(work.cards.find(c=>c.id===x.dogId))+'<span class="source-pick-slot">第 '+(x.slot+1)+' 格</span></button>').join('');
  $('settlementDogs').innerHTML=work.cards.filter(c=>!c.scored).map(card=>'<div class="settle-dog"><div class="settle-dog-name">'+dogSprite(card.pose)+dogNameMarkup(card)+'</div><div class="settle-dog-slots">'+card.faces.map((face,slot)=>'<button type="button" class="settle-slot" data-settle-dog="'+card.id+'" data-settle-slot="'+slot+'" aria-label="'+escapeHTML(dogNameText(card)+'，第'+(slot+1)+'格，'+face+'点')+'" aria-pressed="'+p.selected.some(x=>x.dogId===card.id&&x.slot===slot)+'" '+(card.filled[slot]?'disabled':'')+'>'+(card.filled[slot]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div></div>').join('');
 }
+function settlementEngine() {
+ return {needs:Game.needs,hist,process,autoGuard,applyDig:Game.applyDig,
+  trackSupport:(n,y,b)=>trackSupportCache.get(n.join(',')+'|'+y+'|'+b)};
+}
 function settlementReport() {
- return PipSettlement.analyze(pending,pendingWork(),{
-  needs:Game.needs,hist,process,autoGuard,applyDig:Game.applyDig,
-  trackSupport:(n,y,b)=>trackSupportCache.get(n.join(',')+'|'+y+'|'+b)
- });
+ return PipSettlement.analyze(pending,pendingWork(),settlementEngine());
 }
 function allowedYards() { return pending?settlementReport().yards:[]; }
 function updateSettlement() {
  if(!pending)return;
  const p=pending,count=p.selected.length;
+ if(p.type==='bust'){
+  p.spent=p.bustPlan.spent;
+  $('spentBones').value=String(p.spent);$('spentBonesValue').textContent=p.spent+' 根';
+  $('settlementWarning').textContent='';$('settlementWarning').hidden=true;
+  $('confirmSettlement').disabled=!p.bustPlan.ok;
+  $('confirmSettlement').textContent='确认爆掉 · 清空';
+  renderSessionControls();return;
+ }
  const required=p.type==='5+'?'至少 5':p.type==='unknown'?String(Game.needs(pendingWork()).reduce((a,b)=>a+b,0)):p.type;
  $('settleCount').textContent='已选 '+count+' / '+required;
  $('spentBonesValue').textContent=p.spent+' 根';
@@ -1102,7 +1114,6 @@ function updateSettlement() {
  const report=settlementReport();
  const planMismatch=p.type!=='resource'&&valid&&!PipSettlement.matchesProbability(p,report);
  if(planMismatch)warning=report.reason||'实际花骨或结算结果与当前方案不同，这次记结果、不计稀有度。';
- if(p.type==='bust'&&(!Number.isFinite(p.probability)||p.probability<=0))warning='当前没有有效的事前概率，这次只记录爆掉。';
  $('settlementWarning').textContent=warning;$('settlementWarning').hidden=!warning;
  $('confirmSettlement').disabled=!valid;
  $('confirmSettlement').textContent=p.type==='bust'?'确认爆掉 · 清空':p.type==='resource'?'记录并领取':'确认结算';
@@ -1112,8 +1123,17 @@ function confirmSettlement() {
  if(!pending||$('confirmSettlement').disabled)return;
  const p=pending;if(p.revision!==table.revision){cancelSettlement();notifyTable('牌面已变化，请重新选择结果');return;}
  let probability=p.probability;
- if(!Number.isFinite(probability)||probability<=0||!PipSettlement.matchesProbability(p,settlementReport()))probability=null;
+ if(p.type==='bust'){
+  const plan=PipSettlement.bustPlan(p,pendingWork(),settlementEngine());
+  if(!plan.ok){$('settlementWarning').textContent=plan.reason;$('settlementWarning').hidden=false;return;}
+  p.bustPlan=plan;p.spent=plan.spent;probability=plan.probability;
+ }else if(!Number.isFinite(probability)||probability<=0||!PipSettlement.matchesProbability(p,settlementReport()))probability=null;
  const event={id:p.id,kind:p.type==='bust'?'bust':p.type==='resource'?'resource':p.reward?'reward':p.type==='unknown'?'unknown':'fill',bucket:p.type==='5+'?'5+':/^\d+$/.test(p.type)?Number(p.type):null,probability,source:sourceLabel(p.mode),actualFilled:p.selected.length,createdAt:Date.now(),calculationSnapshot:{mode:p.mode,dice:p.before.dice,bones:p.before.bones,yard:p.before.yard,yardDice:copy(p.before.yardDice),need:Game.needs(p.before),params:p.params,distribution:p.d,note:p.d.note||'匹配即放；无法安全填格时按设置上限重掷整批'},bonesSpent:p.spent};
+ if(p.type==='bust'){
+  const plan=p.bustPlan;
+  event.calculationSnapshot.bustPlan={budget:plan.budget,spent:plan.spent,remaining:plan.remaining,policy:plan.policy,probabilityMatched:plan.probabilityMatched};
+  if(plan.unrankedReason)event.unrankedReason=plan.unrankedReason;
+ }
  let afterBones=p.before.bones-p.spent,afterYard=p.yardAfter,afterDice=p.baseYardDice? [...p.baseYardDice,...p.buriedDice]:null;
  if(p.type!=='bust'&&p.type!=='resource'){event.buriedDice=p.buriedDice.slice();event.yardBaseDice=p.baseYardDice.slice();}
  if(p.type==='bust'&&p.baseYard>7&&Array.isArray(p.baseYardDice))event.attemptedYardDice=p.baseYardDice.slice();
@@ -1176,9 +1196,18 @@ function openJournal(finish=false) {
  if(finish&&!table.endedAt){rememberChange('结束本局');table=Game.endGame(table);syncBoard();renderDogs();recalc();}
  renderJournal();dialogOpen($('journalDialog'));
 }
+function strategyInsightMarkup(item) {
+ return '<li class="strategy-insight"><strong>'+escapeHTML(item.title)+'</strong><span>'+escapeHTML(item.basis)+'</span></li>';
+}
 function renderJournal() {
  const summary=Game.summarize(table),ended=!!table.endedAt,highlight=summary.highlight;
  const strategy=PipJournalStrategy.summarize(table.records);
+ const detail=PipJournalStrategy.summarizeDetails(table.records,{limit:4});
+ $('strategyDetails').hidden=detail.details.length===0;
+ $('strategyInsights').innerHTML=detail.selected.map(strategyInsightMarkup).join('');
+ $('strategyMore').hidden=detail.more.length===0;
+ $('strategyMoreLabel').textContent='再看 '+detail.more.length+' 条';
+ $('strategyMoreInsights').innerHTML=detail.more.map(strategyInsightMarkup).join('');
  $('strategySection').hidden=table.records.length===0;
  $('strategyTitle').textContent=strategy.title||'';
  $('strategyTitle').hidden=!strategy.title;
@@ -1259,7 +1288,7 @@ function setupGameUI() {
  $('settlementYards').addEventListener('click',event=>{const b=event.target.closest('[data-burial-face]');if(!b||b.disabled||!pending)return;pending.buriedDice.push(Number(b.dataset.burialFace));updateSettlement();});
  $('settlementBurials').addEventListener('click',event=>{const b=event.target.closest('[data-burial-remove]');if(!b||!pending)return;pending.buriedDice.splice(Number(b.dataset.burialRemove),1);updateSettlement();const next=$('settlementBurials').querySelector('[data-burial-remove]')||$('settlementYards').querySelector('button:not(:disabled)');next?.focus({preventScroll:true});});
  $('settlementFaces').addEventListener('click',event=>{const b=event.target.closest('[data-settle-face]');if(!b||b.disabled||!pending)return;pending.face=+b.dataset.settleFace;updateSettlement();});
- $('spentBones').oninput=()=>{if(!pending)return;pending.spent=+$('spentBones').value;updateSettlement();};
+ $('spentBones').oninput=()=>{if(!pending||pending.type==='bust')return;pending.spent=+$('spentBones').value;updateSettlement();};
  document.querySelectorAll('.outcomes').forEach(host=>host.addEventListener('click',event=>{const b=event.target.closest('button[data-outcome]');if(!b||b.disabled)return;openSettlement(b.dataset.outcome,b.dataset.mode,b);}));
  $('yard').innerHTML=dicePalette('data-yard-add','埋入一颗');
  $('yard').querySelectorAll('button').forEach(button=>button.className='yard-add');

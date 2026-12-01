@@ -1,8 +1,8 @@
 # Pip & Paw · A Spots companion
 
-**1.0.0-rc.24**
+**1.0.0-rc.25**
 
-**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.24/PipAndPaw_1.0.0-rc24.zip)**
+**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.25/PipAndPaw_1.0.0-rc25.zip)**
 
 A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section and dog names, bilingual Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
 
@@ -11,11 +11,11 @@ A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog car
 1. **Build your dogs.** Open the single **+** beside **Dogs** for a compact palette that unfolds to the right when space permits. On narrower screens, it stays within the viewport. Choose 1–4 die faces, then confirm to create a dog. Repeated faces are separate spaces: choosing 4 twice creates two 4-point spaces. Closing the palette keeps your selection for the next opening, and the table stays in place. Keep up to six dog cards in the game, including scored cards.
 2. **Match the table.** Tap a dog space to mark it filled or empty; these corrections do not record a roll. Dice share cream-and-ivory bodies, dark recessed pips, fine outlines and soft shadows; placed dice retain their depth. Use the six 1–6 faces below **Yard** to add actual dice to the garden ground. Tap a placed die to take that one back. An empty Yard is zero and leaves the ground clear. The seven upper lights follow the point sum: 1–2 green, 3–5 yellow, 6–7 red, with individual gradients and gray unfilled lights. Seven ones are safe; a sum above seven opens a BUST confirmation. Cancel keeps the board; confirm clears Yard and unscored placed dice. Manual overflow has no borrowed Roll probability. Set **Dice** and **Bones** with their illustrated quantity cards and +/− controls.
 3. **Choose a plan.** **Roll** calculates an ordinary roll. In **Action**, choose **Fixed / Adjust / Filter / Chain / Bones**, then a card. Each Action uses a short rule or the ordered steps it needs, with required, optional and conditional stages marked where applicable. Set its parameters below the rule. Small return icons lead back to the card list, categories or table; your board and parameter choices are retained. Both panels use your board; changing an Action setting leaves the ordinary Roll plan unchanged. **Beg, Hunt, Dig and Bolt** automatically use the pawprint total from your current unscored dog cards.
-4. **Record the result.** After rolling at the table, click the observed outcome in Roll or Action before changing the displayed board: 0, 1–4, or 5+ safe fills, or **BUST**. The app freezes that plan and its outcome probability. Confirm the actual spaces filled, add the faces of the dice newly buried, and record any bones spent. The preserved Yard dice are shown separately. A result must match both the faces and number of dice; an equal point sum alone is insufficient. Some Actions instead record a bone change or a point where a new dog card is needed. Completing a dog leaves it marked **待计分**; this applies both to manual corrections and recorded settlements.
+4. **Record the result.** After rolling at the table, click the observed outcome in Roll or Action before changing the displayed board: 0, 1–4, or 5+ safe fills, or **BUST**. The app freezes that plan and its outcome probability. For a safe result, confirm the actual spaces filled, add the faces of the dice newly buried, and record the bones spent. The preserved Yard dice are shown separately. A result must match both the faces and number of dice; an equal point sum alone is insufficient. BUST uses the fixed spending amount described below. Some Actions instead record a bone change or a point where a new dog card is needed. Completing a dog leaves it marked **待计分**; this applies both to manual corrections and recorded settlements.
 5. **Score when ready.** Click **计分** (**Score**) to move all currently complete, unscored dogs into the scored gallery. Filling the last space does not score a dog, and later settlements do not score it either. Until you choose Score, a complete dog is still unscored and its placed dice can be cleared by BUST.
-6. **Settle a bust.** Click **BUST**, then confirm. The result is recorded and the Yard and unscored dogs' placed dice are cleared. Your dog templates and scored cards remain ready for the next play.
+6. **Settle a bust.** Selecting **BUST** freezes both its displayed probability and the Bones spending required by that plan. The spending control is read-only for this confirmation; changing the cost while retaining the same probability would describe a different plan. The amount can be zero: a pre-roll or adjustment-only BUST does not consume reroll Bones, and Track follows its selected reachable policy. Confirm records the result and clears Yard and unscored placed dice while retaining dog templates and scored cards. Cancel leaves the board unchanged; Undo restores the board, Bones and records together. Safe-result spending remains editable.
 7. **Correct a mistake.** Use **Undo** to reverse the latest change, settlement, or scoring action. Each Yard addition, removal, repair, clearing, or confirmed BUST is one undo step. Clearing an already empty Yard has no effect. Native Enter and Space operate the die buttons.
-8. **See how these moves played out.** **本局** opens the factual basis for the recorded plans, one rarest eligible result with its percentage and rarity label, and short remarks matched to the recorded outcome. Expand an operation for its board changes and Action-specific quip. Recording every operation is optional; the journal only describes the entries present. **结束本局** closes the game, which you can continue later or replace with a new one.
+8. **See how these moves played out.** **本局** shows the recorded-plan basis, eligible strategy details, one rarest eligible result with its percentage and rarity label, and short remarks matched to the outcome. Up to four strategy details are visible initially; expand the section to see the remaining eligible details. Expand an operation for its board changes and Action-specific quip. Recording every operation is optional; the journal only describes the entries present. **结束本局** closes the game, which you can continue later or replace with a new one.
 
 ## Dog-card Bonus
 
@@ -56,13 +56,13 @@ Roll Over 自动取回庭院全部实骰并按真实颗数重掷；Dogpile 只�
 
 Action 按五组查看：简单行动用一段说明，多阶段行动按顺序列出，并标明哪些必须做、哪些可选、哪些按条件发生。返回图标分别带你回到卡列表、行动分类或桌面，牌桌和参数会保留。
 
-直接点狗身上的空位用于校正实体桌面，虚线空位与实心骰子区分未填和已填。实际掷完后，先点 Roll 或 Action 中对应的结果，再确认填入的位置、这次实际埋入的骰面和消耗的骨头。填满后会显示「待计分」，必须点「计分」才进入已计分栏；之后的其他结算也不会代为计分。确认 BUST 会记录本次结果，并清空后院与所有未计分狗牌上的骰子，包括已填满但尚未计分的狗；狗牌和已计分的狗会保留。误操作可撤销，计分也可撤销；每次添加、取出、补录或清空 Yard 骰子都对应一步撤销；已经为空时再清空不会多记一步。键盘可聚焦骰子按钮后按 Enter 或空格操作。
+直接点狗身上的空位用于校正实体桌面，虚线空位与实心骰子区分未填和已填。实际掷完后，先点 Roll 或 Action 中对应的结果，再确认填入的位置和这次实际埋入的骰面。安全结果仍可调整实际花骨；BUST 会把所选方案的概率和对应花骨数一起冻结，确认时不能另拖一个花骨数却沿用原概率。固定花骨不等于必定花光：投掷前或 Dig 调整就发生的 BUST 不消耗重掷骨头，Track 按该方案实际可达的重掷策略确定；手动给 Yard 加骰造成的溢出也保留 Bones，不借用普通 Roll 的概率。取消不改桌面，确认才记录并清空 Yard 与所有未计分狗牌上的骰子，撤销会一并恢复骰面、骨头和记录。填满后仍显示「待计分」，必须点「计分」才进入已计分栏；之后的结算不会代为计分。每次添加、取出、补录或清空 Yard 骰子对应一步撤销，已空时再清空没有额外一步。键盘可聚焦骰子按钮后按 Enter 或空格操作。
 
-点「本局」看已记录方案的事前爆掉风险和实际桌面变化。一条记录也能看，旧记录或未算完的方案只讲已知的情况。评语按实际结果与行动显示：“大狗嚼嚼嚼”对应一次填入很多骰子，“闻闻也行”对应本次没有得到骨头。展开操作可看点面、Yard、骨头变化，以及适用的行动短评。最罕见的一次显示百分数和稀有程度，并在有适用短句时显示称号；不必记满六张牌或整局操作。点「结束本局」收好这一局，之后仍可继续。浏览器只保存当前这一局，开始新局会替换它。
+点「本局」看已记录方案的事前爆掉风险和实际桌面变化。一条记录也能看，旧记录或未算完的方案只讲已知的情况。新增十二类策略细分，只显示记录足以支持的项目；默认最多四条，展开后可看其余项目与各自依据。它们分别描述花骨、领取骨头、庭院变化、分配骰子、填满狗牌、追加投掷方案等事实，不改写原有风险总评，也不把填满当成已计分。评语按实际结果与行动选用，本轮新增56条不同短句，覆盖55个情境、70处词池使用；原有22个用户指定词池保持不变。展开操作可看点面、Yard、骨头变化及行动短评。最罕见的一次仍单独显示百分数和稀有程度；不必记满六张牌或整局操作。点「结束本局」收好这一局，之后仍可继续。浏览器只保存当前这一局，开始新局会替换它。
 
 ## Meet the dogs
 
-Each of the twelve poses has four English names, for 48 in all. A card keeps its assigned name when scored, undone or reloaded. The first column preserves the original twelve names; the other 36 were newly written for these poses.
+Each of the twelve poses has four English names, for 48 in all. A card keeps its assigned name when scored, undone or reloaded. The first column preserves the original twelve names; the other 36 were newly written for these poses. All 48 names are unchanged from rc.24.
 
 | Original name and pose | Additional name 1 | Additional name 2 | Additional name 3 |
 |---|---|---|---|
@@ -83,9 +83,32 @@ The literary source notes below refer to the original names in the first column.
 
 The first line shortens a remark made by the dog in P. G. Wodehouse’s [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog’s line adapts the narrator’s fondness for watching work in Jerome K. Jerome’s [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter’s line is newly written, inspired by Algernon calmly eating muffins amid trouble in Oscar Wilde’s [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The remaining lines were written for these poses, using ordinary conversational turns and idioms.
 
+## Journal details and wording
+
+The journal supports twelve kinds of supplemental observation. Each appears only when the recorded plans or before/after boards provide the required evidence. It selects up to four details from distinct groups for the initial view; the expanded view includes the other eligible details. These observations supplement the existing risk summary and rarest-result card.
+
+| Observation | Title or variants |
+|---|---|
+| Plan risk alongside already placed, unscored dice | 家底带出门 · 护食 · 轻装上阵 |
+| Bones gained | Nom nom nom · 积少成多 |
+| Bones spent | Foot the bill |
+| Yard points reduced | 腾个地儿 |
+| A safe settlement ending at exactly seven Yard points | On the nose |
+| New placements spread across dog cards | 分头行动 |
+| Dog cards newly filled, still awaiting explicit Score | 满满当当 |
+| A selected plan containing additional throws | 再遛一会儿 |
+| A Walk plan stopping after its first two dice | 到此为止 |
+| A recorded plan using dog-card Bonus | Give paw |
+| Dogpile reusing an existing die | Hello again |
+| Variety among the recorded Actions | 花样不少 |
+
+Plan-based details describe what was selected; they do not invent which later stages actually occurred. A missing or invalid record does not supply that evidence. The fifteen titles comprise seven existing expressions and eight titles written for this project, identified separately in the [source ledger](assets/copy-provenance.json).
+
+This release adds **56 distinct reaction phrases across 55 contexts and 70 pool placements**. The 22 protected user-selected pools retain their exact wording, and the existing 48 dog names are unchanged. Per-entry sources, revisions, meanings and strategy-title provenance appear in the ledger; license boundaries are described in [NOTICE.md](NOTICE.md). Inclusion in the larger research collection is not adoption into the app.
+
 ## Screenshots
 
-[Desktop](assets/preview-desktop.jpg) · [Mobile Action, 320 px frame](assets/mobile.jpg) · [Journal example from rc.19](assets/game-report.jpg)
+[Desktop, retained rc.24 capture](assets/preview-desktop.jpg) · [Mobile Action, retained rc.24 320 px frame](assets/mobile.jpg) · [Journal example, retained rc.19 capture](assets/game-report.jpg)
 
 ## Probability scope
 
@@ -109,6 +132,8 @@ Open the live page, or unzip a release and open `index.html` in a browser. Keep 
 - `assets/dalmatian-poses.webp`
 - `assets/puppy-actions.webp`
 
+The offline package also includes `assets/copy-provenance.json` as a static source ledger. It is not an additional runtime dependency.
+
 The browser saves **one current game** locally with `localStorage`, including its board and records. It can restore that game when local storage is available. Starting a new game replaces the saved game; there is no saved archive of previous games or account sync.
 
 The app runs without remote scripts or tracking. Rule links open external sites. Original illustration PNGs remain in the source repository and are excluded from the offline ZIP.
@@ -121,7 +146,7 @@ Run the package and syntax checks with:
 python3 tests/test_release.py
 ```
 
-`node tests/test_journal_strategy.cjs` checks recorded-plan classification; `node tests/test_journal_reactions.cjs` checks contextual reaction boundaries. `node tests/test_game_model.cjs` checks the current-game model; `node tests/test_settlement_model.cjs` checks settlement feasibility against the page's probability code. The browser scripts `tests/test_two_modules.py` and `tests/test_browser_probability.py` require Chrome and Python `websockets`. See [QA_REPORT.md](QA_REPORT.md) for version-specific verification records.
+`node tests/test_journal_strategy.cjs` checks recorded-plan classification; `node tests/test_journal_reactions.cjs` checks contextual reaction boundaries. `node tests/test_game_model.cjs` checks the current-game model; `node tests/test_settlement_model.cjs` checks settlement feasibility against the page's probability code. `node tests/test_bust_plan.cjs` checks fixed BUST plans and their resource outcomes; `node tests/test_strategy_details.cjs` checks the twelve detail types and their evidence boundaries. The browser scripts `tests/test_two_modules.py` and `tests/test_browser_probability.py` require Chrome and Python `websockets`. See [QA_REPORT.md](QA_REPORT.md) for version-specific verification records.
 
 ## Feedback
 
@@ -129,6 +154,6 @@ For a bug report, include the Action name, dog faces and filled spaces, Yard tot
 
 ## License and attribution
 
-Original code and custom artwork are MIT-licensed. The game title, trademarks, original rules, and official artwork remain with their owners. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md).
+Original code and custom artwork are MIT-licensed. Third-party language data retains its own attribution and license terms, including Wiktionary material under CC BY-SA 4.0 / GFDL; the project MIT license does not cover that material. The game title, trademarks, original rules, and official artwork remain with their owners. See [LICENSE](LICENSE), [NOTICE](NOTICE.md), and the [per-entry source ledger](assets/copy-provenance.json).
 
 [CMYK Spots](https://www.cmyk.games/products/spots) · [Rules](https://www.rulespal.com/spots/rulebook)

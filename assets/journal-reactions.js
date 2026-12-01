@@ -5,149 +5,403 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  // Round 18 wording combines retained user approvals with the primary lines
-  // adopted by the user-requested editorial review. Alternatives stay outside
-  // the runtime; result and Action qualification remain unchanged.
+  // User-selected lines stay fixed. Additional idioms were screened for tone,
+  // then matched to their exact result or Action context. Their source ledger
+  // is copy-provenance.json; event qualification remains unchanged.
   const LINES = {
-    recorded: ["留个爪"],
-    fillZero: ["空手而归"],
-    fillOne: ["见面礼"],
-    fillMany: ["各就各位"],
-    fillLots: ["大狗嚼嚼嚼"],
-    scored: ["收狗回家"],
-    scoredMany: ["成群结队"],
-    rareFill: ["全是技术"],
-    veryRareFill: ["我要验牌"],
-    rareLots: ["unbelievable"],
-    veryRareLots: ["extraordinary"],
-    rareScore: ["冷门到家"],
-    rareZero: ["这把不算"],
-    highRiskFill: ["Phew"],
-    highRiskScore: ["终于到家了"],
-    highRiskZero: ["就当散步"],
-    bust: ["nope"],
-    rareBust: ["概率刺客"],
-    veryRareBust: ["概率刺客"],
-    ultraRareBust: ["万中无一的黑", "概率刺客"],
-    highRiskBust: ["胆子够大，动静也够大", "狗在河边走"],
-    reward: ["开饭了吗"],
-    rewardGain: ["小零食"],
-    rewardBig: ["自助餐"],
-    rewardZero: ["闻闻也行"],
-    rareReward: ["全是技术"],
-    veryRareReward: ["给我的？"],
-    rareRewardZero: ["饭呢"],
-    highRiskReward: ["越危险越美味"],
-    resource: ["Just Business"],
-    resourceGain: ["狗粮到位"],
-    resourceZero: ["变了好像没变"],
-    resourceLoss: ["伙食费"],
-    checkpoint: ["Bring A Friend"]
+    "recorded": [
+      "留个爪"
+    ],
+    "fillZero": [
+      "空手而归"
+    ],
+    "fillOne": [
+      "见面礼"
+    ],
+    "fillMany": [
+      "各就各位"
+    ],
+    "fillLots": [
+      "大狗嚼嚼嚼"
+    ],
+    "scored": [
+      "收狗回家"
+    ],
+    "scoredMany": [
+      "成群结队"
+    ],
+    "rareFill": [
+      "全是技术"
+    ],
+    "veryRareFill": [
+      "我要验牌"
+    ],
+    "rareLots": [
+      "unbelievable"
+    ],
+    "veryRareLots": [
+      "extraordinary"
+    ],
+    "rareScore": [
+      "冷门到家"
+    ],
+    "rareZero": [
+      "这把不算",
+      "Well, I never",
+      "No such luck"
+    ],
+    "highRiskFill": [
+      "Phew",
+      "Lucky dog"
+    ],
+    "highRiskScore": [
+      "终于到家了",
+      "Home sweet home"
+    ],
+    "highRiskZero": [
+      "就当散步",
+      "All bark and no bite",
+      "Sniff"
+    ],
+    "bust": [
+      "nope"
+    ],
+    "rareBust": [
+      "概率刺客"
+    ],
+    "veryRareBust": [
+      "概率刺客"
+    ],
+    "ultraRareBust": [
+      "万中无一的黑",
+      "概率刺客"
+    ],
+    "highRiskBust": [
+      "胆子够大，动静也够大",
+      "狗在河边走",
+      "Dog's breakfast"
+    ],
+    "reward": [
+      "开饭了吗",
+      "Good gravy"
+    ],
+    "rewardGain": [
+      "小零食",
+      "Bread and butter"
+    ],
+    "rewardBig": [
+      "自助餐",
+      "Bring home the bacon"
+    ],
+    "rewardZero": [
+      "闻闻也行"
+    ],
+    "rareReward": [
+      "全是技术"
+    ],
+    "veryRareReward": [
+      "给我的？",
+      "Fancy that",
+      "Lo and behold"
+    ],
+    "rareRewardZero": [
+      "饭呢",
+      "No such luck"
+    ],
+    "highRiskReward": [
+      "越危险越美味",
+      "Lucky dog",
+      "逢凶化吉"
+    ],
+    "resource": [
+      "Just Business",
+      "No bones about it"
+    ],
+    "resourceGain": [
+      "狗粮到位",
+      "Bring home the bacon",
+      "喜出望外"
+    ],
+    "resourceZero": [
+      "变了好像没变"
+    ],
+    "resourceLoss": [
+      "伙食费",
+      "Cost of doing business",
+      "Foot the bill"
+    ],
+    "checkpoint": [
+      "Bring A Friend",
+      "All together now",
+      "Get the band back together"
+    ]
   };
 
   const ACTIONS = {
-    normal: {
-      safe: ["我来露一手"],
-      bust: ["No dice"]
+    "normal": {
+      "safe": [
+        "我来露一手",
+        "Here we go",
+        "Roll with it"
+      ],
+      "bust": [
+        "No dice",
+        "How about no",
+        "Whoops-a-daisy"
+      ]
     },
-    howl: {
-      safe: ["呼朋唤友"],
-      bust: ["对方已静音"]
+    "howl": {
+      "safe": [
+        "呼朋唤友"
+      ],
+      "bust": [
+        "对方已静音",
+        "All bark and no bite"
+      ]
     },
-    rollover: {
-      safe: ["滚一身泥"],
-      bust: ["天旋地转"],
-      cleared: ["Take a Load Off"]
+    "rollover": {
+      "safe": [
+        "滚一身泥",
+        "Up to no good"
+      ],
+      "bust": [
+        "天旋地转",
+        "Dog's breakfast"
+      ],
+      "cleared": [
+        "Take a Load Off",
+        "轻装上阵"
+      ]
     },
-    dig: {
-      safe: ["挖呀挖呀挖"],
-      bust: ["mess is my passion"]
+    "dig": {
+      "safe": [
+        "挖呀挖呀挖",
+        "Dig deep"
+      ],
+      "bust": [
+        "mess is my passion"
+      ]
     },
-    retrieve: {
-      safe: ["失物招领"],
-      bust: ["Empty Paws"]
+    "retrieve": {
+      "safe": [
+        "失物招领",
+        "Lo and behold"
+      ],
+      "bust": [
+        "Empty Paws",
+        "No such luck"
+      ]
     },
-    track: {
-      safe: ["这是什么味儿？"],
-      bust: ["Something Smells"],
-      spent: ["刷我的卡"]
+    "track": {
+      "safe": [
+        "这是什么味儿？",
+        "The nose knows",
+        "顺藤摸瓜"
+      ],
+      "bust": [
+        "Something Smells",
+        "No such luck"
+      ],
+      "spent": [
+        "刷我的卡",
+        "Foot the bill"
+      ]
     },
-    trot: {
-      safe: ["活蹦乱跳"],
-      bust: ["一个趔趄"]
+    "trot": {
+      "safe": [
+        "活蹦乱跳"
+      ],
+      "bust": [
+        "一个趔趄",
+        "Whoops-a-daisy"
+      ]
     },
-    walk: {
-      safe: ["遛个弯"],
-      bust: ["狗在河边走"],
-      extra: ["还没玩够"],
-      stopped: ["No thanks"]
+    "walk": {
+      "safe": [
+        "遛个弯",
+        "走马观花",
+        "Take it easy"
+      ],
+      "bust": [
+        "狗在河边走"
+      ],
+      "extra": [
+        "还没玩够",
+        "乐不思蜀"
+      ],
+      "stopped": [
+        "No thanks",
+        "浅尝辄止"
+      ]
     },
-    fetch: {
-      safe: ["Catch!"],
-      bust: ["没叼着"]
+    "fetch": {
+      "safe": [
+        "Catch!",
+        "Play ball"
+      ],
+      "bust": [
+        "没叼着",
+        "Nothing doing"
+      ]
     },
-    guard: {
-      safe: ["看家本领"],
-      bust: ["后院失火"]
+    "guard": {
+      "safe": [
+        "看家本领",
+        "Hold it together"
+      ],
+      "bust": [
+        "后院失火",
+        "In a mess"
+      ]
     },
-    hunt: {
-      safe: ["垂涎三尺"],
-      bust: ["其实不是很饿"]
+    "hunt": {
+      "safe": [
+        "垂涎三尺",
+        "Food for thought"
+      ],
+      "bust": [
+        "其实不是很饿",
+        "All bark and no bite"
+      ]
     },
-    scavenge: {
-      safe: ["Dumpster Diver"],
-      bust: ["小拆怡情"]
+    "scavenge": {
+      "safe": [
+        "Dumpster Diver"
+      ],
+      "bust": [
+        "小拆怡情",
+        "Dog's breakfast"
+      ]
     },
-    search: {
-      safe: ["我就看看"],
-      bust: ["好奇心喂饱了"]
+    "search": {
+      "safe": [
+        "我就看看",
+        "东张西望",
+        "左顾右盼"
+      ],
+      "bust": [
+        "好奇心喂饱了"
+      ]
     },
-    bolt: {
-      safe: ["一溜烟"],
-      bust: ["急刹车"]
+    "bolt": {
+      "safe": [
+        "一溜烟",
+        "溜之大吉"
+      ],
+      "bust": [
+        "急刹车"
+      ]
     },
-    chase: {
-      safe: ["别跑啊"],
-      bust: ["只剩风声"]
+    "chase": {
+      "safe": [
+        "别跑啊"
+      ],
+      "bust": [
+        "只剩风声",
+        "Turn tail"
+      ]
     },
-    dogpile: {
-      safe: ["狐朋狗友"],
-      bust: ["鸡飞狗跳"],
-      oldDie: ["又见面了"]
+    "dogpile": {
+      "safe": [
+        "狐朋狗友"
+      ],
+      "bust": [
+        "鸡飞狗跳"
+      ],
+      "oldDie": [
+        "又见面了",
+        "What are friends for",
+        "Play well with others"
+      ]
     },
-    run: {
-      safe: ["撒欢"],
-      bust: ["Dog-tired"]
+    "run": {
+      "safe": [
+        "撒欢"
+      ],
+      "bust": [
+        "Dog-tired",
+        "Take a nap"
+      ]
     },
-    sprint: {
-      safe: ["急着回家吃饭！"],
-      bust: ["Oof!"]
+    "sprint": {
+      "safe": [
+        "急着回家吃饭！"
+      ],
+      "bust": [
+        "Oof!"
+      ]
     },
-    beg: {
-      safe: ["星星眼"],
-      gain: ["眼神获批"]
+    "beg": {
+      "safe": [
+        "星星眼",
+        "Give paw"
+      ],
+      "gain": [
+        "眼神获批"
+      ]
     },
-    chew: {
-      safe: ["细嚼慢咽"],
-      gain: ["加餐了"],
-      doubled: ["Basic math."],
-      zero: ["当磨牙了"]
+    "chew": {
+      "safe": [
+        "细嚼慢咽",
+        "Chew on that"
+      ],
+      "gain": [
+        "加餐了",
+        "Good gravy"
+      ],
+      "doubled": [
+        "Basic math.",
+        "Put two and two together"
+      ],
+      "zero": [
+        "当磨牙了"
+      ]
     },
-    gobble: {
-      safe: ["啊呜一口"],
-      loss: ["Compliments to the Chef"]
+    "gobble": {
+      "safe": [
+        "啊呜一口",
+        "狼吞虎咽"
+      ],
+      "loss": [
+        "Compliments to the Chef",
+        "On a full stomach"
+      ]
     },
-    playdead: {
-      safe: ["我装的"],
-      bust: ["穿帮了"],
-      placed: ["不动声色"],
-      gain: ["睡后收入"],
-      zero: ["再睡一觉"]
+    "playdead": {
+      "safe": [
+        "我装的",
+        "Play possum"
+      ],
+      "bust": [
+        "穿帮了"
+      ],
+      "placed": [
+        "不动声色",
+        "Play it cool"
+      ],
+      "gain": [
+        "睡后收入",
+        "Beauty sleep",
+        "不劳而获"
+      ],
+      "zero": [
+        "再睡一觉",
+        "Sleep tight"
+      ]
     },
-    stay: {
-      safe: ["请勿打扰"],
-      gain: ["坐享其成"],
-      zero: ["Still Hungry"]
+    "stay": {
+      "safe": [
+        "请勿打扰",
+        "Bone-idle",
+        "Take a nap"
+      ],
+      "gain": [
+        "坐享其成",
+        "Easy money"
+      ],
+      "zero": [
+        "Still Hungry"
+      ]
     }
   };
 

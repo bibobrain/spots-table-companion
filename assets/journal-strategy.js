@@ -155,5 +155,228 @@
         percent(risks.reduce((a, b) => Math.max(a, b))));
   }
 
-  return Object.freeze({ riskOf, summarize });
+  // Supplemental, record-scoped observations. These never vote on riskOf()
+  // or summarize(). Copy was adopted in the delegated review; this does not
+  // mean each phrase was individually selected by the user.
+  const DETAIL_MODES = new Set(['normal','fetch','guard','hunt','search','scavenge','track','walk','run','chase','bolt','sprint','dogpile','rollover','dig','retrieve','trot','howl','beg','chew','gobble','playdead','stay']);
+  const DETAIL_KINDS = new Set(['fill','bust','reward','resource','unknown']);
+  const DETAIL_COPY = Object.freeze({
+    exposedHigh:'家底带出门', exposedLow:'护食', emptyHigh:'轻装上阵',
+    boneIncome:'Nom nom nom', boneIncomeMany:'积少成多', boneSpend:'Foot the bill', yardRelief:'腾个地儿',
+    yardEdge:'On the nose', packPlacement:'分头行动', dogsCompleted:'满满当当',
+    extensionPlans:'再遛一会儿', walkStopPlans:'到此为止', bonusPlans:'Give paw',
+    oldDieReuse:'Hello again', actionVariety:'花样不少'
+  });
+  const detailInt = (value, lo = 0, hi = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= lo && value <= hi;
+  const detailMode = record => object(record.calculationSnapshot) && DETAIL_MODES.has(record.calculationSnapshot.mode) ? record.calculationSnapshot.mode : null;
+  const detailParams = record => object(record.calculationSnapshot) && object(record.calculationSnapshot.params) ? record.calculationSnapshot.params : null;
+  const detailSum = values => values.reduce((n, value) => n + BigInt(value), 0n).toString();
+  const detailRange = values => Math.min(...values) === Math.max(...values) ? String(values[0]) : Math.min(...values) + '–' + Math.max(...values);
+  function detailCards(board) {
+    if (!object(board) || !Array.isArray(board.cards) || board.cards.length > 6) return null;
+    const seen = new Set();
+    for (const card of board.cards) {
+      if (!object(card) || typeof card.id !== 'string' || !card.id || seen.has(card.id) ||
+          typeof card.scored !== 'boolean' || !Array.isArray(card.faces) || card.faces.length < 1 || card.faces.length > 4 ||
+          !Array.from(card.faces).every(face => detailInt(face, 1, 6)) || !Array.isArray(card.filled) ||
+          card.filled.length !== card.faces.length || !Array.from(card.filled).every(value => typeof value === 'boolean')) return null;
+      seen.add(card.id);
+    }
+    return board.cards;
+  }
+  function detailDice(board) {
+    if (!object(board) || !detailInt(board.yard, 0, 7) || !Array.isArray(board.yardDice) ||
+        board.yardDice.length > 7 || !Array.from(board.yardDice).every(face => detailInt(face, 1, 6)) ||
+        board.yardDice.reduce((n, face) => n + face, 0) !== board.yard) return null;
+    return board.yardDice;
+  }
+  const detailSameDice = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length &&
+    a.slice().sort((x,y) => x-y).every((v,i) => v === b.slice().sort((x,y) => x-y)[i]);
+  function detailPlacement(record) {
+    if (!['fill','reward','unknown'].includes(record.kind) || !detailInt(record.actualFilled, 0, 24) ||
+        !Array.isArray(record.placements) || record.placements.length !== record.actualFilled || !Array.isArray(record.removals)) return null;
+    const before = detailCards(record.beforeBoard), after = detailCards(record.afterBoard);
+    if (!before || !after || before.length !== after.length) return null;
+    const next = new Map(before.map(card => [card.id, {card, filled:card.filled.slice()}]));
+    const changedDogs = new Set();
+    for (const [refs, place] of [[record.removals, false], [record.placements, true]]) {
+      const seen = new Set();
+      for (const ref of refs) {
+        if (!object(ref) || typeof ref.dogId !== 'string' || !detailInt(ref.slot)) return null;
+        const entry = next.get(ref.dogId), key = ref.dogId + ':' + ref.slot;
+        if (!entry || entry.card.scored || ref.slot >= entry.filled.length || entry.filled[ref.slot] === place || seen.has(key)) return null;
+        seen.add(key); entry.filled[ref.slot] = place;
+        if (place) changedDogs.add(ref.dogId);
+      }
+    }
+    let completed = 0;
+    for (const card of after) {
+      const entry = next.get(card.id);
+      if (!entry || entry.card.scored !== card.scored || entry.card.faces.length !== card.faces.length ||
+          !card.faces.every((v,i) => v === entry.card.faces[i]) || !card.filled.every((v,i) => v === entry.filled[i])) return null;
+      if (!card.scored && !entry.card.filled.every(Boolean) && card.filled.every(Boolean)) completed++;
+    }
+    return {dogs:changedDogs.size, completed};
+  }
+  function detailBones(record) {
+    const before = record.beforeBoard, after = record.afterBoard;
+    if (!object(before) || !object(after) || !detailInt(before.bones) || !detailInt(after.bones)) return null;
+    if (record.kind === 'resource') {
+      const delta = after.bones - before.bones;
+      if (record.rewardBones !== undefined && record.rewardBones !== delta) return null;
+      return {gain:Math.max(0,delta), spent:0, delta, after:after.bones};
+    }
+    if (!DETAIL_KINDS.has(record.kind) || !detailMode(record) || !detailInt(record.bonesSpent, 0, before.bones)) return null;
+    const gain = record.kind === 'reward' ? record.rewardBones : 0;
+    if (!detailInt(gain) || BigInt(after.bones) !== BigInt(before.bones) - BigInt(record.bonesSpent) + BigInt(gain)) return null;
+    return {gain, spent:record.bonesSpent, delta:after.bones-before.bones, after:after.bones};
+  }
+  function detailReused(record, placement) {
+    if (detailMode(record) !== 'dogpile' || record.kind === 'bust') return null;
+    const params = detailParams(record);
+    if (!params || !detailInt(params.src, 1, 6)) return null;
+    if (params.source === 'dog' && placement && record.removals.length === 1) {
+      const ref = record.removals[0], card = record.beforeBoard.cards.find(c => c.id === ref.dogId);
+      return card.faces[ref.slot] === params.src ? 'dog' : null;
+    }
+    if (params.source !== 'yard') return null;
+    const dice = detailDice(record.beforeBoard), after = detailDice(record.afterBoard);
+    if (!dice || !after || !Array.isArray(record.yardBaseDice) || !Array.isArray(record.buriedDice) ||
+        !record.buriedDice.every(face => detailInt(face, 1, 6))) return null;
+    const base = dice.slice(), index = base.indexOf(params.src);
+    if (index < 0) return null;
+    base.splice(index,1);
+    return detailSameDice(base,record.yardBaseDice) && detailSameDice([...base,...record.buriedDice],after) ? 'yard' : null;
+  }
+  function detailBonus(record, risk) {
+    const mode = detailMode(record), params = detailParams(record), cards = detailCards(record.beforeBoard);
+    if (!['hunt','beg','dig','bolt'].includes(mode) || !params || !cards) return null;
+    const paws = cards.reduce((n,c) => n + (c.scored ? 0 : Math.max(0,c.faces.length-2)),0);
+    if (paws <= 0 || params.paws !== paws) return null;
+    if (mode === 'beg') {
+      const bones = detailBones(record);
+      return record.kind === 'resource' && bones && bones.gain === paws+1 ? paws : null;
+    }
+    if (risk === null) return null;
+    if (mode === 'hunt') return paws;
+    if (mode === 'bolt') {
+      const left = params.boltSet - params.boltRolls;
+      return detailInt(params.boltSet,3,12) && detailInt(params.boltRolls,1,params.boltSet) && left>0 && left<=paws ? paws : null;
+    }
+    // Dig evidence is the saved pre-roll transformation, not a presumed intent.
+    let dice = detailDice(record.beforeBoard);
+    if (!dice || !Array.isArray(params.digSteps) || params.digSteps.length<1 || params.digSteps.length>paws) return null;
+    dice = dice.slice();
+    for (let i=0;i<params.digSteps.length;i++) {
+      const step=params.digSteps[i];
+      if (!object(step) || !detailInt(step.index,0,dice.length-1) || ![-1,1].includes(step.delta) || dice[step.index]+step.delta>6) return null;
+      dice[step.index]+=step.delta;
+      if (dice[step.index]===0) dice.splice(step.index,1);
+      if (dice.reduce((n,v)=>n+v,0)>7 && i!==params.digSteps.length-1) return null;
+    }
+    const frozen = record.kind==='bust' ? record.attemptedYardDice : record.yardBaseDice;
+    return detailSameDice(dice,frozen) ? paws : null;
+  }
+  function inspect(input) {
+    const records = Array.isArray(input) ? input.filter(object) : [];
+    const rows = records.map((record,index) => {
+      const kindOK=DETAIL_KINDS.has(record.kind), risk=riskOf(record), cards=detailCards(record.beforeBoard);
+      const before=record.beforeBoard, after=record.afterBoard, params=detailParams(record), mode=detailMode(record);
+      const placement=kindOK?detailPlacement(record):null, bones=kindOK?detailBones(record):null;
+      const yard=kindOK && record.kind!=='bust' && record.kind!=='resource' && object(before) && object(after) &&
+        detailInt(before.yard,0,7) && detailInt(after.yard,0,7) ? {before:before.yard,after:after.yard} : null;
+      const exposed=cards?cards.reduce((n,c)=>n+(c.scored?0:c.filled.filter(Boolean).length),0):null;
+      let extension=false, walkStop=false;
+      if (risk!==null && params) {
+        extension=(mode==='walk' && params.walkExtra===1) || (mode==='rollover' && params.rolloverExtra===1) ||
+          (mode==='run' && detailInt(params.rounds,1,5)) || (mode==='chase' && detailInt(params.rounds,2,4));
+        walkStop=mode==='walk' && params.walkExtra===0;
+      }
+      return {record,index,risk,mode,placement,bones,yard,exposed,extension,walkStop,
+        reused:kindOK?detailReused(record,placement):null,bonus:kindOK?detailBonus(record,risk):null};
+    });
+    const details=[];
+    function add(id,copyKey,group,priority,matches,eligible,basis,facts) {
+      if (!matches.length) return;
+      details.push({id,copyKey,title:DETAIL_COPY[copyKey],copyStatus:'reviewed',group,priority,
+        count:matches.length,eligibleCount:eligible.length,recordCount:records.length,
+        recordIds:matches.map(row=>row.record.id).filter(id=>typeof id==='string'&&id),
+        recordIndices:matches.map(row=>row.index),basis,facts});
+    }
+    const riskRows=rows.filter(row=>row.risk!==null && row.exposed!==null);
+    const loadedHigh=riskRows.filter(row=>row.exposed>=4 && highRisk(row.risk));
+    const loadedLow=riskRows.filter(row=>row.exposed>=4 && lowRisk(row.risk));
+    const bareHigh=riskRows.filter(row=>row.exposed===0 && highRisk(row.risk));
+    if(loadedHigh.length) add('risk-exposure','exposedHigh','risk-context',96,loadedHigh,riskRows,
+      loadedHigh.length+' 次方案风险 ≥50%，开始时狗牌上已有 '+detailRange(loadedHigh.map(r=>r.exposed))+' 颗未计分骰子',
+      {band:'high',exposedMin:Math.min(...loadedHigh.map(r=>r.exposed)),exposedMax:Math.max(...loadedHigh.map(r=>r.exposed))});
+    else if(loadedLow.length) add('risk-exposure','exposedLow','risk-context',88,loadedLow,riskRows,
+      loadedLow.length+' 次方案风险 ≤20%，开始时狗牌上已有 '+detailRange(loadedLow.map(r=>r.exposed))+' 颗未计分骰子',
+      {band:'low',exposedMin:Math.min(...loadedLow.map(r=>r.exposed)),exposedMax:Math.max(...loadedLow.map(r=>r.exposed))});
+    else if(bareHigh.length) add('risk-exposure','emptyHigh','risk-context',82,bareHigh,riskRows,
+      bareHigh.length+' 次方案风险 ≥50%，开始时狗牌上尚无已放骰子',{band:'high',exposedMin:0,exposedMax:0});
+
+    const boneRows=rows.filter(row=>row.bones),income=boneRows.filter(row=>row.bones.gain>0),spend=boneRows.filter(row=>row.bones.spent>0);
+    if(income.length) add('bone-income',income.length>=2?'boneIncomeMany':'boneIncome','bones',69,income,boneRows,
+      income.length+' 次领取，共 '+detailSum(income.map(row=>row.bones.gain))+' 根骨头',
+      {totalBones:detailSum(income.map(row=>row.bones.gain)),maxAfter:Math.max(...income.map(row=>row.bones.after))});
+    if(spend.length) add('bone-spend','boneSpend','bones',85,spend,boneRows.filter(row=>row.record.kind!=='resource'),
+      spend.length+' 次结算花骨，共用 '+detailSum(spend.map(row=>row.bones.spent))+' 根',
+      {totalBones:detailSum(spend.map(row=>row.bones.spent)),trackCount:spend.filter(row=>row.mode==='track').length});
+
+    const yardRows=rows.filter(row=>row.yard),relief=yardRows.filter(row=>row.yard.after<row.yard.before),edge=yardRows.filter(row=>row.yard.after===7);
+    if(relief.length) add('yard-relief','yardRelief','yard',90,relief,yardRows,
+      relief.length+' 次结算让庭院点数减少，合计少 '+detailSum(relief.map(row=>row.yard.before-row.yard.after))+' 点',
+      {netPointsRemoved:detailSum(relief.map(row=>row.yard.before-row.yard.after))});
+    if(edge.length) add('yard-edge','yardEdge','yard',76,edge,yardRows,
+      edge.length+' 次安全结算后，庭院恰好为 7 点',{yard:7});
+
+    const placed=rows.filter(row=>row.placement && row.record.actualFilled>0),spread=placed.filter(row=>row.placement.dogs>=2),completed=placed.filter(row=>row.placement.completed>0);
+    if(spread.length) add('pack-placement','packPlacement','placement',84,spread,placed,
+      spread.length+' 次把新放骰子分到 '+detailRange(spread.map(row=>row.placement.dogs))+' 张狗牌',
+      {dogsMin:Math.min(...spread.map(row=>row.placement.dogs)),dogsMax:Math.max(...spread.map(row=>row.placement.dogs))});
+    if(completed.length) add('dogs-completed','dogsCompleted','placement',80,completed,placed,
+      completed.length+' 次结算填满狗牌，共 '+detailSum(completed.map(row=>row.placement.completed))+' 张',
+      {completedTransitions:detailSum(completed.map(row=>row.placement.completed)),countsScore:false});
+
+    const planRows=rows.filter(row=>row.risk!==null && ['walk','run','chase','rollover'].includes(row.mode));
+    const extended=planRows.filter(row=>row.extension),walkRows=planRows.filter(row=>row.mode==='walk'),stopped=walkRows.filter(row=>row.walkStop);
+    if(extended.length) add('extension-plans','extensionPlans','plans',73,extended,planRows,
+      extended.length+' 次所选方案包含追加投掷',{planned:true,executedStageCount:null});
+    if(stopped.length) add('walk-stop-plans','walkStopPlans','plans',71,stopped,walkRows,
+      stopped.length+' 次 Walk 方案只选首批 2 颗',{planned:true,executedStageCount:null});
+
+    const bonusRows=rows.filter(row=>['hunt','beg','dig','bolt'].includes(row.mode)),bonus=bonusRows.filter(row=>row.bonus!==null);
+    if(bonus.length) add('bonus-plans','bonusPlans','bonus',86,bonus,bonusRows,
+      bonus.length+' 次记录的方案采用爪印加成，当时有 '+detailRange(bonus.map(row=>row.bonus))+' 枚',
+      {planned:true,pawsMin:Math.min(...bonus.map(row=>row.bonus)),pawsMax:Math.max(...bonus.map(row=>row.bonus)),byMode:bonus.reduce((out,row)=>(out[row.mode]=(out[row.mode]||0)+1,out),{})});
+
+    const dogpileRows=rows.filter(row=>row.mode==='dogpile'),reused=dogpileRows.filter(row=>row.reused);
+    if(reused.length) add('old-die-reuse','oldDieReuse','reuse',92,reused,dogpileRows,
+      reused.length+' 次 Dogpile 取用了旧骰：庭院 '+reused.filter(row=>row.reused==='yard').length+' 次，狗牌 '+reused.filter(row=>row.reused==='dog').length+' 次',
+      {yardCount:reused.filter(row=>row.reused==='yard').length,dogCount:reused.filter(row=>row.reused==='dog').length});
+
+    const actions=rows.filter(row=>DETAIL_KINDS.has(row.record.kind) && row.mode && row.mode!=='normal');
+    const modes=[...new Set(actions.map(row=>row.mode))].sort();
+    if(actions.length>=4 && modes.length>=3) add('action-variety','actionVariety','variety',60,actions,actions,
+      actions.length+' 次已记录 Action，涉及 '+modes.length+' 种',{modes,opportunitiesObserved:false});
+
+    details.sort((a,b)=>b.priority-a.priority || a.id.localeCompare(b.id));
+    return {schema:1,recordCount:records.length,details,
+      coverage:{riskWithBoard:riskRows.length,boneArithmetic:boneRows.length,yardTransition:yardRows.length,placementTransition:rows.filter(row=>row.placement).length,identifiedActions:actions.length},
+      copyStatus:'reviewed'};
+  }
+  function summarizeDetails(input, options) {
+    const report=inspect(input),config=object(options)?options:{};
+    const limit=detailInt(config.limit,0,5)?config.limit:4;
+    const selected=[],usedGroups=new Set();
+    // Surface distinct kinds of evidence first; related observations remain expandable.
+    for(const item of report.details) if(selected.length<limit && !usedGroups.has(item.group)) {
+      selected.push(item);usedGroups.add(item.group);
+    }
+    const selectedIds=new Set(selected.map(item=>item.id));
+    return {...report,selected,more:report.details.filter(item=>!selectedIds.has(item.id))};
+  }
+
+  return Object.freeze({ riskOf, summarize, inspect, summarizeDetails, detailCopy: DETAIL_COPY });
 }));

@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const Reactions = require('../assets/journal-reactions.js');
 const Strategy = require('../assets/journal-strategy.js');
+const Ledger = require('../assets/copy-provenance.json');
 
 let number = 0;
 function check(name, run) { run(); console.log('ok ' + (++number) + ' - ' + name); }
@@ -33,6 +34,9 @@ function odds({ probability = 0.3, risk = 0.2, unknown = 0, count = 1, mode = 'n
     calculationSnapshot: { mode, params, distribution: { fills, bust: risk, unknown } } });
 }
 function react(event) { return Reactions.forRecord(event, { risk: Strategy.riskOf(event) }); }
+function resultLine(event,key) {const r=react(event);assert.equal(r.resultKey,key);assert.ok(Ledger.pools.LINES[key].includes(r.headline),r.headline);}
+function actionLine(event,key) {const r=react(event),[mode,state]=key.split(':');assert.equal(r.actionKey,key);assert.ok(Ledger.pools.ACTIONS[mode][state].includes(r.actionLine),r.actionLine);}
+
 
 check('the same pure module loads in CommonJS and as a browser global', () => {
   const context = {};
@@ -50,7 +54,7 @@ check('approved pooled wording stays stable on reopen and list reordering', () =
   assert.deepEqual(react(copy(event)), original);
   assert.deepEqual(react({ ...event, sequence: 17, createdAt: 1800000000000, source: 'display label changed' }), original);
   const phrases = new Set(Array.from({ length: 64 }, (_, i) => react({ ...event, id: 'event-' + i }).headline));
-  assert.equal(phrases.size, 2, 'both approved high-risk BUST lines remain in the stable pool');
+  assert.deepEqual(phrases, new Set(['胆子够大，动静也够大','狗在河边走',"Dog's breakfast"]));
 });
 
 check('null, impossible or nonnumeric outcome odds cannot manufacture rarity or risk', () => {
@@ -188,7 +192,7 @@ check('resource commentary follows the actual bone delta, not an inconsistent re
   const zero = react({ ...event, rewardBones: 7 });
   const loss = react({ ...event, afterBoard: { ...event.afterBoard, bones: 2 } });
   assert.deepEqual([gain.resultKey, zero.resultKey, loss.resultKey], ['resourceGain', 'resourceZero', 'resourceLoss']);
-  assert.deepEqual([gain.headline, zero.headline, loss.headline], ['狗粮到位', '变了好像没变', '伙食费']);
+  for(const item of [gain,zero,loss])assert.ok(Ledger.pools.LINES[item.resultKey].includes(item.headline));
   const missing = { ...event, beforeBoard: undefined, afterBoard: undefined, rewardBones: undefined };
   assert.equal(react(missing).resultKey, 'resource', 'missing facts do not imply zero change');
 });
@@ -202,7 +206,7 @@ check('101-bone resource records keep their existing gain, zero and loss comment
       beforeBoard: { ...event.beforeBoard, bones: before },
       afterBoard: { ...event.afterBoard, bones: after } });
     assert.equal(result.resultKey, key);
-    assert.equal(result.headline, headline);
+    assert.ok(Ledger.pools.LINES[key].includes(result.headline));
   }
   const withoutBoards = { ...event, beforeBoard: undefined, afterBoard: undefined };
   assert.equal(react({ ...withoutBoards, rewardBones: 101 }).resultKey, 'resourceGain');
@@ -298,7 +302,7 @@ check('Chew from 50 to 101 retains its existing doubled line and Track accepts 1
     beforeBoard: { cards: [], yard: 0, bones: 50 }, afterBoard: { cards: [], yard: 0, bones: 101 } };
   const result = react(chew);
   assert.equal(result.resultKey, 'resourceGain');
-  assert.equal(result.headline, '狗粮到位');
+  assert.ok(Ledger.pools.LINES.resourceGain.includes(result.headline));
   assert.equal(result.actionKey, 'chew:doubled');
   assert.equal(result.actionLine, react(smaller).actionLine);
   const track = { ...odds({ mode: 'track' }), bonesSpent: 101,
@@ -325,8 +329,8 @@ check('all 22 exact Action identities use reviewed copy; unknown strings are not
 });
 
 check('only the editorially adopted context-matched wording can appear and prohibited claims remain absent', () => {
-  // Frozen from the Round 18 human-review primary choices and retained approvals.
-  // This is independent of the runtime pools, so accidental alternatives cannot ship.
+  // Retained phrases plus the separately reviewed Round 23 source ledger.
+  // Each addition is admitted only in its reviewed result or Action pool.
   const approved = new Set([
     "", "留个爪", "空手而归", "见面礼", "各就各位", "大狗嚼嚼嚼", "成群结队", "我要验牌",
     "unbelievable", "extraordinary", "冷门到家", "这把不算", "Phew", "终于到家了", "就当散步", "nope",
@@ -341,8 +345,11 @@ check('only the editorially adopted context-matched wording can appear and prohi
     "再睡一觉", "请勿打扰", "坐享其成", "Still Hungry", "收狗回家", "全是技术", "概率刺客", "万中无一的黑",
     "胆子够大，动静也够大", "眼神获批"
   ]);
+  for(const row of Ledger.additions)approved.add(row.text);
   const source = fs.readFileSync(path.join(__dirname, '../assets/journal-reactions.js'), 'utf8');
   const pools = JSON.parse(vm.runInNewContext(source.slice(source.indexOf('  const LINES = {'), source.indexOf('  function object(')) + '\nJSON.stringify({ LINES, ACTIONS });'));
+  assert.deepEqual(pools,Ledger.pools);
+  for(const [key,lines] of Object.entries(Ledger.protected_user_pools)){const [mode,state]=key.split(':');assert.deepEqual(state?pools.ACTIONS[mode][state]:pools.LINES[key],lines,key);}
   assert.equal(Object.keys(pools.LINES).length, 34);
   assert.equal(Object.values(pools.ACTIONS).reduce((n, pool) => n + Object.keys(pool).length, 0), 57);
   for (const lines of [...Object.values(pools.LINES), ...Object.values(pools.ACTIONS).flatMap(Object.values)]) {
@@ -350,7 +357,7 @@ check('only the editorially adopted context-matched wording can appear and prohi
   }
   const beg = record({ kind: 'resource', probability: null, calculationSnapshot: { mode: 'beg', params: {} }, afterBoard: { cards: [], yard: 0, bones: 4 } });
   assert.equal(react(beg).actionLine, '眼神获批');
-  assert.equal(react({ ...beg, afterBoard: beg.beforeBoard }).actionLine, '星星眼');
+  actionLine({ ...beg, afterBoard: beg.beforeBoard },'beg:safe');
   const rareFill = odds({ probability: 0.03 });
   assert.equal(react(rareFill).headline, '全是技术');
   assert.equal(react({ ...rareFill, kind: 'reward', rewardBones: 1 }).headline, '全是技术');
@@ -373,23 +380,23 @@ check('reviewed rare-result wording stays attached to the right count and risk b
   assert.equal(react(odds({ count: 6, probability: 0.03 })).headline, 'unbelievable');
   assert.equal(react(odds({ count: 6, probability: 0.01 })).headline, 'extraordinary');
   const reward = { ...odds({ kind: 'reward', count: 1, probability: 0.3, risk: 0.5 }), rewardBones: 1 };
-  assert.equal(react(reward).headline, '越危险越美味');
-  assert.equal(react({ ...reward, probability: null }).headline, '小零食');
+  resultLine(reward,'highRiskReward');
+  resultLine({ ...reward, probability: null },'rewardGain');
   const empty = { ...odds({ kind: 'reward', count: 0, probability: 0.3 }), rewardBones: 0 };
   assert.equal(react(empty).headline, '闻闻也行');
   assert.notEqual(react({ ...empty, kind: 'bust', probability: null }).headline, '闻闻也行');
 });
 
 check('reviewed Action replacements preserve safe, bust and optional-step identities', () => {
-  assert.equal(react(odds({ mode: 'rollover' })).actionLine, '滚一身泥');
-  assert.equal(react(odds({ mode: 'rollover', kind: 'bust' })).actionLine, '天旋地转');
-  assert.equal(react(odds({ mode: 'track', kind: 'bust' })).actionLine, 'Something Smells');
-  assert.equal(react(odds({ mode: 'track' })).actionLine, '这是什么味儿？');
-  assert.equal(react(odds({ mode: 'fetch' })).actionLine, 'Catch!');
-  assert.equal(react(odds({ mode: 'fetch', kind: 'bust' })).actionLine, '没叼着');
-  assert.equal(react(odds({ mode: 'walk' })).actionLine, '遛个弯');
+  actionLine(odds({ mode: 'rollover' }),'rollover:safe');
+  actionLine(odds({ mode: 'rollover', kind: 'bust' }),'rollover:bust');
+  actionLine(odds({ mode: 'track', kind: 'bust' }),'track:bust');
+  actionLine(odds({ mode: 'track' }),'track:safe');
+  actionLine(odds({ mode: 'fetch' }),'fetch:safe');
+  actionLine(odds({ mode: 'fetch', kind: 'bust' }),'fetch:bust');
+  actionLine(odds({ mode: 'walk' }),'walk:safe');
   assert.equal(react(odds({ mode: 'walk', kind: 'bust' })).actionLine, '狗在河边走');
-  assert.equal(react(odds({ mode: 'walk', params: { walkExtra: 1 } })).actionLine, '还没玩够');
+  actionLine(odds({ mode: 'walk', params: { walkExtra: 1 } }),'walk:extra');
   const scored = odds({ count: 2 });
   scored.beforeBoard.cards = [{ id: 'dog-a', scored: false }, { id: 'dog-b', scored: false }];
   scored.afterBoard.cards = [{ id: 'dog-a', scored: true }, { id: 'dog-b', scored: true }];

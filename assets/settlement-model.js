@@ -214,6 +214,112 @@
     return diceValid(p.buriedDice) && result.compatibleBurials.some(dice => sameBurial(dice,p.buriedDice));
   }
 
+  // A BUST is settled against the already frozen plan. This resolver never
+  // accepts a manually selected spent value and never solves a new policy.
+  // Accounting can be resolved even when the event has no model probability:
+  // preserve rc24's frozen full-budget default (zero for an explicit pre-roll
+  // BUST), but mark that manual record unranked. Corrupt source/support evidence
+  // is rejected before this fallback, rather than being laundered as manual.
+  function bustPlan(p, work, engine) {
+    const refuse = reason => Object.freeze({ok:false, accountingResolved:false, probabilityMatched:false, reason});
+    if (!p || p.type !== 'bust' || !p.before || !p.d || !p.params || !engine || typeof engine.needs !== 'function') return refuse('请重新选择 BUST 结果。');
+    const budget = p.before.bones;
+    if (!Number.isSafeInteger(budget) || budget < 0) return refuse('当前方案的骨头数量无效。');
+    if (!Array.isArray(p.before.cards) || !Array.isArray(work?.cards) || work.cards.length !== p.before.cards.length) return refuse('原狗牌信息已变化，请重新选择结果。');
+
+    // Validate the actual Dogpile source before even an invalid/zero-odds
+    // calculation is eligible for fixed manual accounting.
+    const par = p.params, picked = p.sourcePick;
+    if (p.mode === 'dogpile') {
+      if (!['none','yard','dog'].includes(par.source)) return refuse('请先确定旧骰的真实来源。');
+      if (par.source === 'dog') {
+        const card = picked && p.before.cards.find(c => c.id === picked.dogId);
+        if (!card || card.scored || !Number.isInteger(picked.slot) || picked.slot < 0 || picked.slot >= card.faces.length ||
+            !card.filled[picked.slot] || card.faces[picked.slot] !== par.src) return refuse('狗牌上没有所选的已放骰子，请重新选择来源。');
+      } else if (picked) return refuse('旧骰来源与所选狗牌位置不一致。');
+      if (par.source === 'none' && (p.before.yard > 0 || p.before.cards.some(c => !c.scored && c.filled.some(Boolean)))) return refuse('桌面上已有旧骰，请重新选择来源。');
+    } else if (picked) return refuse('当前行动不应取回狗牌上的旧骰。');
+    for (let i = 0; i < p.before.cards.length; i++) {
+      const beforeCard = p.before.cards[i], card = work.cards[i];
+      if (!card || card.id !== beforeCard.id || card.scored !== beforeCard.scored || !Array.isArray(card.faces) ||
+          card.faces.length !== beforeCard.faces.length || !same(card.faces,beforeCard.faces) ||
+          !Array.isArray(card.filled) || card.filled.length !== beforeCard.filled.length ||
+          !card.filled.every((filled,slot) => filled === (picked?.dogId === card.id && picked.slot === slot ? false : beforeCard.filled[slot]))) {
+        return refuse('结算狗牌与冻结方案不一致，请重新选择结果。');
+      }
+    }
+    if (!countsFor(p,work)) return refuse('所选空位已变化，请重新选择。');
+
+    if (Object.prototype.hasOwnProperty.call(p.before,'yardDice') && p.before.yardDice !== null && !Array.isArray(p.before.yardDice)) return refuse('原庭院骰面记录已损坏。');
+    const beforeDice = Array.isArray(p.before.yardDice) ? p.before.yardDice :
+      (!Object.prototype.hasOwnProperty.call(p.before,'yardDice') && p.before.yard === 0 ? [] : null);
+    if (!Number.isInteger(p.before.yard) || p.before.yard < 0 || p.before.yard > 7 ||
+        (beforeDice && (!diceValid(beforeDice) || total(beforeDice) !== p.before.yard))) return refuse('原庭院骰面与总点数不一致。');
+    let expectedDice = beforeDice && Array.from(beforeDice), expectedYard = p.before.yard;
+    if (p.mode === 'rollover') { expectedDice = []; expectedYard = 0; }
+    else if (p.mode === 'dig' && expectedDice) {
+      if (typeof engine.applyDig !== 'function') return refuse('尚未核实 Dig 的逐骰调整。');
+      try { expectedDice = engine.applyDig(expectedDice,par.digSteps || [],par.paws).dice; }
+      catch (error) { return refuse(error.message); }
+      expectedYard = total(expectedDice);
+    } else if (p.mode === 'dogpile' && par.source === 'yard') {
+      if (!expectedDice) return refuse('请先补录庭院骰面，再确认取回的旧骰。');
+      const index = expectedDice.indexOf(par.src);
+      if (index < 0) return refuse('庭院里没有所选的旧骰。');
+      expectedDice.splice(index,1); expectedYard = total(expectedDice);
+    } else if (p.mode === 'retrieve') {
+      if (!Number.isInteger(par.top) || par.top < 1 || par.top > 6 || p.firstHit !== (engine.needs(p.before)[par.top-1] > 0 ? 1 : 0)) return refuse('取回骰子与冻结牌面不一致。');
+      if (!p.firstHit) { expectedYard += par.top; if (expectedDice) expectedDice.push(par.top); }
+    }
+    if (expectedYard !== p.baseYard || (expectedDice ?
+        !diceValid(p.baseYardDice,Infinity) || !sameBurial(expectedDice,p.baseYardDice) : p.baseYardDice !== null)) {
+      return refuse('前置行动后的庭院骰面不一致，请重新选择结果。');
+    }
+
+    const preRollBust = ['retrieve','dig'].includes(p.mode) && p.baseYard > 7;
+    const manual = (reasonCode,unrankedReason) => {
+      const spent = preRollBust ? 0 : budget;
+      return Object.freeze({ok:true,accountingResolved:true,probabilityMatched:false,budget,spent,remaining:budget-spent,
+        probability:null,policy:'fixed-manual-plan',costPolicy:preRollBust?'pre-roll-bust':'frozen-budget',reasonCode,unrankedReason});
+    };
+    const probability = normalizedProbability(p.probability), distributionProbability = normalizedProbability(p.d.bust);
+    if (!p.d.invalid && probability !== null && probability !== distributionProbability) return refuse('冻结概率与原方案分布不一致，请重新选择结果。');
+
+    let costs = null;
+    if (p.mode === 'track' && budget > 0) {
+      const support = engine.trackSupport?.(engine.needs(work),p.baseYard,budget);
+      if (support != null) {
+        if (!support.bust || typeof support.bust[Symbol.iterator] !== 'function' || typeof support.bust.has !== 'function') return refuse('Track 重掷证据已损坏，请重新计算。');
+        costs = Array.from(support.bust);
+        if (costs.length > 1 || costs.some(cost => !Number.isSafeInteger(cost) || cost < 0 || cost > budget) ||
+            (!p.d.invalid && ((distributionProbability !== null && costs.length !== 1) || (p.d.bust === 0 && costs.length !== 0)))) {
+          return refuse('Track 重掷证据与冻结方案不一致，请重新计算。');
+        }
+      } else if (!p.d.invalid) return refuse('尚未核实这次 Track 的重掷方案。');
+    }
+    if (p.d.invalid) return manual('invalid-plan',p.d.note || '当前方案没有有效概率，按冻结的骨头方案记录爆掉。');
+    if (p.d.bust === 0) return manual('zero-bust-probability','当前方案下 BUST 概率为 0，按冻结的骨头方案记录结果，不计稀有度。');
+    if (probability === null || distributionProbability === null) return manual('probability-unavailable','当前没有有效的事前 BUST 概率，按冻结的骨头方案记录结果。');
+
+    let spent = budget, policy = p.reward ? 'burial-until-safe' : 'whole-batch-until-safe-fill';
+    if (preRollBust) { spent = 0; policy = 'pre-roll-bust'; }
+    else if (p.mode === 'track') {
+      if (budget > 0) spent = costs[0];
+      policy = 'track-policy';
+    }
+
+    // Replace, rather than trust, p.spent. A hidden input or a stale pending
+    // value cannot change the cost or erase the frozen event probability.
+    const report = analyze({...p,spent},work,engine);
+    if (!report.verified || !report.probabilityCompatible) {
+      if (p.mode === 'retrieve' && preRollBust && beforeDice === null) {
+        return manual('legacy-yard-faces','旧记录只有庭院总点数，未保存实际骰面；固定骰已使总点数超过 7，按掷骰前 BUST 记 0 花骨，不计稀有度。');
+      }
+      return refuse(report.reason || '这次 BUST 与当前方案不一致，请重新选择。');
+    }
+    return Object.freeze({ok:true,accountingResolved:true,probabilityMatched:true,budget,spent,remaining:budget-spent,probability,policy,unrankedReason:''});
+  }
+
   /* Called once after trackDist has chosen a mask at each cached state.
    * It walks those choices, without comparing or solving policies again.
    * policy key follows the existing trackDist: sorted.join('') + '|' + b. */
@@ -252,5 +358,5 @@
     return {safe,safeBurials,bust};
   }
 
-  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy});
+  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,bustPlan});
 }));
