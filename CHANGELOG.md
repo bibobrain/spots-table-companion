@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.24 — 2026-12-01
+
+- **Pawprints show their own count:** dog cards display one or two paws for their Bonus, with no badge or visible zero when there is none. Action totals also use individual paws, up to twelve.
+- **More dogs to meet:** twelve poses now share 48 English identities. The original twelve remain, joined by 36 newly written names. Each card keeps its name through scoring, Undo and reload.
+- **Clearer Action instructions:** all 22 cards have revised Chinese copy. Fourteen use one concise paragraph; eight keep the ordered steps and conditions they need. Removed the repeated rule lead above those steps and the redundant 计算方式 section.
+- **Small return controls:** icons lead back to the Action card list, categories or table while retaining the board and parameter choices.
+- **Finer dice detail:** the shared ivory dice have lighter outlines, softer shadows and refined bevels, with their dark pips and placed-die depth retained.
+
 ## 1.0.0-rc.23 — 2026-12-01
 
 - **One dice family:** cream-and-ivory bodies, larger dark recessed pips and a shared shape throughout the app. Placed Yard and dog-card dice use stronger outlines, thickness and shadows so their faces remain easy to read.

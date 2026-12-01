@@ -1,16 +1,16 @@
 # Pip & Paw · A Spots companion
 
-**1.0.0-rc.23**
+**1.0.0-rc.24**
 
-**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.23/PipAndPaw_1.0.0-rc23.zip)**
+**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.24/PipAndPaw_1.0.0-rc24.zip)**
 
 A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section and dog names, bilingual Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
 
 ## At the table
 
 1. **Build your dogs.** Open the single **+** beside **Dogs** for a compact palette that unfolds to the right when space permits. On narrower screens, it stays within the viewport. Choose 1–4 die faces, then confirm to create a dog. Repeated faces are separate spaces: choosing 4 twice creates two 4-point spaces. Closing the palette keeps your selection for the next opening, and the table stays in place. Keep up to six dog cards in the game, including scored cards.
-2. **Match the table.** Tap a dog space to mark it filled or empty; these corrections do not record a roll. Dice share cream-and-ivory bodies and clear dark pips, with stronger depth and shadows on placed dice. Use the six 1–6 faces below **Yard** to add actual dice to the garden ground. Tap a placed die to take that one back. An empty Yard is zero and leaves the ground clear. The seven upper lights follow the point sum: 1–2 green, 3–5 yellow, 6–7 red, with individual gradients and gray unfilled lights. Seven ones are safe; a sum above seven opens a BUST confirmation. Cancel keeps the board; confirm clears Yard and unscored placed dice. Manual overflow has no borrowed Roll probability. Set **Dice** and **Bones** with their illustrated quantity cards and +/− controls.
-3. **Choose a plan.** **Roll** calculates an ordinary roll. In **Action**, choose **Fixed / Adjust / Filter / Chain / Bones**, then a card. Adjust its parameters beside the short calculation note. Both panels use your board; changing an Action setting leaves the ordinary Roll plan unchanged. **Beg, Hunt, Dig and Bolt** automatically use the Bonus total from your current unscored dog cards.
+2. **Match the table.** Tap a dog space to mark it filled or empty; these corrections do not record a roll. Dice share cream-and-ivory bodies, dark recessed pips, fine outlines and soft shadows; placed dice retain their depth. Use the six 1–6 faces below **Yard** to add actual dice to the garden ground. Tap a placed die to take that one back. An empty Yard is zero and leaves the ground clear. The seven upper lights follow the point sum: 1–2 green, 3–5 yellow, 6–7 red, with individual gradients and gray unfilled lights. Seven ones are safe; a sum above seven opens a BUST confirmation. Cancel keeps the board; confirm clears Yard and unscored placed dice. Manual overflow has no borrowed Roll probability. Set **Dice** and **Bones** with their illustrated quantity cards and +/− controls.
+3. **Choose a plan.** **Roll** calculates an ordinary roll. In **Action**, choose **Fixed / Adjust / Filter / Chain / Bones**, then a card. Each Action uses a short rule or the ordered steps it needs, with required, optional and conditional stages marked where applicable. Set its parameters below the rule. Small return icons lead back to the card list, categories or table; your board and parameter choices are retained. Both panels use your board; changing an Action setting leaves the ordinary Roll plan unchanged. **Beg, Hunt, Dig and Bolt** automatically use the pawprint total from your current unscored dog cards.
 4. **Record the result.** After rolling at the table, click the observed outcome in Roll or Action before changing the displayed board: 0, 1–4, or 5+ safe fills, or **BUST**. The app freezes that plan and its outcome probability. Confirm the actual spaces filled, add the faces of the dice newly buried, and record any bones spent. The preserved Yard dice are shown separately. A result must match both the faces and number of dice; an equal point sum alone is insufficient. Some Actions instead record a bone change or a point where a new dog card is needed. Completing a dog leaves it marked **待计分**; this applies both to manual corrections and recorded settlements.
 5. **Score when ready.** Click **计分** (**Score**) to move all currently complete, unscored dogs into the scored gallery. Filling the last space does not score a dog, and later settlements do not score it either. Until you choose Score, a complete dog is still unscored and its placed dice can be cleared by BUST.
 6. **Settle a bust.** Click **BUST**, then confirm. The result is recorded and the Yard and unscored dogs' placed dice are cleared. Your dog templates and scored cards remain ready for the next play.
@@ -19,7 +19,7 @@ A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog car
 
 ## Dog-card Bonus
 
-Bonus follows the **whole dog template**, not the number of spaces still empty:
+Bonus follows the **whole dog template**, not the number of spaces still empty. Each card shows its Bonus as actual pawprints: one for 1, two for 2, and no badge for 0. The Action total also shows one pawprint per point, up to twelve in this app.
 
 | Spaces on the card | Bonus |
 |---:|---:|
@@ -44,15 +44,17 @@ The mapping above applies to this app's current 1–4-space templates and follow
 
 ## 中文使用说明
 
-点 Dogs 旁唯一的「+」，在向右展开的小组件里选 1–4 颗骰面，再确认生成狗牌；窄屏会贴着按钮调整位置。关掉后，已选骰面会留到下次打开，牌桌保持原位。同一点数可以重复选择，每一颗都对应一个独立空位，一局最多保留六张狗牌。十二种斑点狗姿态各有一句英文名字；普通狗牌、已计分栏和结算里都能认出同一只狗。
+点 Dogs 旁唯一的「+」，在向右展开的小组件里选 1–4 颗骰面，再确认生成狗牌；窄屏会贴着按钮调整位置。关掉后，已选骰面会留到下次打开，牌桌保持原位。同一点数可以重复选择，每一颗都对应一个独立空位，一局最多保留六张狗牌。十二种斑点狗姿态各有四种英文名字，共48种。名字随这张狗牌固定下来，计分、撤销和重新打开页面都不会换名；普通狗牌、已计分栏和结算里保持一致。
 
-Yard 保留顶部七个短灯块和原后院场景，埋下的骰子直接落在庭院延伸的地面上，空庭院不留空槽。全站骰子采用同一套奶油象牙色骰身与深色点洞；庭院和狗牌上的实骰加深轮廓、厚度与落地阴影，点数更清楚。点击下方 1–6 骰面，每次埋入一颗；点地上已有的某颗骰子，只取出这一颗。桌面宽屏轻微错落排开，窄屏分成四颗加三颗，便于逐颗点击。空庭院就是 0。灯块按总点数亮起：1–2 为绿、3–5 为黄、6–7 为红，每格有自己的渐变，未填为灰。七个 1 合计 7 点仍安全；六个 1 加一个 2 合计 8 点，会先出现 BUST 确认，取消或按 Escape 保留原桌面，确认后的清空和记录可以一步撤销。Dice / Bones 继续用大图标、明确数字和加减按钮设置数量。
+Yard 保留顶部七个短灯块和原后院场景，埋下的骰子直接落在庭院延伸的地面上，空庭院不留空槽。全站骰子采用同一套奶油象牙色骰身与深色点洞；描边更细、阴影更柔和，庭院和狗牌上的实骰仍有清楚的点数与厚度。点击下方 1–6 骰面，每次埋入一颗；点地上已有的某颗骰子，只取出这一颗。桌面宽屏轻微错落排开，窄屏分成四颗加三颗，便于逐颗点击。空庭院就是 0。灯块按总点数亮起：1–2 为绿、3–5 为黄、6–7 为红，每格有自己的渐变，未填为灰。七个 1 合计 7 点仍安全；六个 1 加一个 2 合计 8 点，会先出现 BUST 确认，取消或按 Escape 保留原桌面，确认后的清空和记录可以一步撤销。Dice / Bones 继续用大图标、明确数字和加减按钮设置数量。
 
 Roll Over 自动取回庭院全部实骰并按真实颗数重掷；Dogpile 只能从已记录的庭院骰或狗牌已填骰中选择来源；Dig 逐颗加减并计算已用次数，1 减到 0 就移除，6 不能变成 7。调整过程中本人庭院超过 7 点便立即 BUST，不再掷后面的两颗。所有调整在确认实际结果前都是行动方案，取消结算不会改动桌面。
 
 旧存档若只有非零总点数，会保留总数与全部历史记录，显示「补录骰面」；补齐到原来的总点数才保存，不擅自猜成某一种组合。普通 Roll 仍可按已知总数计算，需要实骰的行动及安全结算在补录后继续。
 
-狗牌的 Bonus 按整张牌的格数计算：1 或 2 格为 0，3 格为 1，4 格为 2。当前总数只累计未计分狗牌；空牌、部分填入、已填满但还在等待手动计分的狗都保留各自的 Bonus。明确计分后才移除，撤销计分会恢复。Beg、Hunt、Dig、Bolt 自动使用这个总数：Beg 领取 1＋Bonus 根骨头；Hunt 从 2＋Bonus 颗中保留两颗；Dig 最多调整相应次数；Bolt 用它判断何时允许提前停手。增加狗牌本身不自动发骨头，Dig 也不会擅自降低 Yard。已记录操作里的历史参数、概率和桌面快照继续冻结保留。
+狗牌的 Bonus 按整张牌的格数计算：1 或 2 格为 0，3 格为 1，4 格为 2。0 不显示徽标或数字，1 和 2 直接显示一枚、两枚爪印；Action 的合计也按实际数量画出爪印，最多十二枚。当前总数只累计未计分狗牌；空牌、部分填入、已填满但还在等待手动计分的狗都保留各自的 Bonus。明确计分后才移除，撤销计分会恢复。Beg、Hunt、Dig、Bolt 自动使用这个总数：Beg 领取 1＋Bonus 根骨头；Hunt 从 2＋Bonus 颗中保留两颗；Dig 最多调整相应次数；Bolt 用它判断何时允许提前停手。增加狗牌本身不自动发骨头，Dig 也不会擅自降低 Yard。已记录操作里的历史参数、概率和桌面快照继续冻结保留。
+
+Action 按五组查看：简单行动用一段说明，多阶段行动按顺序列出，并标明哪些必须做、哪些可选、哪些按条件发生。返回图标分别带你回到卡列表、行动分类或桌面，牌桌和参数会保留。
 
 直接点狗身上的空位用于校正实体桌面，虚线空位与实心骰子区分未填和已填。实际掷完后，先点 Roll 或 Action 中对应的结果，再确认填入的位置、这次实际埋入的骰面和消耗的骨头。填满后会显示「待计分」，必须点「计分」才进入已计分栏；之后的其他结算也不会代为计分。确认 BUST 会记录本次结果，并清空后院与所有未计分狗牌上的骰子，包括已填满但尚未计分的狗；狗牌和已计分的狗会保留。误操作可撤销，计分也可撤销；每次添加、取出、补录或清空 Yard 骰子都对应一步撤销；已经为空时再清空不会多记一步。键盘可聚焦骰子按钮后按 Enter 或空格操作。
 
@@ -60,26 +62,30 @@ Roll Over 自动取回庭院全部实骰并按真实颗数重掷；Dogpile 只�
 
 ## Meet the dogs
 
-| Pose | English |
-|---|---|
-| Curious stand | Life’s too short to bark at everybody. |
-| Patient sit | I shall regret this after lunch. |
-| Lounging | I could watch you work all day. |
-| Play bow | Shall we misbehave? |
-| Leaping | I hadn’t planned the landing. |
-| Looking back at its tail | We’ve met before, haven’t we? |
-| Cautious raised paw | After you. I insist. |
-| Sniffing | The evidence was delicious. |
-| Asking with a paw | I believe you have my biscuit. |
-| Stretching | Mornings are best postponed. |
-| Sleeping | I shall sleep on it. |
-| Strolling | I know a longer way home. |
+Each of the twelve poses has four English names, for 48 in all. A card keeps its assigned name when scored, undone or reloaded. The first column preserves the original twelve names; the other 36 were newly written for these poses.
+
+| Original name and pose | Additional name 1 | Additional name 2 | Additional name 3 |
+|---|---|---|---|
+| **Curious stand**<br>Life’s too short to bark at everybody. | A Nose for Trouble | That gate was open a moment ago. | Not every squirrel deserves a reply. |
+| **Patient sit**<br>I shall regret this after lunch. | Of Good Breeding | The sofa came with the house. | One has standards. Mostly edible. |
+| **Lounging**<br>I could watch you work all day. | In a Supervisory Capacity | Do carry on. Mind the tail. | The rug won’t look after itself. |
+| **Play bow**<br>Shall we misbehave? | Trouble, by Arrangement | The lawn won’t mind. | A little mud never lowered the tone. |
+| **Leaping**<br>I hadn’t planned the landing. | A Slight Error of Altitude | The ground can wait. | Rather more air than intended. |
+| **Looking back at its tail**<br>We’ve met before, haven’t we? | A Familiar Suspect | Still following, are we? | That tail has its own opinions. |
+| **Cautious raised paw**<br>After you. I insist. | A Paw Held in Reserve | You’ve tested the puddle, I take it? | Better a dry paw than a good story. |
+| **Sniffing**<br>The evidence was delicious. | The Crumb Inspector | This calls for a second sniff. | No crumb is beneath notice. |
+| **Asking with a paw**<br>I believe you have my biscuit. | A Modest Claim on Your Sandwich | That hand looks underemployed. | Perhaps we could discuss the crusts. |
+| **Stretching**<br>Mornings are best postponed. | Not Quite Open for Business | A little less morning, if you please. | Nothing pressing but the paws. |
+| **Sleeping**<br>I shall sleep on it. | Let Sleeping Dogs Deliberate | Kindly lower the afternoon. | Wake me when it’s someone else’s turn. |
+| **Strolling**<br>I know a longer way home. | A Detour of Some Importance | There’s a lamppost we haven’t met. | The shortest way home rarely smells best. |
+
+The literary source notes below refer to the original names in the first column.
 
 The first line shortens a remark made by the dog in P. G. Wodehouse’s [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog’s line adapts the narrator’s fondness for watching work in Jerome K. Jerome’s [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter’s line is newly written, inspired by Algernon calmly eating muffins amid trouble in Oscar Wilde’s [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The remaining lines were written for these poses, using ordinary conversational turns and idioms.
 
 ## Screenshots
 
-[Desktop](assets/preview-desktop.jpg) · [Mobile table](assets/mobile.jpg) · [Journal example from rc.19](assets/game-report.jpg)
+[Desktop](assets/preview-desktop.jpg) · [Mobile Action, 320 px frame](assets/mobile.jpg) · [Journal example from rc.19](assets/game-report.jpg)
 
 ## Probability scope
 

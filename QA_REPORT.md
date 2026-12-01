@@ -1,3 +1,66 @@
+# Validation — 1.0.0-rc.24 (2026-12-01)
+
+## Scope and review
+
+This revision shows Bonus as actual pawprints, adds compact return controls, expands the twelve dog poses to 48 English identities, refines the shared ivory dice, and rewrites all 22 Action instructions. Fourteen Actions use one paragraph; eight use ordered steps without repeating a lead paragraph. The Roll calculation-method disclosure has been removed.
+
+The baseline is [rc.23, commit 189443c](https://github.com/bibobrain/spots-table-companion/commit/189443c28757859a59138ca32f2e716d1700a5d2). Six files are owned by this release: the page, README, CHANGELOG, this report and the two current screenshots. All four runtime modules, every tracked test, both inline probability regions, the original illustration atlases, pose metadata and accepted journal vocabulary remain byte-identical to that baseline.
+
+The exact reviewed page SHA-256 is `ad47ea587ab88e3c6d640aa2aed8bd502756d2a5bb6d8979eff35da6c313c734`.
+
+The current executor inspected the actual Chrome interface and read every rendered Action. A separate collaborator reviewed the implementation and screenshots. That collaborator helped draft the additional dog names, so the name selection is not independent editorial acceptance. These are bounded implementation and usability reviews, not a claim of external human acceptance.
+
+## Actual browser observations
+
+Review used the complete candidate and actual runtime assets on an isolated loopback origin. Model-valid fixtures had separate saved-game keys and seeded only missing keys. The public site's current game was not used for these tests.
+
+| Area | Observed result |
+|---|---|
+| Dog-card pawprints | The same three-card board displayed zero, one and two actual SVG paws. A zero-Bonus card had no paw badge or numeric replacement. Positive badges had no visible numeric text and retained readable accessible labels. |
+| Zero Action Bonus | A zero-Bonus board rendered no paws or visible zero. The screen-reader description remained available. Beg correctly showed a resulting total of three Bones from two held Bones. |
+| Derived Bonus and manual Score | On a board with three total paws, completing the three-space dog still left it waiting for explicit Score. Scoring it reduced the Action total from three paws to two; Undo restored three paws and the waiting-to-score state. A second Undo and reload restored the original board and names. |
+| Maximum Bonus | Six four-space dogs rendered twelve paws in Beg. In the 320 px frame, the paws wrapped into two rows of six, with every icon inside the content width. No visible numeral replaced the icons. With zero held Bones, Beg showed thirteen after the Action. |
+| Return controls | The detail/result return led to the current category's card list and focused the last card. The Action return led to the category overview; from there it returned to the table. Focus moved to the relevant section and the existing board, quantities and record count were retained. |
+| Stable dog names | The three visible identities remained consistent across normal cards, the scored gallery, Undo and reload. The deterministic identity review also covered historical valid card identifiers. Names depend on card identity, not current list order or filled spaces. |
+| All 22 Actions | Every group and card was opened through its real controls. The final rendered DOM contained fourteen single-paragraph rules and eight step-based rules, totaling nineteen steps. Required, optional and conditional stages remained distinct. |
+| Rule-copy corrections | Howl allows placing or actively burying its die. Trot refers to another empty space on the player's own cards. Hunt's summary and derived note describe the rolled and retained counts directly. Dig's local board control is labeled as the player's Yard. |
+| Dice and illustration | The shared cream-and-ivory dice retain dark pips and placed-die depth, with finer edges and softer shadows. The original twelve-pose artwork and backyard remain. |
+| Removed disclosure | The calculation-method disclosure and its unused styling are absent. Relevant Action parameters and outcome controls remain available. |
+
+The rule-copy review used the [publisher-authored rulebook](https://desktopgames.com.ua/games/8094/spots_rules_eng.pdf) and physical Action-card photographs. The copy changes do not introduce a new probability policy or change saved-game structure.
+
+## Responsive and screenshot evidence
+
+The desktop was inspected at its native browser viewport. Phone-sized layouts used same-origin frames: the nominal 390 px frame had a 375 px document client width, and the nominal 320 px frame had a 305 px client width because of the browser's vertical scrollbar. Document scroll widths matched client widths. Long dog names wrapped without touching the remove control; the twelve-paw total fit into two rows at the narrowest size.
+
+The final screenshots are unmodified Chrome captures. `assets/preview-desktop.jpg` is 2272 × 1191 pixels and shows the final Yard and dog cards. `assets/mobile.jpg` is 2287 × 1143 pixels and contains the centered 320 px frame with the final twelve-paw Action display. These image dimensions describe the capture canvas, not the app's content width. The existing `game-report.jpg` remains the labeled rc.19 journal example.
+
+Earlier 320/390 px captures preceded three text-only corrections to Hunt's summary, Hunt's derived note and Dig's control label. An exact reverse-patch comparison confirmed that no layout or behavior changed between those captures and the final source. All 22 Action DOM reads and the retained desktop/twelve-paw captures used the final page identity above.
+
+The temporary preview connection was interrupted during review and was re-established before the successful final observations. Clipped screenshot requests timed out, so the retained captures use the browser's normal full viewport. These are desktop Chrome inspections at defined frame widths, not physical-phone or performance tests.
+
+## Automated checks
+
+The following existing suites completed with exit code 0 against the exact final page above in the complete 35-file checkout on 2026-12-01.
+
+| Check | Checks | rc.24 status |
+|---|---:|---|
+| `node tests/test_game_model.cjs` | 29 | Passed |
+| `node tests/test_settlement_model.cjs` | 35 | Passed |
+| `node tests/test_journal_strategy.cjs` | 17 | Passed |
+| `node tests/test_journal_reactions.cjs` | 25 | Passed |
+| `python3 tests/test_release.py` | 8 | Passed |
+
+The four module suites total 106 checks. These are current rc.24 runs, separately from the historical reports below. Both inline probability regions and all four runtime modules remain byte-identical to rc.23. This release does not claim a new run of the older browser probability suites or exhaustive whole-game strategy verification.
+
+## Release boundary
+
+Final preparation binds the reviewed page, protected runtime and artwork, current screenshots, documentation and complete staged diff to one candidate. The offline ZIP is checked against those exact bytes. Package, publication, public-page readback and canonical adoption results are recorded by the release workflow; this report does not predeclare those external outcomes.
+
+## Previous release evidence
+
+The following rc.23 report and its earlier history are retained in full. Their checks and captures do not certify rc.24.
+
 # Validation — 1.0.0-rc.23 (2026-12-01)
 
 ## Scope and review
