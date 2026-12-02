@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const Strategy = require('../assets/journal-strategy.js');
+const Game = require('../assets/game-model.js');
 
 let number = 0;
 function check(name, run) { run(); number++; console.log('ok ' + number + ' - ' + name); }
@@ -61,6 +62,71 @@ check('cleared, missing, zero or invalid event odds cannot inherit old plan risk
     assert.equal(Strategy.riskOf(record(0.2, { probability: value })), null);
   }
   assert.equal(Strategy.summarize([record(0.2, { probability: null })]).key, 'unrated');
+});
+
+check('explicit plan odds retain pre-action risk when a fixed settlement has no comparable rarity odds', () => {
+  for (const risk of [0.1, 0.35, 0.8]) {
+    for (const kind of ['fill', 'bust', 'reward']) {
+      const planned = freezeDeep(record(risk, { kind, probability: null,
+        probabilityScope: 'planned-outcome', planProbability: kind === 'bust' ? risk : 1 - risk }));
+      assert.equal(Strategy.riskOf(planned), risk);
+      assert.deepEqual(Strategy.summarize([planned]), Strategy.summarize([record(risk, { kind })]));
+      assert.equal(planned.probability, null, 'risk evaluation must not promote plan odds into event rarity');
+    }
+  }
+  assert.equal(Strategy.riskOf(record(0, { probability: null, probabilityScope: 'planned-outcome', planProbability: 1 })), 0);
+  assert.equal(Strategy.riskOf(record(1, { kind: 'bust', probability: null, probabilityScope: 'planned-outcome', planProbability: 1 })), 1);
+});
+
+check('scoped plan odds still reject invalid values, mismatched buckets and incomplete distributions', () => {
+  const baseline = record(0.2, { probabilityScope: 'planned-outcome', planProbability: 0.8 });
+  for (const planProbability of [null, undefined, 0, -0.1, NaN, Infinity, 1.2, '0.8', 0.2]) {
+    assert.equal(Strategy.riskOf({ ...baseline, planProbability }), null,
+      'a valid legacy probability cannot rescue an invalid explicit plan probability');
+  }
+  for (const patch of [{ kind: 'bust' }, { bucket: 0 }, { bucket: '1' }, { kind: 'resource' }, { kind: 'unknown' }]) {
+    assert.equal(Strategy.riskOf({ ...baseline, ...patch }), null);
+  }
+  for (const change of [
+    d => { d.invalid = true; },
+    d => { d.unknown = 0.1; d.fills[1] -= 0.1; },
+    d => { d.bust = 0.3; },
+    d => { d.resource = 0; }
+  ]) {
+    const bad = clone(baseline); change(bad.calculationSnapshot.distribution);
+    assert.equal(Strategy.riskOf(bad), null);
+  }
+  const aggregate = record(0.3, { kind: 'reward', bucket: '5+', probability: null,
+    probabilityScope: 'planned-outcome', planProbability: 0.7 });
+  const d = aggregate.calculationSnapshot.distribution;
+  d.fills[1] = 0; d.fills[5] = 0.4; d.fills[6] = 0.3;
+  assert.equal(Strategy.riskOf(aggregate), 0.3);
+  assert.equal(Strategy.riskOf({ ...aggregate, planProbability: 0.3 }), null);
+});
+
+check('unscoped plan fields do not change legacy interpretation', () => {
+  assert.equal(Strategy.riskOf(record(0.2, { planProbability: 0.1 })), 0.2);
+  for (const probabilityScope of [undefined, null, 'observed-outcome', 'planned', true]) {
+    assert.equal(Strategy.riskOf(record(0.2, { probability: null, probabilityScope, planProbability: 0.8 })), null);
+  }
+});
+
+check('model save and restore keep plan risk separate from the rarest comparable recorded outcome', () => {
+  let state = Game.amend(Game.addDog(Game.newGame(1000), [1, 2]), { bones: 5, actionBones: 2 });
+  const planned = record(0.999, { id: 'plan-only', probability: null, bonesSpent: 2,
+    probabilityScope: 'planned-outcome', planProbability: 1 - 0.999 });
+  state = Game.settle(state, { event: planned, filled: [{ dogId: state.cards[0].id, slot: 0 }], yardDiceAfter: [], bonesAfter: 3 });
+  const restored = Game.restore(JSON.stringify(state));
+  assert.deepEqual(restored, state);
+  assert.equal(restored.records[0].probability, null);
+  assert.equal(restored.records[0].planProbability, planned.planProbability);
+  assert.equal(restored.records[0].probabilityScope, 'planned-outcome');
+  assert.equal(Strategy.riskOf(restored.records[0]), 0.999);
+  assert.equal(Strategy.summarize(restored.records).key, 'bold');
+  assert.equal(Game.summarize(restored).highlight, null);
+  const comparable = record(0.9, { id: 'comparable' });
+  const after = Game.settle(restored, { event: comparable, filled: [{ dogId: restored.cards[0].id, slot: 1 }], yardDiceAfter: [] });
+  assert.equal(Game.summarize(after).highlight.id, 'comparable', 'smaller plan-only odds must not win the rarity ranking');
 });
 
 check('rejects invalid, incomplete, nonconserving and malformed distributions', () => {

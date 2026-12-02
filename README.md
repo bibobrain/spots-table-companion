@@ -11,9 +11,9 @@ The interface combines English headings and dog names, bilingual Action names, a
 ## At the table
 
 1. **Build your pack.** Tap **+** beside Dogs and choose the faces printed on each card. Repeated faces are separate spaces. Keep up to six dogs, including scored cards.
-2. **Match the board.** Mark filled spaces, add the actual dice in your Yard, and set Dice and Bones. These corrections do not record a roll.
+2. **Match the board.** Mark filled spaces, add the actual dice in your Yard, and set the total stock in **Bone pool**. Set **Dice** and the **Bones** used for this action separately. These corrections do not record a roll.
 3. **Explore a move.** Compare an ordinary **Roll** or one of **22 Actions**. The two calculators retain their own settings. Dog-card Bonus is read from the unscored cards.
-4. **Record what happened.** After rolling your physical dice, select the outcome before changing the displayed board. Confirm the filled spaces and newly buried dice. **BUST uses the frozen plan's Bones cost**: confirm or cancel, with no second spending adjustment.
+4. **Record what happened.** After rolling your physical dice, select the outcome before changing the displayed board. Confirm the filled spaces and newly buried dice. **Safe results and BUST settle the selected Bones amount directly.** A pool of 5 with 2 used leaves 3; any Bones received are added to the pool. The action amount returns to zero after settlement.
 5. **Score and look back.** A completed dog waits for **计分 / Score**. Open **本局** to see the recorded plans, resource changes, short remarks, and rarest eligible result. **Undo** restores the latest change, including its board and record.
 
 The journal describes the records you keep. Its observations distinguish risky plans, Bones received and spent, actual balance changes, Yard space, concentrated or shared placements, and completed dogs. Four details appear first; expand to see the rest.
@@ -23,17 +23,17 @@ The journal describes the records you keep. Its observations distinguish risky p
 **Pip & Paw 是《Spots / 狗运当头》的免费非官方桌边助手，需要配合实体游戏使用。**
 
 - 在 **Dogs** 旁点「+」，按实体狗牌选择 1–4 个骰面；同一点数可以重复选。
-- 点狗牌空位、庭院里的骰子和 **Dice / Bones** 控件，让页面与桌面一致。
+- 点狗牌空位与庭院里的骰子，让页面与桌面一致。**Bone pool** 是总库存；**Dice** 旁的 **Bones** 是本次行动的用量，最多可选到库存数量。
 - **Roll** 计算普通投骰，**Action** 提供 22 种行动的规则、参数和结果概率。
-- 实际掷完后，先点对应结果，再确认填入与埋入的骰子。**BUST 直接按点击时已冻结的方案扣骨头**，确认框不再另调数量。投掷前就爆掉等特殊情形，按对应方案扣 0 根；取消不改变桌面。
-- 填满狗牌后仍是「待计分」，需要明确点「计分」。撤销会一起恢复牌面、庭院、骨头和记录。
+- 实际掷完后，先点对应结果，再确认填入与埋入的骰子。**安全结果和 BUST 都按本次用量直接扣除**，确认框只展示明细。池里 5 根、本次用 2 根，结算后剩 3 根；获得的骨头另加回池里。领取资源和掷骰前就爆掉时不扣重掷骨头。
+- 结算后本次用量归零；取消保留原值。撤销会一起恢复牌面、庭院、骨头池、本次用量和记录。填满狗牌后仍是「待计分」，需要明确点「计分」。
 - 「本局」里有短评、策略细分与具体依据；默认显示四条，其余可展开。结束本局后仍可继续，开始新局会替换当前存档。
 
 ## What the probabilities mean
 
 Each percentage describes an outcome under the **displayed board and selected placement / reroll policy**. It is not a whole-game winning chance or a claim of optimal play. The **5+** category includes all qualifying counts above four.
 
-A BUST result freezes the probability together with its applicable Bones cost. Safe-result spending remains editable; a result that no longer matches the plan does not retain misleading odds. An unknown next dog card needs its actual spaces before the calculation can continue.
+The Bones beside Dice supply the selected reroll policy's budget and the amount to deduct when you record the action. The displayed **plan probability** describes that policy's outcome category; it is not the probability of spending exactly that many Bones. Settlement freezes both the selected amount and the plan probability. A record outside the policy's supported paths retains the plan probability as a reference and is excluded from rarity comparisons. An unknown next dog card needs its actual spaces before the calculation can continue.
 
 The journal's risk summary uses the **pre-action BUST risk** of complete, matching plans. A rare outcome does not by itself make a move bold or careful. Completed dogs remain unscored until you choose Score.
 
@@ -42,6 +42,8 @@ The journal's risk summary uses the **pre-action BUST risk** of complete, matchi
 Open the app in a modern browser on a phone, tablet or computer. For offline use, download the ZIP, extract it, and open **index.html** with the **assets** folder beside it.
 
 The browser saves **one current game locally** when local storage is available. There is no account sync or archive of earlier games. Different browsers and website addresses keep separate saves. The app has no remote runtime dependencies or analytics; the rule links open external websites.
+
+Existing saves keep their Bones as pool stock. On their first load in this version, the new action amount starts at zero; historical records stay unchanged.
 
 ## Development
 
@@ -57,7 +59,7 @@ node tests/test_strategy_details.cjs
 node tests/test_journal_reactions.cjs
 ```
 
-[Report an issue](https://github.com/bibobrain/spots-table-companion/issues/new/choose) with the Action, dog-card faces and filled spaces, Yard dice, Bones, and the result you tried to record.
+[Report an issue](https://github.com/bibobrain/spots-table-companion/issues/new/choose) with the Action, dog-card faces and filled spaces, Yard dice, Bone pool, action Bones, and the result you tried to record.
 
 ## Credits
 

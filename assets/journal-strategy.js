@@ -27,16 +27,17 @@
   /**
    * Return a matched, complete plan's pre-action BUST probability, or null.
    *
-   * A record's own probability describes its observed outcome, not its risk.
-   * It must still be present: the settlement code deliberately clears that
-   * field when the recorded placement/spending departs from the frozen plan.
+   * New records explicitly preserve their frozen plan's outcome probability
+   * even when the settled result cannot carry a comparable rarity probability.
+   * Legacy records still require their original observed-outcome probability.
+   * Either value must match the same outcome bucket in the saved distribution.
    * A distribution with an unresolved new-card branch is not a complete risk.
    * Zero BUST risk is valid; callers must compare with null, not truthiness.
    */
   function riskOf(record) {
     if (!object(record) || !['fill', 'bust', 'reward'].includes(record.kind)) return null;
-    const observed = probability(record.probability);
-    if (observed === null || observed <= 0) return null;
+    const outcomeProbability = probability(record.probabilityScope === 'planned-outcome' ? record.planProbability : record.probability);
+    if (outcomeProbability === null || outcomeProbability <= 0) return null;
     const snapshot = record.calculationSnapshot;
     const distribution = object(snapshot) && snapshot.distribution;
     if (!object(distribution) ||
@@ -65,7 +66,7 @@
       expected = fills[record.bucket];
     } else return null;
     if (!(expected > 0) ||
-        Math.abs(observed - expected) > MATCH_EPSILON * Math.max(observed, expected)) return null;
+        Math.abs(outcomeProbability - expected) > MATCH_EPSILON * Math.max(outcomeProbability, expected)) return null;
     return bust;
   }
 

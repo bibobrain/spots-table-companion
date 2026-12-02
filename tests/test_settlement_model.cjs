@@ -12,7 +12,7 @@ const engine={needs:Game.needs,applyDig:Game.applyDig,hist:context.hist,process:
 const baseParams={paws:0,threshold:0,fetch:0,top:1,rounds:2,walkExtra:1,rolloverExtra:0,digSteps:[],boltRolls:3,source:'none',src:1};
 let number=0;
 function check(name,run){run();number++;console.log('ok '+number+' - '+name);}
-function game(cards,patch={}){let g=Game.newGame(1);cards.forEach(f=>{g=Game.addDog(g,f);});return Game.amend(g,patch);}
+function game(cards,patch={}){let g=Game.newGame(1);cards.forEach(f=>{g=Game.addDog(g,f);});return Game.amend(g,{...patch,actionBones:patch.actionBones??patch.bones??0});}
 function pending(g,options={}){
  const mode=options.mode||'normal',params={...baseParams,...options.params};
  let baseYardDice=g.yardDice===null?null:g.yardDice.slice(),baseYard=g.yard;
@@ -25,11 +25,11 @@ function pending(g,options={}){
   }
   baseYard=baseYardDice.reduce((sum,face)=>sum+face,0);
  }
- return {mode,type:'1',before:g,work:Game.board(g),params,baseYard,baseYardDice,buriedDice:[],firstHit:0,reward:false,spent:0,selected:[],d:{invalid:false},...options,params};
+ return {mode,type:'1',before:g,work:Game.board(g),params,baseYard,baseYardDice,buriedDice:[],firstHit:0,reward:false,spent:0,policyBudget:g.actionBones,declaredSpend:g.actionBones,selected:[],d:{invalid:false},...options,params};
 }
 function ref(g,card,slot){return {dogId:g.cards[card].id,slot};}
 function examine(p,work=p.work){return SV.analyze(p,work,engine);}
-function prepTrack(p){context.trackDist(Game.needs(p.work),p.baseYard,p.before.bones);}
+function prepTrack(p){context.trackDist(Game.needs(p.work),p.baseYard,p.policyBudget);}
 
 check('Sprint cannot invent Yard points when its only die was placed',()=>{
  const g=game([[1,2]]),p=pending(g,{mode:'sprint',selected:[ref(g,0,0)]});
@@ -92,7 +92,7 @@ check('Play Dead can reroll an unsafe burial and then collect a safe face',()=>{
  const g=game([[1]],{yardDice:[2,3],bones:1}),p=pending(g,{mode:'playdead',reward:true,spent:1,face:1});
  assert.deepEqual(examine(p).yards,[6]);assert.equal(examine(p).probabilityCompatible,true);
 });
-check('Track unavoidable BUST uses zero bones because every policy has the same value',()=>{
+check('Track reference support stops at zero bones when every policy has the same value',()=>{
  const g=game([[1]],{yardDice:[1,6],bones:1}),p=pending(g,{mode:'track',type:'bust'});prepTrack(p);
  assert.equal(examine(p).probabilityCompatible,true);p.spent=1;assert.equal(examine(p).probabilityCompatible,false);
 });
@@ -122,7 +122,7 @@ check('micro floating-point overshoot is accepted without hiding genuinely inval
  assert.equal(SV.normalizedProbability(1.0000000000000029),1);assert.equal(SV.normalizedProbability(1.1),null);assert.equal(SV.normalizedProbability(0),null);assert.equal(SV.normalizedProbability(.25),.25);
 });
 function setCoreBoard(g,params) {
- context.table=g;context.yard=g.yard;context.dice=g.dice;context.bones=g.bones;context.dogs=g.cards.length;
+ context.table=g;context.yard=g.yard;context.dice=g.dice;context.bones=g.actionBones;context.bonePool=g.bones;context.dogs=g.cards.length;
  context.spots=g.cards.map(c=>{const a=[0,0,0,0,0,0];if(!c.scored)c.faces.forEach((f,i)=>{if(!c.filled[i])a[f-1]++;});return a;});
  context.params={...baseParams,...params};
 }
@@ -293,5 +293,111 @@ check('the extended Hunt limit does not accept oversized or unrelated batches',(
 check('twelve sequential rolls with repeated faces keep distinct multi-digit states',()=>{
  const d=context.sequenceDist(Array.from({length:12},()=>[1,'normal',{}]),[11,10,0,0,0,0],0,0);
  assert.ok(Math.abs(d.fills[12]-4082/6**12)<1e-15);
+});
+function freezePlan(p){
+ setCoreBoard(p.before,p.params);
+ p.d=JSON.parse(JSON.stringify(context.compute(p.mode)));
+ p.planProbability=p.d.invalid||p.type==='resource'?null:p.type==='bust'?p.d.bust:
+  p.type==='unknown'?p.d.unknown:p.type==='5+'?p.d.fills.slice(5).reduce((sum,v)=>sum+v,0):p.d.fills[Number(p.type)];
+ p.probability=SV.normalizedProbability(p.planProbability);
+ return p;
+}
+check('safe settlement deducts declared two from a five-bone pool and ignores stale spent input',()=>{
+ const g=game([[1]],{dice:1,bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{spent:0,selected:[ref(g,0,0)]})),before=JSON.stringify(p);
+ const plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);
+ assert.equal(plan.budget,2);assert.equal(plan.poolBefore,5);assert.equal(plan.probabilityMatched,true);
+ assert.ok(Math.abs(plan.probability-91/216)<1e-12);
+ assert.equal(JSON.stringify(p),before,'review and cancellation do not mutate the pending action');
+ assert.equal(g.bones,5);assert.equal(g.actionBones,2);assert.ok(Object.isFrozen(plan));
+ const out=Game.settle(g,{event:{id:'fixed-safe',kind:'fill',bucket:1,actualFilled:1,probability:plan.probability,
+  planProbability:plan.planProbability,bonesSpent:plan.spent},filled:p.selected,yardDiceAfter:[],bonesAfter:plan.remaining});
+ assert.equal(out.bones,3);assert.equal(out.actionBones,0);assert.equal(out.records[0].bonesSpent,2);
+ assert.equal(out.records[0].beforeBoard.bones,5);assert.equal(out.records[0].afterBoard.bones,3);
+});
+check('a legal safe outcome with a different stopping cost remains directly settleable',()=>{
+ const g=game([[1,2,3,4],[5,6]],{dice:1,bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{spent:0,selected:[ref(g,0,0)]}));
+ const plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);
+ assert.deepEqual(plan.report.burials,[[]]);assert.equal(plan.probabilityMatched,false);
+ assert.equal(plan.planProbability,1);assert.equal(plan.probability,null);
+});
+check('safe zero uses the declared cost and retains its original bucket probability',()=>{
+ const g=game([[1]],{dice:1,bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{type:'0',spent:0,buriedDice:[2]})),plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.remaining,3);assert.equal(plan.spent,2);
+ assert.ok(Math.abs(plan.probability-125/216)<1e-12);
+});
+check('resource actions use inventory for their reward and spend no action bones',()=>{
+ const g=game([[1,2,3,4]],{bones:5,actionBones:2});
+ for(const [mode,expected,params] of [['beg',8,{paws:2}],['chew',11,{}],['stay',8,{facedown:3}],['gobble',8,{}]]){
+  const p=freezePlan(pending(g,{mode,type:'resource',params,spent:2}));
+  const plan=SV.settlementPlan(p,p.work,engine);
+  assert.equal(plan.ok,true,mode);assert.equal(plan.spent,0,mode);assert.equal(plan.remaining,5,mode);
+  assert.equal(p.d.resource,expected,mode);assert.equal(plan.probability,null);
+ }
+});
+check('Play Dead keeps gross reward separate from action cost and net inventory gain',()=>{
+ const g=game([[1]],{yardDice:[4],bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{mode:'playdead',type:'3',params:{playdead:'bury'},reward:true,face:3,buriedDice:[3]}));
+ const plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);assert.equal(plan.probabilityMatched,true);
+ const out=Game.settle(g,{event:{id:'fixed-reward',kind:'reward',actualFilled:0,bucket:3,buriedFace:3,rewardBones:3,
+  probability:plan.probability,planProbability:plan.planProbability,bonesSpent:plan.spent},yardDiceAfter:[4,3],bonesAfter:plan.remaining+3});
+ assert.equal(out.bones,6);assert.equal(out.actionBones,0);assert.equal(out.records[0].rewardBones,3);
+ assert.equal(out.records[0].bonesSpent,2);assert.equal(out.bones-g.bones,1);
+});
+check('safe Play Dead at an empty Yard keeps declared accounting despite early-stop reference support',()=>{
+ const g=game([[1]],{bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{mode:'playdead',type:'3',params:{playdead:'bury'},reward:true,face:3,buriedDice:[3]}));
+ const plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);
+ assert.equal(plan.probability,null);assert.ok(Math.abs(plan.planProbability-1/6)<1e-12);
+});
+check('Track safe endpoints can settle when a policy trace is unavailable',()=>{
+ const g=game([[1,2,3,4],[5,6]],{bones:5,actionBones:1});
+ const p=freezePlan(pending(g,{mode:'track',selected:[ref(g,0,0)],buriedDice:[1,1]}));
+ for(const trackSupport of [()=>undefined,()=>({safeBurials:[]})]){
+  const plan=SV.settlementPlan(p,p.work,{...engine,trackSupport});
+  assert.equal(plan.ok,true);assert.equal(plan.spent,1);assert.equal(plan.remaining,4);
+  assert.equal(plan.probability,null);assert.equal(plan.planProbability,p.planProbability);
+ }
+});
+check('a larger pool never silently increases the action probability budget',()=>{
+ const probabilities=[5,10].map(bones=>{
+  const g=game([[1]],{dice:1,bones,actionBones:2});
+  const p=freezePlan(pending(g,{selected:[ref(g,0,0)]})),plan=SV.settlementPlan(p,p.work,engine);
+  assert.equal(plan.remaining,bones-2);return plan.planProbability;
+ });
+ assert.equal(probabilities[0],probabilities[1]);assert.ok(Math.abs(probabilities[0]-91/216)<1e-12);
+});
+check('zero action bones preserve a nonempty inventory on safe settlement',()=>{
+ const g=game([[1]],{dice:1,bones:5,actionBones:0});
+ const p=freezePlan(pending(g,{selected:[ref(g,0,0)]})),plan=SV.settlementPlan(p,p.work,engine);
+ assert.equal(plan.ok,true);assert.equal(plan.spent,0);assert.equal(plan.remaining,5);
+ assert.ok(Math.abs(plan.probability-1/6)<1e-12);
+});
+check('the fixed plan refuses illegal amounts and edits to frozen action values',()=>{
+ const base=pending(game([[1]],{bones:5,actionBones:2}));
+ for(const patch of [{declaredSpend:6},{declaredSpend:-1},{declaredSpend:1.5},{policyBudget:6},{policyBudget:NaN},{policyBudget:0},{declaredSpend:0}]){
+  assert.equal(SV.costPlan({...base,...patch}).ok,false,JSON.stringify(patch));
+ }
+ assert.equal(SV.costPlan({...base,before:{...base.before,bones:1}}).ok,false);
+ assert.equal(SV.costPlan({...base,before:{...base.before,bones:Infinity}}).ok,false);
+});
+check('legacy pending without action fields retains an explicit compatibility fallback',()=>{
+ const base=pending(game([[1]],{bones:5,actionBones:2}));
+ const current={...base};delete current.policyBudget;delete current.declaredSpend;
+ assert.equal(SV.costPlan(current).spent,2);
+ const legacy={...current,before:{...current.before}};delete legacy.before.actionBones;
+ assert.equal(SV.costPlan(legacy).spent,5);assert.equal(SV.costPlan(legacy).remaining,0);
+});
+check('the shared resolver rejects invented burial faces without adjusting the fixed cost',()=>{
+ const g=game([[1]],{dice:1,bones:5,actionBones:2});
+ const p=freezePlan(pending(g,{selected:[ref(g,0,0)],buriedDice:[2]}));
+ assert.equal(SV.costPlan(p).spent,2);assert.equal(SV.settlementPlan(p,p.work,engine).ok,false);
+ assert.equal(g.bones,5);assert.equal(g.actionBones,2);
 });
 console.log(number+' settlement integration checks passed');

@@ -27,6 +27,124 @@ function frozen(value) {
   return value;
 }
 
+test('action Bones are separate from the pool and only a pool reduction clamps the budget', () => {
+  const empty = G.newGame(1000);
+  assert.equal(empty.bones, 0); assert.equal(empty.actionBones, 0);
+  const stocked = G.amend(empty, { bones: 5 });
+  assert.equal(stocked.actionBones, 0, 'adding stock does not assign it to the next action');
+  const selected = frozen(G.amend(stocked, { actionBones: 2 }));
+  assert.equal(selected.bones, 5); assert.equal(selected.actionBones, 2);
+  const raised = G.amend(selected, { bones: 8 });
+  assert.equal(raised.actionBones, 2);
+  const reduced = G.amend(selected, { bones: 1 });
+  assert.equal(reduced.bones, 1); assert.equal(reduced.actionBones, 1);
+  assert.equal(selected.bones, 5); assert.equal(selected.actionBones, 2);
+  assert.throws(() => G.amend(selected, { actionBones: 6 }), /不能超过骨头池/);
+  assert.throws(() => G.amend(selected, { bones: 1, actionBones: 2 }), /不能超过骨头池/);
+  const together = G.amend(selected, { bones: 1, actionBones: 1 });
+  assert.equal(together.bones, 1); assert.equal(together.actionBones, 1);
+  for (const actionBones of [-1, 1.5, '2', null, undefined, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => G.amend(selected, { actionBones }), /本次用骨/);
+  }
+  const maximum = G.amend(empty, { bones: Number.MAX_SAFE_INTEGER, actionBones: Number.MAX_SAFE_INTEGER });
+  assert.equal(maximum.actionBones, Number.MAX_SAFE_INTEGER);
+  assert.deepEqual(G.restore(JSON.stringify(maximum)), maximum);
+});
+
+test('safe, BUST, reward, resource and refill settlements consume only their recorded stock change and reset action Bones', () => {
+  const initial = frozen(G.amend(start([[1, 2]]), { bones: 5, actionBones: 2 }));
+  const scenarios = [
+    { kind: 'fill', bonesAfter: 3, bonesSpent: 2, filled: [ref(initial, 0, 0)], yardDiceAfter: [] },
+    { kind: 'bust', bonesAfter: 3, bonesSpent: 2, filled: [] },
+    { kind: 'reward', bonesAfter: 4, bonesSpent: 2, rewardBones: 1, buriedFace: 1, filled: [], yardDiceAfter: [1] },
+    { kind: 'resource', bonesAfter: 11, bonesSpent: 0, rewardBones: 6, filled: [], yardDiceAfter: [] },
+    { kind: 'unknown', bonesAfter: 3, bonesSpent: 2, filled: [], yardDiceAfter: [] }
+  ];
+  for (const scenario of scenarios) {
+    const { kind, bonesAfter, bonesSpent, filled, yardDiceAfter } = scenario;
+    const e = event('pool-' + kind, kind, kind === 'fill' ? 1 : null, kind === 'resource' ? null : 0.2, {
+      actualFilled: filled.length, bonesSpent,
+      calculationSnapshot: { mode: kind === 'resource' ? 'chew' : kind === 'reward' ? 'playdead' : 'normal', bones: 2, boneStock: 5 },
+      ...(scenario.rewardBones === undefined ? {} : { rewardBones: scenario.rewardBones }),
+      ...(scenario.buriedFace === undefined ? {} : { buriedFace: scenario.buriedFace })
+    });
+    const after = kind === 'bust' ? G.bust(initial, e, bonesAfter) : G.settle(initial, { event: e, filled, yardDiceAfter, bonesAfter });
+    assert.equal(after.bones, bonesAfter, kind);
+    assert.equal(after.actionBones, 0, kind + ' starts the next action with no assigned Bones');
+    const record = after.records[0];
+    assert.equal(record.beforeBoard.bones, 5, kind);
+    assert.equal(record.beforeBoard.actionBones, 2, kind);
+    assert.equal(record.afterBoard.bones, bonesAfter, kind);
+    assert.equal(record.afterBoard.actionBones, 0, kind);
+    assert.equal(record.bonesSpent, bonesSpent, kind);
+    assert.equal(record.probability, e.probability, kind);
+    assert.equal(record.calculationSnapshot.bones, 2, kind);
+    assert.deepEqual(G.restore(JSON.stringify(after)), after, kind);
+  }
+  assert.equal(initial.bones, 5); assert.equal(initial.actionBones, 2);
+  assert.deepEqual(initial.records, []);
+  const undo = G.restore(JSON.stringify(initial));
+  assert.deepEqual(undo, initial, 'the whole-table Undo snapshot restores stock and the previous action budget');
+});
+
+test('legacy saves retain pool balances and historical evidence while the current action starts at zero', () => {
+  const current = G.amend(start([[1, 2]]), { bones: 5, actionBones: 2 });
+  const legacy = G.bust(current, event('legacy-pool', 'bust', null, 0.2, {
+    bonesSpent: 2, calculationSnapshot: { mode: 'normal', bones: 5 }
+  }), 3);
+  delete legacy.actionBones;
+  delete legacy.records[0].beforeBoard.actionBones;
+  delete legacy.records[0].afterBoard.actionBones;
+  const evidence = JSON.stringify(legacy.records);
+  const restored = G.restore(JSON.stringify(legacy));
+  assert.equal(restored.bones, 3); assert.equal(restored.actionBones, 0);
+  assert.equal(JSON.stringify(restored.records), evidence, 'migration does not retrofit action budgets into old records');
+  assert.equal(restored.records[0].beforeBoard.bones, 5);
+  assert.equal(restored.records[0].afterBoard.bones, 3);
+  assert.equal(restored.records[0].calculationSnapshot.bones, 5);
+  assert.ok(!Object.hasOwn(G.board(legacy.records[0].beforeBoard), 'actionBones'));
+  assert.deepEqual(G.restore(JSON.stringify(restored)), restored, 'the migrated save reloads without further changes');
+});
+
+test('restore rejects invalid live and snapshot action budgets rather than spending unavailable stock', () => {
+  const initial = G.amend(start([[1, 2]]), { bones: 5, actionBones: 2 });
+  const good = G.bust(initial, event('budget-save', 'bust', null, 0.2, { bonesSpent: 2 }), 3);
+  for (const field of ['live', 'before', 'after']) {
+    const original = field === 'live' ? good : field === 'before' ? good.records[0].beforeBoard : good.records[0].afterBoard;
+    for (const value of [-1, 0.5, '1', null, original.bones + 1, Number.MAX_SAFE_INTEGER + 1]) {
+      const changed = G.clone(good);
+      const target = field === 'live' ? changed : field === 'before' ? changed.records[0].beforeBoard : changed.records[0].afterBoard;
+      target.actionBones = value;
+      assert.equal(G.restore(JSON.stringify(changed)), null, field + ' invalid budget ' + value);
+    }
+  }
+});
+
+test('saved planned-outcome odds preserve zero and reject missing or out-of-range reference probabilities', () => {
+  const initial = start([[1, 2]]);
+  const good = G.bust(initial, event('scoped-probability', 'bust', null, null, {
+    probabilityScope: 'planned-outcome', planProbability: 0
+  }));
+  for (const planProbability of [null, 0, 0.25, 1]) {
+    const saved = G.clone(good); saved.records[0].planProbability = planProbability;
+    const restored = G.restore(JSON.stringify(saved));
+    assert.deepEqual(restored, saved);
+    assert.equal(restored.records[0].planProbability, planProbability);
+  }
+  for (const planProbability of [-0.01, 1.01, '0.25', false, {}, [], undefined]) {
+    const damaged = G.clone(good); damaged.records[0].planProbability = planProbability;
+    assert.equal(G.restore(JSON.stringify(damaged)), null, 'invalid scoped plan probability ' + String(planProbability));
+  }
+  for (const literal of ['1e999', '-1e999']) {
+    const nonfinite = JSON.stringify(good).replace('"planProbability":0', '"planProbability":' + literal);
+    assert.equal(G.restore(nonfinite), null, 'nonfinite JSON number must not become plan evidence');
+  }
+  const legacy = G.clone(good);
+  delete legacy.records[0].probabilityScope;
+  delete legacy.records[0].planProbability;
+  assert.deepEqual(G.restore(JSON.stringify(legacy)), legacy, 'records without the new scope retain their original contract');
+});
+
 test('repeated faces are distinct slots, including four identical faces', () => {
   const initial = frozen(start([[4, 4], [1, 1, 1, 1]]));
   const one = G.toggleSpot(initial, initial.cards[0].id, 0);

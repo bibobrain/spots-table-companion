@@ -30,11 +30,11 @@ function close(a,b) {assert.ok(Math.abs(a-b)<1e-11,`${a} differs from ${b}`);}
 function game(faces=[[1]], patch={}) {
   let g=Game.newGame(1000);
   for(const card of faces)g=Game.addDog(g,card);
-  return Game.amend(g,patch);
+  return Game.amend(g,{...patch,actionBones:patch.actionBones??patch.bones??0});
 }
 function pending(g, mode='normal', overrides={}) {
   const params={...defaults,paws:Game.totalBonus(g),...overrides};
-  Object.assign(context,{table:Game.clone(g),yard:g.yard,dice:g.dice,bones:g.bones,dogs:g.cards.length,params});
+  Object.assign(context,{table:Game.clone(g),yard:g.yard,dice:g.dice,bones:g.actionBones,bonePool:g.bones,dogs:g.cards.length,params});
   context.spots=g.cards.map(c=>{const counts=[0,0,0,0,0,0];if(!c.scored)c.faces.forEach((f,i)=>{if(!c.filled[i])counts[f-1]++;});return counts;});
   const d=plain(context.compute(mode));
   const work=Game.board(g);
@@ -53,7 +53,7 @@ function pending(g, mode='normal', overrides={}) {
     for(const card of g.cards){const slot=card.faces.findIndex((face,i)=>!card.scored&&face===params.src&&card.filled[i]);if(slot>=0){sourcePick={dogId:card.id,slot};break;}}
   }
   return {type:'bust',mode,before:Game.clone(g),work,params,d,sourcePick,
-    probability:SV.normalizedProbability(d.bust),spent:g.bones,
+    probability:SV.normalizedProbability(d.bust),spent:g.actionBones,policyBudget:g.actionBones,declaredSpend:g.actionBones,
     baseYard,baseYardDice,firstHit,selected:[],buriedDice:[],reward:d.reward==='treat'};
 }
 function resolvedWork(p){
@@ -64,7 +64,7 @@ function resolvedWork(p){
 function resolve(p, suppliedEngine=engine) {return SV.bustPlan(p,resolvedWork(p),suppliedEngine);}
 function record(g,p,plan,id='locked-bust') {
   const event={id,kind:'bust',probability:plan.probability,actualFilled:0,source:p.mode,
-    bonesSpent:plan.spent,calculationSnapshot:{mode:p.mode,bones:p.before.bones,
+    bonesSpent:plan.spent,planProbability:plan.planProbability,probabilityScope:'planned-outcome',calculationSnapshot:{mode:p.mode,bones:p.policyBudget,bonePool:p.before.bones,
       params:p.params,distribution:p.d,bustPlan:plan}};
   if(p.baseYard>7&&Array.isArray(p.baseYardDice))event.attemptedYardDice=p.baseYardDice;
   return Game.bust(g,event,plan.remaining);
@@ -137,27 +137,28 @@ test('Dig safe adjustment followed by rolled BUST uses the plan budget',()=>{
   const plan=resolve(p);assert.equal(plan.ok,true);assert.equal(plan.spent,2);
   assert.equal(plan.policy,'whole-batch-until-safe-fill');
 });
-test('Track unavoidable BUST preserves Bones under the actual tie policy',()=>{
+test('Track stopping policy cannot replace the declared action cost',()=>{
   const g=game([[1]],{yardDice:[1,6],bones:2}),p=pending(g,'track'),plan=resolve(p);
-  assert.equal(plan.ok,true);assert.equal(plan.spent,0);assert.equal(plan.remaining,2);
-  assert.equal(plan.policy,'track-policy');close(plan.probability,1);
-  assert.equal(record(g,p,plan).bones,2);
+  assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,0);
+  assert.equal(plan.probabilityMatched,false);assert.equal(plan.probability,null);close(plan.planProbability,1);
+  assert.equal(record(g,p,plan).bones,0);
 });
 test('Track with a possible escape consumes its budget on BUST',()=>{
   const p=pending(game([[1,2,3]],{yardDice:[1,6],bones:2}),'track'),plan=resolve(p);
   assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,0);
   assert.ok(plan.probability>0&&plan.probability<1);
 });
-test('Track missing support is not guessed from the visible Bones number',()=>{
+test('Track missing support retains declared accounting without inventing policy eligibility',()=>{
   const p=pending(game([[1,2,3]],{yardDice:[1,6],bones:1}),'track');
   const plan=resolve(p,{...engine,trackSupport:()=>undefined});
-  assert.equal(plan.ok,false);assert.ok(plan.reason.includes('Track'));assert.equal(plan.spent,undefined);
+  assert.equal(plan.ok,true);assert.ok(plan.unrankedReason.includes('Track'));assert.equal(plan.spent,1);
+  assert.equal(plan.probability,null);assert.equal(plan.planProbability,p.probability);
 });
 test('ambiguous or malformed Track support never picks an arbitrary cost',()=>{
   const p=pending(game([[1,2,3]],{yardDice:[1,6],bones:1}),'track');
   for(const costs of [[0,1],[],[-1],[2],[0.5]]){
     const plan=resolve(p,{...engine,trackSupport:()=>({bust:new Set(costs)})});
-    assert.equal(plan.ok,false,String(costs));assert.equal(plan.spent,undefined);
+    assert.equal(plan.ok,true,String(costs));assert.equal(plan.spent,1);assert.equal(plan.probability,null);
   }
 });
 test('representative Track states have one cost per reachable BUST bucket',()=>{
@@ -173,7 +174,7 @@ test('representative Track states have one cost per reachable BUST bucket',()=>{
   for(const {cards,yard} of fixtures)for(const bones of [0,1,2]){
     const p=pending(game(cards,{yardDice:yard,bones}),'track');
     const costs=Array.from(engine.trackSupport(Game.needs(p.work),p.baseYard,bones).bust);
-    if(p.d.bust>0){assert.equal(costs.length,1);assert.ok(costs[0]===0||costs[0]===bones);assert.equal(resolve(p).spent,costs[0]);}
+    if(p.d.bust>0){assert.equal(costs.length,1);assert.ok(costs[0]===0||costs[0]===bones);assert.equal(resolve(p).spent,bones);assert.equal(resolve(p).probabilityMatched,costs.includes(bones));}
     else {assert.equal(costs.length,0);assert.equal(resolve(p).ok,true);assert.equal(resolve(p).probabilityMatched,false);assert.equal(resolve(p).spent,bones);}
   }
 });
@@ -184,7 +185,7 @@ test('zero-probability BUST retains frozen full-budget accounting without invent
   assert.equal(impossible.d.bust,0);assert.equal(plan.ok,true);
   assert.equal(plan.accountingResolved,true);assert.equal(plan.probabilityMatched,false);
   assert.equal(plan.spent,2);assert.equal(plan.remaining,0);assert.equal(plan.probability,null);
-  assert.equal(plan.policy,'fixed-manual-plan');assert.equal(plan.costPolicy,'frozen-budget');
+  assert.equal(plan.policy,'fixed-declared-action');assert.equal(plan.costPolicy,'declared-action');
   assert.ok(Object.isFrozen(plan));assert.equal(impossible.spent,0);
   assert.equal(plan.reasonCode,'zero-bust-probability');assert.ok(plan.unrankedReason.includes('概率为 0'));
   const out=record(impossible.before,impossible,plan);
@@ -217,14 +218,15 @@ test('invalid Track can have no computed support and still retain manual frozen-
   assert.equal(plan.ok,true);assert.equal(plan.spent,3);assert.equal(plan.probability,null);
   assert.equal(plan.reasonCode,'invalid-plan');
 });
-test('corrupt Track support never becomes a manual fallback, including on an invalid plan',()=>{
+test('invalid Track evidence never changes or prevents declared accounting',()=>{
   const p=pending(game([],{bones:3}),'track');
   for(const support of [{bust:new Set([0,1])},{bust:new Set([-1])},{bust:[]},{}]){
     const plan=resolve(p,{...engine,trackSupport:()=>support});
-    assert.equal(plan.ok,false);assert.equal(plan.accountingResolved,false);assert.equal(plan.probabilityMatched,false);
+    assert.equal(plan.ok,true);assert.equal(plan.accountingResolved,true);assert.equal(plan.probabilityMatched,false);
+    assert.equal(plan.spent,3);assert.equal(plan.probability,null);
   }
   const zero=pending(game(Array.from({length:6},(_,i)=>[i+1,i+1,i+1,i+1]),{bones:2}),'track');
-  assert.equal(resolve(zero,{...engine,trackSupport:()=>undefined}).ok,false);
+  assert.equal(resolve(zero,{...engine,trackSupport:()=>undefined}).ok,true);
 });
 test('explicit pre-roll manual Retrieve and Dig retain zero cost',()=>{
   const retrieve=pending(game([[1]],{yardDice:[1,6],bones:3}),'retrieve',{top:2});
@@ -307,5 +309,41 @@ test('one committed BUST remains one record and one undo snapshot',()=>{
   assert.equal(out.records.length,1);assert.equal(out.cards[0].filled[0],false);
   assert.throws(()=>record(out,p,plan,'single-bust'));
   assert.deepEqual(Game.clone(before),filled,'existing Undo snapshot restores the complete pre-BUST state');
+});
+test('a five-bone pool and a two-bone action settle BUST to three with the two-bone probability',()=>{
+  const g=game([[1]],{yardDice:[1,6],dice:1,bones:5,actionBones:2}),p=pending(g);
+  p.planProbability=p.d.bust;p.spent=5;
+  const plan=SV.settlementPlan(p,p.work,engine),out=record(g,p,plan,'separate-pool');
+  assert.equal(plan.ok,true);assert.equal(plan.poolBefore,5);assert.equal(plan.budget,2);
+  assert.equal(plan.spent,2);assert.equal(plan.remaining,3);close(plan.probability,125/216);
+  assert.equal(plan.planProbability,p.d.bust);assert.equal(p.spent,5);
+  assert.equal(out.bones,3);assert.equal(out.actionBones,0);assert.equal(g.bones,5);assert.equal(g.actionBones,2);
+  assert.equal(out.records[0].beforeBoard.bones,5);assert.equal(out.records[0].afterBoard.bones,3);
+  assert.deepEqual(Game.restore(JSON.stringify(out)),out);
+});
+test('BUST with zero declared spend preserves an existing pool',()=>{
+  const g=game([[1]],{yardDice:[1,6],dice:1,bones:5,actionBones:0}),p=pending(g),plan=resolve(p);
+  assert.equal(plan.ok,true);assert.equal(plan.spent,0);assert.equal(plan.remaining,5);close(plan.probability,5/6);
+  assert.equal(record(g,p,plan).bones,5);
+});
+test('pre-roll Retrieve and Dig BUST preserve the complete separate pool',()=>{
+  const retrieve=pending(game([[1]],{yardDice:[1,6],bones:5,actionBones:2}),'retrieve',{top:2});
+  const dig=pending(game([[1,2,3]],{yardDice:[3,4],bones:5,actionBones:2}),'dig',{digSteps:[{index:0,delta:1}]});
+  for(const p of [retrieve,dig]){
+    const plan=resolve(p);assert.equal(plan.ok,true);assert.equal(plan.spent,0);assert.equal(plan.remaining,5);
+    assert.equal(plan.declaredSpend,2);assert.equal(plan.probability,1);assert.equal(record(p.before,p,plan).bones,5);
+  }
+});
+test('Track reference policy never refunds a declared expense from a separate pool',()=>{
+  const p=pending(game([[1]],{yardDice:[1,6],bones:5,actionBones:2}),'track');
+  p.planProbability=p.d.bust;
+  const plan=resolve(p);assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);
+  assert.equal(plan.planProbability,1);assert.equal(plan.probability,null);assert.equal(plan.probabilityMatched,false);
+});
+test('zero reference BUST probability is retained without creating a rarity claim',()=>{
+  const p=pending(game([[1,2,3,4],[5,6]],{dice:1,bones:5,actionBones:2}));
+  p.planProbability=0;
+  const plan=resolve(p);assert.equal(plan.ok,true);assert.equal(plan.spent,2);assert.equal(plan.remaining,3);
+  assert.equal(plan.planProbability,0);assert.equal(plan.probability,null);assert.equal(plan.probabilityMatched,false);
 });
 console.log(JSON.stringify({passed,source:SOURCE,module:MODULE,scope:'actual frozen calculation core plus isolated bustPlan helper; no UI execution'}));

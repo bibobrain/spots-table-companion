@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.1
+
+- Added a separate Bone pool for total stock. The Bones beside Dice now set the amount used for the current action.
+- Safe results and BUST deduct that frozen amount directly, with a read-only balance summary in the confirmation dialog.
+- Bones received enter the pool. Resource actions use the full stock, and a BUST before rolling spends no reroll Bones.
+- The action amount resets after settlement. Cancel preserves it; Undo restores it with the pool, board and record.
+- Existing saves retain their stock and historical records, with the new action amount initialized to zero.
+- Journal entries distinguish pool balances, action spending and the frozen plan probability.
+
 ## 1.0.0
 
 - Richer contextual remarks across results and Actions, selected from the complete 10,000-entry phrase collection.

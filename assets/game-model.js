@@ -89,6 +89,9 @@
     if (Object.prototype.hasOwnProperty.call(value, 'yardDice') && value.yardDice !== null && yardDiceTotal(value.yardDice) !== value.yard) error('庭院骰面与总点数不一致。');
     integer(value.dice, 1, 12, '骰子数量必须在 1–12 颗之间。');
     integer(value.bones, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
+    // Old record snapshots did not distinguish the pool from an action budget.
+    // Preserve that absence; a present budget must always fit its own pool.
+    if (Object.prototype.hasOwnProperty.call(value, 'actionBones')) integer(value.actionBones, 0, value.bones, '本次用骨数量必须是非负安全整数，且不能超过骨头池库存。');
   }
   function probability(value) {
     if (value === null || value === undefined || value === 0) return null;
@@ -148,6 +151,9 @@
     if (!KINDS.has(record.kind)) error('结算类型无效。');
     if (!Object.prototype.hasOwnProperty.call(record, 'probability')) error('结算记录缺少概率字段。');
     probability(record.probability);
+    if (record.probabilityScope === 'planned-outcome' && record.planProbability !== null &&
+        (typeof record.planProbability !== 'number' || !Number.isFinite(record.planProbability) ||
+         record.planProbability < 0 || record.planProbability > 1)) error('方案概率必须是 0–100% 之间的数值，或明确记为暂无概率。');
     integer(record.actualFilled, 0, MAX_CARDS * MAX_SPOTS, '实际填入颗数无效。');
     if (record.kind === 'fill') bucketValid(record.bucket, record.actualFilled);
     if (record.kind === 'bust' && record.actualFilled !== 0) error('爆掉不能保留本次填入颗数。');
@@ -174,6 +180,7 @@
     integer(state.nextDogId, 1, Number.MAX_SAFE_INTEGER - 1, '下一张狗牌编号无效。');
     integer(state.nextEventId, 1, Number.MAX_SAFE_INTEGER - 1, '下一次结算编号无效。');
     boardValid(state);
+    integer(state.actionBones, 0, state.bones, '本次用骨数量必须是非负安全整数，且不能超过骨头池库存。');
     if (state.cards.some(c => /^dog-\d+$/.test(c.id) && Number(c.id.slice(4)) >= state.nextDogId)) error('下一张狗牌编号与已有牌冲突。');
     if (!Array.isArray(state.records) || state.records.length > MAX_RECORDS) error('本局记录数量无效。');
     const ids = new Set();
@@ -195,11 +202,13 @@
   function next(state) { const out = clone(state); out.revision += 1; return out; }
   function board(state) {
     boardValid(state);
-    return clone({ cards: state.cards, yard: state.yard, yardDice: knownYardDice(state), dice: state.dice, bones: state.bones });
+    const snapshot = { cards: state.cards, yard: state.yard, yardDice: knownYardDice(state), dice: state.dice, bones: state.bones };
+    if (Object.prototype.hasOwnProperty.call(state, 'actionBones')) snapshot.actionBones = state.actionBones;
+    return clone(snapshot);
   }
   function newGame(now = Date.now()) {
     timestamp(now, '对局开始时间无效。');
-    return { schema: 1, id: 'game-' + now.toString(36), startedAt: now, endedAt: null, revision: 0, nextDogId: 1, nextEventId: 1, cards: [], yard: 0, yardDice: [], dice: 2, bones: 0, records: [] };
+    return { schema: 1, id: 'game-' + now.toString(36), startedAt: now, endedAt: null, revision: 0, nextDogId: 1, nextEventId: 1, cards: [], yard: 0, yardDice: [], dice: 2, bones: 0, actionBones: 0, records: [] };
   }
   function needs(state) {
     boardValid(state);
@@ -275,9 +284,13 @@
   function amend(state, patch) {
     editable(state);
     if (!plain(patch)) error('桌面调整数据无效。');
-    if (Object.keys(patch).some(k => !['yard', 'yardDice', 'dice', 'bones'].includes(k))) error('只能调整 Yard、骰子和骨头。');
+    if (Object.keys(patch).some(k => !['yard', 'yardDice', 'dice', 'bones', 'actionBones'].includes(k))) error('只能调整 Yard、骰子、骨头池和本次用骨。');
     const out = next(state);
-    for (const key of ['dice', 'bones']) if (Object.prototype.hasOwnProperty.call(patch, key)) out[key] = patch[key];
+    for (const key of ['dice', 'bones', 'actionBones']) if (Object.prototype.hasOwnProperty.call(patch, key)) out[key] = patch[key];
+    if (Object.prototype.hasOwnProperty.call(patch, 'bones') && !Object.prototype.hasOwnProperty.call(patch, 'actionBones')) {
+      integer(out.bones, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
+      out.actionBones = Math.min(out.actionBones, out.bones);
+    }
     if (Object.prototype.hasOwnProperty.call(patch, 'yardDice')) {
       const total = yardDiceTotal(patch.yardDice);
       if (Object.prototype.hasOwnProperty.call(patch, 'yard') && patch.yard !== total) error('庭院骰面与总点数不一致。');
@@ -326,7 +339,7 @@
     integer(bonesAfter, 0, MAX_RESOURCE, '骨头数量必须是非负安全整数。');
     const out = next(state);
     out.cards.forEach(card => { if (!card.scored) card.filled.fill(false); });
-    out.yard = 0; out.yardDice = []; out.bones = bonesAfter;
+    out.yard = 0; out.yardDice = []; out.bones = bonesAfter; out.actionBones = 0;
     return appendRecord(state, out, event, 0, [], []);
   }
   function settle(state, options) {
@@ -371,7 +384,7 @@
       if (card.filled[ref.slot]) error('这个位置已经放有骰子。');
       card.filled[ref.slot] = true;
     });
-    out.yard = yardAfter; out.yardDice = yardDiceAfter; out.bones = bonesAfter;
+    out.yard = yardAfter; out.yardDice = yardDiceAfter; out.bones = bonesAfter; out.actionBones = 0;
     return appendRecord(state, out, event, filled.length, filled, emptied);
   }
   function endGame(state) {
@@ -411,6 +424,9 @@
     try {
       if (typeof json !== 'string' || json.length > 10000000) return null;
       const state = JSON.parse(json);
+      // The former Bones control was stock as well as the calculation input.
+      // Retain that stock and start a fresh action without inventing a budget.
+      if (plain(state) && !Object.prototype.hasOwnProperty.call(state, 'actionBones')) state.actionBones = 0;
       valid(state);
       // Migrate only the live board. Historical snapshots retain exactly the
       // evidence they originally held, including absent Yard faces.

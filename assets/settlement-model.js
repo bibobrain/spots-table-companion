@@ -35,6 +35,49 @@
     return value;
   }
 
+  const owns = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
+  const policyBudgetOf = p => owns(p, 'policyBudget') ? p.policyBudget :
+    owns(p.before, 'actionBones') ? p.before.actionBones : p.before.bones;
+  const isPreRollBust = p => p.type === 'bust' && ['retrieve','dig'].includes(p.mode) && p.baseYard > 7;
+  function referenceProbability(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
+    return value === 0 ? 0 : normalizedProbability(value);
+  }
+  function frozenProbability(p) {
+    return referenceProbability(owns(p, 'planProbability') ? p.planProbability : p.probability);
+  }
+  function distributionProbability(p) {
+    if (!p.d || p.d.invalid || p.type === 'resource') return null;
+    if (p.type === 'bust') return referenceProbability(p.d.bust);
+    if (p.type === 'unknown') return referenceProbability(p.d.unknown);
+    if (!Array.isArray(p.d.fills)) return null;
+    if (p.type === '5+') return referenceProbability(total(p.d.fills.slice(5)));
+    return referenceProbability(p.d.fills[Number(p.type)]);
+  }
+
+  // Inventory and this action's declared cost are separate. Neither support
+  // tracing nor a result-dialog input may change the frozen accounting plan.
+  // The old inventory-as-budget default is only for legacy pending fixtures;
+  // production pending objects supply both fields and before.actionBones.
+  function costPlan(p) {
+    const refuse = reason => Object.freeze({ok:false,accountingResolved:false,probabilityMatched:false,reason});
+    if (!p || !p.before) return refuse('缺少本次行动的骨头记录。');
+    const poolBefore = p.before.bones, budget = policyBudgetOf(p);
+    const declaredSpend = owns(p, 'declaredSpend') ? p.declaredSpend :
+      owns(p.before, 'actionBones') ? p.before.actionBones : budget;
+    if (!Number.isSafeInteger(poolBefore) || poolBefore < 0) return refuse('骨头池数量无效。');
+    if (!Number.isSafeInteger(budget) || budget < 0 || budget > poolBefore) return refuse('本次方案用骨必须在骨头池数量以内。');
+    if (!Number.isSafeInteger(declaredSpend) || declaredSpend < 0 || declaredSpend > poolBefore) return refuse('本次用骨必须在骨头池数量以内。');
+    if (owns(p.before, 'actionBones') && (!Number.isSafeInteger(p.before.actionBones) || p.before.actionBones < 0 ||
+        p.before.actionBones > poolBefore || budget !== p.before.actionBones || declaredSpend !== p.before.actionBones)) {
+      return refuse('本次用骨与行动开始时的记录不一致。');
+    }
+    const preRollBust = isPreRollBust(p), resource = p.type === 'resource';
+    const spent = resource || preRollBust ? 0 : declaredSpend;
+    return Object.freeze({ok:true,accountingResolved:true,poolBefore,budget,declaredSpend,spent,
+      remaining:poolBefore-spent,costPolicy:resource?'resource-action':preRollBust?'pre-roll-bust':'declared-action'});
+  }
+
   function stagesFor(p, work) {
     const par = p.params, mode = p.mode;
     const ordinary = {normal:p.before.dice,fetch:8,guard:4,hunt:2+par.paws,search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:par.source==='none'?2:3,playdead:1};
@@ -67,6 +110,8 @@
     const invalid = (reason, verified = true) => burialReport(p.baseYard, [], [], reason, verified);
     if (!counts) return invalid('所选空位已变化，请重新选择。');
     if (!Number.isSafeInteger(p.spent) || p.spent < 0 || p.spent > p.before.bones) return invalid('本次花费的骨头数量无效。');
+    const budget = policyBudgetOf(p), withinBudget = p.spent <= budget;
+    if (!Number.isSafeInteger(budget) || budget < 0 || budget > p.before.bones) return invalid('当前重掷方案的用骨数量无效。');
     if (p.type === 'resource') return burialReport(p.before.yard, [[]], []);
     if (p.d && p.d.invalid) return invalid('当前方案没有有效概率，这次只记录结果。');
 
@@ -89,17 +134,16 @@
           !sameBurial(expectedBase, p.baseYardDice) || total(expectedBase) !== p.baseYard) return invalid('前置行动后的庭院骰面不一致，请重新选择结果。');
     } else if (p.type !== 'bust') return invalid('请先补录当前庭院的实际骰面，再结算掷骰。', false);
 
-    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + (expectedBase ? burialKey(expectedBase) : '?') + '|' + counts.join(',') + '|' + p.spent + '|' + p.face + '|' + p.type;
+    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + (expectedBase ? burialKey(expectedBase) : '?') + '|' + counts.join(',') + '|' + budget + '|' + p.spent + '|' + p.face + '|' + p.type;
     let cache = memo.get(p);
     if (!cache) { cache = new Map(); memo.set(p, cache); }
     if (cache.has(cacheKey)) return cache.get(cacheKey);
     const finish = result => { cache.set(cacheKey, result); return result; };
-    const budget = p.before.bones;
-    const mismatchText = '实际花骨或结算结果不符合当前重掷方案，这次记结果、不计稀有度。';
+    const mismatchText = '保留事前方案概率；本条结算不参与稀有度比较。';
 
     if (p.reward) {
       const safe = Math.max(0, Math.min(6, 7-p.baseYard));
-      const compatible = p.type === 'bust' ? p.spent === budget : (p.spent === 0 || safe < 6);
+      const compatible = withinBudget && (p.type === 'bust' ? p.spent === budget : (p.spent === 0 || safe < 6));
       if (p.type === 'bust') return finish({...invalid(compatible?'':mismatchText),probabilityCompatible:compatible});
       const rightBucket = p.type === '5+' ? p.face >= 5 : p.face === Number(p.type);
       const burials = Number.isInteger(p.face) && p.face >= 1 && p.face <= safe && rightBucket ? [[p.face]] : [];
@@ -118,7 +162,7 @@
       if (['retrieve', 'dig'].includes(p.mode) && baseYard > 7) compatible = !!expectedBase && p.spent === 0;
       else if (p.mode === 'track' && budget > 0) {
         const support = engine.trackSupport?.(need, baseYard, budget);
-        if (!support) return finish(invalid('这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
+        if (!support?.bust || typeof support.bust.has !== 'function') return finish(invalid('这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
         compatible = support.bust.has(p.spent);
       } else compatible = p.spent === budget;
       return finish({...invalid(compatible?'':mismatchText),probabilityCompatible:compatible});
@@ -156,9 +200,9 @@
       if (!raw.exact) return finish(invalid('当前计算缺少实际埋骰信息，不能核实结算。', false));
       const rows = raw.options.filter(o => same(o.need,target));
       const burials = rows.map(row => row.buriedDice);
-      if (budget === 0) return finish(burialReport(baseYard, burials, burials));
+      if (budget === 0) return finish(burialReport(baseYard, burials, p.spent === 0 ? burials : [], p.spent === 0 ? '' : mismatchText));
       const support = engine.trackSupport?.(need,baseYard,budget);
-      if (!support?.safeBurials) return finish(burialReport(baseYard, burials, [], '这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
+      if (!support?.safeBurials || typeof support.safeBurials.has !== 'function') return finish(burialReport(baseYard, burials, [], '这次未核实 Track 的重掷路径，保留结果、不计稀有度。', false));
       const compatible = rows.filter(row => support.safeBurials.has(counts.join(',')+'|'+row.yr+'|'+burialKey(row.buriedDice)+'|'+p.spent)).map(row => row.buriedDice);
       return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
     }
@@ -186,8 +230,9 @@
           if (used) {
             if (out.hit === 0) used = budget <= p.spent ? 1n << BigInt(budget) : 0n;
             else if (raw.failure) {
-              let first = 0; while (first <= p.spent && !has(used,first)) first++;
-              used = through(p.spent) ^ through(first-1);
+              const last = Math.min(p.spent,budget);
+              let first = 0; while (first <= last && !has(used,first)) first++;
+              used = through(last) ^ through(first-1);
             }
           }
           const buriedDice = orderedDice(state.buriedDice.concat(out.buriedDice));
@@ -200,7 +245,7 @@
     }
     if (p.type !== 'unknown') for (const state of states.values()) terminal(state);
     const rows = [...burialMasks.values()], burials = rows.map(row => row.dice);
-    const compatible = rows.filter(row => has(row.used,p.spent)).map(row => row.dice);
+    const compatible = withinBudget ? rows.filter(row => has(row.used,p.spent)).map(row => row.dice) : [];
     return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
   }
 
@@ -214,17 +259,15 @@
     return diceValid(p.buriedDice) && result.compatibleBurials.some(dice => sameBurial(dice,p.buriedDice));
   }
 
-  // A BUST is settled against the already frozen plan. This resolver never
-  // accepts a manually selected spent value and never solves a new policy.
-  // Accounting can be resolved even when the event has no model probability:
-  // preserve rc24's frozen full-budget default (zero for an explicit pre-roll
-  // BUST), but mark that manual record unranked. Corrupt source/support evidence
-  // is rejected before this fallback, rather than being laundered as manual.
+  // A BUST uses the declared action cost, even when the reference strategy
+  // would have stopped sooner. Policy support controls comparison eligibility,
+  // never inventory. Actual source dice and the frozen board remain validated.
   function bustPlan(p, work, engine) {
     const refuse = reason => Object.freeze({ok:false, accountingResolved:false, probabilityMatched:false, reason});
     if (!p || p.type !== 'bust' || !p.before || !p.d || !p.params || !engine || typeof engine.needs !== 'function') return refuse('请重新选择 BUST 结果。');
-    const budget = p.before.bones;
-    if (!Number.isSafeInteger(budget) || budget < 0) return refuse('当前方案的骨头数量无效。');
+    const accounting = costPlan(p);
+    if (!accounting.ok) return accounting;
+    const {budget,spent} = accounting;
     if (!Array.isArray(p.before.cards) || !Array.isArray(work?.cards) || work.cards.length !== p.before.cards.length) return refuse('原狗牌信息已变化，请重新选择结果。');
 
     // Validate the actual Dogpile source before even an invalid/zero-odds
@@ -276,48 +319,66 @@
       return refuse('前置行动后的庭院骰面不一致，请重新选择结果。');
     }
 
-    const preRollBust = ['retrieve','dig'].includes(p.mode) && p.baseYard > 7;
+    const preRollBust = isPreRollBust(p);
+    const planProbability = frozenProbability(p), expectedProbability = distributionProbability(p);
+    if (!p.d.invalid && planProbability !== null && planProbability !== expectedProbability) return refuse('冻结概率与原方案分布不一致，请重新选择结果。');
     const manual = (reasonCode,unrankedReason) => {
-      const spent = preRollBust ? 0 : budget;
-      return Object.freeze({ok:true,accountingResolved:true,probabilityMatched:false,budget,spent,remaining:budget-spent,
-        probability:null,policy:'fixed-manual-plan',costPolicy:preRollBust?'pre-roll-bust':'frozen-budget',reasonCode,unrankedReason});
+      return Object.freeze({...accounting,probabilityMatched:false,planProbability,
+        probability:null,policy:'fixed-declared-action',reasonCode,unrankedReason});
     };
-    const probability = normalizedProbability(p.probability), distributionProbability = normalizedProbability(p.d.bust);
-    if (!p.d.invalid && probability !== null && probability !== distributionProbability) return refuse('冻结概率与原方案分布不一致，请重新选择结果。');
+    if (p.d.invalid) return manual('invalid-plan',p.d.note || '当前方案没有有效概率，已按本次用骨记录爆掉。');
+    if (p.d.bust === 0) return manual('zero-bust-probability','原方案下 BUST 概率为 0，按本次用骨记录结果，不计稀有度。');
+    if (!(planProbability > 0) || !(expectedProbability > 0)) return manual('probability-unavailable','未保存有效事前概率，按本次用骨记录结果。');
 
-    let costs = null;
     if (p.mode === 'track' && budget > 0) {
       const support = engine.trackSupport?.(engine.needs(work),p.baseYard,budget);
       if (support != null) {
-        if (!support.bust || typeof support.bust[Symbol.iterator] !== 'function' || typeof support.bust.has !== 'function') return refuse('Track 重掷证据已损坏，请重新计算。');
-        costs = Array.from(support.bust);
-        if (costs.length > 1 || costs.some(cost => !Number.isSafeInteger(cost) || cost < 0 || cost > budget) ||
-            (!p.d.invalid && ((distributionProbability !== null && costs.length !== 1) || (p.d.bust === 0 && costs.length !== 0)))) {
-          return refuse('Track 重掷证据与冻结方案不一致，请重新计算。');
+        if (!support.bust || typeof support.bust[Symbol.iterator] !== 'function' || typeof support.bust.has !== 'function') return manual('track-support-unavailable','本次用骨已固定；缺少可核实的 Track 策略路径，不计稀有度。');
+        const costs = Array.from(support.bust);
+        if (costs.length !== 1 || costs.some(cost => !Number.isSafeInteger(cost) || cost < 0 || cost > budget)) {
+          return manual('track-support-unavailable','本次用骨已固定；Track 策略路径记录不完整，不计稀有度。');
         }
-      } else if (!p.d.invalid) return refuse('尚未核实这次 Track 的重掷方案。');
+      } else return manual('track-support-unavailable','本次用骨已固定；未保存 Track 策略路径，不计稀有度。');
     }
-    if (p.d.invalid) return manual('invalid-plan',p.d.note || '当前方案没有有效概率，按冻结的骨头方案记录爆掉。');
-    if (p.d.bust === 0) return manual('zero-bust-probability','当前方案下 BUST 概率为 0，按冻结的骨头方案记录结果，不计稀有度。');
-    if (probability === null || distributionProbability === null) return manual('probability-unavailable','当前没有有效的事前 BUST 概率，按冻结的骨头方案记录结果。');
 
-    let spent = budget, policy = p.reward ? 'burial-until-safe' : 'whole-batch-until-safe-fill';
-    if (preRollBust) { spent = 0; policy = 'pre-roll-bust'; }
-    else if (p.mode === 'track') {
-      if (budget > 0) spent = costs[0];
-      policy = 'track-policy';
-    }
+    const policy = preRollBust ? 'pre-roll-bust' : p.mode === 'track' ? 'track-policy' :
+      p.reward ? 'burial-until-safe' : 'whole-batch-until-safe-fill';
 
     // Replace, rather than trust, p.spent. A hidden input or a stale pending
-    // value cannot change the cost or erase the frozen event probability.
+    // value cannot change the cost or erase the frozen reference probability.
     const report = analyze({...p,spent},work,engine);
     if (!report.verified || !report.probabilityCompatible) {
       if (p.mode === 'retrieve' && preRollBust && beforeDice === null) {
         return manual('legacy-yard-faces','旧记录只有庭院总点数，未保存实际骰面；固定骰已使总点数超过 7，按掷骰前 BUST 记 0 花骨，不计稀有度。');
       }
-      return refuse(report.reason || '这次 BUST 与当前方案不一致，请重新选择。');
+      return manual('policy-outcome-mismatch',report.reason || '保留事前方案概率；本条结算不参与稀有度比较。');
     }
-    return Object.freeze({ok:true,accountingResolved:true,probabilityMatched:true,budget,spent,remaining:budget-spent,probability,policy,unrankedReason:''});
+    return Object.freeze({...accounting,probabilityMatched:true,planProbability,probability:planProbability,policy,unrankedReason:''});
+  }
+
+  // Shared final review for safe outcomes and BUST. The UI can call costPlan
+  // while choosing actual placements, then this resolver at confirmation.
+  // Safe endpoints must be physically supported, but an unavailable policy
+  // trace or a different stopping cost cannot block their fixed accounting.
+  function settlementPlan(p, work, engine) {
+    if (p?.type === 'bust') return bustPlan(p,work,engine);
+    const accounting = costPlan(p);
+    if (!accounting.ok) return accounting;
+    const refuse = reason => Object.freeze({ok:false,accountingResolved:false,probabilityMatched:false,reason});
+    if (!p.d || !p.params || !work || !Array.isArray(work.cards) || !engine || typeof engine.needs !== 'function') return refuse('缺少本次结算的牌面记录。');
+    const planProbability = frozenProbability(p), expectedProbability = distributionProbability(p);
+    if (!p.d.invalid && planProbability !== null && planProbability !== expectedProbability) return refuse('冻结概率与原方案分布不一致，请重新选择结果。');
+    if (p.type === 'resource') return Object.freeze({...accounting,planProbability:null,probability:null,
+      probabilityMatched:false,policy:'resource-action',reasonCode:'resource-action',unrankedReason:''});
+    const fixed = {...p,spent:accounting.spent}, report = analyze(fixed,work,engine);
+    if (!matchesBurial(fixed,report)) return refuse(report.reason || '请按实际点面完成本次结算。');
+    const probabilityMatched = p.type !== 'unknown' && !p.d.invalid && planProbability > 0 &&
+      report.verified && matchesProbability(fixed,report);
+    const reasonCode = probabilityMatched ? '' : p.type === 'unknown' ? 'refill-node' :
+      !(planProbability > 0) ? 'probability-unavailable' : 'policy-outcome-mismatch';
+    return Object.freeze({...accounting,planProbability,probability:probabilityMatched?planProbability:null,probabilityMatched,
+      policy:'fixed-declared-action',reasonCode,unrankedReason:probabilityMatched?'':
+        p.type === 'unknown' ? '记录到补牌节点，不参与稀有度比较。' : '保留事前方案概率；本条结算不参与稀有度比较。',report});
   }
 
   /* Called once after trackDist has chosen a mask at each cached state.
@@ -358,5 +419,5 @@
     return {safe,safeBurials,bust};
   }
 
-  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,bustPlan});
+  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,costPlan,settlementPlan,bustPlan});
 }));
