@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.0.2
+
+- Strategy reviews now explain specific choices in their board context, including unscored progress, Bones used and kept, extra rolls, Action settings, Yard handling and placements.
+- The main review highlights a concrete choice with an explanation and evidence, replacing the generic mixed-risk label.
+- Choice analysis follows the recorded plan and starting board, so a lucky or unlucky outcome does not change the assessment of the same choice.
+- Repeated observations about the same records are combined in the display; additional evidence remains available to expand.
+- Removed awkward section labels and the redundant journal footnote. Existing dog names, contextual remarks and direct Bones settlement remain in place.
+
 ## 1.0.1
 
 - Added a separate Bone pool for total stock. The Bones beside Dice now set the amount used for the current action.

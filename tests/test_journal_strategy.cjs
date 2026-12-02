@@ -122,7 +122,7 @@ check('model save and restore keep plan risk separate from the rarest comparable
   assert.equal(restored.records[0].planProbability, planned.planProbability);
   assert.equal(restored.records[0].probabilityScope, 'planned-outcome');
   assert.equal(Strategy.riskOf(restored.records[0]), 0.999);
-  assert.equal(Strategy.summarize(restored.records).key, 'bold');
+  assert.equal(Strategy.summarize(restored.records).focusId, 'choice-empty-risk');
   assert.equal(Game.summarize(restored).highlight, null);
   const comparable = record(0.9, { id: 'comparable' });
   const after = Game.settle(restored, { event: comparable, filled: [{ dogId: restored.cards[0].id, slot: 1 }], yardDiceAfter: [] });
@@ -193,13 +193,14 @@ check('numeric roundoff is tolerated without accepting substantially invalid mas
 check('one record gives a scoped conclusion without requiring any dog cards', () => {
   for (const risk of [0.1, 0.35, 0.8]) {
     const result = Strategy.summarize([record(risk)]);
-    assert.equal(result.title, risk >= 0.5 ? '悬崖边遛狗' : risk <= 0.2 ? 'Safety first' : 'Cross your paws');
+    assert.equal(result.title, risk >= 0.5 ? '这次冒了些险' : risk <= 0.2 ? '这次风险较低' : '这次仍有爆掉的可能');
     assert.equal(result.recordCount, 1);
     assert.equal(result.knownRiskCount, 1);
-    assert.match(result.basis, /1 笔已记录/);
+    assert.match(result.basis, /已记录 1 次行动/);
+    assert.equal(result.focusId, null);
   }
-  assert.equal(Strategy.summarize([record(0.35)]).title, 'Cross your paws');
-  assert.equal(Strategy.summarize([record(0.8)]).title, '悬崖边遛狗');
+  assert.equal(Strategy.summarize([record(0.35)]).title, '这次仍有爆掉的可能');
+  assert.equal(Strategy.summarize([record(0.8)]).title, '这次冒了些险');
 });
 
 check('majorities, mixed extremes and middle plans produce bounded descriptive styles', () => {
@@ -210,8 +211,8 @@ check('majorities, mixed extremes and middle plans produce bounded descriptive s
   assert.equal(key([0.1, 0.4]), 'measured');
   assert.equal(key([0.4, 0.8]), 'measured');
   assert.equal(key([0.21, 0.49]), 'measured');
-  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, 'Suits me');
-  assert.equal(Strategy.summarize([record(0.5), record(0.8)]).title, '悬崖边遛狗');
+  assert.equal(Strategy.summarize([record(0.21), record(0.49)]).title, '这些选择都有一定风险');
+  assert.equal(Strategy.summarize([record(0.5), record(0.8)]).title, '多数时候选了高风险方案');
 });
 
 check('only comparable records vote, with visible scope for the remaining records', () => {
@@ -219,10 +220,10 @@ check('only comparable records vote, with visible scope for the remaining record
     record(0.1), record(0.9, { probability: null }), { kind: 'resource' }, { kind: 'unknown' }
   ]);
   assert.equal(result.key, 'steady');
-  assert.equal(result.title, 'Safety first');
+  assert.equal(result.title, '这次风险较低');
   assert.equal(result.recordCount, 4);
   assert.equal(result.knownRiskCount, 1);
-  assert.match(result.basis, /4 笔已记录 · 1 次方案可比/);
+  assert.match(result.basis, /已记录 4 次行动，其中 1 次有完整概率/);
 });
 
 check('bone spending, Yard, event labels and fills do not invent strategy evidence', () => {
@@ -240,13 +241,13 @@ check('bone spending, Yard, event labels and fills do not invent strategy eviden
 
 check('resource-only, new-card, legacy and empty journals have readable honest fallbacks', () => {
   for (const [records, key, title] of [
-    [[{ kind: 'resource', source: 'Beg' }], 'resources', '零花钱'],
-    [[{ kind: 'resource' }, { kind: 'resource' }], 'resources', '吃货'],
-    [[{ kind: 'unknown', probability: 0.1 }], 'new-card', "Who's There?"],
-    [[{ kind: 'unknown' }, { kind: 'unknown' }], 'new-card', 'The more the merrier'],
-    [[{ kind: 'fill', probability: 0.001, calculationSnapshot: {} }], 'unrated', 'Hmm'],
-    [[{ kind: 'resource' }, { kind: 'bust', probability: 0.1 }], 'unrated', '我再想想'],
-    [[], 'empty', '跃跃欲试']
+    [[{ kind: 'resource', source: 'Beg' }], 'resources', ''],
+    [[{ kind: 'resource' }, { kind: 'resource' }], 'resources', ''],
+    [[{ kind: 'unknown', probability: 0.1 }], 'new-card', ''],
+    [[{ kind: 'unknown' }, { kind: 'unknown' }], 'new-card', ''],
+    [[{ kind: 'fill', probability: 0.001, calculationSnapshot: {} }], 'unrated', ''],
+    [[{ kind: 'resource' }, { kind: 'bust', probability: 0.1 }], 'unrated', ''],
+    [[], 'empty', '']
   ]) {
     const result = Strategy.summarize(records);
     assert.equal(result.key, key);
@@ -255,7 +256,7 @@ check('resource-only, new-card, legacy and empty journals have readable honest f
     assert.equal(result.title, title);
     assert.equal(result.text, '');
     assert.ok(result.basis.length > 0, 'record scope and missing-evidence facts remain visible');
-    if (key === 'unrated') assert.match(result.basis, /暂无可比的事前风险/);
+    if (key === 'unrated') assert.match(result.basis, /暂时没有完整的方案信息/);
   }
   assert.equal(Strategy.summarize(null).key, 'empty');
   assert.equal(Strategy.summarize([null, false, []]).key, 'empty');
@@ -311,16 +312,17 @@ check('browser and CommonJS exports agree and expose a frozen API', () => {
     Strategy.summarize([record(0.75)]));
 });
 
-check('reviewed strategy titles distinguish comparable scope without changing classification', () => {
+check('plain risk fallback keeps its scope and does not invent a mixed style or changing risk', () => {
   const summary = risks => Strategy.summarize(risks.map(risk => record(risk)));
-  assert.equal(summary([0.1]).title, 'Safety first');
-  assert.equal(summary([0.1, 0.2]).title, '稳如老狗');
-  assert.equal(summary([0.1, 0.9]).title, '每样来一点');
-  assert.equal(summary([0.1, 0.1, 0.9]).title, '稳如老狗', 'a two-thirds majority precedes the mixed title');
-  assert.equal(summary([0.5, 0.8, 0.1]).title, '悬崖边遛狗');
-  assert.equal(summary([0.1, 0.4]).title, 'Suits me', 'the remainder is not a claim every plan was middle-risk');
-  assert.equal(Strategy.summarize([record(0.1), { kind: 'resource' }]).title, 'Safety first');
-  assert.equal(Strategy.summarize([record(0.1, { probability: null }), { kind: 'resource' }]).title, '我再想想');
+  assert.equal(summary([0.1]).title, '这次风险较低');
+  assert.equal(summary([0.1, 0.2]).title, '多数时候选了低风险方案');
+  assert.equal(summary([0.1, 0.9]).title, '这几次的风险不一样');
+  assert.equal(summary([0.1, 0.1, 0.9]).key, 'steady', 'a two-thirds majority precedes the mixed fallback');
+  assert.equal(summary([0.5, 0.8, 0.1]).key, 'bold');
+  assert.equal(summary([0.1, 0.4]).title, '这些选择都有一定风险');
+  assert.equal(summary([0.3, 0.3]).title, '这些选择都有一定风险', 'identical risks are not called different choices');
+  assert.equal(Strategy.summarize([record(0.1), { kind: 'resource' }]).title, '这次风险较低');
+  assert.equal(Strategy.summarize([record(0.1, { probability: null }), { kind: 'resource' }]).title, '');
 });
 
 console.log('Journal strategy: ' + number + ' checks passed.');

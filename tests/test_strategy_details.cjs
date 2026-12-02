@@ -36,24 +36,24 @@ const mixedRiskRecords=()=>[
 ];
 test('mixed exposure situations remain distinct while the default view keeps one risk group',()=>{
  const report=S.summarizeDetails(mixedRiskRecords(),{limit:4});
- const risks=report.details.filter(item=>item.group==='risk-context');
+ const risks=report.details.filter(item=>item.group==='risk-context'&&item.kind==='fact');
  assert.deepEqual(risks.map(item=>[item.id,item.copyKey,item.recordIds]),[
   ['risk-exposure-high','exposedHigh',['loaded-high']],
   ['risk-exposure-low','exposedLow',['loaded-low']],
   ['risk-empty-high','emptyHigh',['bare-high']]
  ]);
  assert.equal(report.selected.filter(item=>item.group==='risk-context').length,1);
- assert.deepEqual(report.more.filter(item=>item.group==='risk-context').map(item=>item.copyKey),['exposedLow','emptyHigh']);
+ assert.deepEqual(report.more.filter(item=>item.group==='risk-context').map(item=>item.id),['choice-risk-protect','choice-empty-risk']);
  const visible=[...report.selected,...report.more].map(item=>item.id);
- assert.equal(new Set(visible).size,visible.length);assert.equal(visible.length,report.details.length);
+ assert.equal(new Set(visible).size,visible.length);assert.equal(visible.length+report.hiddenIds.length,report.details.length);
 });
 test('removing a supporting record removes only its exposure situation and preserves stable IDs',()=>{
  const records=mixedRiskRecords(),snapshot=JSON.stringify(records);
- const original=S.inspect(records).details.filter(item=>item.group==='risk-context');
+ const original=S.inspect(records).details.filter(item=>item.group==='risk-context'&&item.kind==='fact');
  for(const removed of records){
   const remaining=records.filter(record=>record.id!==removed.id);
   const report=S.summarizeDetails(remaining,{limit:4});
-  const risks=report.details.filter(item=>item.group==='risk-context');
+  const risks=report.details.filter(item=>item.group==='risk-context'&&item.kind==='fact');
   assert.deepEqual(risks.map(item=>item.id),original.filter(item=>!item.recordIds.includes(removed.id)).map(item=>item.id));
   assert.ok(risks.every(item=>item.recordIds.length===1 && !item.recordIds.includes(removed.id)));
   assert.equal(report.selected.filter(item=>item.group==='risk-context').length,1);
@@ -169,7 +169,7 @@ test('Undo recomputation and source immutability need no persistent counters',()
 test('compact selection uses at most five distinct groups and retains expandable details',()=>{
  const report=S.summarizeDetails([roll(),roll({id:'r2',mode:'run',params:{rounds:2}})],{limit:4});
  assert.equal(report.selected.length,4);assert.equal(new Set(report.selected.map(x=>x.group)).size,4);
- assert.equal(report.selected.length+report.more.length,report.details.length);
+ assert.equal(report.selected.length+report.more.length+report.hiddenIds.length,report.details.length);
  assert.equal(S.summarizeDetails([roll()],{limit:0}).selected.length,0);
 });
 test('malformed and sparse fields fail closed',()=>{
@@ -295,7 +295,7 @@ test('new detail groups stay compact and recompute correctly after removing a re
  const records=[concentrated(),finishTwo(),resourceChange('gain',0,2)],snapshot=JSON.stringify(records);
  const report=S.summarizeDetails(records,{limit:4});
  for(const group of ['bones','yard','placement'])assert.ok(report.selected.filter(item=>item.group===group).length<=1);
- assert.equal(new Set([...report.selected,...report.more].map(item=>item.id)).size,report.details.length);
+ assert.equal(new Set([...report.selected,...report.more].map(item=>item.id)).size+report.hiddenIds.length,report.details.length);
  assert.equal(byId(report,'yard-cleared').count,2);
  const undone=S.summarizeDetails(records.slice(0,1),{limit:4});
  assert.ok(!byId(undone,'multi-dogs-completed'));assert.ok(!byId(undone,'bone-net-gain'));
@@ -324,5 +324,162 @@ test('the two-target idiom never appears for three dogs or a mixed two-and-three
    assert.equal(detail.facts.dogsMax,3);assert.equal(detail.facts.countsScore,false);
   }
  }
+});
+function decision({id='decision',mode='normal',params={},risk=.3,kind='fill',stock=5,budget=2,sourceCards,sourceYard=[2],preRoll=false,gain=3}={}) {
+ const initial=board(sourceCards||[card('choice-dog',[1,2,3,4],[true,false,false,false])],sourceYard,stock);
+ initial.actionBones=budget;
+ const next=copy(initial),placements=[];
+ if(kind==='fill'){
+  const dog=next.cards.find(c=>!c.scored&&c.filled.some(v=>!v));
+  if(dog){const slot=dog.filled.indexOf(false);dog.filled[slot]=true;placements.push({dogId:dog.id,slot});}
+ }
+ if(kind==='bust'){next.cards.forEach(c=>{if(!c.scored)c.filled=c.filled.map(()=>false);});next.yardDice=[];next.yard=0;}
+ const spent=preRoll?0:budget;
+ next.bones=stock-spent+(kind==='reward'?gain:0);next.actionBones=0;
+ const filled=kind==='reward'?gain:1;
+ const r=roll({id,mode,params,risk,kind,b:initial,a:next,filled,placements,spent});
+ if(kind==='bust')r.bucket=null;
+ if(kind==='reward'){r.rewardBones=gain;r.actualFilled=0;r.placements=[];}
+ const need=[0,0,0,0,0,0];initial.cards.forEach(c=>{if(!c.scored)c.faces.forEach((f,i)=>{if(!c.filled[i])need[f-1]++;});});
+ Object.assign(r.calculationSnapshot,{bones:budget,boneStock:stock,yard:initial.yard,need,
+  costPlan:{poolBefore:stock,budget,declaredSpend:budget,spent,remaining:stock-spent,costPolicy:preRoll?'pre-roll-bust':'declared-action'}});
+ return r;
+}
+const selectedChoices=record=>S.inspect([record]).details.filter(item=>item.kind==='choice').map(({id,title,text,basis,facts})=>({id,title,text,basis,facts}));
+const visibleIds=report=>[...report.selected,...report.more].map(item=>item.id);
+test('the same declared choice has the same assessment after a safe roll or BUST',()=>{
+ for(const budget of [0,2,5]){
+  const safe=decision({budget}),bust=decision({budget,kind:'bust'});
+  assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
+  assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
+ }
+ const r=decision(),report=S.summarize([r]);
+ assert.equal(report.focusId,'choice-bones-reserve');assert.equal(report.key,'choice');
+ assert.ok(report.text.includes('一部分'));assert.ok(report.basis.includes('留 3 根'));
+});
+test('full and nearly full unscored dogs receive different risk context without judging the outcome',()=>{
+ const fullCards=[card('full',[1,2],[true,true]),card('open',[3,4],[false,false])];
+ const safe=decision({sourceCards:fullCards,risk:.6}),bust=decision({sourceCards:fullCards,risk:.6,kind:'bust'});
+ assert.equal(S.summarize([safe]).focusId,'choice-full-dog-roll');assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
+ assert.equal(byId(S.inspect([safe]),'choice-full-dog-roll').facts.fullDogsMin,1);
+ const near=decision({sourceCards:[card('near',[1,2,3],[true,true,false])],risk:.6});
+ assert.equal(S.summarize([near]).focusId,'choice-near-full-roll');assert.ok(!byId(S.inspect([near]),'choice-full-dog-roll'));
+ const scored=decision({sourceCards:[card('full',[1,2],[true,true],true),card('open',[3,4],[false,false])],risk:.6});
+ assert.ok(!byId(S.inspect([scored]),'choice-full-dog-roll'));
+});
+test('mixed risk alone does not claim adaptation to the board',()=>{
+ const records=[roll({risk:.1,b:board([],[],0),a:board([],[],0),spent:0}),roll({risk:.8,b:board([],[],0),a:board([],[],0),spent:0})];
+ const report=S.summarize(records);
+ assert.ok(!/每样来一点|随机应变|有进有退|看情况调整/.test(report.title+report.text));
+});
+test('bone choice requires consistent separate stock and use, not the old combined number',()=>{
+ const missing=decision();delete missing.beforeBoard.actionBones;
+ const stale=decision();stale.calculationSnapshot.boneStock=9;
+ const contradictory=decision();contradictory.calculationSnapshot.costPlan.remaining=4;
+ for(const r of [missing,stale,contradictory])assert.ok(!S.inspect([r]).details.some(item=>item.id.startsWith('choice-bones-')));
+});
+test('a reward after spending all stock is not mistaken for stock reserved beforehand',()=>{
+ const r=decision({mode:'playdead',params:{playdead:'bury'},kind:'reward',stock:2,budget:2,gain:3});
+ assert.equal(r.afterBoard.bones,3);
+ const report=S.inspect([r]);
+ assert.equal(byId(report,'choice-bones-all').facts.reserveMax,0);assert.ok(!byId(report,'choice-bones-reserve'));
+ assert.ok(visibleIds(S.summarizeDetails([r])).includes('bone-income'),'gross reward remains distinct from its net balance');
+});
+test('stop choices cover each recorded continuation control and remain plans after BUST',()=>{
+ for(const [mode,params] of [['walk',{walkExtra:0}],['run',{rounds:0}],['chase',{rounds:1}],['rollover',{rolloverExtra:0}]]){
+  const safe=decision({mode,params}),bust=decision({mode,params,kind:'bust'});
+  assert.ok(byId(S.inspect([safe]),'choice-stop'),mode);assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
+ }
+ const loaded=decision({mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]});
+ assert.equal(S.summarize([loaded]).focusId,'choice-stop-with-progress');
+});
+test('continuation plans preserve quantities without claiming all batches were executed',()=>{
+ for(const [mode,params,word] of [['walk',{walkExtra:1},'再掷1颗'],['run',{rounds:3},'再掷3颗'],['chase',{rounds:3},'第3批'],['rollover',{rolloverExtra:1},'再掷1颗']]){
+  const r=decision({mode,params,kind:'bust'}),item=byId(S.inspect([r]),'choice-continue');
+  assert.ok(item.basis.includes(word));assert.equal(item.facts.planned,true);
+ }
+ const unknown=decision({mode:'walk',params:{walkExtra:1}});unknown.calculationSnapshot.distribution.unknown=.1;unknown.calculationSnapshot.distribution.fills[1]-=.1;unknown.probability-=.1;
+ assert.ok(!byId(S.inspect([unknown]),'choice-continue'));
+});
+test('Bolt stops require real paws and describe the selected stopping point even after BUST',()=>{
+ const params={paws:2,boltSet:5,boltRolls:3};
+ const safe=decision({mode:'bolt',params}),bust=decision({mode:'bolt',params,kind:'bust'});
+ assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
+ const item=byId(S.inspect([bust]),'choice-bolt-stop');assert.ok(item.text.includes('选定的停点'));assert.ok(!item.text.includes('已经达到'));assert.equal(item.facts.planned,true);
+ const invalid=decision({mode:'bolt',params:{paws:2,boltSet:6,boltRolls:3}});assert.ok(!byId(S.inspect([invalid]),'choice-bolt-stop'));
+});
+test('Dig preparation is distinguished from the final Yard and works on safe and BUST records',()=>{
+ const params={paws:2,digSteps:[{index:0,delta:-1}]};
+ const safe=decision({mode:'dig',params}),bust=decision({mode:'dig',params,kind:'bust'});safe.yardBaseDice=[1];
+ assert.deepEqual(selectedChoices(safe),selectedChoices(bust));assert.ok(byId(S.inspect([safe]),'choice-dig-room'));assert.ok(!byId(S.inspect([safe]),'yard-relief'));
+ safe.afterBoard.yard=0;safe.afterBoard.yardDice=[];
+ const shown=S.summarizeDetails([safe],{excludeId:'choice-dig-room'});
+ assert.ok(visibleIds(shown).includes('yard-cleared'),'final clearance adds information beyond lowering the Yard before rolling');
+ const mismatch=copy(safe);mismatch.yardBaseDice=[2];assert.ok(!byId(S.inspect([mismatch]),'choice-dig-room'));
+});
+test('Dig and Retrieve pre-roll BUSTs do not pretend dice were thrown or declared bones spent',()=>{
+ const dig=decision({mode:'dig',params:{paws:2,digSteps:[{index:0,delta:1}]},sourceYard:[5,2],risk:1,kind:'bust',preRoll:true});dig.attemptedYardDice=[6,2];
+ const retrieve=decision({mode:'retrieve',params:{top:6},sourceYard:[2],risk:1,kind:'bust',preRoll:true});
+ for(const [r,id] of [[dig,'choice-dig-overflow'],[retrieve,'choice-retrieve-overflow']]){
+  const report=S.inspect([r]);assert.ok(byId(report,id));assert.equal(S.summarize([r]).focusId,id);
+  assert.ok(!report.details.some(item=>item.kind==='choice'&&(item.group==='risk-context'||item.id.startsWith('choice-bones-'))));
+ }
+ const fits=decision({mode:'retrieve',params:{top:2}});assert.ok(byId(S.inspect([fits]),'choice-retrieve-fill'));
+});
+test('Play Dead explains the actual selected destination rather than praising its eventual outcome',()=>{
+ for(const target of ['bury','place']){
+  const safe=decision({mode:'playdead',params:{playdead:target},kind:target==='bury'?'reward':'fill'}),bust=decision({mode:'playdead',params:{playdead:target},kind:'bust'});
+  assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
+  assert.equal(S.summarize([safe]).focusId,'choice-playdead-'+target);
+ }
+});
+test('Fetch and Guard describe only explicit, supported preferences',()=>{
+ const target=decision({mode:'fetch',params:{fetch:2}});assert.ok(byId(S.inspect([target]),'choice-fetch-target'));
+ for(const fetch of [0,6,'2'])assert.ok(!byId(S.inspect([decision({mode:'fetch',params:{fetch}})]),'choice-fetch-target'));
+ for(const threshold of [1,2])assert.ok(byId(S.inspect([decision({mode:'guard',params:{threshold}})]),'choice-guard-small'));
+ assert.ok(byId(S.inspect([decision({mode:'guard',params:{threshold:6}})]),'choice-guard-all'));
+ assert.ok(!S.inspect([decision({mode:'guard',params:{threshold:0}})]).details.some(item=>item.id.startsWith('choice-guard-')));
+});
+test('Dogpile choice names the actual available source and does not need a fortunate result',()=>{
+ for(const [source,src] of [['yard',2],['dog',1]]){
+  const params={source,src},safe=decision({mode:'dogpile',params}),bust=decision({mode:'dogpile',params,kind:'bust'});
+  assert.deepEqual(selectedChoices(safe),selectedChoices(bust));assert.ok(byId(S.inspect([safe]),'choice-dogpile-'+source));
+ }
+ assert.ok(!byId(S.inspect([decision({mode:'dogpile',params:{source:'yard',src:6}})]),'choice-dogpile-yard'));
+});
+test('resource choice distinguishes empty stock and real Chew arithmetic without guessing history',()=>{
+ const empty={...resourceChange('empty',0,1),calculationSnapshot:{mode:'chew',params:{}}};
+ const item=byId(S.inspect([empty]),'choice-refill-empty');assert.ok(item);assert.ok(!item.text.includes('已经用完'));
+ const chew={...resourceChange('chew',5,11),calculationSnapshot:{mode:'chew',params:{}}};
+ assert.equal(S.summarize([chew]).focusId,'choice-chew-stock');
+ const wrong={...resourceChange('wrong',5,10),calculationSnapshot:{mode:'chew',params:{}}};assert.ok(!byId(S.inspect([wrong]),'choice-chew-stock'));
+});
+test('display prefers specific evidence and preserves the original facts for reaction guards',()=>{
+ const r=decision(),focus=S.summarize([r]).focusId,report=S.summarizeDetails([r],{excludeId:focus});
+ const visible=visibleIds(report);assert.ok(!visible.includes(focus));assert.ok(!visible.includes('bone-spend'));assert.ok(!visible.includes('bone-net-loss'));
+ assert.ok(byId(report,'bone-spend'));assert.ok(byId(report,'bone-net-loss'));
+ const cleared=S.summarizeDetails([concentrated()]);assert.ok(visibleIds(cleared).includes('yard-cleared'));assert.ok(!visibleIds(cleared).includes('yard-relief'));
+ const complete=S.summarizeDetails([finishTwo()]);assert.ok(visibleIds(complete).includes('multi-dogs-completed'));assert.ok(!visibleIds(complete).includes('dogs-completed'));
+});
+test('suppression covers supporting record indices and never erases another record evidence',()=>{
+ const current=decision({id:'current'}),legacy=decision({id:'legacy'});delete legacy.beforeBoard.actionBones;
+ const partial=S.summarizeDetails([current,legacy],{excludeId:'choice-bones-reserve'});assert.ok(visibleIds(partial).includes('bone-spend'));
+ const all=decision({id:'all',budget:5});
+ const collectivelyCovered=S.summarizeDetails([current,all]);assert.ok(!visibleIds(collectivelyCovered).includes('bone-spend'));assert.ok(!visibleIds(collectivelyCovered).includes('bone-net-loss'));
+ assert.deepEqual(byId(collectivelyCovered,'bone-spend').recordIndices,[0,1]);
+});
+test('reward net changes remain visible when they add information beyond declared spending',()=>{
+ const r=decision({mode:'playdead',params:{playdead:'bury'},kind:'reward',stock:5,budget:4,gain:1});
+ const ids=visibleIds(S.summarizeDetails([r],{excludeId:'choice-bones-reserve'}));
+ assert.ok(ids.includes('bone-net-loss'));assert.ok(ids.includes('bone-income'));
+ assert.equal(S.detailCopy.boneNetLoss,'骨头比之前少了');
+});
+test('choice focus and display recompute after Undo and stay stable across save and record order',()=>{
+ const records=[decision({id:'one'}),decision({id:'two',mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]})];
+ const original=JSON.stringify(records),summary=S.summarize(records);
+ assert.deepEqual(summary,S.summarize(copy(records)));assert.deepEqual(summary,S.summarize([...records].reverse()));
+ assert.equal(summary.focusId,'choice-stop-with-progress');assert.equal(S.summarize(records.slice(0,1)).focusId,'choice-bones-reserve');
+ assert.equal(JSON.stringify(records),original);
+ const report=S.summarizeDetails(records,{limit:4,excludeId:summary.focusId});assert.ok(report.selected.length<=4);assert.equal(new Set(report.selected.map(item=>item.group)).size,report.selected.length);
 });
 process.stdout.write('PASS '+n+' supplemental checks\n');

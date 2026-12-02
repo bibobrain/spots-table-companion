@@ -81,13 +81,8 @@
   function lowRisk(value) { return value <= LOW_RISK + ROUNDING_EPSILON; }
   function highRisk(value) { return value >= HIGH_RISK - ROUNDING_EPSILON; }
 
-  /**
-   * Derive a journal card from the records currently present. There is no
-   * persistent counter: undo, restore and omitted actions need no special path.
-   * Stable keys: empty, steady, bold, varied, measured, resources, new-card,
-   * unrated. Reviewed titles retain their scope in the factual basis. The empty journal
-   * title remains hidden by the page; missing risk never becomes a risk style.
-   */
+  // Prefer a supported choice to a broad risk label. Decisions are read from
+  // the saved pre-action board and settings; a lucky outcome is not a good move.
   function summarize(input) {
     const records = Array.isArray(input) ? input.filter(object) : [];
     const recordCount = records.length;
@@ -96,68 +91,64 @@
     const resourceCount = records.filter(record => record.kind === 'resource').length;
     const newCardCount = records.filter(record => record.kind === 'unknown').length;
     const counts = { recordCount, knownRiskCount };
-    const scope = recordCount + ' 笔已记录 · ' + knownRiskCount + ' 次方案可比';
-    const card = (key, title, text, basis) => ({ key, title, text, basis, ...counts });
+    const scope = '已记录 ' + recordCount + ' 次行动' + (knownRiskCount < recordCount ? '，其中 ' + knownRiskCount + ' 次有完整概率' : '');
+    const card = (key, title, text, basis, focusId = null) => ({ key, title, text, basis, focusId, ...counts });
 
     if (recordCount === 0) {
-      return card('empty', '跃跃欲试', '', '只评价已记录的操作');
+      return card('empty', '', '', '还没有记录');
     }
+    const focus = inspect(records).details.find(item => item.kind === 'choice');
+    if (focus) return card('choice', focus.title, focus.text, focus.basis, focus.id);
     if (knownRiskCount === 0) {
       if (resourceCount === recordCount) {
-        return card('resources', recordCount === 1 ? '零花钱' : '吃货',
-          '',
-          recordCount + ' 笔已记录 · 都是骨头操作');
+        return card('resources', '', '', '已记录 ' + recordCount + ' 次骨头变化');
       }
       if (newCardCount === recordCount) {
-        return card('new-card', recordCount === 1 ? "Who's There?" : 'The more the merrier',
-          '',
-          recordCount + ' 笔已记录 · 都是补新狗牌的节点');
+        return card('new-card', '', '', '已记录 ' + recordCount + ' 次补牌，后面的行动尚未记下');
       }
-      return card('unrated', recordCount === 1 ? 'Hmm' : '我再想想',
-        '',
-        recordCount + ' 笔已记录 · 暂无可比的事前风险');
+      return card('unrated', '', '', '已记录 ' + recordCount + ' 次行动，暂时没有完整的方案信息');
     }
 
     if (knownRiskCount === 1) {
       const risk = risks[0];
-      const basis = scope + ' · 事前爆掉风险 ' + percent(risk);
+      const basis = scope + ' · 当时爆掉概率 ' + percent(risk);
       if (lowRisk(risk)) {
-        return card('steady', 'Safety first',
+        return card('steady', '这次风险较低',
           '', basis);
       }
       if (highRisk(risk)) {
-        return card('bold', '悬崖边遛狗',
+        return card('bold', '这次冒了些险',
           '', basis);
       }
-      return card('measured', 'Cross your paws',
+      return card('measured', '这次仍有爆掉的可能',
         '', basis);
     }
 
     const lowCount = risks.filter(lowRisk).length;
     const highCount = risks.filter(highRisk).length;
     if (lowCount * 3 >= knownRiskCount * 2) {
-      return card('steady', '稳如老狗',
+      return card('steady', '多数时候选了低风险方案',
         '',
-        scope + ' · ' + lowCount + ' 次事前爆掉风险 ≤20%');
+        scope + ' · ' + lowCount + ' 次爆掉概率不超过 20%');
     }
     if (highCount * 3 >= knownRiskCount * 2) {
-      return card('bold', '悬崖边遛狗',
+      return card('bold', '多数时候选了高风险方案',
         '',
-        scope + ' · ' + highCount + ' 次事前爆掉风险 ≥50%');
+        scope + ' · ' + highCount + ' 次爆掉概率至少 50%');
     }
     if (lowCount > 0 && highCount > 0) {
-      return card('varied', '每样来一点',
+      return card('varied', '这几次的风险不一样',
         '',
-        scope + ' · 低风险 ' + lowCount + ' 次，高风险 ' + highCount + ' 次');
+        scope + ' · ' + lowCount + ' 次不超过 20%，' + highCount + ' 次至少 50%');
     }
-    return card('measured', 'Suits me',
+    return card('measured', '这些选择都有一定风险',
       '',
-      scope + ' · 事前爆掉风险 ' + percent(risks.reduce((a, b) => Math.min(a, b))) + '—' +
+      scope + ' · 爆掉概率 ' + percent(risks.reduce((a, b) => Math.min(a, b))) + '—' +
         percent(risks.reduce((a, b) => Math.max(a, b))));
   }
 
-  // Supplemental, record-scoped observations. These never vote on riskOf()
-  // or summarize(). Each detail retains its factual basis beside the short title.
+  // Record-scoped facts remain available to reaction guards. The presentation
+  // adds verified choices and removes only observations fully covered by them.
   const DETAIL_MODES = new Set(['normal','fetch','guard','hunt','search','scavenge','track','walk','run','chase','bolt','sprint','dogpile','rollover','dig','retrieve','trot','howl','beg','chew','gobble','playdead','stay']);
   const DETAIL_KINDS = new Set(['fill','bust','reward','resource','unknown']);
   const DETAIL_COPY = Object.freeze({
@@ -168,7 +159,7 @@
   "boneIncomeMany": "又开饭了",
   "boneSpend": "Foot the bill",
   "boneNetGain": "Sweet",
-  "boneNetLoss": "入不敷出",
+  "boneNetLoss": "骨头比之前少了",
   "bonesHeldFill": "备而不用",
   "boneStockUsedUp": "Bone dry",
   "yardRelief": "腾个地儿",
@@ -400,6 +391,77 @@
     const frozen = record.kind==='bust' ? record.attemptedYardDice : record.yardBaseDice;
     return detailSameDice(dice,frozen) ? paws : null;
   }
+  const choicePaws = cards => cards.reduce((n,c) => n + (c.scored ? 0 : Math.max(0,c.faces.length-2)),0);
+  const choiceNeeds = cards => cards.reduce((need,c) => {
+    if (!c.scored) c.faces.forEach((face,i) => { if (!c.filled[i]) need[face-1]++; });
+    return need;
+  },[0,0,0,0,0,0]);
+  const choiceRisk = matches => {
+    if (!matches.length) return '';
+    const values=matches.map(row=>row.risk),lo=Math.min(...values),hi=Math.max(...values);
+    return '当时爆掉概率 '+percent(lo)+(lo===hi?'':'–'+percent(hi));
+  };
+  function choiceBoard(record, cards) {
+    const snapshot=record.calculationSnapshot,board=record.beforeBoard;
+    if (!cards || !object(snapshot) || !object(board) || !detailInt(board.yard,0,7)) return null;
+    if (snapshot.yard!==undefined && snapshot.yard!==board.yard) return null;
+    const need=choiceNeeds(cards);
+    if (snapshot.need!==undefined && (!Array.isArray(snapshot.need) || snapshot.need.length!==6 ||
+      !Array.from(snapshot.need).every((value,i)=>value===need[i]))) return null;
+    return {need,paws:choicePaws(cards),full:cards.filter(c=>!c.scored&&c.filled.every(Boolean)).length,
+      near:cards.filter(c=>!c.scored&&c.filled.some(Boolean)&&c.filled.filter(v=>!v).length===1).length};
+  }
+  function choiceBudget(record) {
+    const before=record.beforeBoard,snapshot=record.calculationSnapshot;
+    if (!object(before) || !object(snapshot) || !detailInt(before.bones) ||
+        !detailInt(before.actionBones,0,before.bones) || snapshot.bones!==before.actionBones ||
+        (snapshot.boneStock!==undefined && snapshot.boneStock!==before.bones)) return null;
+    const budget=before.actionBones,plan=snapshot.costPlan;
+    if (plan!==undefined && (!object(plan) || plan.costPolicy!=='declared-action' ||
+      plan.poolBefore!==before.bones || plan.budget!==budget || plan.declaredSpend!==budget ||
+      plan.spent!==budget || plan.remaining!==before.bones-budget)) return null;
+    return {stock:before.bones,budget,reserve:before.bones-budget};
+  }
+  function choiceSequence(row) {
+    const p=detailParams(row.record);
+    if (!p) return null;
+    if (row.mode==='walk' && detailInt(p.walkExtra,0,1)) return {extra:p.walkExtra,label:p.walkExtra?'Walk 首批后再掷1颗':'Walk 只掷首批2颗'};
+    if (row.mode==='run' && detailInt(p.rounds,0,5)) return {extra:p.rounds,label:p.rounds?'Run 首批后再掷'+p.rounds+'颗':'Run 只掷首批3颗'};
+    if (row.mode==='chase' && detailInt(p.rounds,1,4)) return {extra:p.rounds-1,label:p.rounds>1?'Chase 选到第'+p.rounds+'批':'Chase 只掷首批1颗'};
+    if (row.mode==='rollover' && detailInt(p.rolloverExtra,0,1)) return {extra:p.rolloverExtra,label:p.rolloverExtra?'Roll Over 后再掷1颗':'Roll Over 后不追加'};
+    if (row.mode==='bolt' && row.choice && p.paws===row.choice.paws && detailInt(p.boltSet,3,12) && detailInt(p.boltRolls,1,p.boltSet)) {
+      const left=p.boltSet-p.boltRolls;
+      if (left>0 && left<=p.paws) return {extra:0,label:'Bolt 留出'+p.boltSet+'颗，计划掷'+p.boltRolls+'颗',earlyStop:true};
+    }
+    return null;
+  }
+  function choiceDig(row) {
+    const p=detailParams(row.record),before=detailDice(row.record.beforeBoard);
+    if (row.mode!=='dig' || !row.choice || !p || p.paws!==row.choice.paws || !before ||
+        !Array.isArray(p.digSteps) || !p.digSteps.length || p.digSteps.length>p.paws) return null;
+    const dice=before.slice();
+    for (let i=0;i<p.digSteps.length;i++) {
+      const step=p.digSteps[i];
+      if (!object(step) || !detailInt(step.index,0,dice.length-1) || ![-1,1].includes(step.delta) || dice[step.index]+step.delta>6) return null;
+      dice[step.index]+=step.delta;
+      if (!dice[step.index]) dice.splice(step.index,1);
+      if (dice.reduce((n,v)=>n+v,0)>7 && i<p.digSteps.length-1) return null;
+    }
+    const frozen=row.record.attemptedYardDice || row.record.yardBaseDice;
+    if (frozen!==undefined && !detailSameDice(dice,frozen)) return null;
+    return {before:row.record.beforeBoard.yard,after:dice.reduce((n,v)=>n+v,0),steps:p.digSteps.length};
+  }
+  function choiceResource(row) {
+    if (row.record.kind!=='resource' || !row.bones || row.bones.gain<=0) return false;
+    const p=detailParams(row.record),b=row.bones;
+    if (row.mode==='chew') return BigInt(b.after)===2n*BigInt(b.before)+1n;
+    if (!p) return false;
+    if (row.mode==='stay') return detailInt(p.facedown,0,5) && b.gain===p.facedown;
+    if (!row.choice) return false;
+    if (row.mode==='beg') return p.paws===row.choice.paws && b.gain===p.paws+1;
+    if (row.mode==='gobble') return b.gain===7-(row.choice.need.findLastIndex(n=>n>0)+1);
+    return false;
+  }
   function inspect(input) {
     const records = Array.isArray(input) ? input.filter(object) : [];
     const rows = records.map((record,index) => {
@@ -416,16 +478,122 @@
         walkStop=mode==='walk' && params.walkExtra===0;
       }
       return {record,index,risk,mode,placement,bones,yard,exposed,extension,walkStop,
+        choice:choiceBoard(record,cards),budget:choiceBudget(record),
         reused:kindOK?detailReused(record,placement):null,bonus:kindOK?detailBonus(record,risk):null};
     });
     const details=[];
     function add(id,copyKey,group,priority,matches,eligible,basis,facts) {
       if (!matches.length) return;
-      details.push({id,copyKey,title:detailTitle(copyKey,matches,basis,facts),copyStatus:'reviewed',group,priority,
+      details.push({id,copyKey,title:detailTitle(copyKey,matches,basis,facts),kind:'fact',copyStatus:'reviewed',group,priority,
         count:matches.length,eligibleCount:eligible.length,recordCount:records.length,
         recordIds:matches.map(row=>row.record.id).filter(id=>typeof id==='string'&&id),
         recordIndices:matches.map(row=>row.index),basis,facts});
     }
+    function choose(id,title,text,group,priority,matches,basis,facts,suppresses=[]) {
+      if (!matches.length) return;
+      details.push({id,title,text,kind:'choice',copyStatus:'reviewed',group,priority,
+        count:matches.length,eligibleCount:records.length,recordCount:records.length,
+        recordIds:matches.map(row=>row.record.id).filter(id=>typeof id==='string'&&id),
+        recordIndices:matches.map(row=>row.index),basis,facts,suppresses});
+    }
+    const choices=rows.filter(row=>row.risk!==null && row.choice && row.mode);
+    const preRollEnd=row=>row.record.calculationSnapshot.costPlan?.costPolicy==='pre-roll-bust' ||
+      (row.mode==='retrieve'&&detailInt(detailParams(row.record)?.top,1,6)&&row.choice.need[detailParams(row.record).top-1]===0&&row.record.beforeBoard.yard+detailParams(row.record).top>7) ||
+      (row.mode==='dig'&&choiceDig(row)?.after>7);
+    const rolledChoices=choices.filter(row=>!preRollEnd(row));
+    const riskChoice=(id,title,text,priority,matches,suppresses)=>choose(id,title,text,'risk-context',priority,matches,
+      matches.length+' 次 · 开始时已有 '+(matches.length?detailRange(matches.map(r=>r.exposed)):'0')+' 颗未计分骰子 · '+choiceRisk(matches),
+      {exposedMin:Math.min(...matches.map(r=>r.exposed)),exposedMax:Math.max(...matches.map(r=>r.exposed))},suppresses);
+    const full=rolledChoices.filter(row=>row.choice.full>0 && row.risk>0);
+    choose('choice-full-dog-roll','满牌后还在投','已经填满的狗牌还没计分；这次继续投掷，它们也会一起承担爆掉的风险。','risk-context',150,full,
+      full.length+' 次 · 当时有 '+(full.length?detailRange(full.map(r=>r.choice.full)):'0')+' 张满牌未计分 · '+choiceRisk(full),
+      {fullDogsMin:Math.min(...full.map(r=>r.choice.full)),fullDogsMax:Math.max(...full.map(r=>r.choice.full))},['risk-exposure-high','risk-exposure-low','choice-risk-loaded','choice-risk-protect','choice-near-full-roll']);
+    riskChoice('choice-near-full-roll','差一格，也继续试','有狗牌已经只差一格，这次仍选择继续掷；一旦爆掉，之前填上的骰子也要清掉。',148,
+      rolledChoices.filter(row=>row.choice.full===0&&row.choice.near>0&&highRisk(row.risk)),['risk-exposure-high','choice-risk-loaded']);
+    riskChoice('choice-risk-loaded','带着进度继续掷','狗牌上已有的进度，也一起承担这次爆掉的风险。',144,
+      rolledChoices.filter(row=>row.exposed>=4&&highRisk(row.risk)),['risk-exposure-high']);
+    riskChoice('choice-risk-protect','护着已填上的','狗牌上已有一些进度，这次仍选了较低风险的方案。',142,
+      rolledChoices.filter(row=>row.exposed>=4&&lowRisk(row.risk)),['risk-exposure-low']);
+    riskChoice('choice-empty-risk','空着牌试一把','狗牌上还没有需要保住的进度，这次选了风险较高的投掷。',116,
+      rolledChoices.filter(row=>row.exposed===0&&highRisk(row.risk)),['risk-empty-high']);
+
+    const budgetRows=rolledChoices.filter(row=>row.budget&&row.budget.stock>0);
+    for (const [id,title,text,priority,filter,suppresses] of [
+      ['choice-bones-held','骨头先留着','这次没有动用库存，后面的行动还可以继续用这些骨头。',124,r=>r.budget.budget===0,['bones-held-fill']],
+      ['choice-bones-reserve','骨头留一手','这次只用一部分，剩下的继续留在骨头池。',128,r=>r.budget.budget>0&&r.budget.reserve>0,['bone-spend','bone-net-loss']],
+      ['choice-bones-all','这次把骨头全用上','行动开始时的骨头全部投入这一次，没有事先留下一部分。',130,r=>r.budget.budget===r.budget.stock,['bone-stock-used-up','bone-spend','bone-net-loss']]
+    ]) {
+      const matches=budgetRows.filter(filter);
+      const covered=suppresses.filter(key=>key!=='bone-net-loss'||matches.every(row=>row.bones&&row.bones.gain===0));
+      choose(id,title,text,'bones',priority,matches,matches.length+' 次 · 本次用 '+(matches.length?detailRange(matches.map(r=>r.budget.budget)):'0')+' 根，原库存留 '+(matches.length?detailRange(matches.map(r=>r.budget.reserve)):'0')+' 根',
+        {budgetMin:Math.min(...matches.map(r=>r.budget.budget)),budgetMax:Math.max(...matches.map(r=>r.budget.budget)),reserveMin:Math.min(...matches.map(r=>r.budget.reserve)),reserveMax:Math.max(...matches.map(r=>r.budget.reserve))},covered);
+    }
+
+    const sequences=choices.map(row=>({...row,sequence:choiceSequence(row)})).filter(row=>row.sequence);
+    const sequenceBasis=matches=>{
+      const labels=[...new Set(matches.map(row=>row.sequence.label))].sort();
+      return matches.length+' 次 · '+labels.slice(0,3).join('；')+(labels.length>3?'等'+labels.length+'种设置':'');
+    };
+    const stopping=sequences.filter(row=>row.sequence.extra===0),loadedStop=stopping.filter(row=>row.exposed>=4||row.choice.full>0||row.choice.near>0);
+    choose('choice-stop-with-progress','有了进度，先不追加','这次没有安排追加投掷，先按选定的数量来。','plans',146,loadedStop,sequenceBasis(loadedStop),{planned:true},['walk-stop-plans','choice-stop']);
+    choose('choice-stop','这次不追加','方案里只选了这一轮，没有安排后续加投。','plans',126,stopping,sequenceBasis(stopping),{planned:true},['walk-stop-plans']);
+    const continuing=sequences.filter(row=>row.sequence.extra>0);
+    choose('choice-continue','再多掷一点','这次预先选了追加投掷，争取多填一些空位。','plans',132,continuing,sequenceBasis(continuing),{planned:true},['extension-plans']);
+
+    const digging=choices.map(row=>({...row,dig:choiceDig(row)})).filter(row=>row.dig);
+    const reduced=digging.filter(row=>row.dig.after<row.dig.before),overfilled=digging.filter(row=>row.dig.after>7);
+    choose('choice-dig-room','先腾庭院，再掷','先用 Dig 调低庭院点数，给接下来的两颗骰子留出空间。','yard',140,reduced,
+      reduced.length+' 次 · 投掷前减少 '+(reduced.length?detailRange(reduced.map(r=>r.dig.before-r.dig.after)):'0')+' 点',{preRoll:true},['bonus-plans']);
+    choose('choice-dig-overflow','调整后就超过了7点','Dig 的调整已经让庭院超过上限，后面的两颗骰子不会再投。','yard',160,overfilled,
+      overfilled.length+' 次 · 调整后 '+(overfilled.length?detailRange(overfilled.map(r=>r.dig.after)):'0')+' 点',{preRoll:true},['bonus-plans']);
+    const retrieves=choices.filter(row=>row.mode==='retrieve'&&detailInt(detailParams(row.record)?.top,1,6));
+    const fixedFits=retrieves.filter(row=>row.choice.need[detailParams(row.record).top-1]>0),fixedBuried=retrieves.filter(row=>row.choice.need[detailParams(row.record).top-1]===0);
+    choose('choice-retrieve-fill','先补一个确定的点','选中的点数在狗牌上有空位，固定骰先落位，再处理后面的两颗。','action-choice',136,fixedFits,
+      fixedFits.length+' 次 · 先放 '+(fixedFits.length?detailRange(fixedFits.map(r=>detailParams(r.record).top)):'0')+' 点固定骰',{preRoll:true});
+    const fixedOver=fixedBuried.filter(row=>row.record.beforeBoard.yard+detailParams(row.record).top>7);
+    choose('choice-retrieve-overflow','固定骰就超过了7点','选中的点数没有空位可放；放入庭院就已超过上限，这个方案到这里结束。','yard',160,fixedOver,
+      fixedOver.length+' 次 · 庭院原有 '+(fixedOver.length?detailRange(fixedOver.map(r=>r.record.beforeBoard.yard)):'0')+' 点，再放 '+(fixedOver.length?detailRange(fixedOver.map(r=>detailParams(r.record).top)):'0')+' 点',{preRoll:true});
+    const rollover=choices.filter(row=>row.mode==='rollover'&&detailDice(row.record.beforeBoard)?.length>0);
+    choose('choice-rollover-yard','把庭院里的骰子再用一次','先取回庭院里的骰子重掷，原来的庭院点数清掉，再按新结果放置。','yard',138,rollover,
+      rollover.length+' 次 · 取回 '+(rollover.length?detailRange(rollover.map(r=>r.record.beforeBoard.yardDice.length)):'0')+' 颗，共 '+(rollover.length?detailRange(rollover.map(r=>r.record.beforeBoard.yard)):'0')+' 点',{preRoll:true});
+
+    const piles=choices.filter(row=>row.mode==='dogpile'&&detailInt(detailParams(row.record)?.src,1,6));
+    for (const source of ['yard','dog']) {
+      const matches=piles.filter(row=>{
+        const p=detailParams(row.record);
+        return p.source===source && (source==='yard'?detailDice(row.record.beforeBoard)?.includes(p.src):
+          row.record.beforeBoard.cards.some(c=>!c.scored&&c.faces.some((face,i)=>face===p.src&&c.filled[i])));
+      });
+      choose('choice-dogpile-'+source,source==='yard'?'先从庭院拿回一颗':'取回狗牌上的旧骰',source==='yard'?'先从庭院点数里减去这颗旧骰，再把它和两颗新骰一起掷。':'旧骰和两颗新骰一起掷；原先填上的位置会重新空出来。','reuse',source==='yard'?138:134,matches,
+        matches.length+' 次 · 取回 '+(matches.length?detailRange(matches.map(r=>detailParams(r.record).src)):'0')+' 点旧骰',{source,planned:true},['old-die-reuse']);
+    }
+    for (const target of ['bury','place']) {
+      const matches=choices.filter(row=>row.mode==='playdead'&&detailParams(row.record)?.playdead===target&&
+        (row.record.kind==='bust'||row.record.kind===(target==='bury'?'reward':'fill')));
+      choose('choice-playdead-'+target,target==='bury'?'这颗用来拿骨头':'这颗先填狗牌',target==='bury'?'选的是埋入庭院，安全时按点数领取骨头；这颗骰子不去填狗牌。':'选的是填空位，争取狗牌进度；这次不按骰面领取骨头。','action-choice',137,matches,
+        matches.length+' 次 · '+choiceRisk(matches),{target});
+    }
+    const targeted=choices.filter(row=>row.mode==='fetch'&&detailInt(detailParams(row.record)?.fetch,1,6)&&row.choice.need[detailParams(row.record).fetch-1]>0);
+    choose('choice-fetch-target','盯住缺的点数','优先留下指定点数，去填已有的缺口；没掷出时，仍需改选其他出现的点数。','action-choice',122,targeted,
+      targeted.length+' 次 · 优先 '+(targeted.length?detailRange(targeted.map(r=>detailParams(r.record).fetch)):'0')+' 点，对应 '+(targeted.length?detailRange(targeted.map(r=>r.choice.need[detailParams(r.record).fetch-1])):'0')+' 个空位',{planned:true});
+    const guarding=choices.filter(row=>row.mode==='guard'&&detailInt(detailParams(row.record)?.threshold,1,6));
+    const smallGuard=guarding.filter(row=>detailParams(row.record).threshold<=2),allGuard=guarding.filter(row=>detailParams(row.record).threshold===6);
+    choose('choice-guard-small','只留下小点数','报数以上的骰子会退回，留下的才需要放到狗牌或庭院。','action-choice',123,smallGuard,
+      smallGuard.length+' 次 · 报 '+(smallGuard.length?detailRange(smallGuard.map(r=>detailParams(r.record).threshold)):'0')+' 点',{planned:true});
+    choose('choice-guard-all','这次四颗都留下','报6意味着不退回高点数，四颗骰子都要在狗牌或庭院里安置。','action-choice',123,allGuard,allGuard.length+' 次 · 报6点',{planned:true});
+
+    const resources=rows.filter(choiceResource),emptyStock=resources.filter(row=>row.bones.before===0),chewing=resources.filter(row=>row.mode==='chew'&&row.bones.before>0);
+    choose('choice-refill-empty','先补点骨头','手里还没有骨头，这次先补一些，后面的投掷就有了可用的余量。','bones',126,emptyStock,
+      emptyStock.length+' 次 · 从0根补到 '+(emptyStock.length?detailRange(emptyStock.map(r=>r.bones.after)):'0')+' 根',{resource:true},['bone-income','bone-net-gain']);
+    choose('choice-chew-stock','存得多，拿得多','Chew 按现有库存再给同样多的骨头，最后多给一根；原先存得越多，这次拿到的也越多。','bones',127,chewing,
+      chewing.length+' 次 · 原有 '+(chewing.length?detailRange(chewing.map(r=>r.bones.before)):'0')+' 根，领取 '+(chewing.length?detailRange(chewing.map(r=>r.bones.gain)):'0')+' 根',{resource:true},['bone-income','bone-net-gain']);
+    const begPaws=resources.filter(row=>row.mode==='beg'&&row.bonus>0),huntPaws=choices.filter(row=>row.mode==='hunt'&&row.bonus>0);
+    choose('choice-beg-paws','爪印多，骨头也多','Beg 除了基础1根，每枚未计分狗牌的爪印还多给1根。','bonus',129,begPaws,
+      begPaws.length+' 次 · 当时有 '+(begPaws.length?detailRange(begPaws.map(r=>r.bonus)):'0')+' 枚爪印',{resource:true},['bonus-plans','bone-income','bone-net-gain','choice-refill-empty']);
+    choose('choice-hunt-paws','多掷几颗，再留两颗','爪印让这次方案可以多掷几颗，但仍要挑两颗放到狗牌或庭院。','bonus',121,huntPaws,
+      huntPaws.length+' 次 · 计划掷 '+(huntPaws.length?detailRange(huntPaws.map(r=>r.bonus+2)):'0')+' 颗',{planned:true},['bonus-plans']);
+    const boltStop=sequences.filter(row=>row.sequence.earlyStop);
+    choose('choice-bolt-stop','爪印够了，计划在这里停','选定的停点符合爪印条件，计划在骰子还没全部掷完时收手。','plans',147,boltStop,sequenceBasis(boltStop),{planned:true},['bonus-plans','choice-stop','choice-stop-with-progress']);
     const riskRows=rows.filter(row=>row.risk!==null && row.exposed!==null);
     const loadedHigh=riskRows.filter(row=>row.exposed>=4 && highRisk(row.risk));
     const loadedLow=riskRows.filter(row=>row.exposed>=4 && lowRisk(row.risk));
@@ -444,17 +612,17 @@
       income.length+' 次领取，共 '+detailSum(income.map(row=>row.bones.gain))+' 根骨头',
       {totalBones:detailSum(income.map(row=>row.bones.gain)),maxAfter:Math.max(...income.map(row=>row.bones.after))});
     if(spend.length) add('bone-spend','boneSpend','bones',85,spend,boneRows.filter(row=>row.record.kind!=='resource'),
-      spend.length+' 次结算花骨，共用 '+detailSum(spend.map(row=>row.bones.spent))+' 根',
+      spend.length+' 次用了骨头，共 '+detailSum(spend.map(row=>row.bones.spent))+' 根',
       {totalBones:detailSum(spend.map(row=>row.bones.spent)),trackCount:spend.filter(row=>row.mode==='track').length});
 
     // Balance observations describe the recorded before/after stock. A reward
     // receipt is not a profit when that same settlement spent more than it earned.
     const netGain=boneRows.filter(row=>row.bones.delta>0),netLoss=boneRows.filter(row=>row.bones.delta<0);
     if(netGain.length) add('bone-net-gain','boneNetGain','bones',87,netGain,boneRows,
-      netGain.length+' 次结算后骨头净增，这些记录合计增加 '+detailSum(netGain.map(row=>row.bones.delta))+' 根',
+      netGain.length+' 次骨头比之前多了，合计增加 '+detailSum(netGain.map(row=>row.bones.delta))+' 根',
       {netBonesAdded:detailSum(netGain.map(row=>row.bones.delta)),scope:'positive-settlements'});
     if(netLoss.length) add('bone-net-loss','boneNetLoss','bones',87,netLoss,boneRows,
-      netLoss.length+' 次结算后骨头净减，这些记录合计减少 '+detailSum(netLoss.map(row=>-row.bones.delta))+' 根',
+      netLoss.length+' 次骨头比之前少了，合计减少 '+detailSum(netLoss.map(row=>-row.bones.delta))+' 根',
       {netBonesRemoved:detailSum(netLoss.map(row=>-row.bones.delta)),scope:'negative-settlements'});
     const boneFillRows=boneRows.filter(row=>row.placement && row.record.actualFilled>0 &&
       ['fill','unknown'].includes(row.record.kind));
@@ -480,7 +648,7 @@
       detailDice(row.record.beforeBoard)!==null && detailDice(row.record.afterBoard)!==null);
     const cleared=exactYardRows.filter(row=>row.yard.before>0 && row.yard.after===0);
     if(cleared.length) add('yard-cleared','yardCleared','yard',93,cleared,exactYardRows,
-      cleared.length+' 次非爆掉结算让庭院从非零变为 0 点，这些记录共移去 '+detailSum(cleared.map(row=>row.yard.before))+' 点',
+      cleared.length+' 次把庭院清空，合计减少 '+detailSum(cleared.map(row=>row.yard.before))+' 点',
       {netPointsRemoved:detailSum(cleared.map(row=>row.yard.before)),after:0,countsBust:false});
 
     const placed=rows.filter(row=>row.placement && row.record.actualFilled>0),spread=placed.filter(row=>row.placement.dogs>=2),completed=placed.filter(row=>row.placement.completed>0);
@@ -522,6 +690,16 @@
     if(actions.length>=4 && modes.length>=3) add('action-variety','actionVariety','variety',60,actions,actions,
       actions.length+' 次已记录 Action，涉及 '+modes.length+' 种',{modes,opportunitiesObserved:false});
 
+    const richerFacts={
+      'yard-cleared':['yard-relief'],
+      'multi-dogs-completed':['dogs-completed','pack-placement'],
+      'bone-stock-used-up':['bone-spend','bone-net-loss'],
+      'bone-net-gain':['bone-income']
+    };
+    for (const item of details) {
+      if (richerFacts[item.id]) item.suppresses=item.id==='bone-net-gain'&&item.recordIndices.some(i=>rows[i].bones.spent>0)?[]:richerFacts[item.id];
+      if (item.id==='action-variety') item.omitFromDisplay=true;
+    }
     details.sort((a,b)=>b.priority-a.priority || a.id.localeCompare(b.id));
     return {schema:1,recordCount:records.length,details,
       coverage:{riskWithBoard:riskRows.length,boneArithmetic:boneRows.length,yardTransition:yardRows.length,placementTransition:rows.filter(row=>row.placement).length,identifiedActions:actions.length},
@@ -530,13 +708,26 @@
   function summarizeDetails(input, options) {
     const report=inspect(input),config=object(options)?options:{};
     const limit=detailInt(config.limit,0,5)?config.limit:4;
+    const focus=report.details.find(item=>item.id===config.excludeId);
+    const retained=focus?[focus]:[],visible=[];
+    const covered=general=>{
+      const indices=new Set(retained.filter(item=>item.suppresses?.includes(general.id)).flatMap(item=>item.recordIndices));
+      return general.recordIndices.length>0 && general.recordIndices.every(index=>indices.has(index));
+    };
+    // Only hide a general statement when every supporting record is already
+    // represented by a more specific one. Other records keep their evidence.
+    for (const item of report.details) {
+      if (item.id===focus?.id || item.omitFromDisplay || covered(item)) continue;
+      visible.push(item);retained.push(item);
+    }
     const selected=[],usedGroups=new Set();
-    // Surface distinct kinds of evidence first; related observations remain expandable.
-    for(const item of report.details) if(selected.length<limit && !usedGroups.has(item.group)) {
+    if (focus) usedGroups.add(focus.group);
+    for(const item of visible) if(selected.length<limit && !usedGroups.has(item.group)) {
       selected.push(item);usedGroups.add(item.group);
     }
     const selectedIds=new Set(selected.map(item=>item.id));
-    return {...report,selected,more:report.details.filter(item=>!selectedIds.has(item.id))};
+    return {...report,selected,more:visible.filter(item=>!selectedIds.has(item.id)),
+      hiddenIds:report.details.filter(item=>!visible.includes(item)).map(item=>item.id)};
   }
 
   return Object.freeze({ riskOf, summarize, inspect, summarizeDetails, detailCopy: DETAIL_COPY, detailVariants: DETAIL_VARIANTS });

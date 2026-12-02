@@ -1,5 +1,5 @@
 {
-  "edition": "1.0.0",
+  "edition": "1.0.2",
   "description": "Source attribution and exact context mappings for the expressions used in Pip & Paw.",
   "license_notice": "Original project material is MIT. Wiktionary contributor material retains CC BY-SA 4.0 / GFDL terms; see NOTICE.md.",
   "pools": {
@@ -4130,30 +4130,6 @@
       "meaning_sources": []
     },
     {
-      "text": "入不敷出",
-      "source_phrase_id": "N23DF2463832D3EDF",
-      "source_text": "入不敷出",
-      "uses": [
-        "strategy:boneNetLoss"
-      ],
-      "adaptation": "原词保留",
-      "meaning_zh": "收入不足以抵支出。",
-      "condition": "这些被点名的结算记录各自骨头净减；事实行只合计净减记录，不宣称整局亏损或打法错误。",
-      "sources": [
-        {
-          "source_url": "https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/idiom.json",
-          "source_title": "pwxcoo/chinese-xinhua: idiom.json",
-          "source_kind": "traditional_idiom_headword",
-          "record_index_zero_based": 18864,
-          "git_revision": "fe6d6c2e8baa82187f4c96bbe042e43f96c05666",
-          "declared_license": "MIT (repository declaration)"
-        }
-      ],
-      "meaning_sources": [
-        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=136569"
-      ]
-    },
-    {
       "text": "无精打采",
       "source_phrase_id": "N23672CAB88C99952",
       "source_text": "无精打采",
@@ -4388,7 +4364,7 @@
       "boneIncomeMany": "又开饭了",
       "boneSpend": "Foot the bill",
       "boneNetGain": "Sweet",
-      "boneNetLoss": "入不敷出",
+      "boneNetLoss": "骨头比之前少了",
       "bonesHeldFill": "备而不用",
       "boneStockUsedUp": "Bone dry",
       "yardRelief": "腾个地儿",
@@ -4794,25 +4770,16 @@
       {
         "copyKey": "boneNetLoss",
         "detail_id": "bone-net-loss",
-        "adopted_title": "入不敷出",
+        "adopted_title": "骨头比之前少了",
         "condition": "经核对的结算前后骨头净减少。",
-        "meaning": "收入不足以抵支出。",
+        "meaning": "记录中结算后的骨头库存少于开始时。",
         "evidence_guard": "经核对的结算前后骨头净减少。",
-        "semantic_boundary": "只描述收支，不推断这步策略错误。",
+        "semantic_boundary": "只说明这些记录的库存变化，正常花费也可能减少库存，不评价这步选择的好坏。",
         "provenance": {
-          "kind": "source_expression",
-          "phrase_id": "N23DF2463832D3EDF",
-          "source_text": "入不敷出",
-          "sources": [
-            {
-              "source_url": "https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/idiom.json",
-              "source_title": "pwxcoo/chinese-xinhua: idiom.json",
-              "source_kind": "traditional_idiom_headword",
-              "record_index_zero_based": 18864,
-              "git_revision": "fe6d6c2e8baa82187f4c96bbe042e43f96c05666",
-              "declared_license": "MIT (repository declaration)"
-            }
-          ]
+          "kind": "project_written",
+          "phrase_id": null,
+          "source_text": null,
+          "sources": []
         }
       },
       {
@@ -4930,7 +4897,8 @@
           ]
         }
       }
-    ]
+    ],
+    "choice_copy_note": "Specific choice reviews are original project wording based on the recorded starting board and selected Action settings. Their explanations describe the choice and its direct trade-off; result observations retain the source attribution below."
   },
   "collection_summary": {
     "headwords_screened": 10000,
@@ -4938,7 +4906,7 @@
       "en": 5000,
       "zh": 5000
     },
-    "adopted_source_entries": 161,
+    "adopted_source_entries": 160,
     "full_dictionary_bodies_read_for_all_entries": false
   }
 }
