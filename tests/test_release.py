@@ -4,7 +4,7 @@ from urllib.parse import unquote,urlsplit
 import re,subprocess,unittest
 ROOT=Path(__file__).resolve().parents[1]
 HTML=(ROOT/'index.html').read_text(encoding='utf-8')
-RUNTIME_FILES=('index.html','assets/game-model.js','assets/settlement-model.js','assets/journal-strategy.js','assets/journal-reactions.js','assets/dalmatian-poses.webp','assets/puppy-actions.webp')
+RUNTIME_FILES=('index.html','assets/game-model.js','assets/settlement-model.js','assets/journal-strategy.js','assets/journal-reactions.js','assets/dalmatian-poses.webp','assets/puppy-actions.webp','assets/icon.svg')
 
 class RuntimeScripts(HTMLParser):
  def __init__(self):
@@ -58,7 +58,7 @@ class ReleaseTests(unittest.TestCase):
   for old in ('id="trainer"','id="tiles"','id="trainerQuiz"','id="filters"','id="action"'):
    self.assertNotIn(old,HTML)
  def test_package(self):
-  for name in ('README.md','LICENSE','NOTICE.md','QA_REPORT.md','COMMUNITY_POSTS.md','CHANGELOG.md','.nojekyll'):
+  for name in ('README.md','LICENSE','NOTICE.md','CHANGELOG.md','.nojekyll'):
    self.assertTrue((ROOT/name).is_file(),name)
  def test_offline_runtime_dependencies(self):
   # Validate the files the page actually loads. Source PNGs, atlas metadata,

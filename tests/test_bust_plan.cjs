@@ -70,7 +70,7 @@ function record(g,p,plan,id='locked-bust') {
   return Game.bust(g,event,plan.remaining);
 }
 
-test('rc24 reproduction: changing spent makes the old BUST unranked',()=>{
+test('regression: changing spent makes an unfrozen BUST unranked',()=>{
   const p=pending(game([[1]],{yardDice:[1,6],dice:1,bones:2}));
   close(p.probability,125/216);
   assert.equal(oldSV.analyze(p,p.work,engine).probabilityCompatible,true);
@@ -308,4 +308,4 @@ test('one committed BUST remains one record and one undo snapshot',()=>{
   assert.throws(()=>record(out,p,plan,'single-bust'));
   assert.deepEqual(Game.clone(before),filled,'existing Undo snapshot restores the complete pre-BUST state');
 });
-console.log(JSON.stringify({passed,source:SOURCE,module:MODULE,scope:'actual frozen rc24 core plus isolated bustPlan helper; no UI execution'}));
+console.log(JSON.stringify({passed,source:SOURCE,module:MODULE,scope:'actual frozen calculation core plus isolated bustPlan helper; no UI execution'}));

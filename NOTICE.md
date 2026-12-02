@@ -1,23 +1,23 @@
-# Fan-made project notice
+# Credits and licenses
 
-This free player aid is independently developed for the tabletop game **Spots**. It is **not affiliated with, endorsed by, or sponsored by** CMYK, BoardGameGeek or Board Game Arena.
+Pip & Paw is a free, independently developed companion for the tabletop game **Spots**. It is not affiliated with, endorsed by, or sponsored by CMYK, BoardGameGeek or Board Game Arena. Consult the physical game and its rulebook for authoritative rules. No official card scans or rulebook PDF are distributed here.
 
-The MIT license applies to original program code and custom interface artwork included in this repository. It does not relicense third-party language data, the Spots name, trademarks, original card illustrations, rulebook, or other third-party assets. No official card scans or rulebook PDF are distributed here.
+## Code and illustrations
 
-The illustration atlases were created with AI image-generation assistance for this project. The twelve-pose Dalmatian atlas uses slender, spotted dogs and clean ink-style outlines to match the existing Action illustrations. These are original companion illustrations; no official card art was copied. The backyard, dice, and other vector interface artwork are also original to this project. Development used AI coding assistance.
+The [MIT license](LICENSE) covers this project's original code and custom interface artwork. It does not relicense the Spots name, trademarks, original rules, official card art, or third-party language material.
 
-The app uses `assets/dalmatian-poses.webp` for dog cards and `assets/puppy-actions.webp` for the existing Action artwork. The source PNGs remain in the public repository; offline releases include the WebP runtime copies and omit the source PNGs.
+Development used AI coding assistance. The two Dalmatian illustration atlases were created with AI image-generation assistance for this project; they are not official Spots illustrations. The Yard scene, dice and other vector interface artwork were created for this companion.
 
-Gameplay instructions are independently written summaries. Consult the physical rulebook for authoritative rules. See [CMYK](https://www.cmyk.games/products/spots), [public rulebook](https://www.rulespal.com/spots/rulebook), and [BGG](https://boardgamegeek.com/boardgame/372559/spots).
+## Short expressions
 
-## Language data and attribution — rc.26
+The [phrase source ledger](assets/copy-provenance.json) records the expressions used in the app, their sources, relevant adaptations and usage conditions.
 
-The [copy source ledger](assets/copy-provenance.json) identifies adopted phrases and strategy titles, their sources, revision identities where recorded, meanings and adaptations. It also distinguishes the nine strategy titles newly written for this project from existing expressions. The ledger is distributed with the source and offline package; it is not a runtime dependency.
+English material drawn from **Wiktionary contributors** retains its **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) / [GFDL](https://www.gnu.org/licenses/fdl-1.3.html)** attribution and applicable license terms. The ledger links individual entries and recorded revisions. Preserve the applicable attribution, license and adaptation notices when reusing this material; the project's MIT license does not replace them. Third-party illustrative quotations from dictionary entries are not reproduced.
 
-English material drawn from **Wiktionary contributors** retains its **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) / GFDL** attribution and license terms. The per-entry source and revision links in the ledger identify the attributed material. Retain the applicable attribution, license and adaptation notices when reusing that material; the repository's MIT license does not replace its attribution or share-alike terms.
+The Chinese source inventory includes traditional headwords and complete traditional 歇后语 from [pwxcoo/chinese-xinhua](https://github.com/pwxcoo/chinese-xinhua), pinned to revision `fe6d6c2e8baa82187f4c96bbe042e43f96c05666`. That repository declares MIT and describes third-party collection. No modern dictionary definitions or example prose from the collection are reproduced here; its repository license is not treated as blanket permission for upstream prose.
 
-The Chinese source inventory includes `chinese-xinhua`, whose repository declares MIT. Adoption here is limited to traditional headwords and complete traditional 歇后语. No modern Chinese dictionary definitions or example prose from that collection are copied. The inventory repository's license is not a blanket clearance for all upstream wording; the ledger identifies the actual adopted entries and sources.
+Project-written remarks and adaptations are identified separately from source expressions. A source entry's inclusion in the research collection does not imply endorsement by its authors.
 
-The larger research inventory and its automatically ranked candidates are not presented as individually approved language. Existing literary-source notes for the dog names remain in [README.md](README.md); all 48 dog names are unchanged in rc.26.
+## Dog names
 
-The two rc.26 English additions were checked against their linked dictionary meanings. The opened pages supplied permanent revision identities; no raw-body hash is claimed where raw bytes were unavailable. Retired expressions remain identifiable in the source ledger. Completing the priority screening does not mean all 1,000 candidates were accepted.
+The original curious dog's line shortens a remark in P. G. Wodehouse's [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog's line adapts the narrator's fondness for watching work in Jerome K. Jerome's [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter's line is project-written, inspired by Algernon's muffin-eating scene in Oscar Wilde's [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The other names were written for the dog poses, using ordinary conversational turns and idioms.

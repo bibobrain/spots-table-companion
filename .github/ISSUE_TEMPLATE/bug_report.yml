@@ -8,8 +8,8 @@ body:
       label: What is wrong?
       options:
         - Probability result
-        - Trick tile rule
-        - Demo or restore
+        - Action rule
+        - Saved game, settlement or Undo
         - Display or accessibility
         - Other
     validations:
@@ -17,7 +17,7 @@ body:
   - type: input
     id: action
     attributes:
-      label: Trick tile / action
+      label: Action
       placeholder: e.g., Guard
     validations:
       required: true
@@ -25,7 +25,7 @@ body:
     id: board
     attributes:
       label: Reproducible board state
-      description: Include yard total, missing numbers per dog, dice count, treats, and trick parameters.
+      description: Include Yard dice faces, each dog’s faces and filled spaces, dice count, Bones, and Action parameters.
     validations:
       required: true
   - type: textarea

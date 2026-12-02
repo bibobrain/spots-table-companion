@@ -1,409 +1,765 @@
 (function (root, factory) {
   'use strict';
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.PipJournalReactions = factory();
-}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./journal-strategy.js'));
+  else root.PipJournalReactions = factory(root.PipJournalStrategy);
+}(typeof globalThis !== 'undefined' ? globalThis : this, function (Strategy) {
   'use strict';
 
-  // User-selected lines stay fixed. Additional idioms were screened for tone,
-  // then matched to their exact result or Action context. Their source ledger
-  // is copy-provenance.json; event qualification remains unchanged.
+  // Signature lines stay in their original contexts. Source-backed variants
+  // share each pool; extra factual claims have explicit evidence guards.
+  // See copy-provenance.json for phrase sources and adaptation notes.
   const LINES = {
-    "recorded": [
-      "留个爪"
-    ],
-    "fillZero": [
-      "空手而归"
-    ],
-    "fillOne": [
-      "见面礼"
-    ],
-    "fillMany": [
-      "各就各位"
-    ],
-    "fillLots": [
-      "大狗嚼嚼嚼"
-    ],
-    "scored": [
-      "收狗回家"
-    ],
-    "scoredMany": [
-      "成群结队"
-    ],
-    "rareFill": [
-      "全是技术"
-    ],
-    "veryRareFill": [
-      "我要验牌"
-    ],
-    "rareLots": [
-      "unbelievable"
-    ],
-    "veryRareLots": [
-      "extraordinary"
-    ],
-    "rareScore": [
-      "冷门到家"
-    ],
-    "rareZero": [
-      "这把不算",
-      "Well, I never",
-      "No such luck"
-    ],
-    "highRiskFill": [
-      "Phew",
-      "Lucky dog"
-    ],
-    "highRiskScore": [
-      "终于到家了",
-      "Home sweet home"
-    ],
-    "highRiskZero": [
-      "就当散步",
-      "All bark and no bite",
-      "Sniff"
-    ],
-    "bust": [
-      "nope"
-    ],
-    "rareBust": [
-      "概率刺客"
-    ],
-    "veryRareBust": [
-      "概率刺客"
-    ],
-    "ultraRareBust": [
-      "万中无一的黑",
-      "概率刺客"
-    ],
-    "highRiskBust": [
-      "胆子够大，动静也够大",
-      "狗在河边走",
-      "Dog's breakfast"
-    ],
-    "reward": [
-      "开饭了吗",
-      "Good gravy"
-    ],
-    "rewardGain": [
-      "小零食",
-      "Bread and butter",
-      "Every little helps"
-    ],
-    "rewardBig": [
-      "自助餐",
-      "Bring home the bacon"
-    ],
-    "rewardZero": [
-      "闻闻也行"
-    ],
-    "rareReward": [
-      "全是技术"
-    ],
-    "veryRareReward": [
-      "给我的？",
-      "Fancy that",
-      "Lo and behold"
-    ],
-    "rareRewardZero": [
-      "饭呢",
-      "No such luck"
-    ],
-    "highRiskReward": [
-      "越危险越美味",
-      "Lucky dog",
-      "逢凶化吉"
-    ],
-    "resource": [
-      "Just Business",
-      "No bones about it"
-    ],
-    "resourceGain": [
-      "狗粮到位",
-      "Bring home the bacon",
-      "喜出望外",
-      "Here you are"
-    ],
-    "resourceZero": [
-      "变了好像没变"
-    ],
-    "resourceLoss": [
-      "伙食费",
-      "Cost of doing business",
-      "Foot the bill"
-    ],
-    "checkpoint": [
-      "Bring A Friend",
-      "All together now"
-    ]
-  };
+  "recorded": [
+    "留个爪"
+  ],
+  "fillZero": [
+    "空手而归",
+    "Ah well"
+  ],
+  "fillOne": [
+    "见面礼",
+    "Well spotted",
+    "How about that!",
+    "Neato"
+  ],
+  "fillMany": [
+    "各就各位",
+    "There we go",
+    "Nice one",
+    "Hey presto",
+    "How about that!",
+    "Voilà"
+  ],
+  "fillLots": [
+    "大狗嚼嚼嚼",
+    "That's the stuff",
+    "Lovely jubbly",
+    "Happy days",
+    "Yippee"
+  ],
+  "scored": [
+    "收狗回家",
+    "There we go",
+    "Nice one",
+    "Voilà"
+  ],
+  "scoredMany": [
+    "成群结队",
+    "There we go",
+    "Nice one"
+  ],
+  "rareFill": [
+    "全是技术",
+    "Out of the blue",
+    "Well, well, well",
+    "What do you know!",
+    "A stroke of luck",
+    "赶巧了"
+  ],
+  "veryRareFill": [
+    "我要验牌",
+    "Oh my word",
+    "Hold the phone"
+  ],
+  "rareLots": [
+    "unbelievable",
+    "Out of the blue",
+    "What do you know!",
+    "A stroke of luck",
+    "赶巧了"
+  ],
+  "veryRareLots": [
+    "extraordinary",
+    "Oh my word",
+    "Love a duck",
+    "Hold the phone"
+  ],
+  "rareScore": [
+    "冷门到家"
+  ],
+  "rareZero": [
+    "这把不算",
+    "Well, I never",
+    "No such luck",
+    "Out of the blue",
+    "Hard luck"
+  ],
+  "highRiskFill": [
+    "Phew",
+    "Lucky dog",
+    "Breathe easy",
+    "As luck would have it",
+    "Whew"
+  ],
+  "highRiskScore": [
+    "终于到家了",
+    "Home sweet home"
+  ],
+  "highRiskZero": [
+    "就当散步",
+    "All bark and no bite",
+    "Sniff",
+    "Breathe easy",
+    "Whew"
+  ],
+  "bust": [
+    "nope",
+    "Uh-oh",
+    "Ah well",
+    "Went pear-shaped",
+    "No comment",
+    "Doggone",
+    "泪眼汪汪",
+    "一言难尽",
+    "哭笑不得"
+  ],
+  "rareBust": [
+    "概率刺客",
+    "Out of the blue"
+  ],
+  "veryRareBust": [
+    "概率刺客",
+    "Oh my word"
+  ],
+  "ultraRareBust": [
+    "万中无一的黑",
+    "概率刺客"
+  ],
+  "highRiskBust": [
+    "胆子够大，动静也够大",
+    "狗在河边走",
+    "Dog's breakfast",
+    "Good grief"
+  ],
+  "reward": [
+    "开饭了吗",
+    "Good gravy"
+  ],
+  "rewardGain": [
+    "小零食",
+    "Bread and butter",
+    "Every little helps",
+    "A bite to eat",
+    "That's something",
+    "不够塞牙缝"
+  ],
+  "rewardBig": [
+    "自助餐",
+    "Bring home the bacon",
+    "Like a dog with two tails"
+  ],
+  "rewardZero": [
+    "闻闻也行",
+    "Ah well",
+    "No joy"
+  ],
+  "rareReward": [
+    "全是技术",
+    "Well, well, well",
+    "Love a duck"
+  ],
+  "veryRareReward": [
+    "给我的？",
+    "Fancy that",
+    "Lo and behold",
+    "Oh my word",
+    "大吃一惊"
+  ],
+  "rareRewardZero": [
+    "饭呢",
+    "No such luck",
+    "Out of the blue"
+  ],
+  "highRiskReward": [
+    "越危险越美味",
+    "Lucky dog",
+    "逢凶化吉"
+  ],
+  "resource": [
+    "Just Business",
+    "No bones about it"
+  ],
+  "resourceGain": [
+    "狗粮到位",
+    "Bring home the bacon",
+    "喜出望外",
+    "Here you are",
+    "Much obliged",
+    "Happy days",
+    "Sweet"
+  ],
+  "resourceZero": [
+    "变了好像没变"
+  ],
+  "resourceLoss": [
+    "伙食费",
+    "Cost of doing business",
+    "Foot the bill"
+  ],
+  "checkpoint": [
+    "Bring A Friend",
+    "All together now"
+  ]
+};
 
   const ACTIONS = {
-    "normal": {
-      "safe": [
-        "我来露一手",
-        "Here we go",
-        "Roll with it"
-      ],
-      "bust": [
-        "No dice",
-        "How about no",
-        "Whoops-a-daisy"
-      ]
-    },
-    "howl": {
-      "safe": [
-        "呼朋唤友"
-      ],
-      "bust": [
-        "对方已静音",
-        "All bark and no bite"
-      ]
-    },
-    "rollover": {
-      "safe": [
-        "滚一身泥",
-        "Up to no good"
-      ],
-      "bust": [
-        "天旋地转",
-        "Dog's breakfast"
-      ],
-      "cleared": [
-        "Take a Load Off",
-        "轻装上阵"
-      ]
-    },
-    "dig": {
-      "safe": [
-        "挖呀挖呀挖",
-        "Dig deep"
-      ],
-      "bust": [
-        "mess is my passion"
-      ]
-    },
-    "retrieve": {
-      "safe": [
-        "失物招领",
-        "Lo and behold"
-      ],
-      "bust": [
-        "Empty Paws",
-        "No such luck"
-      ]
-    },
-    "track": {
-      "safe": [
-        "这是什么味儿？",
-        "The nose knows",
-        "顺藤摸瓜"
-      ],
-      "bust": [
-        "Something Smells",
-        "No such luck"
-      ],
-      "spent": [
-        "刷我的卡",
-        "Foot the bill"
-      ]
-    },
-    "trot": {
-      "safe": [
-        "活蹦乱跳"
-      ],
-      "bust": [
-        "一个趔趄",
-        "Whoops-a-daisy"
-      ]
-    },
-    "walk": {
-      "safe": [
-        "遛个弯",
-        "走马观花",
-        "Take it easy"
-      ],
-      "bust": [
-        "狗在河边走"
-      ],
-      "extra": [
-        "还没玩够",
-        "乐不思蜀"
-      ],
-      "stopped": [
-        "No thanks",
-        "浅尝辄止"
-      ]
-    },
-    "fetch": {
-      "safe": [
-        "Catch!",
-        "Play ball"
-      ],
-      "bust": [
-        "没叼着",
-        "Nothing doing"
-      ]
-    },
-    "guard": {
-      "safe": [
-        "看家本领",
-        "Hold it together"
-      ],
-      "bust": [
-        "后院失火",
-        "In a mess"
-      ]
-    },
-    "hunt": {
-      "safe": [
-        "垂涎三尺"
-      ],
-      "bust": [
-        "其实不是很饿",
-        "All bark and no bite"
-      ]
-    },
-    "scavenge": {
-      "safe": [
-        "Dumpster Diver"
-      ],
-      "bust": [
-        "小拆怡情",
-        "Dog's breakfast"
-      ]
-    },
-    "search": {
-      "safe": [
-        "我就看看",
-        "东张西望",
-        "左顾右盼"
-      ],
-      "bust": [
-        "好奇心喂饱了"
-      ]
-    },
-    "bolt": {
-      "safe": [
-        "一溜烟",
-        "溜之大吉"
-      ],
-      "bust": [
-        "急刹车"
-      ]
-    },
-    "chase": {
-      "safe": [
-        "别跑啊"
-      ],
-      "bust": [
-        "只剩风声",
-        "Turn tail"
-      ]
-    },
-    "dogpile": {
-      "safe": [
-        "狐朋狗友"
-      ],
-      "bust": [
-        "鸡飞狗跳"
-      ],
-      "oldDie": [
-        "又见面了",
-        "What are friends for",
-        "Play well with others"
-      ]
-    },
-    "run": {
-      "safe": [
-        "撒欢"
-      ],
-      "bust": [
-        "Dog-tired",
-        "Take a nap"
-      ]
-    },
-    "sprint": {
-      "safe": [
-        "急着回家吃饭！"
-      ],
-      "bust": [
-        "Oof!"
-      ]
-    },
-    "beg": {
-      "safe": [
-        "星星眼",
-        "Give paw"
-      ],
-      "gain": [
-        "眼神获批"
-      ]
-    },
-    "chew": {
-      "safe": [
-        "细嚼慢咽",
-        "Chew on that"
-      ],
-      "gain": [
-        "加餐了",
-        "Good gravy"
-      ],
-      "doubled": [
-        "Basic math.",
-        "Put two and two together"
-      ],
-      "zero": [
-        "当磨牙了"
-      ]
-    },
-    "gobble": {
-      "safe": [
-        "啊呜一口",
-        "狼吞虎咽"
-      ],
-      "loss": [
-        "Compliments to the Chef",
-        "On a full stomach"
-      ]
-    },
-    "playdead": {
-      "safe": [
-        "我装的",
-        "Play possum"
-      ],
-      "bust": [
-        "穿帮了"
-      ],
-      "placed": [
-        "不动声色",
-        "Play it cool"
-      ],
-      "gain": [
-        "睡后收入",
-        "Beauty sleep",
-        "不劳而获"
-      ],
-      "zero": [
-        "再睡一觉",
-        "Sleep tight"
-      ]
-    },
-    "stay": {
-      "safe": [
-        "请勿打扰",
-        "Bone-idle",
-        "Take a nap"
-      ],
-      "gain": [
-        "坐享其成",
-        "Easy money"
-      ],
-      "zero": [
-        "Still Hungry"
-      ]
-    }
-  };
+  "normal": {
+    "safe": [
+      "我来露一手",
+      "Here we go",
+      "Roll with it"
+    ],
+    "bust": [
+      "No dice",
+      "How about no",
+      "Whoops-a-daisy",
+      "Hard luck",
+      "Went pear-shaped"
+    ]
+  },
+  "howl": {
+    "safe": [
+      "呼朋唤友",
+      "Awoo"
+    ],
+    "bust": [
+      "对方已静音",
+      "All bark and no bite",
+      "Awoo"
+    ]
+  },
+  "rollover": {
+    "safe": [
+      "滚一身泥",
+      "Up to no good",
+      "一骨碌",
+      "四爪朝天"
+    ],
+    "bust": [
+      "天旋地转",
+      "Dog's breakfast",
+      "Good grief",
+      "一骨碌"
+    ],
+    "cleared": [
+      "Take a Load Off",
+      "轻装上阵",
+      "Sorted",
+      "一干二净",
+      "一举两得"
+    ]
+  },
+  "dig": {
+    "safe": [
+      "挖呀挖呀挖",
+      "Dig deep"
+    ],
+    "bust": [
+      "mess is my passion",
+      "坑到家了",
+      "一鼻子灰"
+    ]
+  },
+  "retrieve": {
+    "safe": [
+      "失物招领",
+      "Lo and behold"
+    ],
+    "bust": [
+      "Empty Paws",
+      "No such luck"
+    ]
+  },
+  "track": {
+    "safe": [
+      "这是什么味儿？",
+      "The nose knows",
+      "顺藤摸瓜",
+      "鼻子真灵"
+    ],
+    "bust": [
+      "Something Smells",
+      "No such luck",
+      "Rats",
+      "无迹可寻"
+    ],
+    "spent": [
+      "刷我的卡",
+      "Foot the bill",
+      "Bone dry"
+    ]
+  },
+  "trot": {
+    "safe": [
+      "活蹦乱跳"
+    ],
+    "bust": [
+      "一个趔趄",
+      "Whoops-a-daisy"
+    ]
+  },
+  "walk": {
+    "safe": [
+      "遛个弯",
+      "走马观花",
+      "Take it easy",
+      "不紧不慢"
+    ],
+    "bust": [
+      "狗在河边走"
+    ],
+    "extra": [
+      "还没玩够",
+      "乐不思蜀",
+      "Encore",
+      "依依不舍"
+    ],
+    "stopped": [
+      "No thanks",
+      "浅尝辄止",
+      "不紧不慢"
+    ]
+  },
+  "fetch": {
+    "safe": [
+      "Catch!",
+      "Play ball",
+      "Well spotted"
+    ],
+    "bust": [
+      "没叼着",
+      "Nothing doing",
+      "Tough break",
+      "Ah shucks"
+    ]
+  },
+  "guard": {
+    "safe": [
+      "看家本领",
+      "Hold it together",
+      "Well spotted",
+      "一狗当关",
+      "耳听八方"
+    ],
+    "bust": [
+      "后院失火",
+      "In a mess",
+      "Uh-oh"
+    ]
+  },
+  "hunt": {
+    "safe": [
+      "垂涎三尺",
+      "轻手轻脚"
+    ],
+    "bust": [
+      "其实不是很饿",
+      "All bark and no bite"
+    ]
+  },
+  "scavenge": {
+    "safe": [
+      "Dumpster Diver"
+    ],
+    "bust": [
+      "小拆怡情",
+      "Dog's breakfast",
+      "Ah shucks"
+    ]
+  },
+  "search": {
+    "safe": [
+      "我就看看",
+      "东张西望",
+      "左顾右盼",
+      "鼻子真灵",
+      "轻手轻脚"
+    ],
+    "bust": [
+      "好奇心喂饱了",
+      "Rats",
+      "无迹可寻"
+    ]
+  },
+  "bolt": {
+    "safe": [
+      "一溜烟",
+      "溜之大吉"
+    ],
+    "bust": [
+      "急刹车",
+      "Came unstuck"
+    ]
+  },
+  "chase": {
+    "safe": [
+      "别跑啊"
+    ],
+    "bust": [
+      "只剩风声",
+      "Turn tail",
+      "Came unstuck"
+    ]
+  },
+  "dogpile": {
+    "safe": [
+      "狐朋狗友"
+    ],
+    "bust": [
+      "鸡飞狗跳"
+    ],
+    "oldDie": [
+      "又见面了",
+      "What are friends for",
+      "Play well with others",
+      "There and back",
+      "Yoink",
+      "物尽其用"
+    ]
+  },
+  "run": {
+    "safe": [
+      "撒欢",
+      "爪不点地"
+    ],
+    "bust": [
+      "Dog-tired",
+      "Take a nap",
+      "Tough break",
+      "Doggone",
+      "无精打采"
+    ]
+  },
+  "sprint": {
+    "safe": [
+      "急着回家吃饭！",
+      "爪不点地",
+      "归心如箭"
+    ],
+    "bust": [
+      "Oof!",
+      "No comment"
+    ]
+  },
+  "beg": {
+    "safe": [
+      "星星眼",
+      "Give paw",
+      "Pretty please",
+      "目不转睛"
+    ],
+    "gain": [
+      "眼神获批",
+      "Much obliged",
+      "Pretty please",
+      "举爪之劳",
+      "目不转睛"
+    ]
+  },
+  "chew": {
+    "safe": [
+      "细嚼慢咽",
+      "Chew on that",
+      "舔舔嘴"
+    ],
+    "gain": [
+      "加餐了",
+      "Good gravy",
+      "That's the stuff",
+      "Order up",
+      "津津有味"
+    ],
+    "doubled": [
+      "Basic math.",
+      "Put two and two together",
+      "That's the stuff",
+      "Order up",
+      "津津有味"
+    ],
+    "zero": [
+      "当磨牙了"
+    ]
+  },
+  "gobble": {
+    "safe": [
+      "啊呜一口",
+      "狼吞虎咽",
+      "舔舔嘴"
+    ],
+    "loss": [
+      "Compliments to the Chef",
+      "On a full stomach",
+      "舔舔嘴"
+    ]
+  },
+  "playdead": {
+    "safe": [
+      "我装的",
+      "Play possum",
+      "一本正经",
+      "雷打不动",
+      "四爪朝天"
+    ],
+    "bust": [
+      "穿帮了"
+    ],
+    "placed": [
+      "不动声色",
+      "Play it cool",
+      "不声不响",
+      "一本正经",
+      "四爪朝天"
+    ],
+    "gain": [
+      "睡后收入",
+      "Beauty sleep",
+      "不劳而获",
+      "饭来张口"
+    ],
+    "zero": [
+      "再睡一觉",
+      "Sleep tight"
+    ]
+  },
+  "stay": {
+    "safe": [
+      "请勿打扰",
+      "Bone-idle",
+      "Take a nap",
+      "足不出门",
+      "雷打不动"
+    ],
+    "gain": [
+      "坐享其成",
+      "Easy money",
+      "足不出门",
+      "饭来张口"
+    ],
+    "zero": [
+      "Still Hungry",
+      "No joy",
+      "足不出门"
+    ]
+  }
+};
+
+  const MOMENTS = {
+  "newDog": [
+    "Make yourself at home",
+    "Aww",
+    "Howdy",
+    "Henlo",
+    "久闻大名",
+    "露一鼻子",
+    "一见如故"
+  ]
+};
+
+  const SIGNATURE_POOLS = {
+  "recorded": [
+    "留个爪"
+  ],
+  "fillZero": [
+    "空手而归"
+  ],
+  "fillOne": [
+    "见面礼"
+  ],
+  "fillMany": [
+    "各就各位"
+  ],
+  "fillLots": [
+    "大狗嚼嚼嚼"
+  ],
+  "scored": [
+    "收狗回家"
+  ],
+  "scoredMany": [
+    "成群结队"
+  ],
+  "rareFill": [
+    "全是技术"
+  ],
+  "veryRareFill": [
+    "我要验牌"
+  ],
+  "rareLots": [
+    "unbelievable"
+  ],
+  "veryRareLots": [
+    "extraordinary"
+  ],
+  "rareScore": [
+    "冷门到家"
+  ],
+  "bust": [
+    "nope"
+  ],
+  "rareBust": [
+    "概率刺客"
+  ],
+  "veryRareBust": [
+    "概率刺客"
+  ],
+  "ultraRareBust": [
+    "万中无一的黑",
+    "概率刺客"
+  ],
+  "rewardZero": [
+    "闻闻也行"
+  ],
+  "rareReward": [
+    "全是技术"
+  ],
+  "howl:safe": [
+    "呼朋唤友"
+  ],
+  "dogpile:safe": [
+    "狐朋狗友"
+  ],
+  "dig:bust": [
+    "mess is my passion"
+  ],
+  "beg:gain": [
+    "眼神获批"
+  ]
+};
+
+  const PHRASE_GUARDS = {
+  "Every little helps": [
+    "netBoneGain"
+  ],
+  "Here you are": [
+    "netBoneGain"
+  ],
+  "Out of the blue": [
+    "rareResult"
+  ],
+  "Bone dry": [
+    "stockUsedUp"
+  ],
+  "Oh my word": [
+    "rareResult"
+  ],
+  "Well spotted": [
+    "positiveFill"
+  ],
+  "Hard luck": [
+    "randomOutcome"
+  ],
+  "Like a dog with two tails": [
+    "netBoneGain"
+  ],
+  "What do you know!": [
+    "rareResult"
+  ],
+  "Love a duck": [
+    "rareResult"
+  ],
+  "There and back": [
+    "oldDieReuse"
+  ],
+  "A stroke of luck": [
+    "rareResult"
+  ],
+  "A bite to eat": [
+    "smallBoneReceipt",
+    "netBoneGain"
+  ],
+  "That's the stuff": [
+    "positiveOutcome"
+  ],
+  "Hold the phone": [
+    "rareResult"
+  ],
+  "Much obliged": [
+    "netBoneGain"
+  ],
+  "Tough break": [
+    "randomOutcome"
+  ],
+  "Breathe easy": [
+    "highRiskSafe"
+  ],
+  "Hey presto": [
+    "positiveFill"
+  ],
+  "Lovely jubbly": [
+    "positiveFill"
+  ],
+  "That's something": [
+    "singleBoneNetGain"
+  ],
+  "Happy days": [
+    "positiveOutcome"
+  ],
+  "Order up": [
+    "boneReceipt"
+  ],
+  "How about that!": [
+    "positiveFill"
+  ],
+  "As luck would have it": [
+    "highRiskSafe",
+    "positiveFill"
+  ],
+  "Yippee": [
+    "positiveFill"
+  ],
+  "Neato": [
+    "positiveFill"
+  ],
+  "Sorted": [
+    "yardCleared"
+  ],
+  "Whew": [
+    "highRiskSafe"
+  ],
+  "Tidy": [
+    "yardCleared"
+  ],
+  "Sweet": [
+    "netBoneGain"
+  ],
+  "Yoink": [
+    "oldDieReuse"
+  ],
+  "物尽其用": [
+    "oldDieReuse",
+    "positiveFill"
+  ],
+  "一干二净": [
+    "yardCleared"
+  ],
+  "赶巧了": [
+    "rareResult"
+  ],
+  "不够塞牙缝": [
+    "singleBoneNetGain"
+  ],
+  "津津有味": [
+    "netBoneGain"
+  ],
+  "鼻子真灵": [
+    "positiveFill"
+  ],
+  "大吃一惊": [
+    "netBoneGain"
+  ],
+  "一举两得": [
+    "positiveFill",
+    "yardRelief"
+  ],
+  "举爪之劳": [
+    "netBoneGain"
+  ],
+  "无迹可寻": [
+    "randomOutcome"
+  ],
+  "饭来张口": [
+    "netBoneGain"
+  ]
+};
 
   function object(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -447,7 +803,7 @@
 
   // Keep a saved event's wording stable across reopening, undo/restore and
   // list reordering. Pool selection never depends on the other records.
-  function pick(lines, record, namespace) {
+  function pick(lines, record, namespace, signatures) {
     if (!Array.isArray(lines) || lines.length === 0) return '';
     const identity = typeof record.id === 'string' || typeof record.id === 'number'
       ? String(record.id)
@@ -455,6 +811,13 @@
     const seed = identity + ':' + namespace;
     let hash = 2166136261;
     for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+    const anchors = Array.isArray(signatures) ? lines.filter(line => signatures.includes(line)) : [];
+    const variants = lines.filter(line => !anchors.includes(line));
+    // Keep the familiar voice prominent while letting new wording surface.
+    if (anchors.length && variants.length) {
+      const pool = (hash & 1) === 0 ? anchors : variants;
+      return pool[(hash >>> 1) % pool.length];
+    }
     return lines[(hash >>> 0) % lines.length];
   }
 
@@ -463,13 +826,6 @@
     const after = object(record.afterBoard) && record.afterBoard.bones;
     if (integer(before, 0, Number.MAX_SAFE_INTEGER) && integer(after, 0, Number.MAX_SAFE_INTEGER)) return after - before;
     return integer(record.rewardBones, -Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) ? record.rewardBones : null;
-  }
-
-  function verifiedBoneGain(record) {
-    const before = object(record.beforeBoard) && record.beforeBoard.bones;
-    const after = object(record.afterBoard) && record.afterBoard.bones;
-    return integer(before, 0, Number.MAX_SAFE_INTEGER) &&
-      integer(after, 0, Number.MAX_SAFE_INTEGER) && after > before;
   }
 
   function newlyScored(record) {
@@ -538,6 +894,32 @@
     return 'safe';
   }
 
+  function allowedLines(lines, record, facts, details) {
+    return lines.filter(line => (PHRASE_GUARDS[line] || []).every(rule => {
+      if (rule === 'positiveFill') return record.kind === 'fill' && facts.count > 0;
+      if (rule === 'zeroFill') return record.kind === 'fill' && facts.count === 0;
+      if (rule === 'positiveOutcome') return (record.kind === 'fill' && facts.count > 0) || details.has('bone-net-gain');
+      if (rule === 'randomOutcome') return facts.randomOutcome;
+      if (rule === 'boneReceipt') return details.has('bone-income');
+      if (rule === 'netBoneGain') return details.has('bone-net-gain');
+      if (rule === 'singleBoneNetGain') return details.get('bone-net-gain')?.facts.netBonesAdded === '1';
+      if (rule === 'smallBoneReceipt') return facts.gained >= 1 && facts.gained <= 2 && details.has('bone-income');
+      if (rule === 'stockUsedUp') return details.has('bone-stock-used-up');
+      if (rule === 'yardCleared') return details.has('yard-cleared');
+      if (rule === 'yardRelief') return details.has('yard-relief');
+      if (rule === 'spreadPlacement') return details.has('pack-placement');
+      if (rule === 'focusedPlacement') return details.has('focused-placement');
+      if (rule === 'oldDieReuse') return details.has('old-die-reuse');
+      if (rule === 'highRiskSafe') return facts.qualified && facts.highRisk && record.kind !== 'bust';
+      if (rule === 'rareResult') return facts.rare;
+      if (rule === 'twoDogsCompleted') {
+        const detail = details.get('multi-dogs-completed');
+        return !!detail && detail.facts.dogsMin === 2 && detail.facts.dogsMax === 2;
+      }
+      return false;
+    }));
+  }
+
   /**
    * Return reviewed plain-text reactions and stable event keys for one record.
    * Unknown Action identities keep an empty action line instead of echoing input.
@@ -563,6 +945,7 @@
       // Reserve the one-in-ten-thousand phrase for matched positive odds.
       // This selects copy only; the displayed rarity bands are unchanged.
       ultraRare: probability !== null && probability <= 0.0001,
+      randomOutcome: probability !== null && probability < 1,
       highRisk: qualified && risk >= 0.5,
       count: integer(record.actualFilled, 0, 24) ? record.actualFilled : null,
       gained: integer(record.rewardBones, 0, Number.MAX_SAFE_INTEGER) ? record.rewardBones : null,
@@ -571,24 +954,34 @@
     const key = headlineKey(record, facts);
     const mode = typeof snapshot.mode === 'string' && Object.prototype.hasOwnProperty.call(ACTIONS, snapshot.mode)
       ? snapshot.mode : null;
+    const report = Strategy && typeof Strategy.inspect === 'function' ? Strategy.inspect([record]) : null;
+    const details = new Map(report ? report.details.map(item => [item.id, item]) : []);
+    // Balance-specific wording needs both the recorded balance and its arithmetic.
+    const headlineLines = allowedLines(LINES[key], record, facts, details);
+    const headline = pick(headlineLines.length ? headlineLines : SIGNATURE_POOLS[key] || ['留个爪'],
+      record, 'headline:' + key, SIGNATURE_POOLS[key]);
     let actionLine = '', selectedActionKey = null;
     if (mode) {
       const action = ACTIONS[mode];
       const requested = actionKey(record, facts, mode, params);
       const selected = Object.prototype.hasOwnProperty.call(action, requested) ? requested : 'safe';
       selectedActionKey = mode + ':' + selected;
-      // The approved general Dogpile line also fits its qualified old-die branch.
-      const lines = mode === 'dogpile' && selected === 'oldDie'
-        ? action[selected].concat(action.safe) : action[selected];
-      actionLine = pick(lines, record, 'action:' + mode + ':' + selected);
+      const oldDie = mode === 'dogpile' && selected === 'oldDie';
+      const pool = oldDie ? action[selected].concat(action.safe) : action[selected];
+      const eligible = allowedLines([...new Set(pool)], record, facts, details);
+      const distinct = eligible.filter(line => line !== headline);
+      const anchors = SIGNATURE_POOLS[oldDie ? 'dogpile:safe' : selectedActionKey];
+      actionLine = pick(distinct.length ? distinct : eligible, record, 'action:' + selectedActionKey, anchors);
     }
-    // Gross rewards may only return Bones that were spent. These two new
-    // gain-specific lines require the recorded balance to have increased.
-    const headlineLines = !verifiedBoneGain(record) && ['rewardGain', 'resourceGain'].includes(key)
-      ? LINES[key].filter(line => line !== 'Every little helps' && line !== 'Here you are')
-      : LINES[key];
-    return { headline: pick(headlineLines, record, 'headline:' + key), actionLine, resultKey: key, actionKey: selectedActionKey };
+    return { headline, actionLine, resultKey: key, actionKey: selectedActionKey };
   }
 
-  return Object.freeze({ forRecord });
+  function forMoment(kind, identity) {
+    if (kind === 'scored' || kind === 'scoredMany') {
+      return pick(LINES[kind], {id:identity}, 'headline:' + kind, SIGNATURE_POOLS[kind]);
+    }
+    return Object.prototype.hasOwnProperty.call(MOMENTS, kind)
+      ? pick(MOMENTS[kind], {id:identity}, 'moment:' + kind) : '';
+  }
+  return Object.freeze({ forRecord, forMoment });
 }));

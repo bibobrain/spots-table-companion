@@ -156,17 +156,139 @@
   }
 
   // Supplemental, record-scoped observations. These never vote on riskOf()
-  // or summarize(). Copy was adopted in the delegated review; this does not
-  // mean each phrase was individually selected by the user.
+  // or summarize(). Each detail retains its factual basis beside the short title.
   const DETAIL_MODES = new Set(['normal','fetch','guard','hunt','search','scavenge','track','walk','run','chase','bolt','sprint','dogpile','rollover','dig','retrieve','trot','howl','beg','chew','gobble','playdead','stay']);
   const DETAIL_KINDS = new Set(['fill','bust','reward','resource','unknown']);
   const DETAIL_COPY = Object.freeze({
-    exposedHigh:'家底带出门', exposedLow:'护食', emptyHigh:'轻装上阵',
-    boneIncome:'Nom nom nom', boneIncomeMany:'又开饭了', boneSpend:'Foot the bill', yardRelief:'腾个地儿',
-    yardEdge:'On the nose', packPlacement:'分头行动', dogsCompleted:'满满当当',
-    extensionPlans:'再遛一会儿', walkStopPlans:'到此为止', bonusPlans:'Give paw',
-    oldDieReuse:'Hello again', actionVariety:'花样不少'
-  });
+  "exposedHigh": "家底带出门",
+  "exposedLow": "护食",
+  "emptyHigh": "轻装上阵",
+  "boneIncome": "Nom nom nom",
+  "boneIncomeMany": "又开饭了",
+  "boneSpend": "Foot the bill",
+  "boneNetGain": "Sweet",
+  "boneNetLoss": "入不敷出",
+  "bonesHeldFill": "备而不用",
+  "boneStockUsedUp": "Bone dry",
+  "yardRelief": "腾个地儿",
+  "yardCleared": "一干二净",
+  "yardEdge": "On the nose",
+  "packPlacement": "分头行动",
+  "focusedPlacement": "都归你了",
+  "dogsCompleted": "满满当当",
+  "multiDogsCompleted": "齐头并进",
+  "extensionPlans": "再遛一会儿",
+  "walkStopPlans": "到此为止",
+  "bonusPlans": "Give paw",
+  "oldDieReuse": "Hello again",
+  "actionVariety": "花样不少"
+});
+  const DETAIL_VARIANTS = {
+  "exposedHigh": [
+    {
+      "text": "Playing with fire"
+    }
+  ],
+  "emptyHigh": [
+    {
+      "text": "Playing with fire"
+    }
+  ],
+  "oldDieReuse": [
+    {
+      "text": "Well, well, well"
+    },
+    {
+      "text": "There and back"
+    }
+  ],
+  "boneIncomeMany": [
+    {
+      "text": "But who's counting?"
+    },
+    {
+      "text": "Order up"
+    }
+  ],
+  "boneIncome": [
+    {
+      "text": "Order up"
+    }
+  ],
+  "extensionPlans": [
+    {
+      "text": "Encore"
+    }
+  ],
+  "dogsCompleted": [
+    {
+      "text": "Bullseye"
+    },
+    {
+      "text": "Bingo"
+    }
+  ],
+  "yardCleared": [
+    {
+      "text": "Sorted"
+    },
+    {
+      "text": "Tidy"
+    },
+    {
+      "text": "一扫而光"
+    }
+  ],
+  "multiDogsCompleted": [
+    {
+      "text": "Bingo"
+    },
+    {
+      "text": "一箭双雕",
+      "guard": "twoDogsCompleted"
+    }
+  ],
+  "actionVariety": [
+    {
+      "text": "十八般武艺"
+    }
+  ],
+  "bonusPlans": [
+    {
+      "text": "露一爪"
+    },
+    {
+      "text": "一爪之力"
+    }
+  ],
+  "packPlacement": [
+    {
+      "text": "各忙各的"
+    },
+    {
+      "text": "一拥而上"
+    },
+    {
+      "text": "各得其所"
+    }
+  ],
+  "yardEdge": [
+    {
+      "text": "满而不溢"
+    }
+  ]
+};
+  function detailTitle(copyKey, matches, basis, facts) {
+    const primary = DETAIL_COPY[copyKey];
+    const variants = (DETAIL_VARIANTS[copyKey] || []).filter(item =>
+      !item.guard || (item.guard === 'twoDogsCompleted' && facts.dogsMin === 2 && facts.dogsMax === 2));
+    if (!variants.length) return primary;
+    const ids = matches.map(row => row.record.id).filter(id => typeof id === 'string' || typeof id === 'number').map(String).sort();
+    const seed = copyKey + ':' + JSON.stringify(ids) + ':' + basis;
+    let hash = 2166136261;
+    for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+    return (hash & 1) === 0 ? primary : variants[(hash >>> 1) % variants.length].text;
+  }
   const detailInt = (value, lo = 0, hi = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= lo && value <= hi;
   const detailMode = record => object(record.calculationSnapshot) && DETAIL_MODES.has(record.calculationSnapshot.mode) ? record.calculationSnapshot.mode : null;
   const detailParams = record => object(record.calculationSnapshot) && object(record.calculationSnapshot.params) ? record.calculationSnapshot.params : null;
@@ -224,12 +346,12 @@
     if (record.kind === 'resource') {
       const delta = after.bones - before.bones;
       if (record.rewardBones !== undefined && record.rewardBones !== delta) return null;
-      return {gain:Math.max(0,delta), spent:0, delta, after:after.bones};
+      return {gain:Math.max(0,delta), spent:0, delta, before:before.bones, after:after.bones};
     }
     if (!DETAIL_KINDS.has(record.kind) || !detailMode(record) || !detailInt(record.bonesSpent, 0, before.bones)) return null;
     const gain = record.kind === 'reward' ? record.rewardBones : 0;
     if (!detailInt(gain) || BigInt(after.bones) !== BigInt(before.bones) - BigInt(record.bonesSpent) + BigInt(gain)) return null;
-    return {gain, spent:record.bonesSpent, delta:after.bones-before.bones, after:after.bones};
+    return {gain, spent:record.bonesSpent, delta:after.bones-before.bones, before:before.bones, after:after.bones};
   }
   function detailReused(record, placement) {
     if (detailMode(record) !== 'dogpile' || record.kind === 'bust') return null;
@@ -298,7 +420,7 @@
     const details=[];
     function add(id,copyKey,group,priority,matches,eligible,basis,facts) {
       if (!matches.length) return;
-      details.push({id,copyKey,title:DETAIL_COPY[copyKey],copyStatus:'reviewed',group,priority,
+      details.push({id,copyKey,title:detailTitle(copyKey,matches,basis,facts),copyStatus:'reviewed',group,priority,
         count:matches.length,eligibleCount:eligible.length,recordCount:records.length,
         recordIds:matches.map(row=>row.record.id).filter(id=>typeof id==='string'&&id),
         recordIndices:matches.map(row=>row.index),basis,facts});
@@ -324,12 +446,41 @@
       spend.length+' 次结算花骨，共用 '+detailSum(spend.map(row=>row.bones.spent))+' 根',
       {totalBones:detailSum(spend.map(row=>row.bones.spent)),trackCount:spend.filter(row=>row.mode==='track').length});
 
+    // Balance observations describe the recorded before/after stock. A reward
+    // receipt is not a profit when that same settlement spent more than it earned.
+    const netGain=boneRows.filter(row=>row.bones.delta>0),netLoss=boneRows.filter(row=>row.bones.delta<0);
+    if(netGain.length) add('bone-net-gain','boneNetGain','bones',87,netGain,boneRows,
+      netGain.length+' 次结算后骨头净增，这些记录合计增加 '+detailSum(netGain.map(row=>row.bones.delta))+' 根',
+      {netBonesAdded:detailSum(netGain.map(row=>row.bones.delta)),scope:'positive-settlements'});
+    if(netLoss.length) add('bone-net-loss','boneNetLoss','bones',87,netLoss,boneRows,
+      netLoss.length+' 次结算后骨头净减，这些记录合计减少 '+detailSum(netLoss.map(row=>-row.bones.delta))+' 根',
+      {netBonesRemoved:detailSum(netLoss.map(row=>-row.bones.delta)),scope:'negative-settlements'});
+    const boneFillRows=boneRows.filter(row=>row.placement && row.record.actualFilled>0 &&
+      ['fill','unknown'].includes(row.record.kind));
+    const held=boneFillRows.filter(row=>row.bones.before>0 && row.bones.spent===0);
+    if(held.length) add('bones-held-fill','bonesHeldFill','bones',88,held,boneFillRows,
+      held.length+' 次开始时持有骨头但本次未花，实际填入共 '+detailSum(held.map(row=>row.record.actualFilled))+' 颗骰子',
+      {actualFilled:detailSum(held.map(row=>row.record.actualFilled)),bonesHeldMin:Math.min(...held.map(row=>row.bones.before)),bonesHeldMax:Math.max(...held.map(row=>row.bones.before)),spent:0});
+    const spendingRows=boneRows.filter(row=>row.record.kind!=='resource');
+    const exhausted=spendingRows.filter(row=>row.bones.before>0 && row.bones.spent===row.bones.before && row.bones.after===0 && row.bones.gain===0);
+    if(exhausted.length) add('bone-stock-used-up','boneStockUsedUp','bones',89,exhausted,spendingRows,
+      exhausted.length+' 次结算用尽开始时持有的骨头，共 '+detailSum(exhausted.map(row=>row.bones.spent))+' 根，结算后均为 0 根',
+      {totalBones:detailSum(exhausted.map(row=>row.bones.spent)),after:0,bustCount:exhausted.filter(row=>row.record.kind==='bust').length});
+
     const yardRows=rows.filter(row=>row.yard),relief=yardRows.filter(row=>row.yard.after<row.yard.before),edge=yardRows.filter(row=>row.yard.after===7);
     if(relief.length) add('yard-relief','yardRelief','yard',90,relief,yardRows,
       relief.length+' 次结算让庭院点数减少，合计少 '+detailSum(relief.map(row=>row.yard.before-row.yard.after))+' 点',
       {netPointsRemoved:detailSum(relief.map(row=>row.yard.before-row.yard.after))});
     if(edge.length) add('yard-edge','yardEdge','yard',76,edge,yardRows,
       edge.length+' 次安全结算后，庭院恰好为 7 点',{yard:7});
+    // Require the exact saved dice for this stronger claim. Legacy scalar-only
+    // yards may still support the existing point-difference observation above.
+    const exactYardRows=yardRows.filter(row=>['fill','unknown'].includes(row.record.kind) && row.mode && row.placement &&
+      detailDice(row.record.beforeBoard)!==null && detailDice(row.record.afterBoard)!==null);
+    const cleared=exactYardRows.filter(row=>row.yard.before>0 && row.yard.after===0);
+    if(cleared.length) add('yard-cleared','yardCleared','yard',93,cleared,exactYardRows,
+      cleared.length+' 次非爆掉结算让庭院从非零变为 0 点，这些记录共移去 '+detailSum(cleared.map(row=>row.yard.before))+' 点',
+      {netPointsRemoved:detailSum(cleared.map(row=>row.yard.before)),after:0,countsBust:false});
 
     const placed=rows.filter(row=>row.placement && row.record.actualFilled>0),spread=placed.filter(row=>row.placement.dogs>=2),completed=placed.filter(row=>row.placement.completed>0);
     if(spread.length) add('pack-placement','packPlacement','placement',84,spread,placed,
@@ -338,6 +489,15 @@
     if(completed.length) add('dogs-completed','dogsCompleted','placement',80,completed,placed,
       completed.length+' 次结算填满狗牌，共 '+detailSum(completed.map(row=>row.placement.completed))+' 张',
       {completedTransitions:detailSum(completed.map(row=>row.placement.completed)),countsScore:false});
+    const fillRows=placed.filter(row=>['fill','unknown'].includes(row.record.kind));
+    const focused=fillRows.filter(row=>row.record.actualFilled>=2 && row.placement.dogs===1);
+    if(focused.length) add('focused-placement','focusedPlacement','placement',86,focused,fillRows,
+      focused.length+' 次把本次新放的 '+detailRange(focused.map(row=>row.record.actualFilled))+' 颗骰子集中填到同一张狗牌',
+      {diceMin:Math.min(...focused.map(row=>row.record.actualFilled)),diceMax:Math.max(...focused.map(row=>row.record.actualFilled)),dogs:1});
+    const multiCompleted=fillRows.filter(row=>row.placement.completed>=2);
+    if(multiCompleted.length) add('multi-dogs-completed','multiDogsCompleted','placement',91,multiCompleted,fillRows,
+      multiCompleted.length+' 次在同一次结算中填满 '+detailRange(multiCompleted.map(row=>row.placement.completed))+' 张狗牌，共 '+detailSum(multiCompleted.map(row=>row.placement.completed))+' 张；填满时尚未计分',
+      {completedTransitions:detailSum(multiCompleted.map(row=>row.placement.completed)),dogsMin:Math.min(...multiCompleted.map(row=>row.placement.completed)),dogsMax:Math.max(...multiCompleted.map(row=>row.placement.completed)),countsScore:false});
 
     const planRows=rows.filter(row=>row.risk!==null && ['walk','run','chase','rollover'].includes(row.mode));
     const extended=planRows.filter(row=>row.extension),walkRows=planRows.filter(row=>row.mode==='walk'),stopped=walkRows.filter(row=>row.walkStop);
@@ -378,5 +538,5 @@
     return {...report,selected,more:report.details.filter(item=>!selectedIds.has(item.id))};
   }
 
-  return Object.freeze({ riskOf, summarize, inspect, summarizeDetails, detailCopy: DETAIL_COPY });
+  return Object.freeze({ riskOf, summarize, inspect, summarizeDetails, detailCopy: DETAIL_COPY, detailVariants: DETAIL_VARIANTS });
 }));
