@@ -1,10 +1,20 @@
 # Pip & Paw · A Spots companion
 
-**1.0.0-rc.25**
+**1.0.0-rc.26**
 
-**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.25/PipAndPaw_1.0.0-rc25.zip)**
+**[Open the app](https://bibobrain.github.io/spots-table-companion/)** · **[Offline ZIP](https://github.com/bibobrain/spots-table-companion/releases/download/v1.0.0-rc.26/PipAndPaw_1.0.0-rc26.zip)**
 
 A free, unofficial tabletop companion for CMYK’s **Spots**. Build your dog cards, compare the next roll, and save the results you choose to record. English section and dog names, bilingual Action names, Chinese explanations, and original Dalmatian illustrations. No account or installation.
+
+## Latest refinements — rc.26
+
+A game can contain careful moves, exposed high-risk moves and empty-board high-risk moves. All three recorded situations now remain available in the journal: the compact view shows one risk-context item, and the existing expansion reveals the others. Removing the supporting record removes only that observation.
+
+Qualified Dogpile moves can now use **狐朋狗友**, the user-selected companion quip that was previously confined to the general fallback. The underlying protected wording and current layout are retained. As with other pool changes, a past event can receive a different variant after an upgrade; within this version its wording remains stable when reopened or reordered.
+
+Two small-reward expressions enter with precise conditions: **Every little helps** requires 1–4 received Bones and a verified positive balance change; **Here you are** accompanies a deterministic Bone gain only when the recorded balance increases. Missing balance data, a break-even reward or a net loss cannot trigger these new gain-specific lines. **Food for thought** and **Get the band back together** were removed from contexts that did not support their meanings. Repeated actual Bone receipts now say **又开饭了**, which does not imply a net profit.
+
+The remaining 679 automatic candidates in the priority 1,000 were individually screened: 34 retained language candidates, 75 conditional candidates and 570 rejected. Two of the retained candidates enter this release. The 10,000-entry review pool distinguishes 59 currently adopted external expressions, 264 earlier screened candidates, 32 newly retained candidates, 75 conditional candidates, 570 rejected entries and 9,000 pending entries. These counts describe phrase records and editorial decisions, not independent websites or blanket user approval. The separate 105-situation review file carries the individual reasons and review controls.
 
 ## At the table
 
@@ -58,7 +68,7 @@ Action 按五组查看：简单行动用一段说明，多阶段行动按顺序�
 
 直接点狗身上的空位用于校正实体桌面，虚线空位与实心骰子区分未填和已填。实际掷完后，先点 Roll 或 Action 中对应的结果，再确认填入的位置和这次实际埋入的骰面。安全结果仍可调整实际花骨；BUST 会把所选方案的概率和对应花骨数一起冻结，确认时不能另拖一个花骨数却沿用原概率。固定花骨不等于必定花光：投掷前或 Dig 调整就发生的 BUST 不消耗重掷骨头，Track 按该方案实际可达的重掷策略确定；手动给 Yard 加骰造成的溢出也保留 Bones，不借用普通 Roll 的概率。取消不改桌面，确认才记录并清空 Yard 与所有未计分狗牌上的骰子，撤销会一并恢复骰面、骨头和记录。填满后仍显示「待计分」，必须点「计分」才进入已计分栏；之后的结算不会代为计分。每次添加、取出、补录或清空 Yard 骰子对应一步撤销，已空时再清空没有额外一步。键盘可聚焦骰子按钮后按 Enter 或空格操作。
 
-点「本局」看已记录方案的事前爆掉风险和实际桌面变化。一条记录也能看，旧记录或未算完的方案只讲已知的情况。新增十二类策略细分，只显示记录足以支持的项目；默认最多四条，展开后可看其余项目与各自依据。它们分别描述花骨、领取骨头、庭院变化、分配骰子、填满狗牌、追加投掷方案等事实，不改写原有风险总评，也不把填满当成已计分。评语按实际结果与行动选用，本轮新增56条不同短句，覆盖55个情境、70处词池使用；原有22个用户指定词池保持不变。展开操作可看点面、Yard、骨头变化及行动短评。最罕见的一次仍单独显示百分数和稀有程度；不必记满六张牌或整局操作。点「结束本局」收好这一局，之后仍可继续。浏览器只保存当前这一局，开始新局会替换它。
+点「本局」看已记录方案的事前爆掉风险和实际桌面变化。一条记录也能看，旧记录或未算完的方案只讲已知的情况。新增十二类策略细分，只显示记录足以支持的项目；默认最多四条，展开后可看其余项目与各自依据。它们分别描述花骨、领取骨头、庭院变化、分配骰子、填满狗牌、追加投掷方案等事实，不改写原有风险总评，也不把填满当成已计分。评语按实际结果与行动选用，当前56条外部来源短句用于54个情境、70处词池分配；本轮新增2条并退选2条不合情境的旧句；原有22个用户指定词池保持不变。展开操作可看点面、Yard、骨头变化及行动短评。最罕见的一次仍单独显示百分数和稀有程度；不必记满六张牌或整局操作。点「结束本局」收好这一局，之后仍可继续。浏览器只保存当前这一局，开始新局会替换它。
 
 ## Meet the dogs
 
@@ -90,7 +100,7 @@ The journal supports twelve kinds of supplemental observation. Each appears only
 | Observation | Title or variants |
 |---|---|
 | Plan risk alongside already placed, unscored dice | 家底带出门 · 护食 · 轻装上阵 |
-| Bones gained | Nom nom nom · 积少成多 |
+| Bones gained | Nom nom nom · 又开饭了 |
 | Bones spent | Foot the bill |
 | Yard points reduced | 腾个地儿 |
 | A safe settlement ending at exactly seven Yard points | On the nose |
@@ -102,9 +112,9 @@ The journal supports twelve kinds of supplemental observation. Each appears only
 | Dogpile reusing an existing die | Hello again |
 | Variety among the recorded Actions | 花样不少 |
 
-Plan-based details describe what was selected; they do not invent which later stages actually occurred. A missing or invalid record does not supply that evidence. The fifteen titles comprise seven existing expressions and eight titles written for this project, identified separately in the [source ledger](assets/copy-provenance.json).
+Plan-based details describe what was selected; they do not invent which later stages actually occurred. A missing or invalid record does not supply that evidence. The fifteen titles comprise six existing expressions and nine titles written for this project, identified separately in the [source ledger](assets/copy-provenance.json).
 
-This release adds **56 distinct reaction phrases across 55 contexts and 70 pool placements**. The 22 protected user-selected pools retain their exact wording, and the existing 48 dog names are unchanged. Per-entry sources, revisions, meanings and strategy-title provenance appear in the ledger; license boundaries are described in [NOTICE.md](NOTICE.md). Inclusion in the larger research collection is not adoption into the app.
+The current reaction inventory uses **56 distinct external expressions across 54 contexts and 70 pool placements**. This release adds two expressions and retires two mismatched expressions. The 22 protected user-selected pools retain their exact wording, and the existing 48 dog names are unchanged. Per-entry sources, revisions, meanings and strategy-title provenance appear in the ledger; license boundaries are described in [NOTICE.md](NOTICE.md). Inclusion in the larger research collection is not adoption into the app.
 
 ## Screenshots
 

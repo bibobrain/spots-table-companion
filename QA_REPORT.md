@@ -1,3 +1,71 @@
+# Validation — 1.0.0-rc.26 (2026-12-02)
+
+## Scope and evidence
+
+This revision preserves distinct risk observations in the expanded journal, restores the approved Dogpile companion quip to its qualified old-dice branch, and limits resource-gain comments to actual inventory gains. The baseline is rc.25, commit 7038380f56b46cb7a9654c2bfba53f247fddcd03.
+
+The original page, visual layout, game model, settlement model, artwork, 48 dog names and protected user-selected pools are retained. Fixed BUST spending remains bound to the selected plan. This revision changes the two journal modules, their source ledger, two relevant test files and four release documents.
+
+The following interactions were executed in Chrome against the final runtime files on an isolated loopback origin. They are current-executor observations using synthetic test games. The public site's saved game was not changed.
+
+## Actual BUST interactions
+
+| Case | Observed result |
+|---|---|
+| Initial ordinary Roll | Two dice, two Bones, Yard six and two placed unscored dice; displayed BUST probability 91.9%. |
+| Open confirmation | The dialog retained 91.9% and fixed spending at two Bones, leaving zero; it contained no Bones spending adjustment. |
+| Cancel | Two Bones, the original board and zero records remained. |
+| Confirm | Bones became zero, Yard and unscored placements cleared, and exactly one record was added. |
+| Open journal | The BUST record retained the original 91.9% probability. |
+| Undo | Both Bones, Yard six, both placed dice, zero records and the original plan were restored. |
+
+The special pre-roll Retrieve, Dig and Track branches remain covered by the existing BUST tests and the rc.25 observations retained below; those interactions were not replayed in this round.
+
+## Strategy and narrow-layout interactions
+
+A nine-record fixture initially showed four details: **家底带出门**, **腾个地儿**, **Give paw**, and **Foot the bill**. Expanding revealed eight additional items, including all three distinct risk observations: **家底带出门**, **护食**, and **轻装上阵**. Their bases respectively reported four exposed dice at risk >=50%, four exposed dice at risk <=20%, and zero exposed dice at risk >=50%.
+
+The other expanded items were **分头行动**, **满满当当**, **On the nose**, **到此为止**, **又开饭了**, and **花样不少**. The repeated-receipt text stated two receipts totaling six Bones; it did not claim net inventory profit. The fixture displayed twelve eligible items across ten groups. The complete implementation supports twelve groups and fifteen trigger texts.
+
+The first low-risk fixture contained only three exposed dice, so it correctly did not meet the four-dice threshold. The isolated seed was corrected to four, and the final interface then displayed all three risk situations without a production-code change.
+
+| Nominal Chrome width | Document scroll width | Dialog client / scroll width | Observed horizontal overflow |
+|---|---:|---:|---|
+| 390 px | 375 px | 344 / 344 px | None |
+| 320 px | 305 px | 273 / 273 px | None |
+
+These are desktop Chrome viewport and DOM observations. Screenshot capture timed out twice; no new image is distributed or claimed as visually reviewed for rc.26. The existing desktop/mobile images remain rc.24 examples and the journal image remains an rc.19 example. No page-origin console error was observed; unrelated extension connection messages were excluded.
+
+## Executed source checks
+
+All six logic suites passed on the complete host candidate:
+
+| Suite | Passed checks |
+|---|---:|
+| game model | 29 |
+| settlement model | 35 |
+| journal strategy | 17 |
+| journal reactions | 27 |
+| fixed BUST plan | 32 |
+| strategy details | 27 |
+| **Logic total** | **167** |
+
+The Python release suite separately passed all **8** checks. Final preparation runs the same seven commands against both final source and the extracted offline ZIP and binds their actual results to the frozen candidate. This report does not predeclare publication.
+
+## Language review and adoption
+
+The review pool retains **10,000 unique phrases**, evenly split between English and Chinese. This round screened the remaining **679** priority candidates: **34 retained, 75 conditional and 570 rejected**. Two of the retained entries were adopted. Combined with the preceding 321 reviewed entries, the complete priority pool of 1,000 has now been screened; the other 9,000 are still pending.
+
+Current states partition the 10,000 entries into **59 adopted, 32 retained but not adopted, 75 conditional, 570 rejected, 264 previously screened and 9,000 pending**. The integrated comments use 56 sourced short phrases in 70 pool placements. The strategy details use six sourced titles and nine project-authored titles; three sourced titles overlap the comments, giving 59 unique adopted source IDs overall.
+
+The ledger records sources, selected wording, meaning constraints and withdrawals. Every little helps is restricted to a 1–4 Bone reward with a positive inventory change; Here you are likewise requires an actual gain. Repeated receipts use 又开饭了. The removed phrases and their review reasons remain traceable in the separate review package.
+
+## Release boundary
+
+The reviewed runtime retains seven files. The source ledger remains static attribution data. The release scope is exactly nine modified existing files, no added repository paths, and an offline package with 29 members. Preparation protects every unowned baseline file, then freezes final source, browser evidence, source ledger, complete staged diff and ZIP. Publication and canonical adoption require their own readback receipts.
+
+## Prior validation history
+
 # Validation — 1.0.0-rc.25 (2026-12-02)
 
 ## Scope and evidence

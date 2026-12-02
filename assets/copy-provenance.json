@@ -1,6 +1,6 @@
 {
-  "edition": "2026-12-02 / rc.25",
-  "baseline": "2025ea570054e2abab350e61c3fc95e9021cae63",
+  "edition": "2026-12-02 / rc.26",
+  "baseline": "7038380f56b46cb7a9654c2bfba53f247fddcd03",
   "description": "Pip & Paw commentary: retained wording and context-matched idiom additions.",
   "attribution": "English headwords: Wiktionary contributors, CC BY-SA 4.0 / GFDL, per-entry links below. Traditional Chinese headwords: chinese-xinhua source inventory; no modern definitions or examples copied.",
   "source_collection": {
@@ -18,31 +18,35 @@
       "zh": 5000
     },
     "shortlist_candidates": 1000,
-    "language_screened": 321,
+    "language_screened": 1000,
     "language_screened_by_language": {
-      "en": 186,
-      "zh": 135
+      "en": 500,
+      "zh": 500
     },
-    "automatic_only_in_shortlist": 679,
+    "automatic_only_in_shortlist": 0,
     "stages": {
-      "adopted": 60,
-      "screened": 261,
-      "automatic": 679,
-      "pending": 9000
+      "adopted": 59,
+      "screened": 264,
+      "pending": 9000,
+      "conditional": 75,
+      "keep": 32,
+      "reject": 570
     },
     "stage_definitions": {
-      "adopted": "Unique external source phrases actually used in reaction or strategy additions; originals and retained earlier wording excluded.",
-      "screened": "Language-screened priority phrases not adopted into current product mappings; language screening is not universal scenario approval.",
-      "automatic": "Automatically ranked candidates in the 1000 shortlist, without individual language-screening approval.",
-      "pending": "The remaining 9000 phrases outside the 1000 shortlist; no claim of individual semantic acceptance."
+      "adopted": "Distinct external phrases actually used in the current reaction or strategy mappings.",
+      "screened": "Earlier language-screened candidates not currently adopted; earlier pass did not assign the new three-way disposition.",
+      "keep": "Individually reviewed in round 24 and retained as a language candidate, but not adopted into the product.",
+      "conditional": "Individually reviewed in round 24; usable only if the listed evidence, meaning and tone conditions are met.",
+      "reject": "Individually reviewed in round 24 and excluded from this candidate set, with the reason retained.",
+      "pending": "Outside the priority 1000; no individual semantic approval is claimed."
     },
     "adoption_counts": {
       "reaction_source_phrases": 56,
       "reaction_uses": 70,
-      "strategy_source_phrases": 7,
+      "strategy_source_phrases": 6,
       "reaction_strategy_source_overlap": 3,
-      "unique_adopted_source_phrases": 60,
-      "assistant_authored_strategy_titles_excluded": 8
+      "unique_adopted_source_phrases": 59,
+      "assistant_authored_strategy_titles_excluded": 9
     },
     "adopted_source_ids": [
       "N230965AB3CD84691",
@@ -58,6 +62,7 @@
       "N233B52B5CED14B53",
       "N233D79B730CD31B5",
       "N233DECC94E4AA597",
+      "N233F0122C94F9114",
       "N23419795DC9D555B",
       "N23518E4FFF5B97A9",
       "N23554D0F6843FC1C",
@@ -97,13 +102,11 @@
       "N23C869E9A5E4B6A6",
       "N23C97D3CD65554F4",
       "N23C981EF8C0381E6",
-      "N23CE9E0B3767353B",
+      "N23CCCDD0EFF01855",
       "N23D9A23B12CFAD18",
       "N23EABB649A87729A",
       "N23F124F6DAFBC5C6",
-      "N23FA6B83B2874FDB",
       "N23FB736CD9D1D18E",
-      "N23FC0F2ED3C5AAF7",
       "N23FE498F6B7DDF41"
     ],
     "all_10000_entry_bodies_read": false,
@@ -134,6 +137,25 @@
       },
       "package-verification.json": {
         "sha256": "889abf093c22b21e7d1c9f82cbf327e7adc1fcc557fc106289bca20d6e6eeb8c"
+      }
+    },
+    "round24_reviewed": 679,
+    "round24_decisions": {
+      "reject": 570,
+      "conditional": 75,
+      "keep": 34
+    },
+    "all_1000_candidates_individually_screened": true,
+    "receipts_scope": "The existing receipts below identify the rc.25 collection baseline; the new delivery archives those originals under archive/rc25. Current per-item review identities are in round24_review_receipts.",
+    "round24_review_receipts": {
+      "english-reviewed-314.json": {
+        "sha256": "f88c07b7ae0099303a0afbb9fd23af1e06d6eeadaf30a68b51e4a6f6354f2bbf"
+      },
+      "chinese-reviewed-365.json": {
+        "sha256": "a53f40703886e35962c0d31267e5f3ef3a9a6c31b83887b92ba470506092664f"
+      },
+      "root-source-verification-round24.json": {
+        "sha256": "5b48433ad9f8fb23e917b102e4c65f7f72c62476a6e3c50dc2b06d1eec13fa52"
       }
     }
   },
@@ -286,7 +308,8 @@
       ],
       "rewardGain": [
         "小零食",
-        "Bread and butter"
+        "Bread and butter",
+        "Every little helps"
       ],
       "rewardBig": [
         "自助餐",
@@ -319,7 +342,8 @@
       "resourceGain": [
         "狗粮到位",
         "Bring home the bacon",
-        "喜出望外"
+        "喜出望外",
+        "Here you are"
       ],
       "resourceZero": [
         "变了好像没变"
@@ -331,8 +355,7 @@
       ],
       "checkpoint": [
         "Bring A Friend",
-        "All together now",
-        "Get the band back together"
+        "All together now"
       ]
     },
     "ACTIONS": {
@@ -454,8 +477,7 @@
       },
       "hunt": {
         "safe": [
-          "垂涎三尺",
-          "Food for thought"
+          "垂涎三尺"
         ],
         "bust": [
           "其实不是很饿",
@@ -1323,61 +1345,6 @@
       }
     },
     {
-      "text": "Food for thought",
-      "source_phrase_id": "N23CE9E0B3767353B",
-      "source_text": "food for thought",
-      "adaptation": "首字母／大小写排版",
-      "uses": [
-        "action:hunt:safe"
-      ],
-      "sources": [
-        {
-          "source_id": "wiktionary-english-idioms",
-          "source_kind": "english-idioms",
-          "source_url": "https://en.wiktionary.org/wiki/food_for_thought",
-          "source_title": "Wiktionary: food for thought",
-          "source_text": "food for thought",
-          "category": "Category:English idioms",
-          "page_id": 685267,
-          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+idioms&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2&cmcontinue=page%7C464f4c4b444556494c0a464f4c4b20444556494c%7C1472406",
-          "cache": "raw/wiktionary/english-idioms-006.json",
-          "sha256": "7fe09aba9750d77618c087777ab7979abf6f730e43eb543480a84cf47f78cb88",
-          "accessed_at_utc": "2026-12-01T16:41:14.557663+00:00",
-          "declared_license": "CC BY-SA 4.0 / GFDL",
-          "attribution": "Wiktionary contributors; per-entry URL and its history",
-          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
-        }
-      ],
-      "meaning_review": {
-        "source_phrase_id": "N23CE9E0B3767353B",
-        "display_text": "Food for thought",
-        "source_text": "food for thought",
-        "page_id": 685267,
-        "title": "food for thought",
-        "revision_id": 95414201,
-        "revision_timestamp": "2026-11-04T04:02:38Z",
-        "body_sha256": "48169a42b9a8f2237d2dd641369df72c5aec87274ad51c88f3e43cd95efc6ef9",
-        "cache": "raw/applied-entry-bodies/N23CE9E0B3767353B.wikitext",
-        "source_url": "https://en.wiktionary.org/wiki/food_for_thought",
-        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=food_for_thought&oldid=95414201",
-        "source_body_read": true,
-        "reading_status": "english_entry_definition_read",
-        "meaning_zh": "值得仔细考虑的信息或想法。",
-        "active_product_candidate": true,
-        "current_uses": [
-          "action:hunt:safe"
-        ],
-        "adaptation_status": "intentional_wordplay_or_sense_transfer",
-        "adaptation_note": "以食物与思考双关，来源本身不证明 Hunt 的某种收益。",
-        "tone_or_game_boundary": "",
-        "decision": "lexical_meaning_verified_subject_to_product_conditions",
-        "retirement_reason": "",
-        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
-        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
-        "final_product_publication_claim": false
-      }
-    },
-    {
       "text": "Foot the bill",
       "source_phrase_id": "N230E8851F2103BE5",
       "source_text": "foot the bill",
@@ -1423,61 +1390,6 @@
         "current_uses": [
           "result:resourceLoss",
           "action:track:spent"
-        ],
-        "adaptation_status": "case_typography_or_same_sense",
-        "adaptation_note": "",
-        "tone_or_game_boundary": "",
-        "decision": "lexical_meaning_verified_subject_to_product_conditions",
-        "retirement_reason": "",
-        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
-        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
-        "final_product_publication_claim": false
-      }
-    },
-    {
-      "text": "Get the band back together",
-      "source_phrase_id": "N23FC0F2ED3C5AAF7",
-      "source_text": "get the band back together",
-      "adaptation": "首字母／大小写排版",
-      "uses": [
-        "result:checkpoint"
-      ],
-      "sources": [
-        {
-          "source_id": "wiktionary-english-idioms",
-          "source_kind": "english-idioms",
-          "source_url": "https://en.wiktionary.org/wiki/get_the_band_back_together",
-          "source_title": "Wiktionary: get the band back together",
-          "source_text": "get the band back together",
-          "category": "Category:English idioms",
-          "page_id": 11313546,
-          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+idioms&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2&cmcontinue=page%7C464f4c4b444556494c0a464f4c4b20444556494c%7C1472406",
-          "cache": "raw/wiktionary/english-idioms-006.json",
-          "sha256": "7fe09aba9750d77618c087777ab7979abf6f730e43eb543480a84cf47f78cb88",
-          "accessed_at_utc": "2026-12-01T16:41:14.557663+00:00",
-          "declared_license": "CC BY-SA 4.0 / GFDL",
-          "attribution": "Wiktionary contributors; per-entry URL and its history",
-          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
-        }
-      ],
-      "meaning_review": {
-        "source_phrase_id": "N23FC0F2ED3C5AAF7",
-        "display_text": "Get the band back together",
-        "source_text": "get the band back together",
-        "page_id": 11313546,
-        "title": "get the band back together",
-        "revision_id": 93696846,
-        "revision_timestamp": "2026-10-19T10:07:42Z",
-        "body_sha256": "ac65b6dbfc4a4631117002a7e2fba856d86cee6d6042a514f75a85d32274c2ea",
-        "cache": "raw/applied-entry-bodies/N23FC0F2ED3C5AAF7.wikitext",
-        "source_url": "https://en.wiktionary.org/wiki/get_the_band_back_together",
-        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=get_the_band_back_together&oldid=93696846",
-        "source_body_read": true,
-        "reading_status": "english_entry_definition_read",
-        "meaning_zh": "把原来的一群人或事物重新聚到一起。",
-        "active_product_candidate": true,
-        "current_uses": [
-          "result:checkpoint"
         ],
         "adaptation_status": "case_typography_or_same_sense",
         "adaptation_note": "",
@@ -3523,6 +3435,126 @@
           "source_retrieval_scope": "complete_source_json"
         }
       ]
+    },
+    {
+      "text": "Every little helps",
+      "source_phrase_id": "N233F0122C94F9114",
+      "source_text": "every little helps",
+      "adaptation": "首字母排版；原词头不改",
+      "uses": [
+        "result:rewardGain"
+      ],
+      "scenario_codes": [
+        "A23"
+      ],
+      "sources": [
+        {
+          "source_id": "wiktionary-english-proverbs",
+          "source_kind": "english-proverbs",
+          "source_url": "https://en.wiktionary.org/wiki/every_little_helps",
+          "source_title": "Wiktionary: every little helps",
+          "source_text": "every little helps",
+          "category": "Category:English proverbs",
+          "page_id": 1298106,
+          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+proverbs&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2",
+          "cache": "raw/wiktionary/english-proverbs-000.json",
+          "sha256": "efb44317207bc61f0fb2d350485fca7299c08fc5b79a2ba0efbec8ffcc8246d1",
+          "accessed_at_utc": "2026-12-01T16:40:40.290652+00:00",
+          "declared_license": "CC BY-SA 4.0 / GFDL",
+          "attribution": "Wiktionary contributors; per-entry URL and its history",
+          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
+        }
+      ],
+      "adopted_in": "rc.26",
+      "meaning_review": {
+        "source_phrase_id": "N233F0122C94F9114",
+        "display_text": "Every little helps",
+        "source_text": "every little helps",
+        "page_id": 1298106,
+        "title": "every little helps",
+        "revision_id": 88579343,
+        "revision_timestamp": "2025-12-14T12:55Z",
+        "source_url": "https://en.wiktionary.org/wiki/every_little_helps",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=every_little_helps&oldid=88579343",
+        "source_body_read": true,
+        "reading_status": "definition_and_context_read_via_web_open",
+        "meaning_zh": "一点小收获也能帮上忙；英式习语。",
+        "tone_or_game_boundary": "仅用于实际得到1–4根骨头，且记录前后库存可核对为净增加；零收益、净亏损或缺少库存依据时不出现。",
+        "active_product_candidate": true,
+        "current_uses": [
+          "result:rewardGain"
+        ],
+        "revision_receipt_available": true,
+        "body_sha256": null,
+        "body_hash_note": "Web open returned readable definition, footer revision and timestamp; raw response bytes were not retrieved. No body hash is claimed.",
+        "source_refs": [
+          "turn490543987view0"
+        ],
+        "adaptation_status": "case_typography_or_same_sense",
+        "decision": "adopted_in_delegated_review",
+        "individually_user_approved": false,
+        "revision_timestamp_precision": "minute, as displayed in the opened page footer"
+      }
+    },
+    {
+      "text": "Here you are",
+      "source_phrase_id": "N23CCCDD0EFF01855",
+      "source_text": "here you are",
+      "adaptation": "首字母排版；原词头不改",
+      "uses": [
+        "result:resourceGain"
+      ],
+      "scenario_codes": [
+        "A31"
+      ],
+      "sources": [
+        {
+          "source_id": "wiktionary-english-idioms",
+          "source_kind": "english-idioms",
+          "source_url": "https://en.wiktionary.org/wiki/here_you_are",
+          "source_title": "Wiktionary: here you are",
+          "source_text": "here you are",
+          "category": "Category:English idioms",
+          "page_id": 700656,
+          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+idioms&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2&cmcontinue=page%7C48415050594c414e44494e47530a4841505059204c414e44494e4753%7C6696215",
+          "cache": "raw/wiktionary/english-idioms-008.json",
+          "sha256": "2a6c054c0c520d25ae8da610bd8acd00967ee5a7c1819f7bef68d258340dd370",
+          "accessed_at_utc": "2026-12-01T16:43:35.199907+00:00",
+          "declared_license": "CC BY-SA 4.0 / GFDL",
+          "attribution": "Wiktionary contributors; per-entry URL and its history",
+          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
+        }
+      ],
+      "adopted_in": "rc.26",
+      "meaning_review": {
+        "source_phrase_id": "N23CCCDD0EFF01855",
+        "display_text": "Here you are",
+        "source_text": "here you are",
+        "page_id": 700656,
+        "title": "here you are",
+        "revision_id": 95308681,
+        "revision_timestamp": "2026-11-02T07:56Z",
+        "source_url": "https://en.wiktionary.org/wiki/here_you_are",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=here_you_are&oldid=95308681",
+        "source_body_read": true,
+        "reading_status": "definition_and_context_read_via_web_open",
+        "meaning_zh": "把东西递给对方时说“给你”；此处像把骨头递给狗狗。",
+        "tone_or_game_boundary": "仅用于确定性骨头操作后，记录前后库存可核对为净增加；只取递交义，不用词典中的讥讽义。",
+        "active_product_candidate": true,
+        "current_uses": [
+          "result:resourceGain"
+        ],
+        "revision_receipt_available": true,
+        "body_sha256": null,
+        "body_hash_note": "Web open returned readable definition, footer revision and timestamp; raw response bytes were not retrieved. No body hash is claimed.",
+        "source_refs": [
+          "turn490543987view2"
+        ],
+        "adaptation_status": "case_typography_or_same_sense",
+        "decision": "adopted_in_delegated_review",
+        "individually_user_approved": false,
+        "revision_timestamp_precision": "minute, as displayed in the opened page footer"
+      }
     }
   ],
   "source_module_sha256": "146723f52b7e808eaa7ef90d559295753ded2a08e65a564f666ef3667086c453",
@@ -3533,10 +3565,10 @@
       "file": "english-meaning-receipt.json",
       "sha256": "f3504001a29ba489beb19ecb8543b5d90fcacaeb74d1e8b2b685fa853c5403cb"
     },
-    "body_entries_read": 49,
+    "body_entries_read": 51,
     "body_read_failures": 0,
     "active_reaction_english_entries": 44,
-    "retired_after_lexical_or_context_review": 5,
+    "retired_after_lexical_or_context_review": 7,
     "all_10000_entry_bodies_read": false,
     "active_entry_locations": "additions[].meaning_review",
     "retired_entries": [
@@ -3669,6 +3701,58 @@
         "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
         "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
         "final_product_publication_claim": false
+      },
+      {
+        "source_phrase_id": "N23CE9E0B3767353B",
+        "display_text": "Food for thought",
+        "source_text": "food for thought",
+        "page_id": 685267,
+        "title": "food for thought",
+        "revision_id": 95414201,
+        "revision_timestamp": "2026-11-04T04:02:38Z",
+        "body_sha256": "48169a42b9a8f2237d2dd641369df72c5aec87274ad51c88f3e43cd95efc6ef9",
+        "cache": "raw/applied-entry-bodies/N23CE9E0B3767353B.wikitext",
+        "source_url": "https://en.wiktionary.org/wiki/food_for_thought",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=food_for_thought&oldid=95414201",
+        "source_body_read": true,
+        "reading_status": "english_entry_definition_read",
+        "meaning_zh": "值得仔细考虑的信息或想法。",
+        "active_product_candidate": false,
+        "current_uses": [],
+        "adaptation_status": "intentional_wordplay_or_sense_transfer",
+        "adaptation_note": "以食物与思考双关，来源本身不证明 Hunt 的某种收益。",
+        "tone_or_game_boundary": "",
+        "decision": "retired_from_current_product_candidates",
+        "retirement_reason": "原义是值得思考的信息；普通 Hunt 记录只证明行动结果，没有对应的信息或思考情境。删除食物字面的牵强搭配，保留“垂涎三尺”。",
+        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
+        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
+        "final_product_publication_claim": false
+      },
+      {
+        "source_phrase_id": "N23FC0F2ED3C5AAF7",
+        "display_text": "Get the band back together",
+        "source_text": "get the band back together",
+        "page_id": 11313546,
+        "title": "get the band back together",
+        "revision_id": 93696846,
+        "revision_timestamp": "2026-10-19T10:07:42Z",
+        "body_sha256": "ac65b6dbfc4a4631117002a7e2fba856d86cee6d6042a514f75a85d32274c2ea",
+        "cache": "raw/applied-entry-bodies/N23FC0F2ED3C5AAF7.wikitext",
+        "source_url": "https://en.wiktionary.org/wiki/get_the_band_back_together",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=get_the_band_back_together&oldid=93696846",
+        "source_body_read": true,
+        "reading_status": "english_entry_definition_read",
+        "meaning_zh": "把原来的一群人或事物重新聚到一起。",
+        "active_product_candidate": false,
+        "current_uses": [],
+        "adaptation_status": "case_typography_or_same_sense",
+        "adaptation_note": "",
+        "tone_or_game_boundary": "",
+        "decision": "retired_from_current_product_candidates",
+        "retirement_reason": "原义是原班人马重聚；补新狗牌的节点不能证明曾经的伙伴返回。保留 Bring A Friend / All together now。",
+        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
+        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
+        "final_product_publication_claim": false
       }
     ],
     "source_fetch_notes": [
@@ -3679,14 +3763,15 @@
     "raw_response": "raw/applied-entry-bodies/applied-english-revisions.json",
     "raw_response_sha256": "8626bef1ec7f1b30127fe40780a7e51af727120af56084998395ba8c620367f3",
     "recovery_scope": "Revision IDs, timestamps, permanent URLs, body hashes and meaning paraphrases are copied from the recovered receipt. Raw definition bodies are not redistributed in this ledger or review package; their hashes were verified in the original package receipt, not recomputed from unavailable bodies during this recovery.",
-    "strategy_receipt_boundary": "The 49-entry receipt covers reaction candidates. Three additional English strategy phrases have recovered adoption meanings and corpus source links, but no permanent-revision/body-hash receipt was recovered for them; none is invented here."
+    "strategy_receipt_boundary": "The 49-entry receipt covers reaction candidates. Three additional English strategy phrases have recovered adoption meanings and corpus source links, but no permanent-revision/body-hash receipt was recovered for them; none is invented here.",
+    "round24_transport": "Two new meanings were read through web-open full page text; visible permanent revision identity is retained, raw response body hashes are unavailable and are not invented."
   },
   "strategy_details": {
     "schema": 1,
     "type_count": 12,
     "copy_key_count": 15,
-    "source_phrase_count": 7,
-    "assistant_authored_count": 8,
+    "source_phrase_count": 6,
+    "assistant_authored_count": 9,
     "adoption": "Adopted after delegated assistant review; not a claim of individual user selection.",
     "definitions_recovered_from": {
       "file": "PipAndPaw-105-detailed-scenarios.html",
@@ -3699,7 +3784,7 @@
       {
         "id": "risk-exposure",
         "title": "带着多少家底",
-        "boundary": "这三种只显示优先匹配的一种。只数狗牌上的未计分骰子，不把庭院点数混进来；缺少可信的事前风险时不判断。",
+        "boundary": "同局三种情境分别保留；默认在这一组只显示一项，其余展开可见。只数狗牌上的未计分骰子；缺少可信的事前风险时不判断。",
         "copy_keys": [
           "exposedHigh",
           "exposedLow",
@@ -3801,7 +3886,7 @@
       "exposedLow": "护食",
       "emptyHigh": "轻装上阵",
       "boneIncome": "Nom nom nom",
-      "boneIncomeMany": "积少成多",
+      "boneIncomeMany": "又开饭了",
       "boneSpend": "Foot the bill",
       "yardRelief": "腾个地儿",
       "yardEdge": "On the nose",
@@ -3816,7 +3901,7 @@
     "items": [
       {
         "copyKey": "exposedHigh",
-        "detail_id": "risk-exposure",
+        "detail_id": "risk-exposure-high",
         "adopted_title": "家底带出门",
         "condition": "开始时狗牌上已有至少 4 颗未计分骰子，所选方案的事前 BUST 风险至少 50%。",
         "meaning": "带着已有的狗牌进度选了高风险方案。",
@@ -3834,11 +3919,11 @@
       },
       {
         "copyKey": "exposedLow",
-        "detail_id": "risk-exposure",
+        "detail_id": "risk-exposure-low",
         "adopted_title": "护食",
         "condition": "开始时狗牌上已有至少 4 颗未计分骰子，所选方案的事前 BUST 风险不超过 20%。",
         "meaning": "用狗狗守住已有东西的动作比喻较低的方案风险。",
-        "evidence_guard": "完整且匹配的方案风险 ≤20%；开始时至少4颗未计分已放骰；本报告没有优先显示的 exposedHigh。",
+        "evidence_guard": "完整且匹配的方案风险 ≤20%；开始时至少4颗未计分已放骰。",
         "semantic_boundary": "狗性比喻，不声称读到了保护动机、取得成功或零风险。",
         "status": "adopted_in_delegated_review",
         "provenance": {
@@ -3852,11 +3937,11 @@
       },
       {
         "copyKey": "emptyHigh",
-        "detail_id": "risk-exposure",
+        "detail_id": "risk-empty-high",
         "adopted_title": "轻装上阵",
         "condition": "开始时狗牌上还没有已放骰子，所选方案的事前 BUST 风险至少 50%。",
         "meaning": "轻装参加行动；此处只指尚无未计分已放骰的负担。",
-        "evidence_guard": "完整且匹配的方案风险 ≥50%；开始时未计分狗牌上的已放骰为0；没有优先显示的 loaded 分支。",
+        "evidence_guard": "完整且匹配的方案风险 ≥50%；开始时未计分狗牌上的已放骰为0。",
         "semantic_boundary": "这里的“轻装”只指狗牌上没有未计分骰子。玩家仍可能持有骨头，庭院也可能非空。",
         "status": "adopted_in_delegated_review",
         "provenance": {
@@ -3927,37 +4012,19 @@
       {
         "copyKey": "boneIncomeMany",
         "detail_id": "bone-income",
-        "adopted_title": "积少成多",
-        "condition": "至少 2 次可以核对的骨头领取，累计实际获得数量大于 0。",
-        "meaning": "多次所得累计起来。",
-        "evidence_guard": "至少2条可验证的正收入记录（income.length >= 2）；零收入、负收入和算术不符记录均不计入。",
-        "semantic_boundary": "指多次领到的累计数量，不是当前余额或净收益；单次收入没有另设“小额”门槛。",
+        "adopted_title": "又开饭了",
+        "condition": "至少 2 次可以核对的骨头领取，每次实际获得数量大于 0。",
+        "meaning": "狗狗又领到骨头，像又开了一次饭；只回应多次领取。",
+        "evidence_guard": "至少2条 gain > 0 且前后骨头算术相符的领取记录；这里只统计领取次数和毛领取量。",
+        "semantic_boundary": "领取不是净赚；即使花费多于所得，仍可以描述再次领到骨头，不暗示余额增加。",
         "status": "adopted_in_delegated_review",
         "provenance": {
-          "kind": "existing_corpus_headword",
-          "phrase_id": "N23FA6B83B2874FDB",
-          "source_text": "积少成多",
-          "language": "zh",
-          "sources": [
-            {
-              "source_id": "chinese-xinhua-idioms",
-              "source_kind": "traditional_idiom_headword",
-              "source_url": "https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/idiom.json",
-              "source_title": "pwxcoo/chinese-xinhua: idiom.json",
-              "source_text": "积少成多",
-              "record_index_zero_based": 10348,
-              "source_field": "word",
-              "cache": "raw/chinese-xinhua-idiom.json",
-              "sha256": "1d4b4f454ce1c416d6a1ab2369d6e66c0ff99e04390172eef70790499e21ce19",
-              "git_revision": "fe6d6c2e8baa82187f4c96bbe042e43f96c05666",
-              "declared_license": "MIT (repository declaration)",
-              "rights_scope": "Headword only. README discloses third-party web collection. No assertion that modern definitions/examples are cleared.",
-              "source_retrieval_scope": "complete_source_json"
-            }
-          ],
-          "adaptation": "原词头不改",
+          "kind": "assistant_authored_round24",
+          "phrase_id": null,
+          "source_text": null,
+          "sources": [],
           "individually_user_approved": false,
-          "recovered_meaning_scope": "Traditional short headword, with pinned repository revision and source-file SHA from the recovered pool; no modern dictionary definition or example reproduced."
+          "note": "根据狗狗开饭口吻新写；经受托语义复核，不计外部来源短句。"
         }
       },
       {
@@ -4280,7 +4347,16 @@
       "N2321A86D37644A46",
       "N2394893521EA3AD9",
       "N23EABB649A87729A"
-    ]
+    ],
+    "current_refinement": {
+      "edition": "rc.26",
+      "risk_details": {
+        "exposedHigh": "risk-exposure-high",
+        "exposedLow": "risk-exposure-low",
+        "emptyHigh": "risk-empty-high"
+      },
+      "boneIncomeMany": "Repeated actual receipts, not cumulative net gain."
+    }
   },
   "license_boundaries": {
     "application_code": {
@@ -4306,7 +4382,7 @@
       "limitation": "The repository README discloses third-party web collection. Repository-declared MIT is not proof that every upstream modern definition, example or quotation is cleared; it is not treated as a blanket rights grant."
     },
     "assistant_authored_strategy_copy": {
-      "count": 8,
+      "count": 9,
       "scope": "Original short titles composed for this project and retained after delegated review; no invented external source attribution."
     }
   },
@@ -4315,13 +4391,200 @@
     "index.html": "7007ad66432bae77596bd8d755851e389ca58430471d27ce5938e62b860b47f2",
     "assets/game-model.js": "6529a714ec0dccab425c0e8aa955353d39440e5ee2c76fe78ae9dee5cc1c113e",
     "assets/settlement-model.js": "b47ae58c5da5fb451b29ad9f30ceb5b6d12dad3146ae3c54842af99e3f238b25",
-    "assets/journal-reactions.js": "b3cc4615bf1c5c78e2e2591454b0b8068ed8069969f92c5771743c38006237ac",
-    "assets/journal-strategy.js": "8b00dc8bb0038bc1b33dfde28cc0aad06e1aafc8697fe76763479de65f5bdc1f"
+    "assets/journal-reactions.js": "cc6ca4700b90905f2ea76a7b7f649e6a21cc9a80d922d85446785fc09fc46210",
+    "assets/journal-strategy.js": "25474017ecde26817a233e1264f8d3e6d3fa069579c44c6e4e1872502246c26f"
   },
   "recovery_evidence": {
     "pre_enrichment_ledger_sha256": "e1e6d6d90d50e367cfe9d78c54d119d3f39e70aca67de3efd331aeda496c05d4",
     "english_receipt_sha256": "f3504001a29ba489beb19ecb8543b5d90fcacaeb74d1e8b2b685fa853c5403cb",
     "strategy_review_html_sha256": "44a3d0aa400a755188133bcb5aa6b74f720c1a3cfbe81932a2de3e3cf56150e6",
     "method": "Existing reaction pools, original addition fields and protected-user pools preserved. English revision/meaning metadata copied from the recovered receipt; strategy meanings/conditions/boundaries extracted from recovered embedded review data and matched against final runtime detailCopy. No source refetched or revision/body hash invented."
-  }
+  },
+  "retired": [
+    {
+      "text": "Food for thought",
+      "source_phrase_id": "N23CE9E0B3767353B",
+      "source_text": "food for thought",
+      "adaptation": "首字母／大小写排版",
+      "uses": [
+        "action:hunt:safe"
+      ],
+      "sources": [
+        {
+          "source_id": "wiktionary-english-idioms",
+          "source_kind": "english-idioms",
+          "source_url": "https://en.wiktionary.org/wiki/food_for_thought",
+          "source_title": "Wiktionary: food for thought",
+          "source_text": "food for thought",
+          "category": "Category:English idioms",
+          "page_id": 685267,
+          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+idioms&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2&cmcontinue=page%7C464f4c4b444556494c0a464f4c4b20444556494c%7C1472406",
+          "cache": "raw/wiktionary/english-idioms-006.json",
+          "sha256": "7fe09aba9750d77618c087777ab7979abf6f730e43eb543480a84cf47f78cb88",
+          "accessed_at_utc": "2026-12-01T16:41:14.557663+00:00",
+          "declared_license": "CC BY-SA 4.0 / GFDL",
+          "attribution": "Wiktionary contributors; per-entry URL and its history",
+          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
+        }
+      ],
+      "meaning_review": {
+        "source_phrase_id": "N23CE9E0B3767353B",
+        "display_text": "Food for thought",
+        "source_text": "food for thought",
+        "page_id": 685267,
+        "title": "food for thought",
+        "revision_id": 95414201,
+        "revision_timestamp": "2026-11-04T04:02:38Z",
+        "body_sha256": "48169a42b9a8f2237d2dd641369df72c5aec87274ad51c88f3e43cd95efc6ef9",
+        "cache": "raw/applied-entry-bodies/N23CE9E0B3767353B.wikitext",
+        "source_url": "https://en.wiktionary.org/wiki/food_for_thought",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=food_for_thought&oldid=95414201",
+        "source_body_read": true,
+        "reading_status": "english_entry_definition_read",
+        "meaning_zh": "值得仔细考虑的信息或想法。",
+        "active_product_candidate": true,
+        "current_uses": [
+          "action:hunt:safe"
+        ],
+        "adaptation_status": "intentional_wordplay_or_sense_transfer",
+        "adaptation_note": "以食物与思考双关，来源本身不证明 Hunt 的某种收益。",
+        "tone_or_game_boundary": "",
+        "decision": "lexical_meaning_verified_subject_to_product_conditions",
+        "retirement_reason": "",
+        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
+        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
+        "final_product_publication_claim": false
+      },
+      "reason": "原义是值得思考的信息；普通 Hunt 记录只证明行动结果，没有对应的信息或思考情境。删除食物字面的牵强搭配，保留“垂涎三尺”。",
+      "retired_in": "rc.26"
+    },
+    {
+      "text": "Get the band back together",
+      "source_phrase_id": "N23FC0F2ED3C5AAF7",
+      "source_text": "get the band back together",
+      "adaptation": "首字母／大小写排版",
+      "uses": [
+        "result:checkpoint"
+      ],
+      "sources": [
+        {
+          "source_id": "wiktionary-english-idioms",
+          "source_kind": "english-idioms",
+          "source_url": "https://en.wiktionary.org/wiki/get_the_band_back_together",
+          "source_title": "Wiktionary: get the band back together",
+          "source_text": "get the band back together",
+          "category": "Category:English idioms",
+          "page_id": 11313546,
+          "api_url": "https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category%3AEnglish+idioms&cmlimit=500&cmnamespace=0&cmtype=page&format=json&formatversion=2&cmcontinue=page%7C464f4c4b444556494c0a464f4c4b20444556494c%7C1472406",
+          "cache": "raw/wiktionary/english-idioms-006.json",
+          "sha256": "7fe09aba9750d77618c087777ab7979abf6f730e43eb543480a84cf47f78cb88",
+          "accessed_at_utc": "2026-12-01T16:41:14.557663+00:00",
+          "declared_license": "CC BY-SA 4.0 / GFDL",
+          "attribution": "Wiktionary contributors; per-entry URL and its history",
+          "source_retrieval_scope": "category_membership_and_title; individual entry body not yet fetched"
+        }
+      ],
+      "meaning_review": {
+        "source_phrase_id": "N23FC0F2ED3C5AAF7",
+        "display_text": "Get the band back together",
+        "source_text": "get the band back together",
+        "page_id": 11313546,
+        "title": "get the band back together",
+        "revision_id": 93696846,
+        "revision_timestamp": "2026-10-19T10:07:42Z",
+        "body_sha256": "ac65b6dbfc4a4631117002a7e2fba856d86cee6d6042a514f75a85d32274c2ea",
+        "cache": "raw/applied-entry-bodies/N23FC0F2ED3C5AAF7.wikitext",
+        "source_url": "https://en.wiktionary.org/wiki/get_the_band_back_together",
+        "source_permanent_url": "https://en.wiktionary.org/w/index.php?title=get_the_band_back_together&oldid=93696846",
+        "source_body_read": true,
+        "reading_status": "english_entry_definition_read",
+        "meaning_zh": "把原来的一群人或事物重新聚到一起。",
+        "active_product_candidate": true,
+        "current_uses": [
+          "result:checkpoint"
+        ],
+        "adaptation_status": "case_typography_or_same_sense",
+        "adaptation_note": "",
+        "tone_or_game_boundary": "",
+        "decision": "lexical_meaning_verified_subject_to_product_conditions",
+        "retirement_reason": "",
+        "license": "Wiktionary contributor text: CC BY-SA 4.0 / GFDL; no third-party illustrative quotations reproduced",
+        "definition_reproduction": "No modern dictionary definition copied here; Chinese paraphrase by assistant.",
+        "final_product_publication_claim": false
+      },
+      "reason": "原义是原班人马重聚；补新狗牌的节点不能证明曾经的伙伴返回。保留 Bring A Friend / All together now。",
+      "retired_in": "rc.26"
+    },
+    {
+      "text": "积少成多",
+      "source_phrase_id": "N23FA6B83B2874FDB",
+      "uses": [
+        "strategy:boneIncomeMany"
+      ],
+      "retired_in": "rc.26",
+      "previous_item": {
+        "copyKey": "boneIncomeMany",
+        "detail_id": "bone-income",
+        "adopted_title": "积少成多",
+        "condition": "至少 2 次可以核对的骨头领取，累计实际获得数量大于 0。",
+        "meaning": "多次所得累计起来。",
+        "evidence_guard": "至少2条可验证的正收入记录（income.length >= 2）；零收入、负收入和算术不符记录均不计入。",
+        "semantic_boundary": "指多次领到的累计数量，不是当前余额或净收益；单次收入没有另设“小额”门槛。",
+        "status": "adopted_in_delegated_review",
+        "provenance": {
+          "kind": "existing_corpus_headword",
+          "phrase_id": "N23FA6B83B2874FDB",
+          "source_text": "积少成多",
+          "language": "zh",
+          "sources": [
+            {
+              "source_id": "chinese-xinhua-idioms",
+              "source_kind": "traditional_idiom_headword",
+              "source_url": "https://github.com/pwxcoo/chinese-xinhua/blob/fe6d6c2e8baa82187f4c96bbe042e43f96c05666/data/idiom.json",
+              "source_title": "pwxcoo/chinese-xinhua: idiom.json",
+              "source_text": "积少成多",
+              "record_index_zero_based": 10348,
+              "source_field": "word",
+              "cache": "raw/chinese-xinhua-idiom.json",
+              "sha256": "1d4b4f454ce1c416d6a1ab2369d6e66c0ff99e04390172eef70790499e21ce19",
+              "git_revision": "fe6d6c2e8baa82187f4c96bbe042e43f96c05666",
+              "declared_license": "MIT (repository declaration)",
+              "rights_scope": "Headword only. README discloses third-party web collection. No assertion that modern definitions/examples are cleared.",
+              "source_retrieval_scope": "complete_source_json"
+            }
+          ],
+          "adaptation": "原词头不改",
+          "individually_user_approved": false,
+          "recovered_meaning_scope": "Traditional short headword, with pinned repository revision and source-file SHA from the recovered pool; no modern dictionary definition or example reproduced."
+        }
+      },
+      "reason": "多次领取是毛收入，骨头库存仍可能减少；“积少成多”易误读成净积累，改用只回应再次领到骨头的“又开饭了”。"
+    }
+  ],
+  "effective_pool_extensions": {
+    "action:dogpile:oldDie": {
+      "include_pool": "action:dogpile:safe",
+      "additional_lines": [
+        "狐朋狗友"
+      ],
+      "reason": "合法旧骰复用仍是伙伴合作，用户已选“狐朋狗友”应可实际出现。",
+      "individual_user_selection_preserved": true
+    }
+  },
+  "conditional_phrases": [
+    {
+      "text": "Every little helps",
+      "uses": [
+        "result:rewardGain"
+      ],
+      "condition": "rewardBones为1–4，且有效整数beforeBoard.bones < afterBoard.bones；保留既有稀有/高风险分支优先级。"
+    },
+    {
+      "text": "Here you are",
+      "uses": [
+        "result:resourceGain"
+      ],
+      "condition": "确定性骨头操作且有效整数beforeBoard.bones < afterBoard.bones；缺少前后库存时不使用新句。"
+    }
+  ]
 }

@@ -87,7 +87,8 @@
     ],
     "rewardGain": [
       "小零食",
-      "Bread and butter"
+      "Bread and butter",
+      "Every little helps"
     ],
     "rewardBig": [
       "自助餐",
@@ -120,7 +121,8 @@
     "resourceGain": [
       "狗粮到位",
       "Bring home the bacon",
-      "喜出望外"
+      "喜出望外",
+      "Here you are"
     ],
     "resourceZero": [
       "变了好像没变"
@@ -132,8 +134,7 @@
     ],
     "checkpoint": [
       "Bring A Friend",
-      "All together now",
-      "Get the band back together"
+      "All together now"
     ]
   };
 
@@ -256,8 +257,7 @@
     },
     "hunt": {
       "safe": [
-        "垂涎三尺",
-        "Food for thought"
+        "垂涎三尺"
       ],
       "bust": [
         "其实不是很饿",
@@ -465,6 +465,13 @@
     return integer(record.rewardBones, -Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) ? record.rewardBones : null;
   }
 
+  function verifiedBoneGain(record) {
+    const before = object(record.beforeBoard) && record.beforeBoard.bones;
+    const after = object(record.afterBoard) && record.afterBoard.bones;
+    return integer(before, 0, Number.MAX_SAFE_INTEGER) &&
+      integer(after, 0, Number.MAX_SAFE_INTEGER) && after > before;
+  }
+
   function newlyScored(record) {
     const before = object(record.beforeBoard) && record.beforeBoard.cards;
     const after = object(record.afterBoard) && record.afterBoard.cards;
@@ -570,9 +577,17 @@
       const requested = actionKey(record, facts, mode, params);
       const selected = Object.prototype.hasOwnProperty.call(action, requested) ? requested : 'safe';
       selectedActionKey = mode + ':' + selected;
-      actionLine = pick(action[selected], record, 'action:' + mode + ':' + selected);
+      // The approved general Dogpile line also fits its qualified old-die branch.
+      const lines = mode === 'dogpile' && selected === 'oldDie'
+        ? action[selected].concat(action.safe) : action[selected];
+      actionLine = pick(lines, record, 'action:' + mode + ':' + selected);
     }
-    return { headline: pick(LINES[key], record, 'headline:' + key), actionLine, resultKey: key, actionKey: selectedActionKey };
+    // Gross rewards may only return Bones that were spent. These two new
+    // gain-specific lines require the recorded balance to have increased.
+    const headlineLines = !verifiedBoneGain(record) && ['rewardGain', 'resourceGain'].includes(key)
+      ? LINES[key].filter(line => line !== 'Every little helps' && line !== 'Here you are')
+      : LINES[key];
+    return { headline: pick(headlineLines, record, 'headline:' + key), actionLine, resultKey: key, actionKey: selectedActionKey };
   }
 
   return Object.freeze({ forRecord });

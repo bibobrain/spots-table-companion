@@ -18,14 +18,49 @@ function roll({id='r1',mode='normal',risk=.6,kind='fill',params={},b=before,a=af
 }
 const byId=(report,id)=>report.details.find(item=>item.id===id);
 test('known high risk is combined with the actual pre-action exposed dice',()=>{
- const row=byId(S.inspect([roll()]),'risk-exposure');assert.equal(row.copyKey,'exposedHigh');assert.equal(row.facts.exposedMin,4);
+ const row=byId(S.inspect([roll()]),'risk-exposure-high');assert.equal(row.copyKey,'exposedHigh');assert.equal(row.facts.exposedMin,4);
 });
 test('zero BUST risk still qualifies as a low-risk exposed plan',()=>{
- const row=byId(S.inspect([roll({risk:0})]),'risk-exposure');assert.equal(row.copyKey,'exposedLow');
+ const row=byId(S.inspect([roll({risk:0})]),'risk-exposure-low');assert.equal(row.copyKey,'exposedLow');
+});
+const mixedRiskRecords=()=>[
+ roll({id:'loaded-high',risk:.6}),
+ roll({id:'loaded-low',risk:.1}),
+ roll({id:'bare-high',risk:.6,
+  b:board(cards.map(c=>({...c,filled:c.filled.map(()=>false)})),[5],3),
+  a:board([card('dog-1',[1,2,3,4],[false,false,false,true]),card('dog-2',[1,2,3],[false,true,false])],[2],2)})
+];
+test('mixed exposure situations remain distinct while the default view keeps one risk group',()=>{
+ const report=S.summarizeDetails(mixedRiskRecords(),{limit:4});
+ const risks=report.details.filter(item=>item.group==='risk-context');
+ assert.deepEqual(risks.map(item=>[item.id,item.copyKey,item.recordIds]),[
+  ['risk-exposure-high','exposedHigh',['loaded-high']],
+  ['risk-exposure-low','exposedLow',['loaded-low']],
+  ['risk-empty-high','emptyHigh',['bare-high']]
+ ]);
+ assert.equal(report.selected.filter(item=>item.group==='risk-context').length,1);
+ assert.deepEqual(report.more.filter(item=>item.group==='risk-context').map(item=>item.copyKey),['exposedLow','emptyHigh']);
+ const visible=[...report.selected,...report.more].map(item=>item.id);
+ assert.equal(new Set(visible).size,visible.length);assert.equal(visible.length,report.details.length);
+});
+test('removing a supporting record removes only its exposure situation and preserves stable IDs',()=>{
+ const records=mixedRiskRecords(),snapshot=JSON.stringify(records);
+ const original=S.inspect(records).details.filter(item=>item.group==='risk-context');
+ for(const removed of records){
+  const remaining=records.filter(record=>record.id!==removed.id);
+  const report=S.summarizeDetails(remaining,{limit:4});
+  const risks=report.details.filter(item=>item.group==='risk-context');
+  assert.deepEqual(risks.map(item=>item.id),original.filter(item=>!item.recordIds.includes(removed.id)).map(item=>item.id));
+  assert.ok(risks.every(item=>item.recordIds.length===1 && !item.recordIds.includes(removed.id)));
+  assert.equal(report.selected.filter(item=>item.group==='risk-context').length,1);
+  assert.equal(report.more.filter(item=>item.group==='risk-context').length,1);
+ }
+ assert.equal(JSON.stringify(records),snapshot);
+ assert.equal(S.inspect([]).details.filter(item=>item.group==='risk-context').length,0);
 });
 test('unmatched probability removes risk/plan claims while preserving valid recorded transitions',()=>{
  const r=roll({mode:'walk',params:{walkExtra:1}});r.probability=null;const report=S.inspect([r]);
- assert.ok(!byId(report,'risk-exposure'));assert.ok(!byId(report,'extension-plans'));assert.ok(byId(report,'bone-spend'));assert.ok(byId(report,'pack-placement'));
+ assert.ok(!report.details.some(item=>item.group==='risk-context'));assert.ok(!byId(report,'extension-plans'));assert.ok(byId(report,'bone-spend'));assert.ok(byId(report,'pack-placement'));
 });
 test('BUST clearing is never praised as Yard relief or filling a dog',()=>{
  const r=roll({kind:'bust',a:board(cards.map(c=>({...c,filled:c.filled.map(()=>false)})),[],2)});const report=S.inspect([r]);
@@ -50,7 +85,11 @@ test('income copy changes only at two valid positive income records and reverts 
  const one={id:'income-1',kind:'resource',beforeBoard:{bones:0},afterBoard:{bones:1},rewardBones:1,calculationSnapshot:{mode:'beg'}};
  const two={id:'income-2',kind:'resource',beforeBoard:{bones:1},afterBoard:{bones:3},rewardBones:2,calculationSnapshot:{mode:'stay'}};
  const single=byId(S.inspect([one]),'bone-income');assert.equal(single.copyKey,'boneIncome');assert.equal(single.title,'Nom nom nom');assert.equal(single.count,1);
- const many=byId(S.inspect([one,two]),'bone-income');assert.equal(many.copyKey,'boneIncomeMany');assert.equal(many.title,'积少成多');assert.equal(many.count,2);assert.equal(many.facts.totalBones,'3');
+ const many=byId(S.inspect([one,two]),'bone-income');assert.equal(many.copyKey,'boneIncomeMany');assert.equal(many.title,'又开饭了');assert.equal(many.count,2);assert.equal(many.facts.totalBones,'3');
+ const costly=[5,4].map((before,i)=>({id:'costly-income-'+i,kind:'reward',beforeBoard:{bones:before},afterBoard:{bones:before-1},
+  rewardBones:1,bonesSpent:2,calculationSnapshot:{mode:'playdead'}}));
+ const receipts=byId(S.inspect(costly),'bone-income');assert.equal(receipts.title,'又开饭了');assert.equal(receipts.facts.totalBones,'2');
+ assert.equal(receipts.count,2);assert.ok(receipts.basis.includes('领取'));assert.ok(!receipts.basis.includes('净赚'));
  const undone=byId(S.inspect([one,two].slice(0,1)),'bone-income');assert.equal(undone.copyKey,'boneIncome');assert.equal(undone.count,1);
  assert.ok(!byId(S.inspect([]),'bone-income'));
 });
@@ -65,7 +104,7 @@ test('zero, loss, and unverified income records do not trigger the multiple-inco
 test('adopted detail copy has fifteen keys without claiming direct user selection',()=>{
  assert.equal(Object.keys(S.detailCopy).length,15);assert.equal(S.detailCopy.emptyHigh,'轻装上阵');
  assert.equal(S.detailCopy.boneSpend,'Foot the bill');assert.equal(S.detailCopy.yardEdge,'On the nose');assert.equal(S.detailCopy.bonusPlans,'Give paw');assert.equal(S.detailCopy.oldDieReuse,'Hello again');
- assert.equal(S.inspect([]).copyStatus,'reviewed');assert.equal(byId(S.inspect([roll()]),'risk-exposure').copyStatus,'reviewed');
+ assert.equal(S.inspect([]).copyStatus,'reviewed');assert.equal(byId(S.inspect([roll()]),'risk-exposure-high').copyStatus,'reviewed');
 });
 test('resource totals remain exact above the Number safe aggregate range',()=>{
  const r={kind:'resource',beforeBoard:{bones:0},afterBoard:{bones:Number.MAX_SAFE_INTEGER},rewardBones:Number.MAX_SAFE_INTEGER};
@@ -86,7 +125,7 @@ test('known Yard relief is about net points, and missing faces remain unknown',(
 });
 test('seven-point safe Yard is not relabelled high plan risk',()=>{
  const r=roll({risk:0,a:board(after.cards,[1,6],2)}),report=S.inspect([r]);
- assert.ok(byId(report,'yard-edge'));assert.equal(byId(report,'risk-exposure').facts.band,'low');
+ assert.ok(byId(report,'yard-edge'));assert.equal(byId(report,'risk-exposure-low').facts.band,'low');
 });
 test('Walk stop and continuation copy explicitly describes the selected plan',()=>{
  const r=roll({mode:'walk',params:{walkExtra:0},kind:'bust',a:board([],[],2)});
@@ -130,6 +169,6 @@ test('compact selection uses at most five distinct groups and retains expandable
 });
 test('malformed and sparse fields fail closed',()=>{
  for(const value of [null,{},'bad',[null,[],3,{}]])assert.doesNotThrow(()=>S.inspect(value));
- const r=roll();r.beforeBoard.cards[0].filled=Array(4);assert.ok(!byId(S.inspect([r]),'risk-exposure'));
+ const r=roll();r.beforeBoard.cards[0].filled=Array(4);assert.ok(!S.inspect([r]).details.some(item=>item.group==='risk-context'));
 });
 process.stdout.write('PASS '+n+' supplemental checks\n');

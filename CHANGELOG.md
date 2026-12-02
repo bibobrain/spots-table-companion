@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.26 — 2026-12-02
+
+- **Distinct risk situations stay visible:** high-risk loaded, low-risk loaded and high-risk empty-board records now produce independent journal observations. The compact view still shows one item from this group; expand for the others. Undo/removal recomputes their actual supporting records.
+- **The chosen companion quip reaches normal play:** qualified Dogpile old-die moves can use **狐朋狗友**, while source qualification, stable event selection and the protected original pools remain intact.
+- **Small gains have evidence:** **Every little helps** and **Here you are** require a verified increase in Bones. The former is limited to a 1–4 Bone reward; gross returns that only recover spending do not trigger it.
+- **Cleaner context matching:** retired **Food for thought** from Hunt and **Get the band back together** from the new-dog checkpoint. Replaced the multiple-receipt title **积少成多** with **又开饭了** so repeated receipts do not imply a net inventory gain.
+- **Priority screening is complete:** individually reviewed the remaining 679 candidates—34 keep, 75 conditional, 570 reject. The companion review delivery retains all 10,000 identities and sources with current status labels, plus individual reasons for the 679 candidates reviewed this round. A keep decision is not automatic product adoption.
+- Existing index/layout, game model, fixed BUST settlement, artwork, dog identities and 22 protected reaction pools retain their baseline bytes or exact protected values.
+
 ## 1.0.0-rc.25 — 2026-12-02
 
 - **BUST keeps one plan:** confirmation freezes the displayed BUST probability and the Bones spending belonging to that plan. Cancel leaves the board unchanged; confirm records that result and clears Yard and unscored placed dice; Undo restores the board, Bones and records together. Safe-result spending remains editable.

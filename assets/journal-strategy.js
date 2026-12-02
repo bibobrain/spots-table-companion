@@ -162,7 +162,7 @@
   const DETAIL_KINDS = new Set(['fill','bust','reward','resource','unknown']);
   const DETAIL_COPY = Object.freeze({
     exposedHigh:'家底带出门', exposedLow:'护食', emptyHigh:'轻装上阵',
-    boneIncome:'Nom nom nom', boneIncomeMany:'积少成多', boneSpend:'Foot the bill', yardRelief:'腾个地儿',
+    boneIncome:'Nom nom nom', boneIncomeMany:'又开饭了', boneSpend:'Foot the bill', yardRelief:'腾个地儿',
     yardEdge:'On the nose', packPlacement:'分头行动', dogsCompleted:'满满当当',
     extensionPlans:'再遛一会儿', walkStopPlans:'到此为止', bonusPlans:'Give paw',
     oldDieReuse:'Hello again', actionVariety:'花样不少'
@@ -307,13 +307,13 @@
     const loadedHigh=riskRows.filter(row=>row.exposed>=4 && highRisk(row.risk));
     const loadedLow=riskRows.filter(row=>row.exposed>=4 && lowRisk(row.risk));
     const bareHigh=riskRows.filter(row=>row.exposed===0 && highRisk(row.risk));
-    if(loadedHigh.length) add('risk-exposure','exposedHigh','risk-context',96,loadedHigh,riskRows,
+    if(loadedHigh.length) add('risk-exposure-high','exposedHigh','risk-context',96,loadedHigh,riskRows,
       loadedHigh.length+' 次方案风险 ≥50%，开始时狗牌上已有 '+detailRange(loadedHigh.map(r=>r.exposed))+' 颗未计分骰子',
       {band:'high',exposedMin:Math.min(...loadedHigh.map(r=>r.exposed)),exposedMax:Math.max(...loadedHigh.map(r=>r.exposed))});
-    else if(loadedLow.length) add('risk-exposure','exposedLow','risk-context',88,loadedLow,riskRows,
+    if(loadedLow.length) add('risk-exposure-low','exposedLow','risk-context',88,loadedLow,riskRows,
       loadedLow.length+' 次方案风险 ≤20%，开始时狗牌上已有 '+detailRange(loadedLow.map(r=>r.exposed))+' 颗未计分骰子',
       {band:'low',exposedMin:Math.min(...loadedLow.map(r=>r.exposed)),exposedMax:Math.max(...loadedLow.map(r=>r.exposed))});
-    else if(bareHigh.length) add('risk-exposure','emptyHigh','risk-context',82,bareHigh,riskRows,
+    if(bareHigh.length) add('risk-empty-high','emptyHigh','risk-context',82,bareHigh,riskRows,
       bareHigh.length+' 次方案风险 ≥50%，开始时狗牌上尚无已放骰子',{band:'high',exposedMin:0,exposedMax:0});
 
     const boneRows=rows.filter(row=>row.bones),income=boneRows.filter(row=>row.bones.gain>0),spend=boneRows.filter(row=>row.bones.spent>0);

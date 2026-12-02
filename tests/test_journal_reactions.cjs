@@ -280,6 +280,38 @@ check('optional-step jokes do not invent a later stage of an interrupted or unma
   assert.equal(react(ambiguous).actionKey, 'dogpile:safe');
 });
 
+check('qualified Dogpile sources can reach approved general copy without weakening scope or stability', () => {
+  const approvedGeneral = Ledger.protected_user_pools['dogpile:safe'];
+  const oldDie = Ledger.pools.ACTIONS.dogpile.oldDie;
+  for (const source of ['dog', 'yard']) {
+    const event = odds({ mode: 'dogpile', params: { source, src: 1 } });
+    event.beforeBoard = { cards: [{ id: 'dog-a', faces: [1, 2], filled: [source === 'dog', false], scored: false }],
+      yardDice: source === 'yard' ? [1] : [], yard: source === 'yard' ? 1 : 0, bones: 3, dice: 1 };
+    event.afterBoard = { cards: [{ id: 'dog-a', faces: [1, 2], filled: [false, true], scored: false }],
+      yardDice: [], yard: 0, bones: 3, dice: 1 };
+    event.placements = [{ dogId: 'dog-a', slot: 1 }];
+    event.removals = source === 'dog' ? [{ dogId: 'dog-a', slot: 0 }] : [];
+    event.yardBaseDice = []; event.buriedDice = [];
+    const seen = new Set(), permitted = new Set([...oldDie, ...approvedGeneral]);
+    for (let i = 0; i < 32; i++) {
+      const saved = freeze({ ...copy(event), id: 'qualified-dogpile-' + source + '-' + i });
+      const before = JSON.stringify(saved), result = react(saved);
+      assert.equal(result.actionKey, 'dogpile:oldDie');
+      assert.ok(permitted.has(result.actionLine), result.actionLine);seen.add(result.actionLine);
+      assert.deepEqual(react(copy(saved)), result);
+      assert.deepEqual(react({ ...saved, sequence: 99, createdAt: 1800000000000, source: 'renamed' }), result);
+      assert.equal(JSON.stringify(saved), before);
+    }
+    for (const line of [...approvedGeneral, ...oldDie]) assert.ok(seen.has(line), source + ': ' + line);
+    const unmatched = react({ ...event, probability: null });
+    assert.equal(unmatched.actionKey, 'dogpile:safe');assert.ok(approvedGeneral.includes(unmatched.actionLine));
+    const ambiguous = react({ ...event, calculationSnapshot: { ...event.calculationSnapshot, params: { source: 'choose' } } });
+    assert.equal(ambiguous.actionKey, 'dogpile:safe');assert.ok(approvedGeneral.includes(ambiguous.actionLine));
+    const bust = react(odds({ mode: 'dogpile', kind: 'bust', params: { source, src: 1 } }));
+    assert.equal(bust.actionKey, 'dogpile:bust');assert.ok(Ledger.pools.ACTIONS.dogpile.bust.includes(bust.actionLine));
+  }
+});
+
 check('special expenditure and doubling lines require the corresponding actual facts', () => {
   const track = odds({ mode: 'track' });
   assert.equal(react({ ...track, bonesSpent: 1 }).actionKey, 'track:spent');
@@ -402,6 +434,28 @@ check('reviewed Action replacements preserve safe, bust and optional-step identi
   scored.afterBoard.cards = [{ id: 'dog-a', scored: true }, { id: 'dog-b', scored: true }];
   assert.equal(react(scored).headline, '成群结队');
   assert.equal(react({ ...scored, beforeBoard: scored.afterBoard }).headline, '各就各位');
+});
+
+check('small-reward and handover wording require an actual positive Bones balance', () => {
+  const words = event => new Set(Array.from({ length: 48 }, (_, i) =>
+    react({ ...event, id: 'bone-wording-' + i }).headline));
+  const reward = { ...odds({ kind: 'reward', count: 1, probability: 0.3, risk: 0.2 }),
+    rewardBones: 1, bonesSpent: 0, beforeBoard: { bones: 3 }, afterBoard: { bones: 4 } };
+  assert.ok(words(reward).has('Every little helps'));
+  for (const [before, after, spent] of [[3, 3, 1], [3, 2, 2]]) {
+    assert.ok(!words({ ...reward, beforeBoard: { bones: before }, afterBoard: { bones: after }, bonesSpent: spent }).has('Every little helps'));
+  }
+  for (const afterBoard of [undefined, {}, { bones: '4' }, { bones: NaN }])
+    assert.ok(!words({ ...reward, afterBoard }).has('Every little helps'));
+  const resource = { ...reward, kind: 'resource', calculationSnapshot: { mode: 'stay' } };
+  assert.ok(words(resource).has('Here you are'));
+  assert.ok(!words({ ...resource, beforeBoard: undefined, afterBoard: undefined }).has('Here you are'));
+  for (const event of [
+    { ...reward, rewardBones: 0, afterBoard: { bones: 3 } },
+    { ...reward, rewardBones: 5, afterBoard: { bones: 8 } },
+    { ...reward, kind: 'bust' },
+    { ...reward, kind: 'fill', actualFilled: 1 }
+  ]) assert.ok(!words(event).has('Every little helps'));
 });
 
 console.log(number + ' journal reaction checks passed');
