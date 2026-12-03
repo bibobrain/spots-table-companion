@@ -153,40 +153,51 @@
   // Captions are editorial choices. Sources and exclusions live in the
   // static provenance ledger; these strings add no runtime dependencies.
   const CHOICE_COPY = Object.freeze({
-  "choice-full-dog-roll": "到家门口，又拐回去",
-  "choice-near-full-roll": "差一格，还要试试",
+  "choice-full-dog-roll": "熟鸭子试飞",
+  "choice-near-full-roll": "差一格，仍选择投掷",
   "choice-risk-loaded": "悬崖边遛狗",
-  "choice-risk-protect": "牵紧点，慢慢走",
-  "choice-empty-risk": "空着牌试一把",
-  "choice-bones-held": "这袋零食先不拆",
-  "choice-bones-reserve": "给下顿留一口",
-  "choice-bones-all": "最后一根也掏了",
-  "choice-stop-with-progress": "先不追下一口",
-  "choice-stop": "先说好，就遛这一圈",
-  "choice-continue": "这趟还想多逛会儿",
-  "choice-dig-room": "先修路，再遛狗",
+  "choice-risk-protect": "带着进度选低风险",
+  "choice-empty-risk": "空牌时选高风险",
+  "choice-bones-held": "本次不花骨头",
+  "choice-bones-reserve": "用一部分，留一部分",
+  "choice-bones-all": "本次用完原有骨头",
+  "choice-stop": "合同签了，加班没签",
+  "choice-continue": "预设继续投掷",
+  "choice-dig-room": "先减少庭院点数",
   "choice-dig-overflow": "还没掷，庭院已超限",
-  "choice-retrieve-fill": "先把这口叼上",
-  "choice-retrieve-overflow": "这一口，哪儿都放不下",
-  "choice-rollover-yard": "把院子翻个遍",
-  "choice-dogpile-yard": "把坑里的叫回来",
-  "choice-dogpile-dog": "到嘴的先放下",
-  "choice-playdead-bury": "冲着零食来的",
-  "choice-playdead-place": "零食等等，先喂狗",
-  "choice-fetch-target": "就惦记那一口",
-  "choice-guard-small": "大块的先不叼",
-  "choice-guard-all": "这桌不挑食",
-  "choice-refill-empty": "先把零食袋装上",
+  "choice-retrieve-fill": "固定骰先填空位",
+  "choice-retrieve-overflow": "固定骰放入后超限",
+  "choice-rollover-yard": "取回庭院骰重掷",
+  "choice-dogpile-yard": "庭院旧骰再用一次",
+  "choice-dogpile-dog": "取回狗牌骰重掷",
+  "choice-playdead-bury": "装死谋生",
+  "choice-playdead-place": "选择填牌，不取骨头",
+  "choice-fetch-target": "天意，请按订单来",
+  "choice-guard-small": "高点骰退回",
+  "choice-guard-all": "四颗骰子全收",
+  "choice-refill-empty": "从零补充骨头",
   "choice-chew-stock": "骨头生骨头",
-  "choice-beg-paws": "这爪子，没白伸",
-  "choice-hunt-paws": "摆满一桌，只夹两口",
-  "choice-bolt-stop": "先约好，遛到这儿",
-  "choice-after-bust-smaller": "上回呛着，这回小口",
-  "choice-continue-single": "再遛一圈，就一圈",
-  "choice-dig-room-cleared": "把院子扫空再说",
-  "choice-retrieve-fill-last": "最后这口，先夹走",
-  "choice-dogpile-yard-largest": "绊脚石，先搬开"
+  "choice-beg-paws": "爪印换来额外骨头",
+  "choice-hunt-paws": "多掷几颗，只留两颗",
+  "choice-bolt-stop": "预设提前结束追加",
+  "choice-after-bust-smaller": "爆掉后减骰，风险降低",
+  "choice-continue-single": "只追加一次",
+  "choice-dig-room-cleared": "先清空庭院再投",
+  "choice-retrieve-fill-last": "固定骰先补最后一格",
+  "choice-dogpile-yard-largest": "先取回庭院最大骰",
+  "choice-dogpile-from-full-dog": "拿奖杯换入场券",
+  "choice-repeat-single-extra": "每次只破例一次"
 });
+
+  // Ordinary choice facts stay in the details. A precise condition alone
+  // does not make its wording a headline. Pre-roll endings remain prominent
+  // because they explain why the planned throw cannot happen.
+  const HEADLINE_CHOICES = new Set([
+    'choice-full-dog-roll','choice-risk-loaded','choice-stop',
+    'choice-playdead-bury','choice-fetch-target',
+    'choice-dogpile-from-full-dog','choice-repeat-single-extra',
+    'choice-dig-overflow','choice-retrieve-overflow'
+  ]);
 
   // Record-scoped facts remain available to reaction guards. The presentation
   // adds verified choices and removes only observations fully covered by them.
@@ -476,6 +487,10 @@
     }
     return null;
   }
+  function choiceBaseBatch(row) {
+    return ['walk','run','chase'].includes(row.mode) ||
+      (row.mode==='rollover' && detailDice(row.record.beforeBoard)?.length>0);
+  }
   function choiceDig(row) {
     const p=detailParams(row.record),before=detailDice(row.record.beforeBoard);
     if (row.mode!=='dig' || !row.choice || !p || p.paws!==row.choice.paws || !before ||
@@ -563,7 +578,7 @@
       if (!matches.length) return;
       const caption=choiceCaption(id,title,matches);
       details.push({id,title:caption.title,captionId:caption.captionId,text,kind:'choice',copyStatus:'reviewed',group,priority,
-        headlineEligible:!['choice-near-full-roll','choice-empty-risk'].includes(id),
+        headlineEligible:HEADLINE_CHOICES.has(id),
         count:matches.length,eligibleCount:records.length,recordCount:records.length,
         recordIds:matches.map(row=>row.record.id).filter(id=>typeof id==='string'&&id),
         recordIndices:matches.map(row=>row.index),basis,facts,suppresses});
@@ -628,11 +643,34 @@
       const labels=[...new Set(matches.map(row=>row.sequence.label))].sort();
       return matches.length+' 次 · '+labels.slice(0,3).join('；')+(labels.length>3?'等'+labels.length+'种设置':'');
     };
-    const stopping=sequences.filter(row=>row.sequence.extra===0),loadedStop=stopping.filter(row=>row.exposed>=4||row.choice.full>0||row.choice.near>0);
-    choose('choice-stop-with-progress',CHOICE_COPY['choice-stop-with-progress'],'','plans',146,loadedStop,sequenceBasis(loadedStop),{planned:true},['walk-stop-plans','choice-stop']);
-    choose('choice-stop',CHOICE_COPY['choice-stop'],'','plans',126,stopping,sequenceBasis(stopping),{planned:true},['walk-stop-plans']);
+    const stopping=sequences.filter(row=>row.sequence.extra===0 && choiceBaseBatch(row));
+    const loadedStop=stopping.filter(row=>row.exposed>0);
+    choose('choice-stop',CHOICE_COPY['choice-stop'],'','plans',146,stopping,
+      sequenceBasis(stopping)+(loadedStop.length?' · 其中'+loadedStop.length+'次开始时有未计分进度':''),
+      {planned:true},['walk-stop-plans']);
     const continuing=sequences.filter(row=>row.sequence.extra>0);
     choose('choice-continue',CHOICE_COPY['choice-continue'],'','plans',132,continuing,sequenceBasis(continuing),{planned:true},['extension-plans']);
+
+    // Repetition is a visible pattern of settings, not evidence of a broken
+    // promise or loss of control. Every recorded choice of the same action
+    // must support the pattern; three cherry-picked matches are not enough.
+    const repeatGroups=[],recordIdCounts=new Map();
+    for (const row of rows) {
+      const id=row.record.id;
+      if (typeof id==='string' && id.trim()) recordIdCounts.set(id,(recordIdCounts.get(id)||0)+1);
+    }
+    for (const [mode,label] of Object.entries({walk:'Walk',run:'Run',chase:'Chase',rollover:'Roll Over'})) {
+      const sameMode=rows.filter(row=>row.mode===mode);
+      if (sameMode.length<3 || !sameMode.every(row=>row.choice && row.risk!==null &&
+          choiceBaseBatch(row) && choiceSequence(row)?.extra===1 &&
+          typeof row.record.id==='string' && row.record.id.trim() &&
+          recordIdCounts.get(row.record.id)===1)) continue;
+      repeatGroups.push({label,matches:sameMode});
+    }
+    const repeatedSingles=repeatGroups.flatMap(group=>group.matches);
+    choose('choice-repeat-single-extra',CHOICE_COPY['choice-repeat-single-extra'],'','plans',145,repeatedSingles,
+      repeatGroups.map(group=>group.label+' '+group.matches.length+'次').join('；')+' · 每次均预设只追加1次',
+      {observedSettings:true,planned:true},['extension-plans','choice-continue']);
 
     const digging=choices.map(row=>({...row,dig:choiceDig(row)})).filter(row=>row.dig);
     const reduced=digging.filter(row=>row.dig.after<row.dig.before),overfilled=digging.filter(row=>row.dig.after>7);
@@ -661,6 +699,16 @@
       choose('choice-dogpile-'+source,source==='yard'?CHOICE_COPY['choice-dogpile-yard']:CHOICE_COPY['choice-dogpile-dog'],source==='yard'?'':'','reuse',source==='yard'?138:134,matches,
         matches.length+' 次 · 取回 '+(matches.length?detailRange(matches.map(r=>detailParams(r.record).src)):'0')+' 点旧骰，与2颗新骰同掷'+(source==='dog'?'；原格空出':''),{source,planned:true},['old-die-reuse']);
     }
+    const fullDogSources=piles.filter(row=>{
+      const p=detailParams(row.record);
+      if (p.source!=='dog' || row.risk<=0) return false;
+      const candidates=row.record.beforeBoard.cards.filter(card=>!card.scored &&
+        card.faces.some((face,index)=>face===p.src && card.filled[index]));
+      return candidates.length>0 && candidates.every(card=>card.filled.every(Boolean));
+    });
+    choose('choice-dogpile-from-full-dog',CHOICE_COPY['choice-dogpile-from-full-dog'],'','reuse',153,fullDogSources,
+      fullDogSources.length+' 次 · 从未计分满牌取回1颗旧骰，与2颗新骰同掷；原格空出 · '+choiceRisk(fullDogSources),
+      {fromCompletedDog:true,planned:true},['choice-dogpile-dog','old-die-reuse','choice-full-dog-roll','choice-risk-loaded','choice-risk-protect','risk-exposure-high','risk-exposure-low']);
     for (const target of ['bury','place']) {
       const matches=choices.filter(row=>row.mode==='playdead'&&detailParams(row.record)?.playdead===target&&
         (row.record.kind==='bust'||row.record.kind===(target==='bury'?'reward':'fill')));
@@ -687,7 +735,7 @@
     choose('choice-hunt-paws',CHOICE_COPY['choice-hunt-paws'],'','bonus',121,huntPaws,
       huntPaws.length+' 次 · 计划掷 '+(huntPaws.length?detailRange(huntPaws.map(r=>r.bonus+2)):'0')+' 颗，只留2颗',{planned:true},['bonus-plans']);
     const boltStop=sequences.filter(row=>row.sequence.earlyStop);
-    choose('choice-bolt-stop',CHOICE_COPY['choice-bolt-stop'],'','plans',147,boltStop,sequenceBasis(boltStop),{planned:true},['bonus-plans','choice-stop','choice-stop-with-progress']);
+    choose('choice-bolt-stop',CHOICE_COPY['choice-bolt-stop'],'','plans',147,boltStop,sequenceBasis(boltStop),{planned:true},['bonus-plans','choice-stop']);
     const riskRows=rows.filter(row=>row.risk!==null && row.exposed!==null);
     const loadedHigh=riskRows.filter(row=>row.exposed>=4 && highRisk(row.risk));
     const loadedLow=riskRows.filter(row=>row.exposed>=4 && lowRisk(row.risk));

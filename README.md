@@ -16,7 +16,7 @@ The interface combines English headings and dog names, bilingual Action names, a
 4. **Record what happened.** After rolling your physical dice, select the outcome before changing the displayed board. Confirm the filled spaces and newly buried dice. **Safe results and BUST settle the selected Bones amount directly.** A pool of 5 with 2 used leaves 3; any Bones received are added to the pool. The action amount returns to zero after settlement.
 5. **Score and look back.** A completed dog waits for **计分 / Score**. Open **本局** to see the recorded plans, resource changes, short remarks, and rarest eligible result. **Undo** restores the latest change, including its board and record.
 
-The journal pairs short remarks with recorded choices: unscored progress at risk, Bones used or kept, extra rolls, and how you handle the Yard and dog-card spaces. The evidence sits beneath each remark. More specific wording appears only when the saved plan supports it, such as exactly one extra roll or clearing the Yard before rolling. The main card highlights one choice; up to four other details appear below, with the rest available to expand.
+The journal matches short choice captions to specific recorded situations, such as risking a completed dog or setting optional extra rolls to zero. Resource amounts, placement changes and other ordinary observations stay in the details; a game can show details without a choice headline. The main card highlights one qualifying choice, with its evidence below. Up to four other details appear initially, with the rest available to expand.
 
 ## 中文使用说明
 
@@ -27,7 +27,18 @@ The journal pairs short remarks with recorded choices: unscored progress at risk
 - **Roll** 计算普通投骰，**Action** 提供 22 种行动的规则、参数和结果概率。
 - 实际掷完后，先点对应结果，再确认填入与埋入的骰子。**安全结果和 BUST 都按本次用量直接扣除**，确认框只展示明细。池里 5 根、本次用 2 根，结算后剩 3 根；获得的骨头另加回池里。领取资源和掷骰前就爆掉时不扣重掷骨头。
 - 结算后本次用量归零；取消保留原值。撤销会一起恢复牌面、庭院、骨头池、本次用量和记录。填满狗牌后仍是「待计分」，需要明确点「计分」。
-- 「本局」会结合当时的牌面点评选择：带着进度冒险是「悬崖边遛狗」，花一部分骨头是「给下顿留一口」，恰好预选一次追加才会说「再遛一圈，就一圈」。短句下保留具体数量与风险；先看一条主点评，再看最多四条其他细节，其余可展开。结束本局后仍可继续，开始新局会替换当前存档。
+- 「本局」先显示一条与记录相符的主点评，下面保留具体数量与风险；默认显示最多四条其他细节，其余可展开。结束本局后仍可继续，开始新局会替换当前存档。
+
+部分点评及其对应的选择：
+
+| 点评 | 对应的选择 |
+| --- | --- |
+| 熟鸭子试飞 | 已有填满、未计分的狗牌，仍选择可能爆掉的投掷。 |
+| 合同签了，加班没签 | Walk、Run、Chase 或 Roll Over 预选只做基础投掷，不追加。 |
+| 拿奖杯换入场券 | Dogpile 所选旧骰的可能来源全部是未计分满牌；取回 1 颗旧骰，与 2 颗新骰同掷，方案仍有爆掉风险。 |
+| 天意，请按订单来 | Fetch 预先指定优先点数，而且这个点数在未计分牌上确有空位；是否掷中另记结果。 |
+
+没有合适短句时可以只显示事实详情。掷骰前就已超出庭院上限的方案，会直接说明投掷为何无法继续。
 
 ## What the probabilities mean
 
@@ -35,7 +46,7 @@ Each percentage describes an outcome under the **displayed board and selected pl
 
 The Bones beside Dice supply the selected reroll policy's budget and the amount to deduct when you record the action. The displayed **plan probability** describes that policy's outcome category; it is not the probability of spending exactly that many Bones. Settlement freezes both the selected amount and the plan probability. A record outside the policy's supported paths retains the plan probability as a reference and is excluded from rarity comparisons. An unknown next dog card needs its actual spaces before the calculation can continue.
 
-The journal evaluates risk from the **pre-action BUST probability** and the board at that time. Its assessment of a pre-roll choice stays the same whether the roll succeeds or busts. Completed dogs remain unscored until you choose Score. For two adjacent ordinary-roll records, it can also observe a smaller, lower-risk plan after a BUST. Both dice-count fields must agree; it does not infer a motive or claim that fewer dice alone caused the lower risk. A filled dog is still unscored, and a preselected stopping point is still a plan.
+The journal evaluates choices using the starting board and the **pre-action BUST probability**, so the same choice keeps the same assessment after success or BUST. A full dog remains unscored until you choose Score; a preselected stopping point is still a plan. Recorded quantities and adjacent-roll comparisons appear as facts, without inferring intent or rating a move as optimal.
 
 ## Online and offline
 
@@ -57,6 +68,7 @@ node tests/test_bust_plan.cjs
 node tests/test_journal_strategy.cjs
 node tests/test_strategy_details.cjs
 node tests/test_commentary_choices.cjs
+node tests/test_tessera_strategy.cjs
 node tests/test_journal_reactions.cjs
 ```
 
@@ -64,6 +76,6 @@ node tests/test_journal_reactions.cjs
 
 ## Credits
 
-Pip & Paw is an independent fan project, unaffiliated with CMYK. Original code and interface artwork are licensed under [MIT](LICENSE); third-party language material retains its own license and attribution. See [NOTICE](NOTICE.md) and the [phrase sources](assets/copy-provenance.json).
+Pip & Paw is an independent fan project, unaffiliated with CMYK. Original code and interface artwork are licensed under [MIT](LICENSE); third-party language material retains its own license and attribution. See [NOTICE](NOTICE.md), the [phrase sources](assets/copy-provenance.json), and the [strategy caption notes](docs/PipAndPaw-Tessera-Notes.html).
 
 [Spots by CMYK](https://www.cmyk.games/products/spots) · [Rulebook](https://www.rulespal.com/spots/rulebook)

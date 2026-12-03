@@ -1,0 +1,147 @@
+{
+  "schema": "pippaw-tessera-selection/v1",
+  "edition": "1.0.4",
+  "date": "2026-12-03",
+  "status": "Implemented caption selection for 1.0.4; release state is documented by the corresponding Git tag and release.",
+  "user_anchor": "悬崖边遛狗",
+  "user_rejections": [
+    "到家门口，又拐回去",
+    "最后这口，先夹走",
+    "上回呛着，这回小口"
+  ],
+  "new_captions": [
+    {
+      "strategy_id": "choice-full-dog-roll",
+      "title": "熟鸭子试飞",
+      "relation": "熟鸭子本该飞不了；把意外丢失改成主动安排的试飞。",
+      "guard": "完整事前牌面和概率，至少一张已满未计分狗牌，计划爆掉概率大于0；排除掷骰前已结束的方案。",
+      "source_ids": [
+        "duck-loss"
+      ],
+      "boundary": "不用于仅差一格的牌，不声称鸭子实际飞走或本次已经损失。"
+    },
+    {
+      "strategy_id": "choice-playdead-bury",
+      "title": "装死谋生",
+      "relation": "把不动纳入产出：死的姿态成为谋生的办法。",
+      "guard": "Play Dead 明确选择 bury，合法完整事前方案；当前可为安全奖励或 BUST。",
+      "source_ids": [
+        "stanley-outside",
+        "larry-napping"
+      ],
+      "boundary": "借用不参与也能被制度记作成果的关系，原猫并不装死；谋生说用途，不承诺奖励到账或净赚。"
+    },
+    {
+      "strategy_id": "choice-stop",
+      "title": "合同签了，加班没签",
+      "relation": "先承认一份约定，再拒绝把额外工作算进同一份承诺。",
+      "guard": "Walk extra0、Run rounds0、Chase rounds1，或有合法非空庭院骰的 Roll Over extra0；完整事前方案，排除 Bolt。",
+      "source_ids": [
+        "acas-work-to-rule"
+      ],
+      "boundary": "只说预设的基础批与追加边界；不说实际执行完毕、计分或结束本局。"
+    },
+    {
+      "strategy_id": "choice-dogpile-from-full-dog",
+      "title": "拿奖杯换入场券",
+      "relation": "把完成的标志换成重新参与的资格，交换方向倒了过来。",
+      "guard": "Dogpile source=dog、src为有效点数、正风险；所有可能提供该已填点数的未计分狗牌均须已满，且至少一个来源。",
+      "source_ids": [
+        "nhl-overtime-2024"
+      ],
+      "boundary": "撤回一颗旧骰会拆开满牌状态，其他格仍保留；与两颗新骰同掷。奖杯是完成状态的部分映射，不是已计分分数；事后 removals 不能消除事前来源歧义。"
+    },
+    {
+      "strategy_id": "choice-repeat-single-extra",
+      "title": "每次只破例一次",
+      "relation": "“只一次”缩小单次额度，“每次”又让这份例外持续供应。",
+      "guard": "同一 Walk/Run/Chase/Roll Over 至少三条独立记录；该模式全部记录的牌面、概率、基础批、设置、全输入内非空唯一ID均完整，每条只追加1次。任一反例、缺证据或重复ID否决整组；Roll Over基础庭院须非空。",
+      "source_ids": [
+        "twain-single-cigar"
+      ],
+      "boundary": "不跨模式凑三次，不挑选命中子集；三次是文案出现的编辑门槛，不是心理学证据。不声称玩家曾许诺、失控或连续执行到该批。"
+    },
+    {
+      "strategy_id": "choice-fetch-target",
+      "title": "天意，请按订单来",
+      "relation": "不可支配的天意，被要求按一张私人订单交货。",
+      "guard": "Fetch 事前明确选择合法点数，且该点数确有未填空位，完整匹配的计划概率。",
+      "source_ids": [
+        "bierce-pray"
+      ],
+      "boundary": "请是请求而非兑现；未掷出目标时仍须改选，不声称随机概率因愿望改变。"
+    }
+  ],
+  "sources": {
+    "duck-loss": {
+      "title": "煮熟的鴨子飛了",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0",
+      "owner": "臺灣教育部《重編國語辭典修訂本》",
+      "object": "已到手的东西再次失去；同时参照蒸熟的鸭子飞不了的熟语",
+      "companion_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0",
+      "identity": "Traditional expression as recorded in the dictionary; not a claim about earliest origin"
+    },
+    "stanley-outside": {
+      "title": "The Stanley Parable — Go outside",
+      "url": "https://steamcommunity.com/achievements/221910",
+      "owner": "The Stanley Parable achievement list",
+      "object": "不玩游戏五年本身也被纳入游戏成就",
+      "identity": "Publisher achievement list; new Chinese wording is not a translation"
+    },
+    "larry-napping": {
+      "title": "10 Downing Street — Larry, Chief Mouser",
+      "url": "https://www.gov.uk/government/history/10-downing-street",
+      "owner": "GOV.UK",
+      "object": "猫的午睡被写成测试古董家具舒适度的官方职责",
+      "identity": "Official humorous personification; no claim of salary or literal human employment"
+    },
+    "acas-work-to-rule": {
+      "title": "If employment contract changes cannot be agreed — work to rule",
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed",
+      "owner": "Acas",
+      "object": "照合同工作，额外任务不自动成为义务",
+      "identity": "A source for a relation between obligation and extras, not legal advice"
+    },
+    "nhl-overtime-2024": {
+      "title": "NHL Official Rules 2024–25 — Rule 84.2",
+      "url": "https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141",
+      "owner": "National Hockey League",
+      "object": "加时撤下门将以换取额外进攻人手；在对应输球条件下连平局已保住的一分也会失去",
+      "identity": "Historical 2024–25 rule text; no claim about the current season. The goalkeeper leaves for an extra skater."
+    },
+    "twain-single-cigar": {
+      "title": "Mark Twain’s seventieth-birthday speech, reprinted in The Culver Citizen, 28 December 1905, page 9",
+      "url": "https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9",
+      "owner": "The Culver Citizen; scan hosted by Culver–Union Township Public Library history collection",
+      "object": "每次只抽一根雪茄，抽烟其他方面却不设限制：单次限量不限制总次数",
+      "identity": "Period newspaper reprint inspected as a page image; not a claim of first coinage"
+    },
+    "bierce-pray": {
+      "title": "Ambrose Bierce — The Devil’s Dictionary, PRAY",
+      "url": "https://home.mit.bme.hu/~meszaros/fun/devildic.htm",
+      "owner": "Bierce primary text, Internet Wiretap transcription mirrored at BME",
+      "object": "祈求被写成让普遍宇宙法则为一位申请人临时让步",
+      "identity": "Primary work transcription; new Chinese caption is an editorial transformation, not a quoted translation"
+    }
+  },
+  "reserved_without_game_mapping": [
+    {
+      "text": "尚无定论，务必确信",
+      "reason": "The record does not establish a claim of certainty."
+    },
+    {
+      "text": "坚持闻鸡起舞，鸡归我管",
+      "reason": "Choosing an input is not secretly controlling an external standard."
+    },
+    {
+      "text": "本来想诉苦，观众要求返场",
+      "reason": "No observed audience requests a repeat performance."
+    }
+  ],
+  "display_policy": {
+    "main": "Six new captions and the retained cliff phrase; verified pre-roll endings also stay prominent.",
+    "details": "Ordinary choices use plain descriptions. Existing no-choice probability fallback remains.",
+    "scope": "Specific observations suppress only statements whose complete supporting record set they cover."
+  },
+  "review_note": "Language judgments are editorial proposals, not a new user preference or user confirmation."
+}

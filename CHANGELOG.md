@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.0.4
+
+- Added six project-written choice captions: “熟鸭子试飞”, “装死谋生”, “合同签了，加班没签”, “拿奖杯换入场券”, “每次只破例一次” and “天意，请按订单来”. Retained “悬崖边遛狗”.
+- Restricted “拿奖杯换入场券” to a positive-risk Dogpile plan whose possible old-die sources are all completed, unscored dogs. The evidence names the one old die and two new dice; scored cards are not reopened.
+- Restricted “每次只破例一次” to at least three distinct records of the same Action, with every recorded choice of that Action in the game planning exactly one extra roll. It describes repeated settings, not a broken promise or a player's state of mind.
+- Removed “到家门口，又拐回去”, “最后这口，先夹走” and “上回呛着，这回小口” from choice headlines. Other ordinary observations remain as plain details; a journal can show details without a choice headline. Pre-roll overflow still receives a direct explanation.
+- Kept choice wording tied to the starting board and saved settings, independent of whether the current roll succeeds or busts. Added separate source notes for the new captions and the focused `tests/test_tessera_strategy.cjs` suite.
+
 ## 1.0.3
 
 - Rewrote choice captions with concrete, conversational scenes, including “给下顿留一口” and “再遛一圈，就一圈”; retained “悬崖边遛狗”.

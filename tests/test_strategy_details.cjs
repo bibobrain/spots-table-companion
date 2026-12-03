@@ -354,8 +354,11 @@ test('the same declared choice has the same assessment after a safe roll or BUST
   assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
  }
  const r=decision(),report=S.summarize([r]);
- assert.equal(report.focusId,'choice-bones-reserve');assert.equal(report.key,'choice');
- assert.equal(report.text,'');assert.ok(report.basis.includes('本次用 2 根'));assert.ok(report.basis.includes('留 3 根'));
+ assert.equal(report.focusId,null);assert.equal(report.key,'details-only');
+ assert.equal(report.title,'');assert.equal(report.text,'');
+ const reserve=byId(S.inspect([r]),'choice-bones-reserve');
+ assert.equal(reserve.headlineEligible,false);
+ assert.ok(reserve.basis.includes('本次用 2 根'));assert.ok(reserve.basis.includes('留 3 根'));
 });
 test('full and nearly full unscored dogs receive different risk context without judging the outcome',()=>{
  const fullCards=[card('full',[1,2],[true,true]),card('open',[3,4],[false,false])];
@@ -363,7 +366,8 @@ test('full and nearly full unscored dogs receive different risk context without 
  assert.equal(S.summarize([safe]).focusId,'choice-full-dog-roll');assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
  assert.equal(byId(S.inspect([safe]),'choice-full-dog-roll').facts.fullDogsMin,1);
  const near=decision({sourceCards:[card('near',[1,2,3],[true,true,false])],risk:.6});
- assert.equal(S.summarize([near]).focusId,'choice-bones-reserve');assert.ok(byId(S.inspect([near]),'choice-near-full-roll'));
+ assert.equal(S.summarize([near]).key,'details-only');assert.ok(byId(S.inspect([near]),'choice-near-full-roll'));
+ assert.ok(byId(S.inspect([near]),'choice-bones-reserve'));
  assert.ok(!byId(S.inspect([near]),'choice-full-dog-roll'));
  const loadedNear=decision({sourceCards:[card('near-a',[1,2,3],[true,true,false]),card('near-b',[4,5,6],[true,true,false])],risk:.6});
  assert.equal(S.summarize([loadedNear]).focusId,'choice-risk-loaded','a near-full fact must not displace the supported high-risk caption');
@@ -396,7 +400,8 @@ test('stop choices cover each recorded continuation control and remain plans aft
   assert.ok(byId(S.inspect([safe]),'choice-stop'),mode);assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
  }
  const loaded=decision({mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]});
- assert.equal(S.summarize([loaded]).focusId,'choice-stop-with-progress');
+ assert.equal(S.summarize([loaded]).focusId,'choice-stop');
+ assert.match(byId(S.inspect([loaded]),'choice-stop').basis,/其中1次开始时有未计分进度/);
 });
 test('continuation plans preserve quantities without claiming all batches were executed',()=>{
  for(const [mode,params,word] of [['walk',{walkExtra:1},'再掷1颗'],['run',{rounds:3},'再掷3颗'],['chase',{rounds:3},'第3批'],['rollover',{rolloverExtra:1},'再掷1颗']]){
@@ -435,7 +440,9 @@ test('Play Dead explains the actual selected destination rather than praising it
  for(const target of ['bury','place']){
   const safe=decision({mode:'playdead',params:{playdead:target},kind:target==='bury'?'reward':'fill'}),bust=decision({mode:'playdead',params:{playdead:target},kind:'bust'});
   assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
-  assert.equal(S.summarize([safe]).focusId,'choice-playdead-'+target);
+  assert.ok(byId(S.inspect([safe]),'choice-playdead-'+target));
+  assert.equal(S.summarize([safe]).focusId,target==='bury'?'choice-playdead-bury':null);
+  assert.equal(byId(S.inspect([safe]),'choice-playdead-'+target).headlineEligible,target==='bury');
  }
 });
 test('Fetch and Guard describe only explicit, supported preferences',()=>{
@@ -456,7 +463,7 @@ test('resource choice distinguishes empty stock and real Chew arithmetic without
  const empty={...resourceChange('empty',0,1),calculationSnapshot:{mode:'chew',params:{}}};
  const item=byId(S.inspect([empty]),'choice-refill-empty');assert.ok(item);assert.ok(!item.text.includes('已经用完'));
  const chew={...resourceChange('chew',5,11),calculationSnapshot:{mode:'chew',params:{}}};
- assert.equal(S.summarize([chew]).focusId,'choice-chew-stock');
+ assert.equal(S.summarize([chew]).key,'details-only');assert.ok(byId(S.inspect([chew]),'choice-chew-stock'));
  const wrong={...resourceChange('wrong',5,10),calculationSnapshot:{mode:'chew',params:{}}};assert.ok(!byId(S.inspect([wrong]),'choice-chew-stock'));
 });
 test('display prefers specific evidence and preserves the original facts for reaction guards',()=>{
@@ -483,7 +490,8 @@ test('choice focus and display recompute after Undo and stay stable across save 
  const records=[decision({id:'one'}),decision({id:'two',mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]})];
  const original=JSON.stringify(records),summary=S.summarize(records);
  assert.deepEqual(summary,S.summarize(copy(records)));assert.deepEqual(summary,S.summarize([...records].reverse()));
- assert.equal(summary.focusId,'choice-stop-with-progress');assert.equal(S.summarize(records.slice(0,1)).focusId,'choice-bones-reserve');
+ assert.equal(summary.focusId,'choice-stop');assert.equal(S.summarize(records.slice(0,1)).key,'details-only');
+ assert.ok(byId(S.inspect(records.slice(0,1)),'choice-bones-reserve'));
  assert.equal(JSON.stringify(records),original);
  const report=S.summarizeDetails(records,{limit:4,excludeId:summary.focusId});assert.ok(report.selected.length<=4);assert.equal(new Set(report.selected.map(item=>item.group)).size,report.selected.length);
 });

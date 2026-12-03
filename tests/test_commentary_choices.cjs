@@ -71,7 +71,7 @@ test('a smaller normal plan after an adjacent BUST is described identically afte
   const safe = smaller(safeRecords), bust = smaller(bustRecords);
   assert.ok(safe);
   assert.ok(bust);
-  assert.equal(safe.title, '上回呛着，这回小口');
+  assert.equal(safe.title, '爆掉后减骰，风险降低');
   assert.equal(safe.captionId, 'choice-after-bust-smaller');
   assert.ok(safe.basis.length > 0);
   assert.deepEqual([safe.title, safe.basis, safe.facts], [bust.title, bust.basis, bust.facts]);

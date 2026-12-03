@@ -29,3 +29,16 @@ The source inventory also consulted Taiwan Ministry of Education idiom and revis
 English idiom headwords were consulted through the [MAGPIE corpus](https://github.com/hslh/magpie-corpus), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Game-achievement titles were consulted on their original Steam Community pages; the ledger identifies the individual pages. Their publishers retain their respective rights. No third-party game artwork, achievement descriptions, dictionary bodies or corpus context passages are included in the app.
 
 The new Chinese captions are project-written interpretations of everyday scenes and decisions. Linked source titles identify inspiration or semantic comparisons; they are not presented as literal translations. The full research collection is separate from this lightweight runtime package.
+
+## Strategy commentary for 1.0.4
+
+The six new Chinese choice captions are project-written with AI assistance. They are new commentary, not source quotations or literal translations. Their references below are separate from the earlier corpus attributions; the 1.0.3 source and license notes remain historical records.
+
+- **熟鸭子试飞** draws on the relationship between the Ministry of Education dictionary entries [煮熟的鴨子飛了](https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0) and [蒸熟的鴨子](https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0), turning an unexpected loss into a proposed flight test.
+- **装死谋生** was jointly inspired by [The Stanley Parable's achievement list](https://steamcommunity.com/achievements/221910) and [GOV.UK's account of Larry's duties](https://www.gov.uk/government/history/10-downing-street). Their treatment of inactivity as an achievement or a duty helped suggest the new line; the game does not reproduce either source's full situation.
+- **合同签了，加班没签** draws on [Acas's explanation of work to rule](https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed), separating agreed work from additional work.
+- **拿奖杯换入场券** draws on the extra-attacker and overtime-point tradeoff in [NHL's 2024–25 rules, Rule 84.2](https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141). The trophy and ticket are new imagery, not NHL wording or a claim that an already-scored dog is taken back.
+- **每次只破例一次** draws on Mark Twain's one-cigar-at-a-time restriction in his seventieth-birthday speech, as reproduced in [The Culver Citizen, 28 December 1905, PDF page 9](https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9). The Chinese line is new writing; no claim is made that Twain originated the underlying joke.
+- **天意，请按订单来** draws on the PRAY definition in Ambrose Bierce's [The Devil's Dictionary](https://home.mit.bme.hu/~meszaros/fun/devildic.htm), where a private request asks for an exception to universal laws. The source's judgment of the petitioner is not applied to the player.
+
+“悬崖边遛狗” remains an existing project caption. These links identify inspiration and comparison, not endorsement. Source texts, official publications and game material retain their respective rights and terms; the project's MIT license does not relicense them.

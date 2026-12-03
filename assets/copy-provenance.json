@@ -1,5 +1,5 @@
 {
-  "edition": "1.0.3",
+  "edition": "1.0.4",
   "description": "Source attribution and exact context mappings for the expressions used in Pip & Paw.",
   "license_notice": "Original project material is MIT. Wiktionary contributor material retains CC BY-SA 4.0 / GFDL terms; see NOTICE.md.",
   "pools": {
@@ -4898,1210 +4898,605 @@
         }
       }
     ],
-    "choice_copy_note": "Short choice captions are project-written editorial adaptations with the exact pre-action guards below. Source phrases are inspiration, not translations or claims of authorship. A current roll’s result does not select its caption. A separately labelled adjacent-record observation may use the preceding recorded BUST as context.",
+    "choice_copy_note": "Current captions separate independently meaningful commentary from plain choice details. New Chinese wording is project-written; linked sources identify the relation explored, not a literal translation or a claim of first authorship. Pre-action choices do not change with the current roll outcome. Earlier adjacent-record facts remain plain details. User approval is not inferred from editorial selection or tests.",
     "choice_captions": [
       {
         "copy_id": "choice-full-dog-roll",
         "strategy_id": "choice-full-dog-roll",
-        "title": "到家门口，又拐回去",
-        "source_candidate_ids": [
-          "C1243",
-          "C1804"
-        ],
-        "guard": "至少一张未计分满牌，仍选择正风险投掷",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
+        "title": "熟鸭子试飞",
+        "guard": "完整事前牌面和概率，至少一张已满未计分狗牌，计划爆掉概率大于0；排除掷骰前已结束的方案。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
         "headline_eligible": true,
+        "source_ids": [
+          "duck-loss"
+        ],
         "inspirations": [
           {
-            "candidate_id": "C1243",
-            "source_text": "could eat a horse",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 23466,
-              "first_instance_id": 23465,
-              "instance_count": 1
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1804",
-            "source_text": "不要检查点",
-            "source_url": "https://steamcommunity.com/achievements/250760?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/9",
-              "api_name": "PLK_Checkpointless"
-            },
-            "source_sha256": "d9e05be3b732cf51bd560220f7b0ff76cd6d98b802854bd42dc637122df9cc0f",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
+            "source_id": "duck-loss",
+            "title": "煮熟的鴨子飛了",
+            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0",
+            "owner": "臺灣教育部《重編國語辭典修訂本》",
+            "object": "已到手的东西再次失去；同时参照蒸熟的鸭子飞不了的熟语",
+            "companion_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0",
+            "identity": "Traditional expression as recorded in the dictionary; not a claim about earliest origin",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
           }
-        ]
+        ],
+        "relation": "熟鸭子本该飞不了；把意外丢失改成主动安排的试飞。",
+        "boundary": "不用于仅差一格的牌，不声称鸭子实际飞走或本次已经损失。",
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-full-dog-roll"
+        }
       },
       {
         "copy_id": "choice-near-full-roll",
         "strategy_id": "choice-near-full-roll",
-        "title": "差一格，还要试试",
-        "source_candidate_ids": [],
+        "title": "差一格，仍选择投掷",
         "guard": "没有满牌但有近满狗牌，爆掉概率至少50%",
         "kind": "plain_fact",
-        "authorship": "Project-written wording or editorial adaptation",
+        "authorship": "Direct project-written description of recorded facts",
         "headline_eligible": false,
-        "inspirations": []
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-near-full-roll"
+        }
       },
       {
         "copy_id": "choice-risk-loaded",
         "strategy_id": "choice-risk-loaded",
         "title": "悬崖边遛狗",
-        "source_candidate_ids": [
-          "C1632"
-        ],
         "guard": "至少4颗未计分骰子，爆掉概率至少50%",
-        "kind": "retained_user_phrase",
-        "authorship": "Retained project signature",
+        "kind": "retained_project_phrase",
+        "authorship": "Retained project wording",
         "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1632",
-            "source_text": "Living on the edge",
-            "source_url": "https://steamcommunity.com/achievements/250900?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/328",
-              "api_name": "329"
-            },
-            "source_sha256": "4359faa86ba38c1b7441ff5adb79f7e99c5179623bb0e839cb80dfb8a7a6b480",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-risk-loaded"
+        },
+        "authorship_note": "Retained wording explicitly cited as the quality anchor by the user. Earlier corpus comparisons do not establish authorship or first origin."
       },
       {
         "copy_id": "choice-risk-protect",
         "strategy_id": "choice-risk-protect",
-        "title": "牵紧点，慢慢走",
-        "source_candidate_ids": [
-          "C1729",
-          "C1361"
-        ],
+        "title": "带着进度选低风险",
         "guard": "至少4颗未计分骰子，爆掉概率不超过20%",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1729",
-            "source_text": "Hold on Tight!",
-            "source_url": "https://steamcommunity.com/achievements/105600?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/8",
-              "api_name": "HOLD_ON_TIGHT"
-            },
-            "source_sha256": "47c530b9da950298dd67491a9982e5fd5288ac3b6faa532f17edcbcb268c5a25",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1361",
-            "source_text": "hold the fort",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 3183,
-              "first_instance_id": 3182,
-              "instance_count": 20
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-risk-protect"
+        }
       },
       {
         "copy_id": "choice-empty-risk",
         "strategy_id": "choice-empty-risk",
-        "title": "空着牌试一把",
-        "source_candidate_ids": [],
+        "title": "空牌时选高风险",
         "guard": "未计分骰子为零，爆掉概率至少50%",
         "kind": "plain_fact",
-        "authorship": "Project-written wording or editorial adaptation",
+        "authorship": "Direct project-written description of recorded facts",
         "headline_eligible": false,
-        "inspirations": []
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-empty-risk"
+        }
       },
       {
         "copy_id": "choice-bones-held",
         "strategy_id": "choice-bones-held",
-        "title": "这袋零食先不拆",
-        "source_candidate_ids": [
-          "C0463",
-          "C1291",
-          "C1551"
-        ],
+        "title": "本次不花骨头",
         "guard": "原骨头库存为正，本次预算为零",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0463",
-            "source_text": "有備無患",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 139,
-              "entry_id": "140"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1291",
-            "source_text": "keep your powder dry",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 11178,
-              "first_instance_id": 11177,
-              "instance_count": 3
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1551",
-            "source_text": "骨头收藏家",
-            "source_url": "https://steamcommunity.com/achievements/1942280?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/1/achievements/3",
-              "api_name": "chal_bone_collector"
-            },
-            "source_sha256": "93e22b35e15f161876c9c19d3fc4943d231090ec7cbcdb88e22b92cac692faa4",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-bones-held"
+        }
       },
       {
         "copy_id": "choice-bones-reserve",
         "strategy_id": "choice-bones-reserve",
-        "title": "给下顿留一口",
-        "source_candidate_ids": [
-          "C0352",
-          "C0860",
-          "C1841"
-        ],
+        "title": "用一部分，留一部分",
         "guard": "0 < 本次预算 < 原库存；不含后来奖励",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0352",
-            "source_text": "刃有餘地",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 2900,
-              "entry_id": "2901"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C0860",
-            "source_text": "留得青山在，不怕沒柴燒",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 62812,
-              "entry_id": "035580009",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1841",
-            "source_text": "储备金",
-            "source_url": "https://steamcommunity.com/achievements/2379780?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/8",
-              "api_name": "BAL_09"
-            },
-            "source_sha256": "9a958c5ee8b232e1a288a65e1308c94a96a132be302c1d41e44695173cedbae2",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-bones-reserve"
+        }
       },
       {
         "copy_id": "choice-bones-all",
         "strategy_id": "choice-bones-all",
-        "title": "最后一根也掏了",
-        "source_candidate_ids": [
-          "C0333",
-          "C1240",
-          "C1490"
-        ],
+        "title": "本次用完原有骨头",
         "guard": "本次预算等于正数的原库存",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0333",
-            "source_text": "不留餘力",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 2785,
-              "entry_id": "2786"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1240",
-            "source_text": "break the bank",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 1529,
-              "first_instance_id": 1528,
-              "instance_count": 33
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1490",
-            "source_text": "bag and baggage",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 1774,
-              "first_instance_id": 1773,
-              "instance_count": 7
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
-      },
-      {
-        "copy_id": "choice-stop-with-progress",
-        "strategy_id": "choice-stop-with-progress",
-        "title": "先不追下一口",
-        "source_candidate_ids": [
-          "C1372",
-          "C1750"
-        ],
-        "guard": "已有进度，所选方案没有追加；仍执行首批",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1372",
-            "source_text": "leave well alone",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 1777,
-              "first_instance_id": 1776,
-              "instance_count": 32
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1750",
-            "source_text": "You can stop now",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/10",
-              "api_name": "13"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-bones-all"
+        }
       },
       {
         "copy_id": "choice-stop",
         "strategy_id": "choice-stop",
-        "title": "先说好，就遛这一圈",
-        "source_candidate_ids": [
-          "C1580",
-          "C1366"
-        ],
-        "guard": "保存的方案明确不追加，不等于实际计分或结束本局",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
+        "title": "合同签了，加班没签",
+        "guard": "Walk extra0、Run rounds0、Chase rounds1，或有合法非空庭院骰的 Roll Over extra0；完整事前方案，排除 Bolt。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
         "headline_eligible": true,
+        "source_ids": [
+          "acas-work-to-rule"
+        ],
         "inspirations": [
           {
-            "candidate_id": "C1580",
-            "source_text": "Last Stop",
-            "source_url": "https://steamcommunity.com/achievements/311690?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/29",
-              "api_name": "UNLOCK_FLOOR_FIVE_SHORTCUT"
-            },
-            "source_sha256": "cc9c77928ba5146594de7421241b8c65504739c71ac4ebc3f877d053d83c2706",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1366",
-            "source_text": "hold your horses",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 1344,
-              "first_instance_id": 1343,
-              "instance_count": 7
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
+            "source_id": "acas-work-to-rule",
+            "title": "If employment contract changes cannot be agreed — work to rule",
+            "url": "https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed",
+            "owner": "Acas",
+            "object": "照合同工作，额外任务不自动成为义务",
+            "identity": "A source for a relation between obligation and extras, not legal advice",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
           }
-        ]
+        ],
+        "relation": "先承认一份约定，再拒绝把额外工作算进同一份承诺。",
+        "boundary": "只说预设的基础批与追加边界；不说实际执行完毕、计分或结束本局。",
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-stop"
+        }
       },
       {
         "copy_id": "choice-continue",
         "strategy_id": "choice-continue",
-        "title": "这趟还想多逛会儿",
-        "source_candidate_ids": [
-          "C1564",
-          "C1566",
-          "C1723"
-        ],
+        "title": "预设继续投掷",
         "guard": "保存的方案包含追加，不推断实际完成了追加",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1564",
-            "source_text": "Hungry for more",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/355",
-              "api_name": "375"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1566",
-            "source_text": "Keep going until I say stop",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/508",
-              "api_name": "531"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1723",
-            "source_text": "Don't stop me now",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/9",
-              "api_name": "12"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-continue"
+        }
       },
       {
         "copy_id": "choice-dig-room",
         "strategy_id": "choice-dig-room",
-        "title": "先修路，再遛狗",
-        "source_candidate_ids": [
-          "C1053",
-          "C0785"
-        ],
+        "title": "先减少庭院点数",
         "guard": "Dig 的事前步骤确实降低庭院点数",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1053",
-            "source_text": "逢山開路，遇水填橋",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 37161,
-              "entry_id": "017380017",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C0785",
-            "source_text": "如釋重負",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 616,
-              "entry_id": "617"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dig-room"
+        }
       },
       {
         "copy_id": "choice-dig-overflow",
         "strategy_id": "choice-dig-overflow",
         "title": "还没掷，庭院已超限",
-        "source_candidate_ids": [],
         "guard": "Dig 在投掷前已经使庭院超过7点",
         "kind": "plain_fact",
-        "authorship": "Project-written wording or editorial adaptation",
+        "authorship": "Direct project-written description of recorded facts",
         "headline_eligible": true,
-        "inspirations": []
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dig-overflow"
+        }
       },
       {
         "copy_id": "choice-retrieve-fill",
         "strategy_id": "choice-retrieve-fill",
-        "title": "先把这口叼上",
-        "source_candidate_ids": [
-          "C0771",
-          "C1119"
-        ],
+        "title": "固定骰先填空位",
         "guard": "Retrieve 固定点数在现有狗牌上确有空位",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0771",
-            "source_text": "唾手可得",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 689,
-              "entry_id": "690"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1119",
-            "source_text": "一個蘿蔔一個坑兒",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 147132,
-              "entry_id": "104820530",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-retrieve-fill"
+        }
       },
       {
         "copy_id": "choice-retrieve-overflow",
         "strategy_id": "choice-retrieve-overflow",
-        "title": "这一口，哪儿都放不下",
-        "source_candidate_ids": [
-          "C1444"
-        ],
+        "title": "固定骰放入后超限",
         "guard": "Retrieve 固定点数无空位，放入庭院即超过7点",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
         "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1444",
-            "source_text": "all dressed up and nowhere to go",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 45266,
-              "first_instance_id": 45265,
-              "instance_count": 1
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-retrieve-overflow"
+        }
       },
       {
         "copy_id": "choice-rollover-yard",
         "strategy_id": "choice-rollover-yard",
-        "title": "把院子翻个遍",
-        "source_candidate_ids": [
-          "C1307",
-          "C1343",
-          "C1766"
-        ],
+        "title": "取回庭院骰重掷",
         "guard": "Roll Over 取回非空庭院的全部真实旧骰重掷",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1307",
-            "source_text": "odds and ends",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 140,
-              "first_instance_id": 139,
-              "instance_count": 46
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1343",
-            "source_text": "back to the drawing board",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 1227,
-              "first_instance_id": 1226,
-              "instance_count": 42
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1766",
-            "source_text": "翻箱倒柜",
-            "source_url": "https://steamcommunity.com/achievements/550?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/47",
-              "api_name": "ACH_OPEN_FOOT_LOCKERS"
-            },
-            "source_sha256": "53a2d89a2b909f277586bbe1946bff6ca4b5c7acae155aac65427aefcbfa3403",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-rollover-yard"
+        }
       },
       {
         "copy_id": "choice-dogpile-yard",
         "strategy_id": "choice-dogpile-yard",
-        "title": "把坑里的叫回来",
-        "source_candidate_ids": [
-          "C0032",
-          "C1719"
-        ],
+        "title": "庭院旧骰再用一次",
         "guard": "Dogpile 从原庭院取回一颗确实存在的旧骰",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0032",
-            "source_text": "走回頭路",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_dictionary_expression",
-            "source_locator": {
-              "json_index": 136947,
-              "entry_id": "095280097",
-              "dictionary_marks_proverb_or_riddle": false
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1719",
-            "source_text": "Back already?",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/480",
-              "api_name": "503"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dogpile-yard"
+        }
       },
       {
         "copy_id": "choice-dogpile-dog",
         "strategy_id": "choice-dogpile-dog",
-        "title": "到嘴的先放下",
-        "source_candidate_ids": [
-          "C0029",
-          "C1172",
-          "C1990"
-        ],
+        "title": "取回狗牌骰重掷",
         "guard": "Dogpile 取回未计分狗牌已填的一颗旧骰，原格变空",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0029",
-            "source_text": "吃回頭草",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_dictionary_expression",
-            "source_locator": {
-              "json_index": 119084,
-              "entry_id": "081560141",
-              "dictionary_marks_proverb_or_riddle": false
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1172",
-            "source_text": "拆東牆，補西壁",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 120355,
-              "entry_id": "082760015",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1990",
-            "source_text": "Be kind, rewind",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/185",
-              "api_name": "200"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dogpile-dog"
+        }
       },
       {
         "copy_id": "choice-playdead-bury",
         "strategy_id": "choice-playdead-bury",
-        "title": "冲着零食来的",
-        "source_candidate_ids": [],
-        "guard": "Play Dead 事前选择埋骰换骨头；奖励仍以安全为条件",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
+        "title": "装死谋生",
+        "guard": "Play Dead 明确选择 bury，合法完整事前方案；当前可为安全奖励或 BUST。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
         "headline_eligible": true,
-        "inspirations": []
+        "source_ids": [
+          "stanley-outside",
+          "larry-napping"
+        ],
+        "inspirations": [
+          {
+            "source_id": "stanley-outside",
+            "title": "The Stanley Parable — Go outside",
+            "url": "https://steamcommunity.com/achievements/221910",
+            "owner": "The Stanley Parable achievement list",
+            "object": "不玩游戏五年本身也被纳入游戏成就",
+            "identity": "Publisher achievement list; new Chinese wording is not a translation",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
+          },
+          {
+            "source_id": "larry-napping",
+            "title": "10 Downing Street — Larry, Chief Mouser",
+            "url": "https://www.gov.uk/government/history/10-downing-street",
+            "owner": "GOV.UK",
+            "object": "猫的午睡被写成测试古董家具舒适度的官方职责",
+            "identity": "Official humorous personification; no claim of salary or literal human employment",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
+          }
+        ],
+        "relation": "把不动纳入产出：死的姿态成为谋生的办法。",
+        "boundary": "借用不参与也能被制度记作成果的关系，原猫并不装死；谋生说用途，不承诺奖励到账或净赚。",
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-playdead-bury"
+        }
       },
       {
         "copy_id": "choice-playdead-place",
         "strategy_id": "choice-playdead-place",
-        "title": "零食等等，先喂狗",
-        "source_candidate_ids": [
-          "C1552"
-        ],
+        "title": "选择填牌，不取骨头",
         "guard": "Play Dead 事前选择填牌，不用这颗骰子领取骨头",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1552",
-            "source_text": "轻咬一口",
-            "source_url": "https://steamcommunity.com/achievements/1086940?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/49",
-              "api_name": "BG3_Quest50"
-            },
-            "source_sha256": "5a4f49aaaaa36bd374fae1f4a1713157231e34202d2a7d2882ea9e2755a5c09b",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-playdead-place"
+        }
       },
       {
         "copy_id": "choice-fetch-target",
         "strategy_id": "choice-fetch-target",
-        "title": "就惦记那一口",
-        "source_candidate_ids": [
-          "C0002",
-          "C1282"
-        ],
-        "guard": "Fetch 优先点数确有缺口；未出现时仍需改选",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
+        "title": "天意，请按订单来",
+        "guard": "Fetch 事前明确选择合法点数，且该点数确有未填空位，完整匹配的计划概率。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
         "headline_eligible": true,
+        "source_ids": [
+          "bierce-pray"
+        ],
         "inspirations": [
           {
-            "candidate_id": "C0002",
-            "source_text": "一口咬定",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_dictionary_expression",
-            "source_locator": {
-              "json_index": 147197,
-              "entry_id": "104820610",
-              "dictionary_marks_proverb_or_riddle": false
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1282",
-            "source_text": "keep your eye on the ball",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 27706,
-              "first_instance_id": 27705,
-              "instance_count": 1
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
+            "source_id": "bierce-pray",
+            "title": "Ambrose Bierce — The Devil’s Dictionary, PRAY",
+            "url": "https://home.mit.bme.hu/~meszaros/fun/devildic.htm",
+            "owner": "Bierce primary text, Internet Wiretap transcription mirrored at BME",
+            "object": "祈求被写成让普遍宇宙法则为一位申请人临时让步",
+            "identity": "Primary work transcription; new Chinese caption is an editorial transformation, not a quoted translation",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
           }
-        ]
+        ],
+        "relation": "不可支配的天意，被要求按一张私人订单交货。",
+        "boundary": "请是请求而非兑现；未掷出目标时仍须改选，不声称随机概率因愿望改变。",
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-fetch-target"
+        }
       },
       {
         "copy_id": "choice-guard-small",
         "strategy_id": "choice-guard-small",
-        "title": "大块的先不叼",
-        "source_candidate_ids": [],
+        "title": "高点骰退回",
         "guard": "Guard 报1或2，高于阈值的骰子退回",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": []
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-guard-small"
+        }
       },
       {
         "copy_id": "choice-guard-all",
         "strategy_id": "choice-guard-all",
-        "title": "这桌不挑食",
-        "source_candidate_ids": [
-          "C0187",
-          "C0864",
-          "C1395"
-        ],
+        "title": "四颗骰子全收",
         "guard": "Guard 报6，四颗全留但未必都能填牌",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0187",
-            "source_text": "狗竇大開",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_dictionary_expression",
-            "source_locator": {
-              "json_index": 68633,
-              "entry_id": "040220022",
-              "dictionary_marks_proverb_or_riddle": false
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C0864",
-            "source_text": "瞎倉官收糧",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 103948,
-              "entry_id": "068850040",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1395",
-            "source_text": "the more the merrier",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 704,
-              "first_instance_id": 703,
-              "instance_count": 10
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-guard-all"
+        }
       },
       {
         "copy_id": "choice-refill-empty",
         "strategy_id": "choice-refill-empty",
-        "title": "先把零食袋装上",
-        "source_candidate_ids": [
-          "C1016",
-          "C1084",
-          "C1880"
-        ],
+        "title": "从零补充骨头",
         "guard": "原骨头库存为零，已验证的确定资源行动领取正数骨头",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1016",
-            "source_text": "皇帝不差餓兵",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 85191,
-              "entry_id": "052220011",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1084",
-            "source_text": "巧婦做不得無麵餺飥",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 98623,
-              "entry_id": "063800010",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1880",
-            "source_text": "Acquire currency",
-            "source_url": "https://steamcommunity.com/achievements/1454400?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/197",
-              "api_name": "213"
-            },
-            "source_sha256": "92f77c81d627cb80c6b9350b4dc885cf364613cf1f744a68f1f189b383d66ab0",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-refill-empty"
+        }
       },
       {
         "copy_id": "choice-chew-stock",
         "strategy_id": "choice-chew-stock",
         "title": "骨头生骨头",
-        "source_candidate_ids": [
-          "C0939",
-          "C1601"
-        ],
         "guard": "Chew 原库存大于零，行动后库存严格为2B+1",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0939",
-            "source_text": "勤是搖錢樹，儉是聚寶盆",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 100225,
-              "entry_id": "065200019",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1601",
-            "source_text": "Cash Cow",
-            "source_url": "https://steamcommunity.com/achievements/739630?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/32",
-              "api_name": "ACH_SPEND_FIFTY_THOUSAND_DOLLARS"
-            },
-            "source_sha256": "c399bc9d2f36d501e19bbc827e9713ac0760328ad444a22d4c55c416bd4dd3a4",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-chew-stock"
+        }
       },
       {
         "copy_id": "choice-beg-paws",
         "strategy_id": "choice-beg-paws",
-        "title": "这爪子，没白伸",
-        "source_candidate_ids": [
-          "C1330"
-        ],
+        "title": "爪印换来额外骨头",
         "guard": "Beg 确有爪印且领取量通过原库存和奖励校验",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1330",
-            "source_text": "the icing on the cake",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 378,
-              "first_instance_id": 377,
-              "instance_count": 50
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-beg-paws"
+        }
       },
       {
         "copy_id": "choice-hunt-paws",
         "strategy_id": "choice-hunt-paws",
-        "title": "摆满一桌，只夹两口",
-        "source_candidate_ids": [
-          "C1043"
-        ],
+        "title": "多掷几颗，只留两颗",
         "guard": "Hunt 因爪印多掷，仍只选两颗安置",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1043",
-            "source_text": "貨比三家不吃虧",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 83397,
-              "entry_id": "050460001",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-hunt-paws"
+        }
       },
       {
         "copy_id": "choice-bolt-stop",
         "strategy_id": "choice-bolt-stop",
-        "title": "先约好，遛到这儿",
-        "source_candidate_ids": [],
+        "title": "预设提前结束追加",
         "guard": "Bolt 保存的停点满足爪印条件；评价计划而非实际执行",
-        "kind": "commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": []
-      },
-      {
-        "copy_id": "choice-continue-single",
-        "strategy_id": "choice-continue",
-        "title": "再遛一圈，就一圈",
-        "source_candidate_ids": [
-          "C1579",
-          "C1581"
-        ],
-        "guard": "全部被汇总的追加计划都恰好追加1次；任何多轮计划使其退回一般追加句",
-        "kind": "conditional_commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1579",
-            "source_text": "Just One More Life",
-            "source_url": "https://steamcommunity.com/achievements/2420510?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/94",
-              "api_name": "oneMore"
-            },
-            "source_sha256": "333609cd389b2ee83d6fd59a4ac357f5b36c15a154d097d329c01cf78b873ca8",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1581",
-            "source_text": "...Maybe One More.",
-            "source_url": "https://steamcommunity.com/achievements/632360?l=schinese",
-            "source_kind": "game_achievement",
-            "source_locator": {
-              "json_path": "/renderContext/queryData/<decoded>/queries/1/state/data/groups/0/achievements/89",
-              "api_name": "RepeatedlyDuplicateItems"
-            },
-            "source_sha256": "e65b076b46717b18c5d868cdb6618b6137ee98bc5932a28a19adbcda48b4d15e",
-            "license": "Game publisher retains rights. This public provenance list cites short achievement titles and source locators for attribution; achievement descriptions and artwork are not reproduced. This usage note is not a grant of rights.",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
-      },
-      {
-        "copy_id": "choice-dig-room-cleared",
-        "strategy_id": "choice-dig-room",
-        "title": "把院子扫空再说",
-        "source_candidate_ids": [
-          "C1053"
-        ],
-        "guard": "每条Dig记录都在投掷前将庭院从正数降为0；不读取投掷后的庭院",
-        "kind": "conditional_commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C1053",
-            "source_text": "逢山開路，遇水填橋",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 37161,
-              "entry_id": "017380017",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
-      },
-      {
-        "copy_id": "choice-retrieve-fill-last",
-        "strategy_id": "choice-retrieve-fill",
-        "title": "最后这口，先夹走",
-        "source_candidate_ids": [
-          "C0771",
-          "C1119"
-        ],
-        "guard": "固定点数唯一的缺口属于一张只差1格的未计分狗牌；不保证后续随机骰子安全",
-        "kind": "conditional_commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0771",
-            "source_text": "唾手可得",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_idioms.json",
-            "source_kind": "chinese_idiom",
-            "source_locator": {
-              "json_index": 689,
-              "entry_id": "690"
-            },
-            "source_sha256": "521dfa56f3b05adf3ffbf705c0e382012b6a30a2949e54a0265d0b28c7782b2d",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          },
-          {
-            "candidate_id": "C1119",
-            "source_text": "一個蘿蔔一個坑兒",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_proverb_or_colloquial",
-            "source_locator": {
-              "json_index": 147132,
-              "entry_id": "104820530",
-              "dictionary_marks_proverb_or_riddle": true
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
-      },
-      {
-        "copy_id": "choice-dogpile-yard-largest",
-        "strategy_id": "choice-dogpile-yard",
-        "title": "绊脚石，先搬开",
-        "source_candidate_ids": [
-          "C0032"
-        ],
-        "guard": "所选庭院旧骰至少4点，且是原庭院最大点数；不声称最终风险一定下降",
-        "kind": "conditional_commentary",
-        "authorship": "Project-written wording or editorial adaptation",
-        "headline_eligible": true,
-        "inspirations": [
-          {
-            "candidate_id": "C0032",
-            "source_text": "走回頭路",
-            "source_url": "https://raw.githubusercontent.com/kemdict/kemdict-data-ministry-of-education/main/dict_revised.json",
-            "source_kind": "chinese_dictionary_expression",
-            "source_locator": {
-              "json_index": 136947,
-              "entry_id": "095280097",
-              "dictionary_marks_proverb_or_riddle": false
-            },
-            "source_sha256": "f906a76bff967758667cb0e45330ee0619821f8ffd756f0b446d569a2a4665e1",
-            "license": "教育部 CC BY-ND 3.0 Taiwan；词头原文不改，释义不收入交付池；镜像转换代码 CC0",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
-          }
-        ]
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-bolt-stop"
+        }
       },
       {
         "copy_id": "choice-after-bust-smaller",
         "strategy_id": "choice-after-bust-smaller",
-        "title": "上回呛着，这回小口",
-        "source_candidate_ids": [
-          "C1380"
-        ],
+        "title": "爆掉后减骰，风险降低",
         "guard": "原始日志相邻两条均为有效normal投掷；前条BUST；两条snapshot.dice与beforeBoard.dice为1–12整数且相等；当前dice和事前风险均更低；不依当前fill/bust改变",
-        "kind": "new_observed_sequence",
-        "authorship": "Project-written wording or editorial adaptation",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-after-bust-smaller"
+        }
+      },
+      {
+        "copy_id": "choice-continue-single",
+        "strategy_id": "choice-continue",
+        "title": "只追加一次",
+        "guard": "全部被汇总的追加计划都恰好追加1次；任何多轮计划使其退回一般追加句",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-continue-single"
+        }
+      },
+      {
+        "copy_id": "choice-dig-room-cleared",
+        "strategy_id": "choice-dig-room",
+        "title": "先清空庭院再投",
+        "guard": "每条Dig记录都在投掷前将庭院从正数降为0；不读取投掷后的庭院",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dig-room-cleared"
+        }
+      },
+      {
+        "copy_id": "choice-retrieve-fill-last",
+        "strategy_id": "choice-retrieve-fill",
+        "title": "固定骰先补最后一格",
+        "guard": "固定点数唯一的缺口属于一张只差1格的未计分狗牌；不保证后续随机骰子安全",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-retrieve-fill-last"
+        }
+      },
+      {
+        "copy_id": "choice-dogpile-yard-largest",
+        "strategy_id": "choice-dogpile-yard",
+        "title": "先取回庭院最大骰",
+        "guard": "所选庭院旧骰至少4点，且是原庭院最大点数；不声称最终风险一定下降",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "historical_entry": {
+          "file": "docs/archive/choice-captions-1.0.3.json",
+          "copy_id": "choice-dogpile-yard-largest"
+        }
+      },
+      {
+        "copy_id": "choice-dogpile-from-full-dog",
+        "strategy_id": "choice-dogpile-from-full-dog",
+        "title": "拿奖杯换入场券",
+        "guard": "Dogpile source=dog、src为有效点数、正风险；所有可能提供该已填点数的未计分狗牌均须已满，且至少一个来源。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
         "headline_eligible": true,
+        "source_ids": [
+          "nhl-overtime-2024"
+        ],
         "inspirations": [
           {
-            "candidate_id": "C1380",
-            "source_text": "once bitten, twice shy",
-            "source_url": "https://raw.githubusercontent.com/hslh/magpie-corpus/master/MAGPIE_unfiltered.jsonl",
-            "source_kind": "english_idiom",
-            "source_locator": {
-              "first_jsonl_line": 32582,
-              "first_instance_id": 32581,
-              "instance_count": 1
-            },
-            "source_sha256": "541ee535e93d71eff85351351665115e2a9f22ad736423881da5774a93bc880e",
-            "license": "MAGPIE CC BY 4.0; idiom headwords only, BNC context sentences omitted",
-            "relationship": "Inspiration or semantic comparison, not a direct translation"
+            "source_id": "nhl-overtime-2024",
+            "title": "NHL Official Rules 2024–25 — Rule 84.2",
+            "url": "https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141",
+            "owner": "National Hockey League",
+            "object": "加时撤下门将以换取额外进攻人手；在对应输球条件下连平局已保住的一分也会失去",
+            "identity": "Historical 2024–25 rule text; no claim about the current season. The goalkeeper leaves for an extra skater.",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
           }
-        ]
+        ],
+        "relation": "把完成的标志换成重新参与的资格，交换方向倒了过来。",
+        "boundary": "撤回一颗旧骰会拆开满牌状态，其他格仍保留；与两颗新骰同掷。奖杯是完成状态的部分映射，不是已计分分数；事后 removals 不能消除事前来源歧义。"
+      },
+      {
+        "copy_id": "choice-repeat-single-extra",
+        "strategy_id": "choice-repeat-single-extra",
+        "title": "每次只破例一次",
+        "guard": "同一 Walk/Run/Chase/Roll Over 至少三条独立记录；该模式全部记录的牌面、概率、基础批、设置、全输入内非空唯一ID均完整，每条只追加1次。任一反例、缺证据或重复ID否决整组；Roll Over基础庭院须非空。",
+        "kind": "project_written_commentary",
+        "authorship": "New project-written Chinese wording",
+        "headline_eligible": true,
+        "source_ids": [
+          "twain-single-cigar"
+        ],
+        "inspirations": [
+          {
+            "source_id": "twain-single-cigar",
+            "title": "Mark Twain’s seventieth-birthday speech, reprinted in The Culver Citizen, 28 December 1905, page 9",
+            "url": "https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9",
+            "owner": "The Culver Citizen; scan hosted by Culver–Union Township Public Library history collection",
+            "object": "每次只抽一根雪茄，抽烟其他方面却不设限制：单次限量不限制总次数",
+            "identity": "Period newspaper reprint inspected as a page image; not a claim of first coinage",
+            "relationship": "Source relation consulted before this new caption; not a literal translation"
+          }
+        ],
+        "relation": "“只一次”缩小单次额度，“每次”又让这份例外持续供应。",
+        "boundary": "不跨模式凑三次，不挑选命中子集；三次是文案出现的编辑门槛，不是心理学证据。不声称玩家曾许诺、失控或连续执行到该批。"
       }
     ],
     "research_1_0_3": {
@@ -6132,7 +5527,22 @@
         "Different wording and traditional variants may remain; normalized uniqueness is not semantic uniqueness.",
         "No claim that 10000 source pages or every dictionary definition was read.",
         "No causal or optimal-play claim follows from a reduced-risk plan after a recorded BUST."
-      ]
+      ],
+      "status": "Historical research and selection, superseded by the current caption inventory; quantities are not a quality claim."
+    },
+    "research_1_0_4": {
+      "approach": "Read the source situation and its reversal before proposing a game mapping; no numerical collection quota.",
+      "sourcebook": "docs/PipAndPaw-Tessera-Notes.html",
+      "selection_record": "docs/tessera-selection.json",
+      "historical_captions": "docs/archive/choice-captions-1.0.3.json",
+      "retired_at_user_request": [
+        "到家门口，又拐回去",
+        "最后这口，先夹走",
+        "上回呛着，这回小口"
+      ],
+      "ordinary_choices": "Remain factual details and do not claim the main commentary slot.",
+      "pre_roll_exceptions": "Verified Dig/Retrieve overflow remains a prominent factual explanation.",
+      "no_choice_fallback": "Existing plain probability summaries remain when there is no qualified choice observation."
     }
   },
   "collection_summary": {
@@ -6143,6 +5553,6 @@
     },
     "adopted_source_entries": 160,
     "full_dictionary_bodies_read_for_all_entries": false,
-    "scope": "Historical expression collection already present in v1.0.2; not the 1.0.3 strategy research pool. See strategy.research_1_0_3 for the current corpus. Cross-pool overlap was not measured."
+    "scope": "Historical expression collection already present in v1.0.2. The 1.0.3 corpus is also historical. Current source-first captions are documented in strategy.research_1_0_4; cross-pool overlap was not measured."
   }
 }

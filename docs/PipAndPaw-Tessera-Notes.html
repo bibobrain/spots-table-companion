@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Pip & Paw 策略点评文案小册：先读新句，再看它独立成立的趣味与游戏中的第二层意思。">
+  <title>Pip & Paw · TESSERA 文案小册</title>
+  <style>
+    :root {
+      --paper: #f5f1e7;
+      --paper-light: #fcf9f2;
+      --ink: #23372e;
+      --body: #3d4941;
+      --muted: #697468;
+      --line: #cfd3c5;
+      --accent: #a44b2c;
+      --green: #254036;
+      --green-light: #d5dfd4;
+      --serif: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.85 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+    ::selection { color: var(--ink); background: #e8c1a6; }
+    h1, h2, h3, p { margin: 0; }
+    button, summary { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; left: 20px; top: -80px; z-index: 5;
+      padding: 8px 16px; color: var(--ink); background: white;
+    }
+    .skip-link:focus { top: 12px; }
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding-block: 30px 22px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+    .brand strong { font: 600 20px/1.2 Georgia, var(--serif); letter-spacing: .025em; }
+    .brand span { color: var(--muted); font: 11px/1.5 var(--sans); letter-spacing: .16em; }
+    .nav { display: flex; gap: 25px; font-size: 12px; color: var(--muted); }
+    .nav a { text-decoration: none; white-space: nowrap; }
+    .edition {
+      display: flex; justify-content: space-between; gap: 20px;
+      padding-top: 29px; color: var(--muted); font-size: 12px; letter-spacing: .06em;
+    }
+    .edition time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .eyebrow {
+      display: block; color: var(--accent); font-size: 12px;
+      line-height: 1.6; letter-spacing: .12em;
+    }
+    .identity { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .identity .kind {
+      color: var(--accent); border: 1px solid #bb8b6d; border-radius: 2px;
+      padding: 2px 8px; font-size: 10px; line-height: 1.6; letter-spacing: .08em;
+    }
+    .identity .note { color: var(--muted); font-size: 11px; letter-spacing: .05em; }
+    .hero-feature {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 78px;
+      align-items: center; padding-block: 66px 82px;
+    }
+    .hero-quote { position: relative; min-width: 0; }
+    h1 {
+      font: 600 clamp(72px, 8.9vw, 124px)/1.16 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .line { display: block; }
+    .hero-tail {
+      max-width: 290px; margin-top: 34px; padding-top: 18px;
+      border-top: 2px solid var(--accent); color: var(--muted);
+      font: 16px/1.9 var(--serif);
+    }
+    .prose { color: var(--body); font-size: 16px; line-height: 1.95; }
+    .prose p + p { margin-top: 19px; }
+    .prose .scene {
+      margin-top: 23px; padding-top: 20px; border-top: 1px solid var(--line);
+    }
+    .prose .scene strong {
+      display: block; margin-bottom: 7px; color: var(--ink);
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+    }
+    .source-links {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 15px;
+      margin-top: 20px; color: var(--muted); font-size: 11px; line-height: 1.8;
+    }
+    .source-links .source-label { color: var(--accent); letter-spacing: .06em; }
+    .source-links a { text-decoration-color: #aeb6a6; }
+    .source-links a::after { content: " ↗"; font-size: .9em; }
+    .feature {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 86px;
+      padding-block: 60px 64px; border-top: 1px solid var(--line);
+    }
+    .feature-title { min-width: 0; }
+    .feature h2 {
+      font: 600 clamp(35px, 4.6vw, 58px)/1.4 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .feature .prose { padding-top: 8px; }
+    .kept {
+      display: grid; grid-template-columns: .9fr 1.1fr; align-items: center;
+      gap: 86px; margin-top: 2px; padding: 34px 38px 36px;
+      background: #e4e8dc; border-left: 3px solid #687c68;
+    }
+    .kept .identity { margin-bottom: 12px; }
+    .kept h2 { font: 500 clamp(28px, 3.1vw, 40px)/1.5 var(--serif); letter-spacing: -.03em; }
+    .kept p { color: var(--body); font-size: 14px; line-height: 1.95; }
+    .reading-note {
+      max-width: 690px; margin: 24px auto 0; text-align: center;
+      color: var(--muted); font-size: 12px; line-height: 1.85;
+    }
+    .section-intro {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 40px; padding-block: 83px 30px;
+    }
+    .section-intro h2 { font: 500 30px/1.5 var(--serif); letter-spacing: -.025em; }
+    .section-intro .eyebrow { margin-bottom: 7px; }
+    .section-intro > p { max-width: 405px; font-size: 13px; line-height: 1.9; color: var(--muted); }
+    .paired {
+      margin-block: 8px 38px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 44px; gap: 0 50px; color: var(--paper-light); background: var(--green);
+    }
+    .paired-piece { min-width: 0; }
+    .paired-piece + .paired-piece { border-left: 1px solid #567065; padding-left: 44px; }
+    .paired .identity { margin-bottom: 18px; }
+    .paired .identity .kind { color: #e5c9b0; border-color: #91a393; }
+    .paired .identity .note { color: #bfcdbf; }
+    .paired h3 {
+      margin-bottom: 25px; font: 500 clamp(28px, 3.25vw, 41px)/1.5 var(--serif);
+      letter-spacing: -.03em;
+    }
+    .paired .prose { color: var(--green-light); font-size: 14px; }
+    .paired .prose .scene { border-color: #526d61; }
+    .paired .prose .scene strong { color: #ede7d9; }
+    .paired .source-links { color: #c2d1c4; }
+    .paired .source-links .source-label { color: #e5c9b0; }
+    .paired a:hover { color: white; }
+    details { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    summary {
+      cursor: pointer; width: fit-content; font-size: 11px; letter-spacing: .04em;
+      text-decoration: underline; text-underline-offset: .25em;
+    }
+    details .original {
+      margin-top: 15px; padding-left: 14px; border-left: 1px solid currentColor;
+      font: 15px/1.65 Georgia, serif; letter-spacing: .01em;
+    }
+    details .translation { margin-top: 10px; font-size: 12px; }
+    details .origin-label {
+      display: block; margin-bottom: 5px;
+      font: 10px/1.6 var(--sans); letter-spacing: .08em;
+    }
+    .paired details { color: #c2d1c4; }
+    .elsewhere {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px; padding-block: 7px 46px;
+    }
+    .elsewhere article { min-width: 0; border-top: 2px solid #9aaa92; padding-top: 25px; }
+    .elsewhere .identity { margin-bottom: 17px; }
+    .elsewhere h3 {
+      margin-bottom: 24px; font: 500 27px/1.7 var(--serif);
+      letter-spacing: -.03em;
+    }
+    .elsewhere .prose { font-size: 13px; line-height: 1.95; }
+    .elsewhere .source-links { gap: 4px 10px; }
+    .closing {
+      display: grid; grid-template-columns: .7fr 1.3fr; gap: 65px;
+      padding-block: 39px 45px; border-top: 1px solid var(--line);
+    }
+    .closing h2 { font: 500 23px/1.6 var(--serif); }
+    .closing p { font-size: 13px; line-height: 2; color: var(--muted); }
+    .retired { margin-bottom: 15px; }
+    .retired span { display: block; color: #72796d; font-size: 13px; }
+    .retired s { text-decoration-color: #aa9884; text-decoration-thickness: 1px; }
+    footer {
+      display: flex; justify-content: space-between; gap: 22px;
+      padding-block: 23px 35px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 10px; letter-spacing: .035em;
+    }
+    footer p { max-width: 730px; }
+    footer a { white-space: nowrap; }
+    @media (max-width: 960px) {
+      .wrap { width: calc(100% - 64px); }
+      .hero-feature { gap: 42px; padding-block: 54px 65px; }
+      .feature, .kept { gap: 40px; }
+      .paired { padding: 32px; gap: 32px; }
+      .paired-piece + .paired-piece { padding-left: 31px; }
+      .elsewhere { gap: 24px; }
+      .elsewhere h3 { font-size: 23px; }
+      .closing { gap: 35px; }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 16px; }
+      .wrap { width: calc(100% - 44px); }
+      .masthead { align-items: flex-start; padding-block: 23px 18px; gap: 14px; }
+      .brand { display: block; }
+      .brand strong { font-size: 19px; }
+      .brand span { display: block; margin-top: 5px; font-size: 9px; }
+      .nav { gap: 15px; padding-top: 4px; font-size: 11px; }
+      .edition { padding-top: 22px; font-size: 10px; letter-spacing: .03em; }
+      .hero-feature { grid-template-columns: minmax(0, 1fr); gap: 39px; padding-block: 40px 49px; }
+      h1 { font-size: clamp(67px, 20vw, 100px); line-height: 1.18; }
+      .identity { margin-bottom: 18px; }
+      .hero-tail { max-width: 255px; margin-top: 26px; padding-top: 14px; font-size: 14px; }
+      .prose { font-size: 15px; line-height: 1.95; }
+      .feature { grid-template-columns: minmax(0, 1fr); gap: 21px; padding-block: 39px 42px; }
+      .feature h2 { font-size: clamp(34px, 10.2vw, 44px); line-height: 1.4; }
+      .feature .prose { padding-top: 0; }
+      .feature .identity { margin-bottom: 14px; }
+      .prose .scene { margin-top: 18px; padding-top: 17px; }
+      .source-links { margin-top: 17px; font-size: 10px; gap: 4px 12px; }
+      .kept { grid-template-columns: minmax(0, 1fr); gap: 17px; padding: 24px 23px; }
+      .kept h2 { font-size: 30px; }
+      .kept p { font-size: 13px; }
+      .reading-note { margin-top: 20px; text-align: left; font-size: 11px; }
+      .section-intro { display: block; padding-block: 57px 24px; }
+      .section-intro h2 { font-size: 27px; }
+      .section-intro > p { margin-top: 13px; font-size: 12px; }
+      .paired { grid-template-columns: minmax(0, 1fr); padding: 26px 24px; gap: 32px; }
+      .paired-piece + .paired-piece { border-left: 0; border-top: 1px solid #567065; padding: 30px 0 0; }
+      .paired h3 { font-size: clamp(27px, 7.8vw, 34px); margin-bottom: 20px; }
+      .paired .prose { font-size: 13px; }
+      .elsewhere { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-bottom: 37px; }
+      .elsewhere article { padding-top: 20px; }
+      .elsewhere h3 { font-size: 28px; line-height: 1.65; margin-bottom: 18px; }
+      .elsewhere .prose { font-size: 14px; }
+      .closing { grid-template-columns: minmax(0, 1fr); gap: 21px; padding-block: 30px 35px; }
+      .closing h2 { font-size: 22px; }
+      footer { flex-direction: column; gap: 12px; padding-bottom: 27px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; }
+      .wrap { width: 100%; }
+      .nav, .skip-link, footer > a { display: none; }
+      .masthead { padding-top: 0; }
+      .hero-feature { padding-block: 35px; }
+      h1 { font-size: 76px; }
+      .feature { padding-block: 28px; }
+      .feature h2 { font-size: 38px; }
+      .feature, .kept, .paired-piece, .elsewhere article { break-inside: avoid; }
+      .paired { background: #eee; color: #222; }
+      .paired .prose, .paired details, .paired .source-links,
+      .paired .prose .scene strong, .paired .identity .kind,
+      .paired .identity .note, .paired .source-links .source-label { color: #333; }
+      .section-intro { padding-top: 36px; }
+      .source-links a::after { content: ""; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#selected">跳到文案</a>
+<div class="wrap">
+  <header class="masthead" id="top">
+    <div class="brand"><strong>Pip &amp; Paw</strong><span>TESSERA · 文案小册</span></div>
+    <nav class="nav" aria-label="小册目录">
+      <a href="#selected">选稿</a><a href="#elsewhere">别处</a><a href="#leave-space">留白</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="edition"><span>策略点评 · 本轮选稿</span><time datetime="2026-12-03">2026.12.03</time></div>
+
+    <!-- Six new captions in this editorial selection. -->
+    <section id="selected" aria-label="本轮选稿">
+      <article class="hero-feature" id="copy-cooked-duck" data-editorial-status="selected">
+        <div class="hero-quote">
+          <div class="identity"><span class="kind">新写</span><span class="note">熟语的反向用法</span></div>
+          <h1><span class="line">熟鸭子</span><span class="line">试飞</span></h1>
+          <p class="hero-tail">本该飞不了的东西，<br>进入了试飞程序。</p>
+        </div>
+        <div class="prose">
+          <p>熟鸭子本该“飞不了”；它竟然飞了，才显得到手的东西又失去有多荒唐。新句把这场意外改成一项主动试验：完成品已经摆在面前，还要看看它能不能飞。</p>
+          <p class="scene"><strong>映入的局面</strong>狗牌已经填满、尚未计分，仍选择有爆掉风险的投掷。一次可以收下的完成状态，又被放回了不确定之中。</p>
+          <div class="source-links">
+            <span class="source-label">原对象</span>
+            <a href="https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&amp;la=0&amp;powerMode=0" target="_blank" rel="noopener noreferrer">教育部词典 · 煮熟的鸭子飞了</a>
+            <a href="https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&amp;la=0&amp;powerMode=0" target="_blank" rel="noopener noreferrer">蒸熟的鸭子</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature" id="copy-playdead-living" data-editorial-status="selected">
+        <div class="feature-title">
+          <div class="identity"><span class="kind">新写</span><span class="note">静止也能成为一种营生</span></div>
+          <h2>装死谋生</h2>
+        </div>
+        <div class="prose">
+          <p>《The Stanley Parable》把五年不玩游戏列为一项成就；唐宁街的官方页面则把猫的午睡写进职责。一个把不参与纳入奖励，一个把休息纳入公务。</p>
+          <p>这两件事给了新句一个起点。到了“装死谋生”，反差压在死与生之间：趴着不动的姿态，也可以是筹措资源的办法。</p>
+          <p class="scene"><strong>映入的局面</strong>选择 Play Dead 的埋骰取骨头分支。“谋生”落在事前选定的用途上，奖励是否到手，留给这次投掷。</p>
+          <div class="source-links">
+            <span class="source-label">共同启发</span>
+            <a href="https://steamcommunity.com/achievements/221910" target="_blank" rel="noopener noreferrer">The Stanley Parable · Go outside</a>
+            <a href="https://www.gov.uk/government/history/10-downing-street" target="_blank" rel="noopener noreferrer">GOV.UK · Larry 的职责</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature" id="copy-no-overtime" data-editorial-status="selected">
+        <div class="feature-title">
+          <div class="identity"><span class="kind">新写</span><span class="note">承诺有边界</span></div>
+          <h2><span class="line">合同签了，</span><span class="line">加班没签</span></h2>
+        </div>
+        <div class="prose">
+          <p>Acas 对 <i lang="en">work to rule</i> 的说明很克制：员工照做合同要求的工作，额外的部分不再自动承担。仍在履行本职，与不愿多做一截，可以同时成立。</p>
+          <p>“签了”先承认一份约定，“没签”再把额外索求挡回去。句子里的分寸，来自两个承诺本来就不是一回事。</p>
+          <p class="scene"><strong>映入的局面</strong>有明确基础投掷和可选加投的行动，事前选择基础部分照投、追加次数为零。这里读的是预先划定的范围。</p>
+          <div class="source-links">
+            <span class="source-label">原对象</span>
+            <a href="https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed" target="_blank" rel="noopener noreferrer">Acas · work to rule</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature" id="copy-trophy-ticket" data-editorial-status="selected">
+        <div class="feature-title">
+          <div class="identity"><span class="kind">新写</span><span class="note">完成品，换一次机会</span></div>
+          <h2><span class="line">拿奖杯</span><span class="line">换入场券</span></h2>
+        </div>
+        <div class="prose">
+          <p>NHL 的 2024–25 常规赛加时规则里，撤下门将可以换来额外进攻人手；在相应条件下输球，球队连常规时间打平所保住的一分也会失去。用来保全结果的位置，变成了争取下一次机会的位置。</p>
+          <p>新句把这个取舍写成一次倒着来的交换：奖杯意味着已经做成，入场券只许诺还有机会。</p>
+          <p class="scene"><strong>映入的局面</strong>Dogpile 从已满、未计分的狗牌取回一颗旧骰，与两颗新骰同掷。先拆开可以计分的完成状态，再换新的投掷机会。只有旧骰来源能确定为满牌时，这句才落得准。</p>
+          <div class="source-links">
+            <span class="source-label">原对象</span>
+            <a href="https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141" target="_blank" rel="noopener noreferrer">NHL 2024–25 规则 · 84.2</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="paired">
+        <article class="paired-piece" id="copy-one-exception" data-editorial-status="selected">
+          <div class="identity"><span class="kind">新写</span><span class="note">限量的单位</span></div>
+          <h3><span class="line">每次只</span><span class="line">破例一次</span></h3>
+          <div class="prose">
+            <p>Twain 讲自己的抽烟规矩：同一时间最多一根。接着他补充，其他方面不设限制。听起来很严格，限制的却只是同时发生多少，次数仍然敞开。</p>
+            <p>“只一次”给例外划了限额，“每次”又允许这份额度反复领取。例外，就这样有了固定供应。</p>
+            <p class="scene"><strong>映入的局面</strong>一局里，同类行动至少出现三次，而且这一组的每次选择都只安排一次追加。旁白借的是反复出现的单次限量；依据只写实际次数与设置。</p>
+          </div>
+          <details>
+            <summary>读原句与自译</summary>
+            <p class="original" lang="en"><span class="origin-label" lang="zh-CN">原句 · 同期报纸引录</span>I have made it a rule never to smoke more than one cigar at a time. I have no other restriction as regards smoking.</p>
+            <p class="translation">自译：我定了一条规矩，同一时间最多抽一根雪茄。抽烟的其他方面不设限制。</p>
+          </details>
+          <div class="source-links">
+            <span class="source-label">原对象</span>
+            <a href="https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9" target="_blank" rel="noopener noreferrer">Twain 的七十岁生日演说 · 同期报纸第 9 页</a>
+          </div>
+        </article>
+
+        <article class="paired-piece" id="copy-celestial-order" data-editorial-status="selected">
+          <div class="identity"><span class="kind">新写</span><span class="note">向宇宙下单</span></div>
+          <h3><span class="line">天意，</span><span class="line">请按订单来</span></h3>
+          <div class="prose">
+            <p>Bierce 在《魔鬼词典》里，把祈求写成向宇宙申请私人例外：面对普遍法则，却想让它临时照顾一位申请人。</p>
+            <p>新句把这件事压到“天意”和“订单”之间。不可支配的东西，突然收到了一张规格明确的需求单。</p>
+            <p class="scene"><strong>映入的局面</strong>Fetch 事前指定偏好的点数，而这个点数确实有空位可填。订单已经写好，掷出的结果仍由骰子决定。</p>
+          </div>
+          <details>
+            <summary>读原定义与自译</summary>
+            <p class="original" lang="en"><span class="origin-label" lang="zh-CN">原定义 · PRAY</span>To ask that the laws of the universe be annulled in behalf of a single petitioner confessedly unworthy.</p>
+            <p class="translation">自译：请求宇宙法则为一位自认不够格的申请人暂时作废。新句借用私人请求与普遍法则相撞的关系。</p>
+          </details>
+          <div class="source-links">
+            <span class="source-label">原对象</span>
+            <a href="https://home.mit.bme.hu/~meszaros/fun/devildic.htm" target="_blank" rel="noopener noreferrer">Bierce · The Devil’s Dictionary</a>
+          </div>
+        </article>
+      </div>
+
+      <article class="kept" id="copy-cliff-walk" data-editorial-status="retained">
+        <div>
+          <div class="identity"><span class="kind">沿用</span><span class="note">现有文案</span></div>
+          <h2>悬崖边遛狗</h2>
+        </div>
+        <p>闲适的日常活动，被放在不容失误的地方。句子先有一幅不相称的画面，再遇上“带着未计分进度，仍选择高风险投掷”的局面，才多出这一手的意味。</p>
+      </article>
+      <p class="reading-note">这些选稿看的是掷出之前的取舍。同一选择，无论最终安全还是爆掉，都应保留同一个意思。</p>
+    </section>
+
+    <section id="elsewhere" aria-labelledby="elsewhere-heading">
+      <div class="section-intro">
+        <div><span class="eyebrow">留在别处</span><h2 id="elsewhere-heading">暂不进游戏，也能成立</h2></div>
+        <p>这几句有自己的场面。现在的游戏记录还接不住它们，就先让它们待在原来的世界附近。</p>
+      </div>
+      <div class="elsewhere">
+        <article id="copy-mandatory-certainty" data-editorial-status="outside-game">
+          <div class="identity"><span class="kind">新写</span><span class="note">从 Belloc 的短诗出发</span></div>
+          <h3><span class="line">尚无定论，</span><span class="line">务必确信。</span></h3>
+          <div class="prose">
+            <p>《The Microbe》煞有介事地描绘看不见的微生物，最后要求人们别怀疑没人拿得准的事。越缺把握，口气越不容置疑。</p>
+            <p>新句让前半撤掉依据，后半却把确信升成义务。两半在一句话里彼此拆台。</p>
+          </div>
+          <details>
+            <summary>原诗的那一转</summary>
+            <p class="original" lang="en"><span class="origin-label" lang="zh-CN">原句</span>Oh! let us never, never doubt<br>What nobody is sure about!</p>
+            <p class="translation">自译：谁也拿不准的事，千万别怀疑！</p>
+          </details>
+          <div class="source-links"><a href="https://rpo.library.utoronto.ca/content/microbe" target="_blank" rel="noopener noreferrer">Belloc · The Microbe</a></div>
+        </article>
+
+        <article id="copy-rooster-rule" data-editorial-status="outside-game">
+          <div class="identity"><span class="kind">新写</span><span class="note">从 Twain 的云雀出发</span></div>
+          <h3><span class="line">坚持闻鸡起舞，</span><span class="line">鸡归我管。</span></h3>
+          <div class="prose">
+            <p>在《Advice to Youth》里，只要把云雀训练到九点半才起床，自己仍能落一个随鸟早起的好名声。标准还摆在那里，标准的作息却归自己管。</p>
+            <p>新句换用中文的“闻鸡起舞”：刚认真接受一种外在约束，便露出约束也在自己手里。</p>
+          </div>
+          <div class="source-links"><a href="https://edge.sagepub.com/sites/default/files/Lesson%2024_1.pdf#page=2" target="_blank" rel="noopener noreferrer">Twain · Advice to Youth 原文重印</a></div>
+        </article>
+
+        <article id="copy-encore-grief" data-editorial-status="outside-game">
+          <div class="identity"><span class="kind">新写</span><span class="note">从 Donne 的悲愁出发</span></div>
+          <h3><span class="line">本来想诉苦，</span><span class="line">观众要求返场。</span></h3>
+          <div class="prose">
+            <p>Donne 想用诗约束悲愁，诗却被别人唱起来，反让愁继续释放。处理痛苦的办法，生出了自己的生命。</p>
+            <p>新句添了“返场”这一幕：原想被理解，却被当成值得再来一次的演出。同一份掌声，成了两种回答。</p>
+          </div>
+          <div class="source-links"><a href="https://rpo.library.utoronto.ca/content/triple-fool" target="_blank" rel="noopener noreferrer">Donne · The Triple Fool</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" id="leave-space" aria-labelledby="closing-heading">
+      <h2 id="closing-heading">把平常的话，<br>放回事实里。</h2>
+      <div>
+        <div class="retired" aria-label="本轮撤下的旧标题">
+          <span><s>到家门口，又拐回去</s></span>
+          <span><s>最后这口，先夹走</s></span>
+          <span><s>上回呛着，这回小口</s></span>
+        </div>
+        <p>这三句从本轮选稿中撤下。其他力度不足的旧标题回到事实详情：用了多少资源、保留多少进度、这次承担什么风险，都可以直接说清。没有好点评的地方，允许留白。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pip &amp; Paw · TESSERA 文案小册。标为“新写”的句子是本轮创作与改写，来源链接指向启发它的原对象；原句与自译另作标记。本页收录本轮选稿及其适用局面。</p>
+    <a href="#top">回到开头 ↑</a>
+  </footer>
+</div>
+</body>
+</html>
