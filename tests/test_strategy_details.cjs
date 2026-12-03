@@ -355,7 +355,7 @@ test('the same declared choice has the same assessment after a safe roll or BUST
  }
  const r=decision(),report=S.summarize([r]);
  assert.equal(report.focusId,'choice-bones-reserve');assert.equal(report.key,'choice');
- assert.ok(report.text.includes('一部分'));assert.ok(report.basis.includes('留 3 根'));
+ assert.equal(report.text,'');assert.ok(report.basis.includes('本次用 2 根'));assert.ok(report.basis.includes('留 3 根'));
 });
 test('full and nearly full unscored dogs receive different risk context without judging the outcome',()=>{
  const fullCards=[card('full',[1,2],[true,true]),card('open',[3,4],[false,false])];
@@ -363,7 +363,12 @@ test('full and nearly full unscored dogs receive different risk context without 
  assert.equal(S.summarize([safe]).focusId,'choice-full-dog-roll');assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
  assert.equal(byId(S.inspect([safe]),'choice-full-dog-roll').facts.fullDogsMin,1);
  const near=decision({sourceCards:[card('near',[1,2,3],[true,true,false])],risk:.6});
- assert.equal(S.summarize([near]).focusId,'choice-near-full-roll');assert.ok(!byId(S.inspect([near]),'choice-full-dog-roll'));
+ assert.equal(S.summarize([near]).focusId,'choice-bones-reserve');assert.ok(byId(S.inspect([near]),'choice-near-full-roll'));
+ assert.ok(!byId(S.inspect([near]),'choice-full-dog-roll'));
+ const loadedNear=decision({sourceCards:[card('near-a',[1,2,3],[true,true,false]),card('near-b',[4,5,6],[true,true,false])],risk:.6});
+ assert.equal(S.summarize([loadedNear]).focusId,'choice-risk-loaded','a near-full fact must not displace the supported high-risk caption');
+ assert.match(S.summarize([loadedNear]).basis,/2张狗牌只差1格/);
+ assert.ok(!visibleIds(S.summarizeDetails([loadedNear],{excludeId:'choice-risk-loaded'})).includes('choice-near-full-roll'),'near-full quantities are already in the main evidence line');
  const scored=decision({sourceCards:[card('full',[1,2],[true,true],true),card('open',[3,4],[false,false])],risk:.6});
  assert.ok(!byId(S.inspect([scored]),'choice-full-dog-roll'));
 });
@@ -405,7 +410,7 @@ test('Bolt stops require real paws and describe the selected stopping point even
  const params={paws:2,boltSet:5,boltRolls:3};
  const safe=decision({mode:'bolt',params}),bust=decision({mode:'bolt',params,kind:'bust'});
  assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
- const item=byId(S.inspect([bust]),'choice-bolt-stop');assert.ok(item.text.includes('选定的停点'));assert.ok(!item.text.includes('已经达到'));assert.equal(item.facts.planned,true);
+ const item=byId(S.inspect([bust]),'choice-bolt-stop');assert.ok(item.basis.includes('计划掷3颗'));assert.ok(!item.basis.includes('已经达到'));assert.equal(item.facts.planned,true);
  const invalid=decision({mode:'bolt',params:{paws:2,boltSet:6,boltRolls:3}});assert.ok(!byId(S.inspect([invalid]),'choice-bolt-stop'));
 });
 test('Dig preparation is distinguished from the final Yard and works on safe and BUST records',()=>{

@@ -21,3 +21,11 @@ Project-written remarks and adaptations are identified separately from source ex
 ## Dog names
 
 The original curious dog's line shortens a remark in P. G. Wodehouse's [The Mixer, part I](https://en.wikisource.org/wiki/The_Mixer_(I._He_Meets_a_Shy_Gentleman)). The lounging dog's line adapts the narrator's fondness for watching work in Jerome K. Jerome's [Three Men in a Boat, chapter 15](https://en.wikisource.org/wiki/Three_Men_in_a_Boat_(1889)/Chapter_15). The patient sitter's line is project-written, inspired by Algernon's muffin-eating scene in Oscar Wilde's [The Importance of Being Earnest, act II](https://en.wikisource.org/wiki/The_Importance_of_Being_Earnest/Act_II). The other names were written for the dog poses, using ordinary conversational turns and idioms.
+
+## Strategy commentary research for 1.0.3
+
+The source inventory also consulted Taiwan Ministry of Education idiom and revised-dictionary headwords, obtained from the [kemdict conversion repository](https://github.com/kemdict/kemdict-data-ministry-of-education). The Ministry’s data is offered under [CC BY-ND 3.0 Taiwan](https://creativecommons.org/licenses/by-nd/3.0/tw/); its original definitions and example prose are not reproduced or rewritten in this release. The ledger retains original headwords and source locators separately from project-written commentary.
+
+English idiom headwords were consulted through the [MAGPIE corpus](https://github.com/hslh/magpie-corpus), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Game-achievement titles were consulted on their original Steam Community pages; the ledger identifies the individual pages. Their publishers retain their respective rights. No third-party game artwork, achievement descriptions, dictionary bodies or corpus context passages are included in the app.
+
+The new Chinese captions are project-written interpretations of everyday scenes and decisions. Linked source titles identify inspiration or semantic comparisons; they are not presented as literal translations. The full research collection is separate from this lightweight runtime package.

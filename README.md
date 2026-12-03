@@ -16,7 +16,7 @@ The interface combines English headings and dog names, bilingual Action names, a
 4. **Record what happened.** After rolling your physical dice, select the outcome before changing the displayed board. Confirm the filled spaces and newly buried dice. **Safe results and BUST settle the selected Bones amount directly.** A pool of 5 with 2 used leaves 3; any Bones received are added to the pool. The action amount returns to zero after settlement.
 5. **Score and look back.** A completed dog waits for **计分 / Score**. Open **本局** to see the recorded plans, resource changes, short remarks, and rarest eligible result. **Undo** restores the latest change, including its board and record.
 
-The journal looks at the choices in your recorded moves: how much unscored progress was at risk, how many Bones you used or kept, whether you chose extra rolls, and how you handled the Yard and dog-card spaces. A short explanation accompanies each observation. The main card highlights one choice; up to four other details appear below, with the rest available to expand.
+The journal pairs short remarks with recorded choices: unscored progress at risk, Bones used or kept, extra rolls, and how you handle the Yard and dog-card spaces. The evidence sits beneath each remark. More specific wording appears only when the saved plan supports it, such as exactly one extra roll or clearing the Yard before rolling. The main card highlights one choice; up to four other details appear below, with the rest available to expand.
 
 ## 中文使用说明
 
@@ -27,7 +27,7 @@ The journal looks at the choices in your recorded moves: how much unscored progr
 - **Roll** 计算普通投骰，**Action** 提供 22 种行动的规则、参数和结果概率。
 - 实际掷完后，先点对应结果，再确认填入与埋入的骰子。**安全结果和 BUST 都按本次用量直接扣除**，确认框只展示明细。池里 5 根、本次用 2 根，结算后剩 3 根；获得的骨头另加回池里。领取资源和掷骰前就爆掉时不扣重掷骨头。
 - 结算后本次用量归零；取消保留原值。撤销会一起恢复牌面、庭院、骨头池、本次用量和记录。填满狗牌后仍是「待计分」，需要明确点「计分」。
-- 「本局」会结合当时的牌面点评具体选择：带着多少进度继续投、骨头用了多少又留了多少、是否追加，以及怎样整理庭院和分配骰子。每条都有解释和记录依据；先看一条主要评价，再看最多四条其他细节，其余可展开。结束本局后仍可继续，开始新局会替换当前存档。
+- 「本局」会结合当时的牌面点评选择：带着进度冒险是「悬崖边遛狗」，花一部分骨头是「给下顿留一口」，恰好预选一次追加才会说「再遛一圈，就一圈」。短句下保留具体数量与风险；先看一条主点评，再看最多四条其他细节，其余可展开。结束本局后仍可继续，开始新局会替换当前存档。
 
 ## What the probabilities mean
 
@@ -35,7 +35,7 @@ Each percentage describes an outcome under the **displayed board and selected pl
 
 The Bones beside Dice supply the selected reroll policy's budget and the amount to deduct when you record the action. The displayed **plan probability** describes that policy's outcome category; it is not the probability of spending exactly that many Bones. Settlement freezes both the selected amount and the plan probability. A record outside the policy's supported paths retains the plan probability as a reference and is excluded from rarity comparisons. An unknown next dog card needs its actual spaces before the calculation can continue.
 
-The journal evaluates risk from the **pre-action BUST probability** and the board at that time. Its assessment of a pre-roll choice stays the same whether the roll succeeds or busts. Completed dogs remain unscored until you choose Score.
+The journal evaluates risk from the **pre-action BUST probability** and the board at that time. Its assessment of a pre-roll choice stays the same whether the roll succeeds or busts. Completed dogs remain unscored until you choose Score. For two adjacent ordinary-roll records, it can also observe a smaller, lower-risk plan after a BUST. Both dice-count fields must agree; it does not infer a motive or claim that fewer dice alone caused the lower risk. A filled dog is still unscored, and a preselected stopping point is still a plan.
 
 ## Online and offline
 
@@ -56,6 +56,7 @@ node tests/test_settlement_model.cjs
 node tests/test_bust_plan.cjs
 node tests/test_journal_strategy.cjs
 node tests/test_strategy_details.cjs
+node tests/test_commentary_choices.cjs
 node tests/test_journal_reactions.cjs
 ```
 

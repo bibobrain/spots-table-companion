@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.0.3
+
+- Rewrote choice captions with concrete, conversational scenes, including “给下顿留一口” and “再遛一圈，就一圈”; retained “悬崖边遛狗”.
+- Narrower captions distinguish one planned extra roll, a Yard cleared before rolling, a fixed die filling its dog’s last gap, and taking back a high, largest Yard die. Mixed evidence falls back to the general caption.
+- Added an observed sequence: after a recorded ordinary-roll BUST, the next adjacent ordinary plan uses fewer dice and has lower pre-action BUST risk. Missing, mismatched or intervening records do not qualify. The current outcome does not change this observation.
+- Removed repeated explanations and generic mixed-risk headlines. Near-full and empty-board facts stay in the details; they no longer displace a more useful main caption.
+- Added per-caption provenance and conditions following a 10,000-expression source collection and individual review of 2,000 candidates. Source expressions, editorial adaptations, and unchanged project signatures are distinguished.
+
 ## 1.0.2
 
 - Strategy reviews now explain specific choices in their board context, including unscored progress, Bones used and kept, extra rolls, Action settings, Yard handling and placements.

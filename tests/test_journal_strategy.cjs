@@ -122,7 +122,8 @@ check('model save and restore keep plan risk separate from the rarest comparable
   assert.equal(restored.records[0].planProbability, planned.planProbability);
   assert.equal(restored.records[0].probabilityScope, 'planned-outcome');
   assert.equal(Strategy.riskOf(restored.records[0]), 0.999);
-  assert.equal(Strategy.summarize(restored.records).focusId, 'choice-empty-risk');
+  assert.equal(Strategy.summarize(restored.records).focusId, null, 'empty-board facts do not force a broad headline');
+  assert.ok(Strategy.inspect(restored.records).details.some(item => item.id === 'choice-empty-risk'));
   assert.equal(Game.summarize(restored).highlight, null);
   const comparable = record(0.9, { id: 'comparable' });
   const after = Game.settle(restored, { event: comparable, filled: [{ dogId: restored.cards[0].id, slot: 1 }], yardDiceAfter: [] });
@@ -316,7 +317,8 @@ check('plain risk fallback keeps its scope and does not invent a mixed style or 
   const summary = risks => Strategy.summarize(risks.map(risk => record(risk)));
   assert.equal(summary([0.1]).title, '这次风险较低');
   assert.equal(summary([0.1, 0.2]).title, '多数时候选了低风险方案');
-  assert.equal(summary([0.1, 0.9]).title, '这几次的风险不一样');
+  assert.equal(summary([0.1, 0.9]).title, '', 'mixed risk alone should not invent a strategy headline');
+  assert.match(summary([0.1, 0.9]).basis, /1 次不超过 20%，1 次至少 50%/);
   assert.equal(summary([0.1, 0.1, 0.9]).key, 'steady', 'a two-thirds majority precedes the mixed fallback');
   assert.equal(summary([0.5, 0.8, 0.1]).key, 'bold');
   assert.equal(summary([0.1, 0.4]).title, '这些选择都有一定风险');
