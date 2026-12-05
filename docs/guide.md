@@ -16,11 +16,11 @@ Three different counts appear in the player:
 | ×N on a settled result | How many matching outcomes of that Action have been recorded in the current game. Their starting boards may differ. |
 | x/y beside a strategy reading | Matching observed choices out of the recorded opportunities eligible for that particular condition. |
 
-Hover, focus or tap a strategy count to see its condition and opportunity scope. Each reading has its own denominator. The journal can show up to three supported readings from different dimensions, with further matches available in the same panel.
+Open **判定依据** beside a strategy count to see its condition and opportunity scope. Each reading has its own denominator. The journal can show up to three supported readings from different dimensions, with further matches available in the same panel.
 
-The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. Its arrow opens the **most recent supporting Action**; earlier steps remain in the Action timeline. A higher fraction across two different opportunity sets does not rank which strategy is better.
+The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. The **最近一次** link opens the **most recent supporting Action**; earlier steps remain in the Action timeline. A higher fraction across two different opportunity sets does not rank which strategy is better.
 
-The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability outcomes are omitted; tiny positive outcomes remain available. Deterministic placements do not receive an invented random probability.
+The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability fill and reward buttons are omitted; tiny positive outcomes remain available. A manual BUST can still record what happened outside the modeled safe paths, but receives no comparable outcome probability or rarity award. Deterministic placements do not receive an invented random probability.
 
 ### How strategy readings are counted
 
@@ -53,6 +53,8 @@ The unique **23H59M60S** Achievement appears only after a verified result with *
 
 **Bone pool** is your total stock. **Bones** beside Dice is the amount selected for the action. An ordinary completed action deducts that selection; Bones received are added to the pool.
 
+The settlement footer names the next missing detail: a source die, completed batch, actual Bones, filled spaces or buried faces. Once those details match the selected outcome, it shows what will be recorded. Cancelling leaves the table and selected budget unchanged.
+
 At a scoring checkpoint within a sequence, record the batch actually completed and the Bones already spent. The remaining selection stays available for the continuation. Changing it for the next stage does not alter the earlier budget, spending or probability.
 
 The displayed plan probability describes an outcome category under the selected policy. It does not describe the chance of spending exactly a particular number of Bones. A result outside that policy's supported paths is excluded from rarity comparisons. A stage that stops to score has its own probability; later stages require the actual replacement cards before calculation can continue.
@@ -66,6 +68,7 @@ When an action continues after scoring, enter one actual replacement dog for eac
 | Action or step | What happens next |
 | --- | --- |
 | Walk, Run, Chase, Roll Over, Bolt | Continue at the remaining batch after scoring and replacement cards. Earlier segments stay recorded. |
+| Roll Over with an empty Yard | Choose the optional single die to make a throw. Choosing no extra die creates no result and spends no Bones. |
 | Roll Over after a scoring checkpoint | Keep the newly established Yard; do not reroll that same Yard a second time. |
 | Retrieve fixed placement | Spend no Bones for the fixed die. If it scores the group, enter required replacement dogs before the two-die continuation. |
 | Retrieve completing the sixth dog | Finish at the fixed placement. There is no replacement dog or two-die continuation. |
@@ -87,6 +90,8 @@ The current-game journal combines overall readings, the rarest result, **Achieve
 An Achievement describes its unlock condition. Its supporting Action holds the event's quantities, state changes and saved parameters. Earlier Action details use the board and source positions recorded at that time; changing today's controls does not change an old record.
 
 Action details show the verified BUST risk before the roll, including 0%. A continuation labels this as the risk before its own segment. When a sequence uses fewer Bones than selected, the details place that segment's planned and actual use together. These facts stay separate from the probability of the result that occurred.
+
+New Guard records also keep the actual number chosen by automatic mode. Their details show that saved call; older records without it continue to say automatic, rather than reconstructing a number from today's board.
 
 Choice readings use the starting board and the risk before the action. Success or BUST does not retroactively change the choice. Where a condition depends on a specific die, batch or source, the record needs that detail. Unknown details remain absent.
 

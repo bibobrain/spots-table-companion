@@ -453,6 +453,12 @@
     const name=api.dogName?api.dogName(card):'Dog '+String(index+1).padStart(2,'0');
     return name+' · 第 '+(ref.slot+1)+' 格 · '+card.faces[ref.slot]+' 点';
   }
+  function riskProbability(value){
+    if(typeof value!=='number'||!Number.isFinite(value))return '';
+    // Suppress numerical residue at decision thresholds in before-roll risk text.
+    const boundary=[.2,.25,.5,.75,.9].find(limit=>Math.abs(value-limit)<=1e-10);
+    return root.PipSessionInsights?.percent(boundary??value);
+  }
   function recordPlan(r){
     const snapshot=r.calculationSnapshot;if(!snapshot)return '';
     const rows=[],isInt=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -470,7 +476,7 @@
     let plan='';
     switch(snapshot.mode){
       case 'normal':if(isInt(snapshot.dice,1,12))plan=snapshot.dice+' 颗';break;
-      case 'guard':if(isInt(p.threshold,0,6))plan=p.threshold?'报 '+p.threshold+' 点':'自动报数';break;
+      case 'guard':if(isInt(p.threshold,0,6))plan=p.threshold?'报 '+p.threshold+' 点':isInt(p.resolvedThreshold,1,6)?'自动报 '+p.resolvedThreshold+' 点':'自动报数';break;
       case 'fetch':if(isInt(p.fetch,0,6))plan=p.fetch?'优先 '+p.fetch+' 点':'自动选点';break;
       case 'run':if(isInt(p.rounds,0,5))plan='3 颗'+(p.rounds?'，逐颗追加 '+p.rounds+' 颗':'');break;
       case 'chase':if(isInt(p.rounds,1,4))plan=Array.from({length:p.rounds},(_,i)=>i+1).join(' → ')+' 颗';break;
@@ -504,7 +510,7 @@
     if(plan)rows.unshift(['方案',plan]);
     const facts=(!hasChain||root.PipJournalStrategy?.chainShape(r))?root.PipCaptions?.facts(r):null;
     const continuation=hasChain&&chain.start>0||snapshot.mode==='retrieve'&&p.retrieveStage==='roll';
-    const risk=facts?.plan&&facts.boneOK?root.PipSessionInsights?.percent(facts.risk):'';
+    const risk=facts?.plan&&facts.boneOK?riskProbability(facts.risk):'';
     if(risk)rows.push(['BUST',(continuation?'本段投掷前 ':'投掷前 ')+risk]);
     if(['sequence-checkpoint','sequence-terminal'].includes(snapshot.costPlan?.costPolicy)&&
         facts?.boneOK&&facts.budget!==null&&facts.spent!==facts.budget)
@@ -537,31 +543,30 @@
       return '<li id="moment-'+esc(r.id)+'" tabindex="-1" class="game-event '+(r.kind==='bust'?'is-bust':'')+'"'+(odds.status==='qualified'?rarityAttribute(odds.tier):'')+'><div class="event-mark">'+String(i+1).padStart(2,'0')+'</div><div class="event-content"><div class="event-source">'+esc(r.source||({score:'Score',trot:'Trot',howl:'Howl',refill:'补狗牌'})[r.mode]||stopSources[r.mode]||r.mode||'')+'</div>'+resultReading(r,comment,odds,{compact:true})+(detail?'<details class="event-details"><summary>详情</summary>'+detail+'</details>':'')+'</div></li>';
     }).join('')+'</ol>';
   }
-  function recordLink(id,label='查看这一步'){
-    return id?'<button type="button" class="insight-record-link" data-see-record="'+esc(id)+'" aria-label="'+esc(label)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>':'';
+  function recordLink(id,label='查看这一步',visibleLabel=''){
+    return id?'<button type="button" class="insight-record-link'+(visibleLabel?' strategy-record-link':'')+'" data-see-record="'+esc(id)+'" aria-label="'+esc(label)+'">'+(visibleLabel?'<span>'+esc(visibleLabel)+'</span>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>':'';
   }
   function strategyFrequency(reading){
     return reading.occurrences+' / '+reading.eligibleCount+' 次';
   }
   function frequencyHint(reading){
     const label=strategyFrequency(reading),note=reading.frequencyHint;
-    if(typeof note!=='string'||!note.trim())return '<span>'+esc(label)+'</span>';
-    const id='caption-gloss-'+(++glossSerial);
-    return '<button type="button" class="caption-trigger strategy-frequency" data-caption-gloss="'+id+'" aria-describedby="'+id+'" aria-expanded="false">'+esc(label)+'</button><div id="'+id+'" class="caption-gloss" role="tooltip" tabindex="0" popover="manual" hidden><div class="caption-gloss-content"><p>'+esc(note)+'</p></div></div>';
+    if(typeof note!=='string'||!note.trim())return '<span class="strategy-frequency">'+esc(label)+'</span>';
+    return '<details class="strategy-evidence"><summary><span class="strategy-frequency">'+esc(label)+'</span><span class="strategy-evidence-label">判定依据</span></summary><div class="strategy-evidence-body"><p>'+esc(note)+'</p></div></details>';
   }
   function strategyDetails(strategy){
     const seen=new Set((strategy.highlights||[]).map(item=>item.caption.id));
     const readings=(strategy.readings||[]).filter(item=>{if(seen.has(item.caption.id))return false;seen.add(item.caption.id);return true;});
     if(!readings.length)return '';
-    return '<details class="strategy-details"><summary>记录</summary><div class="strategy-patterns">'+readings.map(item=>{
-      return '<article class="strategy-pattern">'+caption(item.caption)+'<div class="pattern-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次')+'</div></article>';
+    return '<details class="strategy-details"><summary>更多策略 · '+readings.length+' 项</summary><div class="strategy-patterns">'+readings.map(item=>{
+      return '<article class="strategy-pattern">'+caption(item.caption)+'<div class="pattern-foot strategy-evidence-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>';
     }).join('')+'</div></details>';
   }
   function strategyCard(strategy,records){
     const main=strategy.highlights?.[0],hasCaption=!!main,group=main?.pattern.group||'unread';
-    const foot=main?'<div class="overview-foot">'+frequencyHint(main)+recordLink(main.recordId,'查看最近一次')+'</div>':'';
+    const foot=main?'<div class="overview-foot strategy-evidence-foot">'+frequencyHint(main)+recordLink(main.recordId,'查看最近一次','最近一次')+'</div>':'';
     const others=(strategy.highlights||[]).slice(1);
-    const highlights=others.length?'<div class="strategy-highlights">'+others.map(item=>'<article class="strategy-highlight">'+caption(item.caption)+'<div class="strategy-highlight-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次')+'</div></article>').join('')+'</div>':'';
+    const highlights=others.length?'<div class="strategy-highlights">'+others.map(item=>'<article class="strategy-highlight">'+caption(item.caption)+'<div class="strategy-highlight-foot strategy-evidence-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>').join('')+'</div>':'';
     return '<section class="session-strategy overview-card'+(hasCaption?'':' is-empty')+'" data-strategy="'+esc(group)+'" aria-label="整局策略评价"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33c8 0 8-18 16-18s8 18 16 18M9 33l7-2M9 33l3-7"/><circle cx="9" cy="33" r="3"/><circle cx="25" cy="15" r="3"/><circle cx="41" cy="33" r="3"/></svg></div><div class="overview-reading">'+(main?caption(main.caption,'caption-hero'):'<p class="overview-placeholder" aria-label="尚无整体评语">—</p>')+'</div>'+foot+highlights+(hasCaption?strategyDetails(strategy):'')+'</section>';
   }
   function rarityLegend(){
@@ -622,12 +627,23 @@
     if($('skipTrot'))$('skipTrot').onclick=()=>{if(api.ensureAction?.('trot')===false)return;if(api.change('Trot 不移动',s=>api.game.prepareTrot(s)))focusPreparedAction();};
   }
   function dogChoices(filled){const table=api.table();return table.cards.filter(c=>!c.scored).map(c=>'<div class="move-dog"><span>'+esc(api.dogName(c))+'</span><div>'+c.faces.map((face,slot)=>'<button type="button" data-move-dog="'+esc(c.id)+'" data-move-slot="'+slot+'" data-phase="'+(filled?'from':'to')+'" '+(c.filled[slot]!==filled?'disabled':'')+' aria-label="'+esc(api.dogName(c))+'第'+(slot+1)+'格，'+face+'点" aria-pressed="'+(filled?selectedFrom?.dogId===c.id&&selectedFrom.slot===slot:selectedTo?.dogId===c.id&&selectedTo.slot===slot)+'">'+api.die(face)+'</button>').join('')+'</div></div>').join('');}
+  function preparationSummary(mode){
+    if(mode==='trot'){
+      const table=api.table(),from=recordPlace(table,selectedFrom),to=recordPlace(table,selectedTo);
+      if(!from&&!to)return '先选择要取出的骰子，再选择放入的位置。';
+      if(!from)return '已选放入：'+to+'。请选择要取出的骰子。';
+      if(!to)return '已选取出：'+from+'。请选择放入的位置。';
+      return '取出：'+from+' → 放入：'+to;
+    }
+    return howlFaces.length?'已录入 '+howlFaces.length+' 个点数：'+howlFaces.join('、')+'。点已选骰子可移除。':'请按实体狗牌录入 1–4 个点数。';
+  }
   function renderPreparationDialog(mode,activated=null){
     const keep=activated?.dataset;
     $('preludeTitle').textContent=mode==='trot'?'Trot · 移动一颗骰子':'Howl · 新来的狗牌';
     if(mode==='trot')$('preludeBody').innerHTML='<section class="move-section"><h3>从这里取出</h3>'+dogChoices(true)+'</section><section class="move-section"><h3>放到这里，改成这个点数</h3>'+dogChoices(false)+'</section>';
     else $('preludeBody').innerHTML='<p class="prelude-help">按实体狗牌录入全部点数，允许重复。</p><div class="howl-faces">'+(howlFaces.length?howlFaces.map((face,i)=>'<button type="button" data-remove-howl="'+i+'" aria-label="移除第'+(i+1)+'个点数">'+api.die(face)+'</button>').join(''):'<span>1–4 个点数</span>')+'</div><div class="howl-palette">'+[1,2,3,4,5,6].map(face=>'<button type="button" data-howl-face="'+face+'" '+(howlFaces.length>=4?'disabled':'')+' aria-label="添加'+face+'点">'+api.die(face)+'</button>').join('')+'</div>';
     $('confirmPrelude').disabled=mode==='trot'?!(selectedFrom&&selectedTo):!howlFaces.length;
+    $('preludeStatus').textContent=preparationSummary(mode);
     if(keep){
       const buttons=[...$('preludeBody').querySelectorAll('button:not(:disabled)')];
       let next;
@@ -665,7 +681,7 @@
   function init(options){
     api=options;
     initGlosses();
-    document.body.insertAdjacentHTML('beforeend','<dialog id="receiptDialog" class="game-dialog receipt-dialog" aria-labelledby="receiptTitle"><div class="dialog-header"><div><small id="receiptSource"></small><h2 id="receiptTitle"></h2></div><button type="button" class="icon-button" id="receiptClose" aria-label="返回桌面">×</button></div><div id="receiptBody" class="dialog-body"></div><div class="dialog-footer"><button type="button" class="secondary-button" id="receiptJournal">查看本局</button><button type="button" class="primary-button" id="receiptContinue">继续</button></div></dialog><dialog id="preludeDialog" class="game-dialog" aria-labelledby="preludeTitle"><div class="dialog-header"><h2 id="preludeTitle"></h2><button type="button" class="icon-button" id="preludeClose" aria-label="取消准备">×</button></div><div class="dialog-body" id="preludeBody"></div><div class="dialog-footer"><button type="button" class="secondary-button" id="cancelPrelude">取消</button><button type="button" class="primary-button" id="confirmPrelude">记下，准备投骰</button></div></dialog>');
+    document.body.insertAdjacentHTML('beforeend','<dialog id="receiptDialog" class="game-dialog receipt-dialog" aria-labelledby="receiptTitle"><div class="dialog-header"><div><small id="receiptSource"></small><h2 id="receiptTitle"></h2></div><button type="button" class="icon-button" id="receiptClose" aria-label="返回桌面">×</button></div><div id="receiptBody" class="dialog-body"></div><div class="dialog-footer"><button type="button" class="secondary-button" id="receiptJournal">查看本局</button><button type="button" class="primary-button" id="receiptContinue">继续</button></div></dialog><dialog id="preludeDialog" class="game-dialog" aria-labelledby="preludeTitle"><div class="dialog-header"><h2 id="preludeTitle"></h2><button type="button" class="icon-button" id="preludeClose" aria-label="取消准备">×</button></div><div class="dialog-body" id="preludeBody"></div><div class="dialog-footer"><p id="preludeStatus" class="prelude-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="secondary-button" id="cancelPrelude">取消</button><button type="button" class="primary-button" id="confirmPrelude" aria-describedby="preludeStatus">记下，准备投骰</button></div></dialog>');
     $('receiptClose').onclick=$('receiptContinue').onclick=()=>api.close($('receiptDialog'));
     $('receiptDialog').addEventListener('cancel',event=>{event.preventDefault();api.close($('receiptDialog'));});
     $('receiptJournal').textContent='查看本局';

@@ -8,6 +8,11 @@
   const int=(x,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=lo&&x<=hi;
   const sum=a=>a.reduce((n,x)=>n+x,0);
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  // Match the journal's inclusive risk-band tolerance without rounding stored odds.
+  // Exact zero/one and the earned-rarity cutoff remain strict in their own rules.
+  const RISK_EPSILON=1e-10;
+  const riskAtLeast=(value,threshold)=>typeof value==='number'&&Number.isFinite(value)&&value>=threshold-RISK_EPSILON;
+  const riskAtMost=(value,threshold)=>typeof value==='number'&&Number.isFinite(value)&&value<=threshold+RISK_EPSILON;
   const diceSame=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&same([...a].sort(),[...b].sort());
   const rolls=new Set(['normal','fetch','guard','hunt','search','scavenge','track','walk','run','chase','bolt','sprint','dogpile','rollover','dig','retrieve','trot','howl','playdead']);
   const resourceModes=new Set(['beg','chew','gobble','stay']);
@@ -168,11 +173,11 @@
   rule('R3-014','choice','bury',108,f=>f.plan&&f.mode==='playdead'&&f.p.playdead==='bury'&&f.stock===0&&f.risk>0&&f.risk<1);
   rule('R3-099','choice','bury',111,f=>f.plan&&f.mode==='playdead'&&f.p.playdead==='bury'&&f.need.every(x=>x>0));
   rule('R4-055','choice','bury',98,f=>f.plan&&f.mode==='playdead'&&f.p.playdead==='bury'&&f.open>0);
-  rule('anchor-cliff-dogwalk','choice','risk',105,f=>f.plan&&f.exposed>=4&&f.risk>=.5);
+  rule('anchor-cliff-dogwalk','choice','risk',105,f=>f.plan&&f.exposed>=4&&riskAtLeast(f.risk,.5));
   rule('EN-009','choice','guaranteed-progress',97,f=>f.plan&&f.risk===0&&f.s.distribution.fills[0]===0);
   rule('EN-011','choice','borrowed-die',112,f=>f.plan&&f.mode==='dogpile'&&f.dogSource?.exact&&!f.dogSource.fromFull&&f.risk>0);
-  rule('EN-014','choice','risk',92,f=>f.plan&&f.risk>=.75);
-  rule('R4-076','choice','risk',105,f=>f.plan&&f.risk>=.75&&f.exposed>=4);
+  rule('EN-014','choice','risk',92,f=>f.plan&&riskAtLeast(f.risk,.75));
+  rule('R4-076','choice','risk',105,f=>f.plan&&riskAtLeast(f.risk,.75)&&f.exposed>=4);
   rule('EN-013','choice','hunt',80,f=>f.plan&&f.mode==='hunt'&&f.paws>=1);
   rule('R3-003','choice','hunt',102,f=>f.plan&&f.mode==='hunt'&&f.paws>=1&&f.stock===0);
   rule('EN-005','outcome','loss',70,f=>f.ordinaryBust&&(f.spent>=3||f.exposed>=5));
@@ -197,7 +202,7 @@
     return expected>0&&Math.abs(expected-r.probability)<=1e-7*Math.max(expected,r.probability);
   }
   rule('ZH-024','outcome','rare',125,f=>(f.safe||f.bust&&!f.preBust)&&f.r.probability<.001&&actualProbabilityMatches(f));
-  rule('ZH-009','outcome','survival',99,f=>f.safe&&f.risk>=.75&&f.placed>=1);
+  rule('ZH-009','outcome','survival',99,f=>f.safe&&riskAtLeast(f.risk,.75)&&f.placed>=1);
   rule('ZH-010','choice','reuse',75,f=>f.plan&&(f.mode==='rollover'&&yardDice(f.b)?.length>0||f.mode==='dogpile'&&f.p.source==='yard'&&yardDice(f.b)?.includes(f.p.src)));
   rule('ZH-007 R3-030','outcome','stay',85,f=>f.resource&&f.mode==='stay'&&f.gain>=1);
   rule('R3-006 R4-080','choice','scavenge',112,f=>f.plan&&f.mode==='scavenge'&&f.b.yard===7&&yardDice(f.b)&&f.risk===0);
@@ -209,9 +214,9 @@
   rule('R3-013','outcome','secured',106,f=>f.bust&&f.exposed>=4&&f.scored>=1);
   rule('R3-016','outcome','rollover-stall',101,f=>f.safe&&f.mode==='rollover'&&f.p.rolloverExtra===0&&yardDice(f.b)?.length>0&&f.spent>0&&f.placed===0&&f.r.buriedDice?.length===f.b.yardDice.length);
   rule('R4-005','outcome','rollover-stall',112,f=>allRules['R3-016'].predicate(f)&&diceSame(f.b.yardDice,f.a.yardDice)&&same(f.cards,f.afterCards));
-  rule('R3-017','choice','near-full-progress',104,f=>f.plan&&f.risk>=.25&&(f.full>=1||f.cards.some(card=>!card.scored&&card.faces.length>=3&&card.filled.filter(Boolean).length===card.faces.length-1)));
+  rule('R3-017','choice','near-full-progress',104,f=>f.plan&&riskAtLeast(f.risk,.25)&&(f.full>=1||f.cards.some(card=>!card.scored&&card.faces.length>=3&&card.filled.filter(Boolean).length===card.faces.length-1)));
   rule('R4-056','choice','full-progress',95,f=>f.plan&&f.mode==='normal'&&f.full>=1&&f.open>0);
-  rule('R3-021','outcome','empty-survival',105,f=>f.safe&&f.risk>=.5&&f.exposed>=4&&f.placed===0);
+  rule('R3-021','outcome','empty-survival',105,f=>f.safe&&riskAtLeast(f.risk,.5)&&f.exposed>=4&&f.placed===0);
   rule('R3-022','outcome','small-result',95,f=>f.safe&&!['fetch','hunt','guard','search','scavenge'].includes(f.mode)&&f.n>=7&&f.placed===1);
   rule('R3-024','outcome','last-dog',120,f=>f.safe&&f.placed===1&&f.completed.length===1&&f.afterCards.filter(c=>c.scored||c.filled.every(Boolean)).length===6);
   rule('R3-025','choice','protected',80,f=>f.plan&&f.plannedN>=5&&f.risk===0);
@@ -220,10 +225,10 @@
   rule('R3-031 R3-079','choice','bolt-stop',93,f=>f.plan&&f.boltStop);
   rule('R3-037','choice','bolt-stop',102,f=>f.plan&&f.boltStop&&f.p.boltSet>f.paws);
   rule('R3-033 R3-060 R4-074','choice','chase-growing',95,f=>f.plan&&f.mode==='chase'&&int(f.p.rounds,3,4));
-  rule('R3-038','choice','chase-growing',110,f=>f.plan&&f.mode==='chase'&&f.p.rounds>=3&&f.exposed>=4&&f.risk>=.5);
+  rule('R3-038','choice','chase-growing',110,f=>f.plan&&f.mode==='chase'&&f.p.rounds>=3&&f.exposed>=4&&riskAtLeast(f.risk,.5));
   rule('R3-035','outcome','spread',108,f=>f.safe&&Object.keys(f.byDog).length>=3&&Object.values(f.byDog).every(x=>x===1));
   rule('R3-041','outcome','stay',100,f=>f.resource&&f.mode==='stay'&&f.p.facedown===0&&f.gain===0);
-  rule('R3-042','choice','reserve',111,f=>f.plan&&f.exposed>=4&&f.risk>=.5&&f.stock>0&&f.budget===0);
+  rule('R3-042','choice','reserve',111,f=>f.plan&&f.exposed>=4&&riskAtLeast(f.risk,.5)&&f.stock>0&&f.budget===0);
   rule('R3-043','choice','blank',85,f=>f.plan&&f.exposed===0&&f.open>=8);
   rule('R3-044','outcome','one-completes',110,f=>f.safe&&f.completed.some(c=>{const old=f.cards.find(x=>x.id===c.id);return old.filled.filter(x=>!x).length===1&&old.faces.some((face,i)=>face===1&&!old.filled[i]);}));
   rule('R3-045','choice','all-bones',112,f=>f.plan&&f.scored>=5&&f.stock>=2&&f.budget===f.stock);
@@ -235,9 +240,9 @@
   rule('R3-051-b','outcome','guard-six',105,f=>f.safe&&f.risk!==null&&f.mode==='guard'&&f.p.threshold===6);
   rule('R3-052','outcome','paid-progress',103,f=>f.safe&&f.spent>=3&&f.placed>=4);
   rule('R3-053','choice','search',98,f=>f.plan&&f.mode==='search'&&f.stock>=3);
-  rule('R3-054','choice','last-bone',110,f=>f.plan&&f.stock===1&&f.budget===1&&f.risk>=.5);
+  rule('R3-054','choice','last-bone',110,f=>f.plan&&f.stock===1&&f.budget===1&&riskAtLeast(f.risk,.5));
   rule('R3-059','outcome','full-loss',102,f=>f.bust&&f.exposed>=4);
-  rule('R3-061','outcome','unlikely-loss',110,f=>f.ordinaryBust&&f.risk>0&&f.risk<=.05);
+  rule('R3-061','outcome','unlikely-loss',110,f=>f.ordinaryBust&&f.risk>0&&riskAtMost(f.risk,.05));
   rule('R3-062 R3-094','choice','run-stop',91,f=>f.plan&&f.mode==='run'&&f.p.rounds===0);
   rule('R3-064','outcome','track-partial',112,f=>f.mode==='track'&&f.spent>=1&&f.r.observations?.trackPartial?.confirmed===true&&int(f.r.observations.trackPartial.kept,1,2)&&f.r.observations.trackPartial.rerolled===3-f.r.observations.trackPartial.kept&&f.r.observations.trackPartial.paidBones===1);
   rule('R3-066','choice','track',105,f=>f.plan&&f.mode==='track'&&f.stock===0&&f.budget===0);
@@ -247,7 +252,7 @@
   rule('R3-071','choice','guard',110,f=>f.plan&&f.mode==='guard'&&f.p.threshold===1&&f.need[0]>0);
   rule('R3-072','choice','all-bones',102,f=>f.plan&&f.stock>=5&&f.budget===f.stock);
   rule('R3-073','choice','retrieve-fit',90,f=>f.retrieveFixed&&int(f.p.top,1,6)&&f.need[f.p.top-1]>0);
-  rule('R3-074','outcome','survival',114,f=>f.safe&&f.risk>=.9);
+  rule('R3-074','outcome','survival',114,f=>f.safe&&riskAtLeast(f.risk,.9));
   rule('R3-075 R4-088','choice','howl-full',100,f=>f.plan&&f.mode==='howl'&&f.cards.length===6&&f.skip&&f.skip.beforeBoard.cards.length===6);
   rule('R3-076','outcome','all-sixes',118,f=>f.safe&&f.mode==='normal'&&f.budget===0&&f.n>=2&&Array.isArray(f.r.buriedDice)&&f.filledFaces.length+f.r.buriedDice.length===f.n&&[...f.filledFaces,...f.r.buriedDice].every(x=>x===6));
   rule('R3-077','outcome','howl-draw',115,f=>f.ordinaryBust&&f.mode==='howl'&&f.draw&&f.draw.beforeBoard.cards.length<6&&f.afterCards.some(c=>c.id===f.draw.details?.dogId));
@@ -255,7 +260,7 @@
   rule('R3-080','choice','sprint',98,f=>f.plan&&f.mode==='sprint'&&f.n===1&&f.cards.filter(c=>c.scored||c.filled.every(Boolean)).length>=2);
   rule('R3-083','outcome','run-stall',102,f=>f.safe&&f.mode==='run'&&f.p.rounds>=2&&f.placed===0);
   rule('R3-084','choice','search',88,f=>f.plan&&f.mode==='search');
-  rule('R3-085','choice','missing-bone',110,f=>f.plan&&f.stock===0&&f.exposed>=4&&f.risk>=.5);
+  rule('R3-085','choice','missing-bone',110,f=>f.plan&&f.stock===0&&f.exposed>=4&&riskAtLeast(f.risk,.5));
   rule('R3-086','outcome','chase-loss',101,f=>f.ordinaryBust&&f.mode==='chase'&&f.p.rounds>=2);
   rule('R3-087','choice','one-extra',90,f=>f.plan&&['walk','rollover'].includes(f.mode)&&f.extra===1);
   rule('R3-090','choice','fetch',105,f=>f.plan&&f.mode==='fetch'&&int(f.p.fetch,4,6)&&int(f.need[f.p.fetch-1],1,2));
@@ -270,7 +275,7 @@
   rule('R4-046','choice','stock',70,f=>(f.plan||f.resource)&&f.stock>=7);
   rule('R4-049','outcome','hunt-stall',107,f=>f.safe&&f.mode==='hunt'&&f.paws>=2&&f.placed===0&&f.r.buriedDice?.length===2);
   rule('R4-057','choice','all-bones',90,f=>f.plan&&f.stock>0&&f.budget===f.stock);
-  rule('R4-059','choice','all-bones',119,f=>f.plan&&f.stock===f.budget&&f.stock>=3&&f.exposed>=5&&f.risk>=.5);
+  rule('R4-059','choice','all-bones',119,f=>f.plan&&f.stock===f.budget&&f.stock>=3&&f.exposed>=5&&riskAtLeast(f.risk,.5));
   rule('R4-063','outcome','same-die',121,f=>f.safe&&f.dogSource?.fromFull&&f.dogSource.exact&&f.r.observations?.returnedDie?.samePhysicalDie===true&&same(f.r.observations.returnedDie.sourceRef,f.dogSource.exact)&&same(f.r.observations.returnedDie.placementRef,f.dogSource.exact)&&f.r.placements.some(x=>same(x,f.dogSource.exact)));
   rule('R4-065','outcome','rollover-reuse',105,f=>f.safe&&f.mode==='rollover'&&f.p.rolloverExtra===0&&yardDice(f.b)?.length>0&&f.placed>=1);
   rule('R4-067','outcome','paid-loss',100,f=>f.ordinaryBust&&f.spent>=3);
@@ -284,11 +289,11 @@
   rule('R3-081 R4-078','sequence','keep-stock',95,(f,c)=>c.chain.length>=3&&c.chain.slice(-3).every(conserved));
   rule('R3-012','sequence','costly-deferral',118,(f,c)=>f.ordinaryBust&&f.exposed>=4&&c.chain.length>=3&&c.chain.slice(-3).every(conserved));
   rule('ZH-011','sequence','same-cost',107,(f,c)=>c.prev&&c.prev.spent===f.spent&&f.spent>=3&&c.prev.placed===0&&f.safe&&f.placed>=3);
-  rule('R3-027','sequence','less-room',109,(f,c)=>c.prev?.safe&&c.prev.placed>=3&&f.plan&&c.prev.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.mode===f.mode&&c.prev.n===f.n&&c.prev.budget===f.budget&&c.prev.b.yard===f.b.yard&&same(c.prev.p,f.p)&&f.open<c.prev.open&&f.risk-c.prev.risk>=.2);
+  rule('R3-027','sequence','less-room',109,(f,c)=>c.prev?.safe&&c.prev.placed>=3&&f.plan&&c.prev.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.mode===f.mode&&c.prev.n===f.n&&c.prev.budget===f.budget&&c.prev.b.yard===f.b.yard&&same(c.prev.p,f.p)&&f.open<c.prev.open&&riskAtLeast(f.risk-c.prev.risk,.2));
   rule('R3-039','sequence','replenish-use',103,(f,c)=>c.chain.length>=3&&c.chain.at(-3).a.bones===0&&c.chain.at(-2).resource&&c.chain.at(-2).gain>0&&f.spent>0);
   rule('R3-040','sequence','keep-one',99,(f,c)=>c.chain.length>=3&&c.chain.slice(-3).every(x=>x.plan&&x.budget>0&&x.reserve>=1));
   rule('R3-049 R4-086','sequence','after-bust',104,(f,c)=>c.prev?.ordinaryBust&&c.prev.mode==='normal'&&f.mode==='normal'&&f.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.n>f.n&&c.prev.risk>f.risk);
-  rule('R3-065','sequence','use-reserve',103,(f,c)=>f.plan&&f.budget>0&&f.risk>=.5&&c.chain.length>=3&&c.chain.slice(-3,-1).every(conserved));
+  rule('R3-065','sequence','use-reserve',103,(f,c)=>f.plan&&f.budget>0&&riskAtLeast(f.risk,.5)&&c.chain.length>=3&&c.chain.slice(-3,-1).every(conserved));
   rule('R4-068','sequence','late-bones',112,(f,c)=>c.prev?.ordinaryBust&&c.prev.stock===0&&f.resource&&f.gain>0);
   rule('R4-091','sequence','use-reserve',109,(f,c)=>f.plan&&f.spent>0&&c.chain.length>=4&&c.chain.slice(-4,-1).every(conserved));
   rule('R3-088','sequence','rebuild',111,(f,c)=>f.bust&&c.chain.some((x,i)=>i<c.chain.length-1&&x.bust&&x.cards.some(card=>!card.scored&&card.filled.filter(Boolean).length>=3&&f.cards.some(now=>now.id===card.id&&!now.scored&&now.filled.filter(Boolean).length>=3))));

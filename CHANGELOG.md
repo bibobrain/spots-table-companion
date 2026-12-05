@@ -1,5 +1,16 @@
 # Release notes
 
+## [1.0.9] — 2026-12-05
+
+- Made strategy conditions and counting scopes discoverable through explicit evidence disclosures, with a labeled link to the latest supporting Action. Smaller screens give each reading and its controls their own rows.
+- Added next-step feedback beside settlement confirmation and a current-selection summary for Trot and Howl preparation.
+- Saved the actual number selected by automatic Guard so new Action records can show the original call.
+- Fixed empty-Yard Roll Over without an extra die producing a fictitious result or spending Bones.
+- Corrected floating-point boundary comparisons for risk-based captions, without changing their wording or the modeled probabilities.
+- Retained the slow, soft gold reflection from 1.0.8.
+
+[1.0.9]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.9
+
 ## [1.0.8] — 2026-12-05
 
 - Restored a soft moving sheen to gold cards. Broad pearl and champagne reflections drift in a slow 28-second cycle, with a fine edge glint and no sharp highlight across the text.
