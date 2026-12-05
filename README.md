@@ -2,7 +2,7 @@
 
 *A little company at the table.*
 
-**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.7)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
+**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.8)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
 
 A free, unofficial companion for **Spots**. Match your dog cards and Yard, explore the odds of your next move, and keep a small journal of your game.
 

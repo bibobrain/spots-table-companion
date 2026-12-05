@@ -1,5 +1,12 @@
 # Release notes
 
+## [1.0.8] — 2026-12-05
+
+- Restored a soft moving sheen to gold cards. Broad pearl and champagne reflections drift in a slow 28-second cycle, with a fine edge glint and no sharp highlight across the text.
+- Small probability cards use a lighter reflection. Hover keeps the same texture, and reduced-motion settings keep both the surface and edge still.
+
+[1.0.8]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.8
+
 ## [1.0.7] — 2026-12-05
 
 - Replaced the gold card's diagonal highlight with a soft champagne surface and a slowly changing, hairline reflection around its edge. Outcome cards and journal readings share the same treatment; reduced motion keeps the reflection still.

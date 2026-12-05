@@ -42,8 +42,9 @@
  --rarity-shadow:inset 0 1px 0 #fffffff0,inset 0 -1px 0 #c7b6d84a;
 }
 [data-rarity="rare"]{
- --rarity-ink:#76664b;--rarity-line:#ded2b7;--rarity-wash:#fcfaf5;
- --rarity-surface:radial-gradient(ellipse at 8% 0%,#ffffffeb,transparent 68%),radial-gradient(ellipse at 100% 100%,#dbc69a24,transparent 72%),linear-gradient(135deg,#fdfbf5,#f8f4e9);
+ --rarity-ink:#706047;--rarity-line:#ded2b7;--rarity-wash:#fcfaf5;
+ --rarity-pearl:#ffffffc7;--rarity-gold:#d4b36b3d;
+ --rarity-surface:radial-gradient(ellipse at 35% 38%,var(--rarity-pearl),#ffffff38 34%,transparent 66%),radial-gradient(ellipse at 65% 58%,var(--rarity-gold),#d4b36b12 38%,transparent 72%),linear-gradient(135deg,#fcf9f1,#f5eddc);
  --rarity-shadow:inset 0 1px 0 #ffffffe6,inset 0 -1px 0 #cbb98d26;
  --rarity-edge:linear-gradient(125deg,#bfa7774d 5%,#fffef5eb 25%,#ceb98599 48%,#ffffffed 72%,#baa27466 96%);
 }
@@ -148,14 +149,14 @@
 :is([data-outcome][data-rarity],.result-reading[data-rarity]:not(.is-overview),.rarest-card[data-rarity],.achievement-card[data-rarity]){position:relative;isolation:isolate;overflow:hidden;box-shadow:var(--rarity-shadow)}
 [data-outcome][data-rarity]{--outcome-surface:var(--rarity-surface);background:var(--outcome-surface);border-color:var(--rarity-line);color:var(--rarity-ink);transition:border-color .16s,box-shadow .16s,transform .16s}
 [data-outcome][data-rarity] output,[data-outcome][data-rarity]>span:not(.bust-title){color:var(--rarity-ink)}
-[data-outcome][data-rarity]:not(:disabled):hover{background:var(--outcome-surface);border-color:color-mix(in srgb,var(--rarity-line) 72%,var(--rarity-ink));box-shadow:var(--rarity-shadow),0 3px 9px #35484109;transform:translateY(-1px)}
+[data-outcome][data-rarity]:not(:disabled):hover{background-image:var(--outcome-surface);border-color:color-mix(in srgb,var(--rarity-line) 72%,var(--rarity-ink));box-shadow:var(--rarity-shadow),0 3px 9px #35484109;transform:translateY(-1px)}
 [data-outcome][data-rarity]:focus-visible{outline:2px solid var(--rarity-ink);outline-offset:3px}
 [data-outcome][data-rarity]:not(:disabled):active{transform:translateY(0);box-shadow:inset 0 1px 3px #3548410d}
 [data-outcome][data-rarity]:not([data-rarity="ordinary"])::after{content:attr(data-rarity-label);font-size:12px;font-weight:500;line-height:1.5;color:var(--rarity-ink);white-space:nowrap;display:block}
 [data-outcome][data-rarity] .record-arrow{color:inherit;opacity:.52;transition:opacity .16s,transform .16s}
 [data-outcome][data-rarity]:is(:hover,:focus-visible):not(:disabled) .record-arrow{opacity:.9;transform:translate(1px,-1px)}
 
-/* The warm material keeps its reflection on a fine rim, clear of the reading. */
+/* A fine rim catches the light without drawing a stripe across the reading. */
 @supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
  :is([data-outcome]:not([data-outcome="bust"]),.result-reading:not(.is-overview):not(.is-bust),.rarest-card:not(.is-bust),.achievement-card:not(.is-bust))[data-rarity="rare"]::before{content:'';position:absolute;inset:0;z-index:-1;box-sizing:border-box;padding:1px;border-radius:inherit;pointer-events:none;background:var(--rarity-edge);background-size:220% 220%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;animation:rarity-edge-light 22s ease-in-out infinite;animation-delay:var(--rarity-delay,-7s)}
 }
@@ -200,6 +201,11 @@
 .result-reading.is-bust .rarity-badge{color:inherit;background:none;border:0;box-shadow:none}
 .result-reading.is-bust::before,.result-reading.is-bust::after,.rarest-card.is-bust::before,.rarest-card.is-bust::after{display:none}
 
+/* Broad pearl and gold reflections drift slowly; the text and base stay still. */
+[data-outcome][data-rarity="rare"]{--rarity-pearl:#ffffff91;--rarity-gold:#d4b36b24}
+:is([data-outcome]:not([data-outcome="bust"]),.result-reading:not(.is-overview):not(.is-bust),.rarest-card:not(.is-bust),.achievement-card:not(.is-bust))[data-rarity="rare"]{background-size:160% 160%,160% 160%,100% 100%;background-repeat:no-repeat;background-position:15% 20%,85% 75%,0 0;animation:rarity-surface-light 28s ease-in-out infinite;animation-delay:var(--rarity-delay,-7s)}
+@keyframes rarity-surface-light{0%,100%{background-position:15% 20%,85% 75%,0 0}50%{background-position:65% 60%,35% 35%,0 0}}
+
 /* The earned limited achievement is the sole dark surface; previews never use it. */
 .achievement-card[data-rarity="exclusive"]{--rarity-ink:#eceeea;--rarity-line:#494e4c;--rarity-wash:#272b29;--rarity-shadow:inset 0 1px 0 #ffffff14,inset 0 -1px 0 #12171330;background:linear-gradient(135deg,#ffffff09,transparent 38%),linear-gradient(136deg,#303432,#222624 58%,#2b302d);border-color:#454d48;color:var(--rarity-ink);box-shadow:var(--rarity-shadow)}
 .achievement-card[data-rarity="exclusive"] .caption-text{color:#f1f2ee;font-variant-numeric:tabular-nums;letter-spacing:.025em}
@@ -217,4 +223,5 @@
  .game-dialog .insight-record-link:hover,[data-outcome][data-rarity]:not(:disabled):is(:hover,:active),[data-outcome][data-rarity]:is(:hover,:focus-visible):not(:disabled) .record-arrow{transform:none}
  :is([data-outcome]:not([data-outcome="bust"]),.result-reading:not(.is-overview):not(.is-bust),.rarest-card:not(.is-bust),.achievement-card:not(.is-bust))[data-rarity="diamond"]::before{animation:none;transform:none;opacity:0}
  :is([data-outcome]:not([data-outcome="bust"]),.result-reading:not(.is-overview):not(.is-bust),.rarest-card:not(.is-bust),.achievement-card:not(.is-bust))[data-rarity="rare"]::before{animation:none;background-position:30% 40%}
+ :is([data-outcome]:not([data-outcome="bust"]),.result-reading:not(.is-overview):not(.is-bust),.rarest-card:not(.is-bust),.achievement-card:not(.is-bust))[data-rarity="rare"]{animation:none;background-position:40% 40%,60% 55%,0 0}
 }

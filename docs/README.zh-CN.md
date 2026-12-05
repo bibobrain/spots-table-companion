@@ -1,6 +1,6 @@
 # Pip & Paw 1.0 · 中文说明
 
-**[开始游戏](https://bibobrain.github.io/spots-table-companion/)** · **[下载](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.7)** · **[English](../README.md)** · **[详细指南](guide.md)**
+**[开始游戏](https://bibobrain.github.io/spots-table-companion/)** · **[下载](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.8)** · **[English](../README.md)** · **[详细指南](guide.md)**
 
 Pip & Paw 是《Spots / 狗运当头》的免费非官方桌边助手。把实体桌面的狗牌、骰子和骨头录入页面，就能查看下一步的结果分布，并把这一局的经过留在同一个面板里。
 
