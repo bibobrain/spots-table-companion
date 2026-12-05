@@ -33,7 +33,11 @@ The **5+** result combines all qualifying counts above four. The recorded event 
 
 Continuous readings also require adjacent, verifiable actions on a continuing board. Repeatedly selecting just one extra batch requires at least three adjacent actions of the same type; the matching actions in that run each count once. The separate reading for repeatedly holding Bones starts counting at the third consecutive qualifying choice. A correction, omitted step or unverifiable continuation can break these runs.
 
-The repeated progress-loss reading counts BUSTs that actually lost unscored placements within the current run between scores. An earlier scoring round does not prevent a later run from qualifying, and losses from opposite sides of a score are not combined. A BUST on an empty board is not a progress loss.
+The repeated progress-loss reading counts BUSTs that actually lost unscored placements within the current run between scores. An earlier scoring round does not prevent a later run from qualifying, and losses from opposite sides of a score are not combined. The current BUST must also lose progress. Once earned, the Achievement remains in the journal; a later empty-board BUST adds no new occurrence and does not replace its supporting Action.
+
+Risk-response captions compare the recorded BUST risks before adjacent actions. Fewer dice alone do not establish lower risk: if both plans still have a 100% BUST chance, the later plan is equally risky. Calculations that differ only by numerical rounding are treated as equal for this comparison.
+
+Undo removes the reverted event from the evidence used by current readings; Redo restores it. The saved wording stays the same, while matches and counts follow the actual remaining history.
 
 ### Rarity
 
@@ -87,11 +91,17 @@ The current receipt names any replacement dogs still required and the next batch
 
 Browsing another Action does not cancel required preparation or a continuation. When recording the next step, the player returns to the pending action. This prevents repeating Howl's draw, Trot's move or Retrieve's fixed placement.
 
+Bolt can need a later stopping point after replacement dogs change the paw bonus. A compatible adjustment to its remaining plan is kept when browsing another Action and returning. A preview that changes the original set or another sequence's fixed plan returns to the actual checkpoint instead. The earlier batches and their spending stay recorded as they occurred.
+
 After six dogs are scored, resource actions and preparations also stop. Undo, Redo and finishing the game remain available.
 
 ## Reading the journal
 
-The current-game journal combines overall readings, the rarest result, **Achievement** and **Action** in one panel. An arrow opens the relevant step there.
+The current-game journal combines **Strategy**, **Rarest**, **Achievement** and **Action** in one panel. Strategy describes supported choices across the game; Rarest identifies its lowest-probability qualified result.
+
+A record link opens the relevant step with its number and Action name visible below the fixed header. **Back** returns to the exact evidence link or card you came from, retaining opened details and the earlier reading position.
+
+When every record in a game has event-order information, the journal follows that order even if the device clock moves backward. If the game includes older records without this information, the whole journal keeps its existing time-based order.
 
 An Achievement describes its unlock condition. Its supporting Action holds the event's quantities, state changes and saved parameters. Earlier Action details use the board and source positions recorded at that time; changing today's controls does not change an old record.
 

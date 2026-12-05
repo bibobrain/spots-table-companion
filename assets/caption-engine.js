@@ -304,12 +304,12 @@
   rule('R3-027','sequence','less-room',109,(f,c)=>c.prev?.safe&&c.prev.placed>=3&&f.plan&&c.prev.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.mode===f.mode&&c.prev.n===f.n&&c.prev.budget===f.budget&&c.prev.b.yard===f.b.yard&&same(c.prev.p,f.p)&&f.open<c.prev.open&&riskAtLeast(f.risk-c.prev.risk,.2));
   rule('R3-039','sequence','replenish-use',103,(f,c)=>c.chain.length>=3&&c.chain.at(-3).a.bones===0&&c.chain.at(-2).resource&&c.chain.at(-2).gain>0&&f.spent>0);
   rule('R3-040','sequence','keep-one',99,(f,c)=>c.chain.length>=3&&c.chain.slice(-3).every(x=>x.plan&&x.budget>0&&x.reserve>=1));
-  rule('R3-049 R4-086','sequence','after-bust',104,(f,c)=>c.prev?.ordinaryBust&&c.prev.mode==='normal'&&f.mode==='normal'&&f.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.n>f.n&&c.prev.risk>f.risk);
+  rule('R3-049 R4-086','sequence','after-bust',104,(f,c)=>c.prev?.ordinaryBust&&c.prev.mode==='normal'&&f.mode==='normal'&&f.plan&&f.risk!==null&&c.prev.risk!==null&&c.prev.n>f.n&&f.risk<c.prev.risk-RISK_EPSILON);
   rule('R3-065','sequence','use-reserve',103,(f,c)=>f.plan&&f.budget>0&&riskAtLeast(f.risk,.5)&&c.chain.length>=3&&c.chain.slice(-3,-1).every(conserved));
   rule('R4-068','sequence','late-bones',112,(f,c)=>c.prev?.ordinaryBust&&c.prev.stock===0&&f.resource&&f.gain>0);
   rule('R4-091','sequence','use-reserve',109,(f,c)=>f.plan&&f.spent>0&&c.chain.length>=4&&c.chain.slice(-4,-1).every(conserved));
   rule('R3-088','sequence','rebuild',111,(f,c)=>f.bust&&c.chain.some((x,i)=>i<c.chain.length-1&&x.bust&&x.cards.some(card=>!card.scored&&card.filled.filter(Boolean).length>=3&&f.cards.some(now=>now.id===card.id&&!now.scored&&now.filled.filter(Boolean).length>=3))));
-  rule('R3-089','sequence','rebuild',105,(f,c)=>f.bust&&lossesSinceScore(c.chain)>=2);
+  rule('R3-089','sequence','rebuild',105,(f,c)=>f.bust&&f.exposed>0&&lossesSinceScore(c.chain)>=2);
   rule('R3-096','sequence','reopen-again',113,(f,c)=>!!f.dogSource?.exact&&f.dogSource.fromFull&&c.chain.slice(0,-1).some(x=>x.dogSource?.fromFull&&x.dogSource.exact?.dogId===f.dogSource.exact.dogId));
   rule('R3-036','sequence','first',110,(f,c)=>f.safe&&f.r.recordingFromStart===true&&c.all.filter(x=>rolls.has(x.calculationSnapshot?.mode)).find(x=>x.id===f.r.id)===c.all.find(x=>rolls.has(x.calculationSnapshot?.mode)));
   rule('R3-058','sequence','first',110,(f,c)=>f.ordinaryBust&&f.r.recordingFromStart===true&&c.all.find(x=>rolls.has(x.calculationSnapshot?.mode))?.id===f.r.id);

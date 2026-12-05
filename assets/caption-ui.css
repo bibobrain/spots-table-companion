@@ -62,16 +62,24 @@
 .rarity-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 9px;border:1px solid var(--rarity-line);border-radius:999px;background:var(--rarity-surface,var(--rarity-wash));box-shadow:var(--rarity-shadow);color:var(--rarity-ink);font-size:13px;font-weight:500;line-height:1.35;white-space:nowrap}
 .receipt-dialog[data-rarity] .dialog-header{border-bottom-color:var(--rarity-line)}
 .receipt-dialog .receipt-facts{font-size:14px;margin:16px 0 0}
-.journal-dialog{width:calc(100% - 32px);max-width:1040px}
+.journal-dialog{width:calc(100% - 32px);max-width:1040px;scroll-padding-block-start:var(--journal-header-offset,0px);scroll-padding-block-end:var(--journal-footer-offset,0px)}
 .journal-dialog .dialog-body{padding:26px 28px 32px}
+.journal-header-actions{display:flex;align-items:center;gap:4px;flex:none}
+#journalReturn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#52634f;font-family:inherit;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;cursor:pointer}
+#journalReturn:hover{background:#edf0e6}
+#journalReturn:focus-visible{outline:2px solid #62805d;outline-offset:2px}
 .session-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-bottom:26px}
 .session-overview:has(.strategy-details[open],.strategy-evidence[open]){align-items:start}
-.overview-card{min-width:0;min-height:310px;padding:28px;border:1px solid #d2dbd6;border-radius:22px;display:flex;flex-direction:column;position:relative;isolation:isolate}
-.overview-reading{display:flex;flex:1;align-items:center;min-height:100px;padding:22px 0 12px}
+.overview-card{--overview-pad-block:28px;--overview-pad-inline:28px;min-width:0;min-height:310px;padding:var(--overview-pad-block) var(--overview-pad-inline);border:1px solid #d2dbd6;border-radius:22px;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.overview-card.is-empty{min-height:200px}
+.overview-heading{display:flex;align-items:center;gap:8px;min-height:24px;color:inherit;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.04em}
+.overview-card.is-empty .overview-heading{color:#626d68}
+.overview-reading{display:flex;flex:1;align-items:center;min-height:100px;padding:18px 0 12px}
+.overview-card.is-empty .overview-reading{min-height:64px}
 .caption-hero .caption-text{font-size:clamp(29px,3.2vw,38px);line-height:1.35}
 .overview-placeholder{font:400 42px/1.3 Georgia,serif;color:#87958b;margin:0}
-.overview-symbol{height:44px;color:inherit;opacity:.72;align-self:flex-start}
-.overview-symbol svg{width:48px;height:44px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.overview-symbol{display:flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;color:inherit;opacity:.82}
+.overview-symbol svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .overview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px;line-height:1.7;margin-top:14px;color:inherit}
 .overview-foot>span{min-width:0;overflow-wrap:anywhere}
 .session-strategy{--strategy-ink:#3d6464;--strategy-line:#d6e2db;--strategy-paper:#f1f6f2;background:var(--strategy-paper);border-color:var(--strategy-line);color:var(--strategy-ink)}
@@ -122,6 +130,8 @@
 .game-dialog .strategy-match-links .strategy-record-link:hover{transform:none;border-color:var(--strategy-ink);background:#ffffffb3}
 .strategy-match-links .strategy-record-link svg{flex:none}
 .rarest-card{--rarity-delay:-8s;background:var(--rarity-surface,var(--rarity-wash,#f4f5f2));border-color:var(--rarity-line,#d5ded7);color:var(--rarity-ink,#647367);overflow:hidden}
+.rarest-card .overview-heading{padding-inline-end:64px}
+.rarest-card.is-bust .overview-heading{color:#8e5049}
 .rarest-card .caption-text{color:var(--rarity-ink,#647367)}
 .rarest-card.is-empty{color:#7b8a7d}
 .rarity-legend{margin-top:12px;border-top:1px solid var(--rarity-line,#d5ded7)}
@@ -203,9 +213,9 @@
 .result-reading.is-odds-only .result-odds{align-items:flex-start;text-align:left}
 .result-reading.is-odds-only .result-probability{justify-content:flex-start}
 .result-reading.is-odds-only .odds-reciprocal{max-width:none}
-.result-reading.is-overview{position:static;isolation:auto;flex:1;padding:22px 0 10px;border:0;border-radius:0;background:none;gap:15px}
+.result-reading.is-overview{position:static;isolation:auto;flex:1;padding:18px 0 10px;border:0;border-radius:0;background:none;gap:15px}
 .rarest-card .result-reading.is-overview::before,.rarest-card .result-reading.is-overview::after{display:none}
-.rarest-card .result-reading.is-overview>.result-count{position:absolute;right:21px;top:18px}
+.rarest-card .result-reading.is-overview>.result-count{position:absolute;right:var(--overview-pad-inline);top:calc(var(--overview-pad-block) + 4px)}
 .rarest-card .result-reading.is-overview .caption-text{font-size:clamp(24px,2.8vw,32px)}
 .rarest-card .overview-foot{justify-content:flex-end;margin-top:3px}
 .rarest-card .rarity-legend{margin-top:6px}
@@ -240,8 +250,8 @@
 .achievement-probability strong{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
 .achievement-card[data-rarity="exclusive"] .achievement-probability{color:#c8ceca}
 @media(max-width:760px){.session-overview{grid-template-columns:minmax(0,1fr)}.overview-card{min-height:260px}.overview-reading{min-height:80px}.caption-hero .caption-text{font-size:32px}}
-@media(max-width:650px){.journal-dialog{width:calc(100% - 16px)}.journal-dialog .dialog-body{padding:20px 17px 26px}.overview-card{padding:22px 20px;border-radius:18px}.session-overview{gap:15px;margin-bottom:24px}.achievement-grid{grid-template-columns:minmax(0,1fr)}.achievement-card{padding:22px 19px 13px}.achievement-card .caption-text{font-size:25px}.game-totals{gap:28px 40px;margin-bottom:25px;padding-bottom:22px}.game-totals dd{font-size:26px}.section-heading h3{font-size:24px}.game-event{padding-left:9px;margin-left:-12px;gap:8px}.game-event.is-highlighted{padding-right:9px}.session-actions{padding-top:22px}.result-reading,.result-reading.is-compact{grid-template-columns:minmax(0,1fr) minmax(95px,auto);gap:12px;padding:31px 15px 20px}.result-reading.is-unrated,.result-reading.is-odds-only{grid-template-columns:minmax(0,1fr)}.result-reading.is-overview{padding:19px 0 9px;gap:12px}.result-reading .caption-text,.receipt-dialog .result-reading .caption-text{font-size:25px}.result-reading .odds-probability{font-size:27px}.odds-reciprocal{font-size:12px;max-width:125px}.result-detail{font-size:13px}.result-reading>.result-count{right:12px;top:9px}.receipt-scored{font-size:14px}}
-@media(max-width:380px){.overview-card{padding:21px 17px}.journal-dialog .dialog-body{padding-left:14px;padding-right:14px}.caption-hero .caption-text{font-size:29px}.game-totals{gap:28px}.result-reading,.result-reading.is-compact{padding-left:13px;padding-right:13px;gap:10px}.result-reading .caption-text,.receipt-dialog .result-reading .caption-text{font-size:23px}.result-reading .odds-probability{font-size:25px}.result-reading .odds-reciprocal{max-width:110px}}
+@media(max-width:650px){.journal-dialog{width:calc(100% - 16px)}.journal-dialog .dialog-body{padding:20px 17px 26px}.overview-card{--overview-pad-block:22px;--overview-pad-inline:20px;border-radius:18px}.overview-reading{padding-top:16px}.session-overview{gap:15px;margin-bottom:24px}.achievement-grid{grid-template-columns:minmax(0,1fr)}.achievement-card{padding:22px 19px 13px}.achievement-card .caption-text{font-size:25px}.game-totals{gap:28px 40px;margin-bottom:25px;padding-bottom:22px}.game-totals dd{font-size:26px}.section-heading h3{font-size:24px}.game-event{padding-left:9px;margin-left:-12px;gap:8px}.game-event.is-highlighted{padding-right:9px}.session-actions{padding-top:22px}.result-reading,.result-reading.is-compact{grid-template-columns:minmax(0,1fr) minmax(95px,auto);gap:12px;padding:31px 15px 20px}.result-reading.is-unrated,.result-reading.is-odds-only{grid-template-columns:minmax(0,1fr)}.result-reading.is-overview{padding:16px 0 9px;gap:12px}.result-reading .caption-text,.receipt-dialog .result-reading .caption-text{font-size:25px}.result-reading .odds-probability{font-size:27px}.odds-reciprocal{font-size:12px;max-width:125px}.result-detail{font-size:13px}.result-reading>.result-count{right:12px;top:9px}.receipt-scored{font-size:14px}}
+@media(max-width:380px){.overview-card{--overview-pad-block:21px;--overview-pad-inline:17px}.journal-dialog .dialog-body{padding-left:14px;padding-right:14px}.caption-hero .caption-text{font-size:29px}.game-totals{gap:28px}.result-reading,.result-reading.is-compact{padding-left:13px;padding-right:13px;gap:10px}.result-reading .caption-text,.receipt-dialog .result-reading .caption-text{font-size:23px}.result-reading .odds-probability{font-size:25px}.result-reading .odds-reciprocal{max-width:110px}}
 @media(max-width:650px){.receipt-numbers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 /* Narrow readings give the caption its full line before the factual odds row. */
 @media(max-width:440px){

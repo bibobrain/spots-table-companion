@@ -1,5 +1,15 @@
 # Release notes
 
+## [1.0.11] — 2026-12-05
+
+- Kept an adjusted, compatible Bolt continuation when browsing another Action and returning to the unfinished batch.
+- Corrected two strategy boundaries: a later empty-board BUST no longer repeats a progress-loss Achievement, and numerically equal risks no longer count as a risk reduction.
+- Kept journals with complete event-order information in actual action order when the device clock moves backward, with matching strategy evidence numbers. Games containing legacy entries retain their existing ordering.
+- Made supporting-record jumps clear the fixed journal header and added Back to return to the original reading position.
+- Added compact Strategy and Rarest card headings with matching line icons. Preserved the shallow, slow gold surface and edge effects.
+
+[1.0.11]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.11
+
 ## [1.0.10] — 2026-12-05
 
 - Added every matching Action to each strategy's evidence disclosure. The links follow that exact caption's supporting records, including earlier matches, and keep the journal's visible step numbers.

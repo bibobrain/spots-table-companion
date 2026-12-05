@@ -6,6 +6,7 @@
   const $=id=>document.getElementById(id);
   let api,selectedFrom=null,selectedTo=null,howlFaces=[];
   let glossSerial=0,activeGloss=null,glossTimer=null;
+  let journalReturn=null,journalObserver=null;
   /* BEGIN GENERATED PLAYER NOTES */
   // Generated from convergence/runtime-player-notes.json; the author registry is unchanged.
   const playerNotes=Object.freeze({
@@ -547,12 +548,19 @@
     }
     return '';
   }
-  function eventOrder(a,b){return a.createdAt-b.createdAt||(a.revision??a.sequence)-(b.revision??b.sequence);}
-  function timeline(table,report){
+  function orderedEvents(events){
+    // Choose one policy for the whole collection; pairwise legacy fallbacks
+    // could make a mixed collection's comparison non-transitive.
+    const modern=events.every(event=>Number.isSafeInteger(event.revision)&&event.revision>0);
+    const compare=modern?(a,b)=>a.revision-b.revision:
+      (a,b)=>a.createdAt-b.createdAt||(a.revision??a.sequence)-(b.revision??b.sequence);
+    return events.slice().sort(compare);
+  }
+  function timeline(table,report,order){
     const history=table.records||[];
     const records=report.rows.map(x=>({r:x.record,comment:x.primary}));
     const moments=(table.moments||[]).map(r=>({r,comment:r.kind==='stop'?null:root.PipCaptions.forMoment(r,{history:table.moments||[]}).primary}));
-    const events=[...records,...moments].sort((a,b)=>eventOrder(a.r,b.r));
+    const events=[...records,...moments].sort((a,b)=>order.get(a.r.id)-order.get(b.r.id));
     if(!events.length)return '<div class="journal-empty-new">—</div>';
     return '<ol class="game-timeline">'+events.map(({r,comment},i)=>{
       if(r.kind==='stop')return '<li id="moment-'+esc(r.id)+'" tabindex="-1" class="game-event is-stop"><div class="event-mark">'+String(i+1).padStart(2,'0')+'</div><div class="event-content"><div class="event-source">'+esc(stopSources[r.mode]||r.mode||'')+' · '+esc(outcomeDetail(r))+'</div></div></li>';
@@ -588,12 +596,16 @@
       return '<article class="strategy-pattern">'+caption(item.caption)+'<div class="pattern-foot strategy-evidence-foot">'+frequencyHint(item,recordMap)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>';
     }).join('')+'</div></details>';
   }
+  function overviewHeading(kind){
+    const symbol=kind==='Strategy'?'<path d="M9 33c8 0 8-18 16-18s8 18 16 18M9 33l7-2M9 33l3-7"/><circle cx="9" cy="33" r="3"/><circle cx="25" cy="15" r="3"/><circle cx="41" cy="33" r="3"/>':'<path d="M12 8h24l9 12-21 22L3 20zM3 20h42M12 8l6 12 6 22 6-22 6-12M18 20l6-12 6 12"/>';
+    return '<div class="overview-heading"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48">'+symbol+'</svg></div><span>'+kind+'</span></div>';
+  }
   function strategyCard(strategy,recordMap){
     const main=strategy.highlights?.[0],hasCaption=!!main,group=main?.pattern.group||'unread';
     const foot=main?'<div class="overview-foot strategy-evidence-foot">'+frequencyHint(main,recordMap)+recordLink(main.recordId,'查看最近一次','最近一次')+'</div>':'';
     const others=(strategy.highlights||[]).slice(1);
     const highlights=others.length?'<div class="strategy-highlights">'+others.map(item=>'<article class="strategy-highlight">'+caption(item.caption)+'<div class="strategy-highlight-foot strategy-evidence-foot">'+frequencyHint(item,recordMap)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>').join('')+'</div>':'';
-    return '<section class="session-strategy overview-card'+(hasCaption?'':' is-empty')+'" data-strategy="'+esc(group)+'" aria-label="整局策略评价"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33c8 0 8-18 16-18s8 18 16 18M9 33l7-2M9 33l3-7"/><circle cx="9" cy="33" r="3"/><circle cx="25" cy="15" r="3"/><circle cx="41" cy="33" r="3"/></svg></div><div class="overview-reading">'+(main?caption(main.caption,'caption-hero'):'<p class="overview-placeholder" aria-label="尚无整体评语">—</p>')+'</div>'+foot+highlights+(hasCaption?strategyDetails(strategy,recordMap):'')+'</section>';
+    return '<section class="session-strategy overview-card'+(hasCaption?'':' is-empty')+'" data-strategy="'+esc(group)+'" aria-label="整局策略评价">'+overviewHeading('Strategy')+'<div class="overview-reading">'+(main?caption(main.caption,'caption-hero'):'<p class="overview-placeholder" aria-label="尚无整体评语">—</p>')+'</div>'+foot+highlights+(hasCaption?strategyDetails(strategy,recordMap):'')+'</section>';
   }
   function rarityLegend(){
     const tiers=root.PipSessionInsights?.tiers;if(!tiers)return '';
@@ -601,9 +613,9 @@
   }
   function rarestCard(analysis,records,moments=[]){
     const rarest=analysis.rarest;
-    if(!rarest)return '<section class="rarest-card overview-card is-empty" aria-label="本局最罕见的结果"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 8h24l9 12-21 22L3 20zM3 20h42M12 8l6 12 6 22 6-22 6-12M18 20l6-12 6 12"/></svg></div><div class="overview-reading"><p class="overview-placeholder" aria-label="尚无有概率依据的结果">—</p></div>'+rarityLegend()+'</section>';
+    if(!rarest)return '<section class="rarest-card overview-card is-empty" aria-label="本局最罕见的结果">'+overviewHeading('Rarest')+'<div class="overview-reading"><p class="overview-placeholder" aria-label="尚无有概率依据的结果">—</p></div>'+rarityLegend()+'</section>';
     const r=rarest.record,odds=rarest.odds,reading=root.PipCaptions.forRecord(r,{history:records,moments}).primary;
-    return '<section class="rarest-card overview-card'+(r.kind==='bust'?' is-bust':'')+'"'+rarityAttribute(odds.tier)+' aria-label="本局最罕见的结果">'+resultReading(r,reading,odds,{size:'caption-hero',overview:true})+'<div class="overview-foot">'+recordLink(r.id)+'</div>'+rarityLegend()+'</section>';
+    return '<section class="rarest-card overview-card'+(r.kind==='bust'?' is-bust':'')+'"'+rarityAttribute(odds.tier)+' aria-label="本局最罕见的结果">'+overviewHeading('Rarest')+resultReading(r,reading,odds,{size:'caption-hero',overview:true})+'<div class="overview-foot">'+recordLink(r.id)+'</div>'+rarityLegend()+'</section>';
   }
   function achievements(items){
     if(!items?.length)return '';
@@ -614,15 +626,66 @@
     }).join('')+'</div></section>';
   }
   function renderJournal(table){
-    closeGloss();
+    closeGloss();clearJournalReturn();
     const report=root.PipCaptions.review(table),summary=api.game.summarize(table),ended=!!table.endedAt,records=table.records||[];
     const analysis=root.PipSessionInsights?.analyze(table)||{rarest:null,qualifiedCount:0,strategy:{patterns:[],facets:[]},achievements:[]};
-    const order=new Map([...records,...(table.moments||[])].sort(eventOrder).map((record,index)=>[record.id,index+1]));
+    const order=new Map(orderedEvents([...records,...(table.moments||[])]).map((record,index)=>[record.id,index+1]));
     const recordMap=new Map(records.map(record=>[record.id,String(order.get(record.id)).padStart(2,'0')+' · '+(record.source||'Action')]));
     $('journalTitle').textContent=ended?'这一局':'本局';
     $('journalDate').textContent=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}).format(new Date(table.startedAt));
-    $('journalContent').innerHTML='<div class="session-overview">'+strategyCard(analysis.strategy,recordMap)+rarestCard(analysis,records,table.moments||[])+'</div><dl class="game-totals"><div><dt>Score</dt><dd>'+summary.scored+'<small>／6</small></dd></div><div><dt>Bones</dt><dd>'+table.bones+'</dd></div><div><dt>BUST</dt><dd>'+summary.busts+'</dd></div></dl>'+achievements(analysis.achievements)+'<section class="session-actions" aria-labelledby="actionsTitle"><div class="section-heading"><h3 id="actionsTitle">Action</h3><span>'+((table.records||[]).length+(table.moments||[]).length)+' 次记录</span></div>'+timeline(table,report)+'</section>';
+    $('journalContent').innerHTML='<div class="session-overview">'+strategyCard(analysis.strategy,recordMap)+rarestCard(analysis,records,table.moments||[])+'</div><dl class="game-totals"><div><dt>Score</dt><dd>'+summary.scored+'<small>／6</small></dd></div><div><dt>Bones</dt><dd>'+table.bones+'</dd></div><div><dt>BUST</dt><dd>'+summary.busts+'</dd></div></dl>'+achievements(analysis.achievements)+'<section class="session-actions" aria-labelledby="actionsTitle"><div class="section-heading"><h3 id="actionsTitle">Action</h3><span>'+((table.records||[]).length+(table.moments||[]).length)+' 次记录</span></div>'+timeline(table,report,order)+'</section>';
     $('journalFinish').hidden=ended;$('resumeSession').hidden=!ended;$('newSession').hidden=!ended;$('journalBack').textContent=ended?'返回桌面':'继续游玩';
+    updateJournalOffsets();
+  }
+  function clearJournalReturn(){
+    journalReturn=null;
+    const button=$('journalReturn');if(button)button.hidden=true;
+  }
+  function updateJournalOffsets(){
+    const journal=$('journalDialog');if(!journal?.style)return;
+    for(const [selector,variable] of [['.dialog-header','--journal-header-offset'],['.journal-footer','--journal-footer-offset']]){
+      const height=journal.querySelector(selector)?.getBoundingClientRect?.().height;
+      if(Number.isFinite(height))journal.style.setProperty(variable,height+'px');
+    }
+  }
+  function returnToJournalSource(){
+    const previous=journalReturn;clearJournalReturn();
+    if(!previous?.source.isConnected)return;
+    closeGloss();
+    for(let node=previous.source.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+    $('journalContent').querySelectorAll('.is-highlighted').forEach(item=>item.classList.remove('is-highlighted'));
+    updateJournalOffsets();
+    previous.source.focus({preventScroll:true});
+    const journal=$('journalDialog');
+    if(journal.scrollTo)journal.scrollTo({top:previous.scrollTop,behavior:'instant'});
+    else journal.scrollTop=previous.scrollTop;
+  }
+  function jumpToRecord(event){
+    const source=event.target.closest('button[data-see-record]');if(!source)return;
+    const target=$('moment-'+source.dataset.seeRecord);if(!target)return;
+    journalReturn={source,scrollTop:$('journalDialog').scrollTop};
+    const back=$('journalReturn');if(back)back.hidden=false;
+    closeGloss();const details=target.querySelector('details');if(details)details.open=true;
+    $('journalContent').querySelectorAll('.is-highlighted').forEach(item=>item.classList.remove('is-highlighted'));
+    target.classList.add('is-highlighted');
+    updateJournalOffsets();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:root.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'});
+  }
+  function initJournalNavigation(){
+    const journal=$('journalDialog'),back=$('journalReturn');
+    if(back)back.onclick=returnToJournalSource;
+    journal.addEventListener('close',clearJournalReturn);
+    $('journalContent').addEventListener('click',jumpToRecord);
+    journalObserver?.disconnect();
+    if(typeof root.ResizeObserver==='function'){
+      journalObserver=new root.ResizeObserver(updateJournalOffsets);
+      for(const selector of ['.dialog-header','.journal-footer']){
+        const element=journal.querySelector(selector);if(element)journalObserver.observe(element);
+      }
+    }
+    root.addEventListener('resize',updateJournalOffsets);
+    updateJournalOffsets();
   }
   function renderPlan(mode,distribution){
     const target=$(mode==='normal'?'rollChoice':'actionChoice');if(!target)return;
@@ -709,6 +772,7 @@
   function init(options){
     api=options;
     initGlosses();
+    initJournalNavigation();
     document.body.insertAdjacentHTML('beforeend','<dialog id="receiptDialog" class="game-dialog receipt-dialog" aria-labelledby="receiptTitle"><div class="dialog-header"><div><small id="receiptSource"></small><h2 id="receiptTitle"></h2></div><button type="button" class="icon-button" id="receiptClose" aria-label="返回桌面">×</button></div><div id="receiptBody" class="dialog-body"></div><div class="dialog-footer"><button type="button" class="secondary-button" id="receiptJournal">查看本局</button><button type="button" class="primary-button" id="receiptContinue">继续</button></div></dialog><dialog id="preludeDialog" class="game-dialog" aria-labelledby="preludeTitle"><div class="dialog-header"><h2 id="preludeTitle"></h2><button type="button" class="icon-button" id="preludeClose" aria-label="取消准备">×</button></div><div class="dialog-body" id="preludeBody"></div><div class="dialog-footer"><p id="preludeStatus" class="prelude-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="secondary-button" id="cancelPrelude">取消</button><button type="button" class="primary-button" id="confirmPrelude" aria-describedby="preludeStatus">记下，准备投骰</button></div></dialog>');
     $('receiptClose').onclick=$('receiptContinue').onclick=()=>api.close($('receiptDialog'));
     $('receiptDialog').addEventListener('cancel',event=>{event.preventDefault();api.close($('receiptDialog'));});
@@ -718,7 +782,6 @@
     $('preludeDialog').addEventListener('cancel',event=>{event.preventDefault();api.close($('preludeDialog'));});
     $('confirmPrelude').onclick=()=>{const mode=$('preludeDialog').dataset.mode;if(api.ensureAction?.(mode)===false){api.close($('preludeDialog'));return;}const ok=mode==='trot'?api.change('Trot 移动骰子',s=>api.game.prepareTrot(s,selectedFrom,selectedTo)):api.change('Howl 添狗牌',s=>api.game.prepareHowl(s,howlFaces,api.pose(howlFaces)));if(ok){api.close($('preludeDialog'));focusPreparedAction();}};
     $('preludeBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const mode=$('preludeDialog').dataset.mode;if(b.dataset.phase){const ref={dogId:b.dataset.moveDog,slot:Number(b.dataset.moveSlot)};if(b.dataset.phase==='from')selectedFrom=ref;else selectedTo=ref;}if(b.dataset.howlFace)howlFaces.push(Number(b.dataset.howlFace));if(b.dataset.removeHowl!==undefined)howlFaces.splice(Number(b.dataset.removeHowl),1);renderPreparationDialog(mode,b);});
-    $('journalContent').addEventListener('click',e=>{const b=e.target.closest('button[data-see-record]');if(!b)return;const target=$('moment-'+b.dataset.seeRecord);if(!target)return;closeGloss();const details=target.querySelector('details');if(details)details.open=true;$('journalContent').querySelectorAll('.is-highlighted').forEach(item=>item.classList.remove('is-highlighted'));target.classList.add('is-highlighted');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:root.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'});});
     $('observedDetails').addEventListener('change',e=>{const p=api.pending();if(!p)return;if(e.target.id==='observedTrack')p.observedTrack=e.target.value;if(e.target.id==='observedSingle')p.observedSingle=e.target.value;if(e.target.id==='observedReturn')p.observedReturn=e.target.checked;});
     $('fullRecording').onclick=()=>{if(api.change('从开局开始记录',s=>api.game.beginFullRecording(s),'已开始从开局完整记录'))renderRecording();};
   }

@@ -2,7 +2,7 @@
 
 *A little company at the table.*
 
-**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.10)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
+**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.11)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
 
 A free, unofficial companion for **Spots**. Match your dog cards and Yard, explore the odds of your next move, and keep a small journal of your game.
 
@@ -16,7 +16,7 @@ A free, unofficial companion for **Spots**. Match your dog cards and Yard, explo
 
 ## A small journal, with character
 
-- **The whole game in one panel.** Overall readings and the rarest result sit above **Achievement** and **Action**. An arrow takes you to the relevant step.
+- **The whole game in one panel.** **Strategy** and **Rarest** sit above **Achievement** and **Action**. Open a supporting step, then use **Back** to return to the same reading.
 - **145 captions, matched to the moment.** Choices, outcomes and longer sequences have their own conditions. Each strategy's evidence disclosure explains its frequency and links to every matching Action.
 - **Room for the words.** Short source notes open in compact white bubbles, only where a phrase needs context.
 - **Quiet materials.** Fine borders, subtle surfaces and a soft sheen distinguish rarity. Possible outcomes keep the same visual weight, including **0** and **5+**.
