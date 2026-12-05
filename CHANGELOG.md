@@ -1,5 +1,16 @@
 # Release notes
 
+## [1.0.10] — 2026-12-05
+
+- Added every matching Action to each strategy's evidence disclosure. The links follow that exact caption's supporting records, including earlier matches, and keep the journal's visible step numbers.
+- Fixed repeated progress-loss readings after an earlier scoring round. Losses now belong to the current run between scores; manual corrections and missing steps still break continuous evidence.
+- Separated Bones spent, Bones rewarded and the pool balance when a result both spends and earns Bones.
+- Clarified that a sequence settlement asks for Bones spent in the current segment, and added a receipt hint for required replacement dogs and the next batch.
+- Kept a Dogpile settlement's selected placements when its already-selected source is clicked again.
+- Gave long captions the full card width on narrow screens, strengthened small-text contrast, and clarified selected controls with a fine inset line. Retained the slow 28-second gold surface reflection and 22-second edge glint.
+
+[1.0.10]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.10
+
 ## [1.0.9] — 2026-12-05
 
 - Made strategy conditions and counting scopes discoverable through explicit evidence disclosures, with a labeled link to the latest supporting Action. Smaller screens give each reading and its controls their own rows.

@@ -160,6 +160,18 @@
     logicalFactCache.set(action,result);return result;
   }
   const conserved=f=>f.plan&&f.stock>0&&f.budget===0&&f.boneOK&&f.a.bones>=f.stock;
+  function lossesSinceScore(chain){
+    const scored=chain.at(-1)?.cards.filter(card=>card.scored).map(card=>card.id);
+    let count=0;
+    // An earlier score ends the old run; it must not veto a later run on the
+    // replacement dogs. The verified action chain already owns continuity.
+    for(let index=chain.length-1;index>=0;index--){
+      const row=chain[index];
+      if(!same(row.cards.filter(card=>card.scored).map(card=>card.id),scored))break;
+      if(row.bust&&row.exposed>0)count++;
+    }
+    return count;
+  }
   const sourceFull=f=>f.plan&&f.dogSource?.fromFull;
   const directMove=f=>f.move&&f.move.details?.from&&f.move.details?.to;
   const changedFace=f=>directMove(f)&&f.move.details.from.face!==f.move.details.to.face;
@@ -297,7 +309,7 @@
   rule('R4-068','sequence','late-bones',112,(f,c)=>c.prev?.ordinaryBust&&c.prev.stock===0&&f.resource&&f.gain>0);
   rule('R4-091','sequence','use-reserve',109,(f,c)=>f.plan&&f.spent>0&&c.chain.length>=4&&c.chain.slice(-4,-1).every(conserved));
   rule('R3-088','sequence','rebuild',111,(f,c)=>f.bust&&c.chain.some((x,i)=>i<c.chain.length-1&&x.bust&&x.cards.some(card=>!card.scored&&card.filled.filter(Boolean).length>=3&&f.cards.some(now=>now.id===card.id&&!now.scored&&now.filled.filter(Boolean).length>=3))));
-  rule('R3-089','sequence','rebuild',105,(f,c)=>f.bust&&c.chain.filter(x=>x.bust&&x.exposed>0).length>=2&&c.chain.every(x=>same(x.cards.filter(y=>y.scored).map(y=>y.id),c.chain[0].cards.filter(y=>y.scored).map(y=>y.id))));
+  rule('R3-089','sequence','rebuild',105,(f,c)=>f.bust&&lossesSinceScore(c.chain)>=2);
   rule('R3-096','sequence','reopen-again',113,(f,c)=>!!f.dogSource?.exact&&f.dogSource.fromFull&&c.chain.slice(0,-1).some(x=>x.dogSource?.fromFull&&x.dogSource.exact?.dogId===f.dogSource.exact.dogId));
   rule('R3-036','sequence','first',110,(f,c)=>f.safe&&f.r.recordingFromStart===true&&c.all.filter(x=>rolls.has(x.calculationSnapshot?.mode)).find(x=>x.id===f.r.id)===c.all.find(x=>rolls.has(x.calculationSnapshot?.mode)));
   rule('R3-058','sequence','first',110,(f,c)=>f.ordinaryBust&&f.r.recordingFromStart===true&&c.all.find(x=>rolls.has(x.calculationSnapshot?.mode))?.id===f.r.id);

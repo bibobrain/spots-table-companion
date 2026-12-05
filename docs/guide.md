@@ -18,7 +18,7 @@ Three different counts appear in the player:
 
 Open **判定依据** beside a strategy count to see its condition and opportunity scope. Each reading has its own denominator. The journal can show up to three supported readings from different dimensions, with further matches available in the same panel.
 
-The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. The **最近一次** link opens the **most recent supporting Action**; earlier steps remain in the Action timeline. A higher fraction across two different opportunity sets does not rank which strategy is better.
+The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. Inside **判定依据**, **命中记录** links to every matching Action by its journal step number and Action name. For a continuous reading, these are the steps where its condition became true; the earlier steps that led to it remain in the timeline. The separate **最近一次** link opens the most recent match. A higher fraction across two different opportunity sets does not rank which strategy is better.
 
 The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability fill and reward buttons are omitted; tiny positive outcomes remain available. A manual BUST can still record what happened outside the modeled safe paths, but receives no comparable outcome probability or rarity award. Deterministic placements do not receive an invented random probability.
 
@@ -32,6 +32,8 @@ The **5+** result combines all qualifying counts above four. The recorded event 
 | Named Action choices | The relevant Action's verifiable opportunities. Explicit Fetch targets and Guard calls exclude automatic selections. Retrieve's fixed placement and continuation count as one choice. |
 
 Continuous readings also require adjacent, verifiable actions on a continuing board. Repeatedly selecting just one extra batch requires at least three adjacent actions of the same type; the matching actions in that run each count once. The separate reading for repeatedly holding Bones starts counting at the third consecutive qualifying choice. A correction, omitted step or unverifiable continuation can break these runs.
+
+The repeated progress-loss reading counts BUSTs that actually lost unscored placements within the current run between scores. An earlier scoring round does not prevent a later run from qualifying, and losses from opposite sides of a score are not combined. A BUST on an empty board is not a progress loss.
 
 ### Rarity
 
@@ -55,7 +57,9 @@ The unique **23H59M60S** Achievement appears only after a verified result with *
 
 The settlement footer names the next missing detail: a source die, completed batch, actual Bones, filled spaces or buried faces. Once those details match the selected outcome, it shows what will be recorded. Cancelling leaves the table and selected budget unchanged.
 
-At a scoring checkpoint within a sequence, record the batch actually completed and the Bones already spent. The remaining selection stays available for the continuation. Changing it for the next stage does not alter the earlier budget, spending or probability.
+At a scoring checkpoint within a sequence, record the batch actually completed and the Bones spent **in this segment**. The input names the relevant batch or batch range. If the first segment spent 1 Bone and the second segment spent another 1, enter 1 for the second segment. The remaining selection stays available for the continuation. Changing it for the next stage does not alter the earlier budget, spending or probability.
+
+When a recorded result both spends and earns Bones, its receipt and journal details list **用骨** (spent), **奖励** (rewarded) and **库存** (pool balance) separately. For example, starting with 3, spending 1 and earning 2 ends at 4; the receipt shows all three facts.
 
 The displayed plan probability describes an outcome category under the selected policy. It does not describe the chance of spending exactly a particular number of Bones. A result outside that policy's supported paths is excluded from rarity comparisons. A stage that stops to score has its own probability; later stages require the actual replacement cards before calculation can continue.
 
@@ -78,6 +82,8 @@ When an action continues after scoring, enter one actual replacement dog for eac
 A sequence split by scoring still counts as **one logical action choice**. Each observed segment keeps its own outcome and stage probability. Retrieve's fixed placement and later throw likewise belong to one choice; a purely fixed placement is not counted as a throw.
 
 After required replacement cards are entered, an optional sequence can stop at its actual completed batch. Bolt's remaining dice must still fit the current paw bonus. Stopping does not add a throw or a new probability. Undo returns to the unfinished sequence.
+
+The current receipt names any replacement dogs still required and the next batch's dice when known. If that continuation allows stopping, the hint says so. **继续** closes the receipt and returns to the current table; it does not record another throw.
 
 Browsing another Action does not cancel required preparation or a continuation. When recording the next step, the player returns to the pending action. This prevents repeating Howl's draw, Trot's move or Retrieve's fixed placement.
 

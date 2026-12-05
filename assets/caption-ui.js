@@ -384,8 +384,13 @@
     if(!r.beforeBoard||!r.afterBoard)return '';
     const b=r.beforeBoard,a=r.afterBoard,rows=[];
     if(b.yard!==a.yard)rows.push('<div><dt>Yard</dt><dd>'+b.yard+' <span>→</span> '+a.yard+'</dd></div>');
-    if(b.bones!==a.bones)rows.push('<div><dt>骨头</dt><dd>'+b.bones+' <span>→</span> '+a.bones+'</dd></div>');
-    else if(Number.isSafeInteger(r.bonesSpent)&&r.bonesSpent>0&&r.rewardBones===r.bonesSpent)rows.push('<div><dt>骨头</dt><dd>−'+r.bonesSpent+' <span>/</span> +'+r.rewardBones+'</dd></div>');
+    const splitBones=Number.isSafeInteger(r.bonesSpent)&&r.bonesSpent>0&&Number.isSafeInteger(r.rewardBones)&&r.rewardBones>0&&
+      b.bones-r.bonesSpent+r.rewardBones===a.bones;
+    if(splitBones){
+      rows.push('<div><dt>用骨</dt><dd>−'+r.bonesSpent+' <small>根</small></dd></div>');
+      rows.push('<div><dt>奖励</dt><dd>+'+r.rewardBones+' <small>根</small></dd></div>');
+      rows.push('<div><dt>库存</dt><dd>'+b.bones+' <span>→</span> '+a.bones+'</dd></div>');
+    }else if(b.bones!==a.bones)rows.push('<div><dt>骨头</dt><dd>'+b.bones+' <span>→</span> '+a.bones+'</dd></div>');
     const beforeScore=b.cards.filter(c=>c.scored).length,afterScore=a.cards.filter(c=>c.scored).length;
     if(beforeScore!==afterScore)rows.push('<div><dt>已计分</dt><dd>'+afterScore+' <small>／6</small></dd></div>');
     return rows.length?'<dl class="receipt-numbers">'+rows.join('')+'</dl>':'';
@@ -427,6 +432,18 @@
     const copy=item||detail?'<div class="result-copy">'+caption(item,size)+(detail?'<p class="result-detail">'+esc(detail)+'</p>':'')+'</div>':'';
     return '<div class="result-reading'+(compact?' is-compact':'')+(overview?' is-overview':'')+(r.kind==='bust'?' is-bust':'')+(!qualified?' is-unrated':'')+(!copy?' is-odds-only':'')+'"'+(qualified?rarityAttribute(info.tier):'')+'>'+countMark(info)+copy+odds+'</div>';
   }
+  function receiptNext(record,table){
+    const waiting=api.game?.pendingAction?.(table);
+    if(!waiting)return '';
+    const checkpoint=table.records?.find(item=>item.id===waiting.recordId),lastMoment=table.moments?.at(-1);
+    const currentRefill=lastMoment?.id===record.id&&lastMoment.kind==='draw'&&lastMoment.mode==='refill'&&lastMoment.revision>checkpoint?.revision;
+    if(waiting.recordId!==record.id&&!currentRefill)return '';
+    const left=waiting.refillRemaining,end=waiting.end,dice=waiting.stages?.[end];
+    if(!Number.isSafeInteger(left)||left<0||!Number.isSafeInteger(end)||end<0||!Number.isSafeInteger(dice)||dice<1)return '';
+    const next=waiting.mode==='retrieve'?'续掷 '+dice+' 颗骰子':waiting.kind==='preparation'?'投 '+dice+' 颗骰子':'继续第 '+(end+1)+' 批（'+dice+' 颗）';
+    const text=(left?'还需补 '+left+' 只狗。补齐后':'')+(waiting.canStop?'可':'')+next+(waiting.canStop?'，或停手。':'。');
+    return '<p class="receipt-next" role="status">'+esc(text)+'</p>';
+  }
   function receipt(record,table){
     closeGloss();
     const isMoment=['score','move','draw','skip','stop'].includes(record.kind);
@@ -438,7 +455,7 @@
     $('receiptSource').textContent=record.source||({score:'Score',trot:'Trot',howl:'Howl'})[record.mode]||stopSources[record.mode]||'';
     const autoScored=record.scoringPolicy==='all-dogs-automatic'?record.autoScoredDogIds:record.details?.scoringPolicy==='all-dogs-automatic'?record.details.autoScoredDogIds:null;
     const scoreNotice=autoScored?.length?'<div class="receipt-scored" role="status"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 17 5 5L25 9M7 5v6M4 8h6M26 23v5M23.5 25.5h5"/></svg><span>全部狗狗已记分</span></div>':'';
-    $('receiptBody').innerHTML=resultReading(record,review.primary,odds,{size:'caption-large',omitOutcome:true})+(record.kind==='draw'&&record.mode==='refill'?momentDetail(record):'')+scoreNotice+metrics(record);
+    $('receiptBody').innerHTML=resultReading(record,review.primary,odds,{size:'caption-large',omitOutcome:true})+(record.kind==='draw'&&record.mode==='refill'?momentDetail(record):'')+scoreNotice+metrics(record)+receiptNext(record,table);
     $('receiptContinue').textContent='继续';
     $('receiptContinue').onclick=()=>api.close($('receiptDialog'));
     api.open($('receiptDialog'));
@@ -530,11 +547,12 @@
     }
     return '';
   }
+  function eventOrder(a,b){return a.createdAt-b.createdAt||(a.revision??a.sequence)-(b.revision??b.sequence);}
   function timeline(table,report){
     const history=table.records||[];
     const records=report.rows.map(x=>({r:x.record,comment:x.primary}));
     const moments=(table.moments||[]).map(r=>({r,comment:r.kind==='stop'?null:root.PipCaptions.forMoment(r,{history:table.moments||[]}).primary}));
-    const events=[...records,...moments].sort((a,b)=>a.r.createdAt-b.r.createdAt||(a.r.revision??a.r.sequence)-(b.r.revision??b.r.sequence));
+    const events=[...records,...moments].sort((a,b)=>eventOrder(a.r,b.r));
     if(!events.length)return '<div class="journal-empty-new">—</div>';
     return '<ol class="game-timeline">'+events.map(({r,comment},i)=>{
       if(r.kind==='stop')return '<li id="moment-'+esc(r.id)+'" tabindex="-1" class="game-event is-stop"><div class="event-mark">'+String(i+1).padStart(2,'0')+'</div><div class="event-content"><div class="event-source">'+esc(stopSources[r.mode]||r.mode||'')+' · '+esc(outcomeDetail(r))+'</div></div></li>';
@@ -549,25 +567,33 @@
   function strategyFrequency(reading){
     return reading.occurrences+' / '+reading.eligibleCount+' 次';
   }
-  function frequencyHint(reading){
-    const label=strategyFrequency(reading),note=reading.frequencyHint;
-    if(typeof note!=='string'||!note.trim())return '<span class="strategy-frequency">'+esc(label)+'</span>';
-    return '<details class="strategy-evidence"><summary><span class="strategy-frequency">'+esc(label)+'</span><span class="strategy-evidence-label">判定依据</span></summary><div class="strategy-evidence-body"><p>'+esc(note)+'</p></div></details>';
+  function strategyMatches(reading,recordMap){
+    if(!Array.isArray(reading.supportingRecordIds))return '';
+    const ids=[...new Set(reading.supportingRecordIds)].filter(id=>recordMap.has(id));
+    if(!ids.length)return '';
+    return '<div class="strategy-matches"><p class="strategy-matches-title">命中记录</p><div class="strategy-match-links">'+ids.map(id=>{
+      const label=recordMap.get(id);return recordLink(id,'查看命中记录 '+label,label);
+    }).join('')+'</div></div>';
   }
-  function strategyDetails(strategy){
+  function frequencyHint(reading,recordMap){
+    const label=strategyFrequency(reading),note=typeof reading.frequencyHint==='string'?reading.frequencyHint.trim():'',matches=strategyMatches(reading,recordMap);
+    if(!note&&!matches)return '<span class="strategy-frequency">'+esc(label)+'</span>';
+    return '<details class="strategy-evidence"><summary><span class="strategy-frequency">'+esc(label)+'</span><span class="strategy-evidence-label">判定依据</span></summary><div class="strategy-evidence-body">'+(note?'<p>'+esc(note)+'</p>':'')+matches+'</div></details>';
+  }
+  function strategyDetails(strategy,recordMap){
     const seen=new Set((strategy.highlights||[]).map(item=>item.caption.id));
     const readings=(strategy.readings||[]).filter(item=>{if(seen.has(item.caption.id))return false;seen.add(item.caption.id);return true;});
     if(!readings.length)return '';
     return '<details class="strategy-details"><summary>更多策略 · '+readings.length+' 项</summary><div class="strategy-patterns">'+readings.map(item=>{
-      return '<article class="strategy-pattern">'+caption(item.caption)+'<div class="pattern-foot strategy-evidence-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>';
+      return '<article class="strategy-pattern">'+caption(item.caption)+'<div class="pattern-foot strategy-evidence-foot">'+frequencyHint(item,recordMap)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>';
     }).join('')+'</div></details>';
   }
-  function strategyCard(strategy,records){
+  function strategyCard(strategy,recordMap){
     const main=strategy.highlights?.[0],hasCaption=!!main,group=main?.pattern.group||'unread';
-    const foot=main?'<div class="overview-foot strategy-evidence-foot">'+frequencyHint(main)+recordLink(main.recordId,'查看最近一次','最近一次')+'</div>':'';
+    const foot=main?'<div class="overview-foot strategy-evidence-foot">'+frequencyHint(main,recordMap)+recordLink(main.recordId,'查看最近一次','最近一次')+'</div>':'';
     const others=(strategy.highlights||[]).slice(1);
-    const highlights=others.length?'<div class="strategy-highlights">'+others.map(item=>'<article class="strategy-highlight">'+caption(item.caption)+'<div class="strategy-highlight-foot strategy-evidence-foot">'+frequencyHint(item)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>').join('')+'</div>':'';
-    return '<section class="session-strategy overview-card'+(hasCaption?'':' is-empty')+'" data-strategy="'+esc(group)+'" aria-label="整局策略评价"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33c8 0 8-18 16-18s8 18 16 18M9 33l7-2M9 33l3-7"/><circle cx="9" cy="33" r="3"/><circle cx="25" cy="15" r="3"/><circle cx="41" cy="33" r="3"/></svg></div><div class="overview-reading">'+(main?caption(main.caption,'caption-hero'):'<p class="overview-placeholder" aria-label="尚无整体评语">—</p>')+'</div>'+foot+highlights+(hasCaption?strategyDetails(strategy):'')+'</section>';
+    const highlights=others.length?'<div class="strategy-highlights">'+others.map(item=>'<article class="strategy-highlight">'+caption(item.caption)+'<div class="strategy-highlight-foot strategy-evidence-foot">'+frequencyHint(item,recordMap)+recordLink(item.recordId,'查看最近一次','最近一次')+'</div></article>').join('')+'</div>':'';
+    return '<section class="session-strategy overview-card'+(hasCaption?'':' is-empty')+'" data-strategy="'+esc(group)+'" aria-label="整局策略评价"><div class="overview-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33c8 0 8-18 16-18s8 18 16 18M9 33l7-2M9 33l3-7"/><circle cx="9" cy="33" r="3"/><circle cx="25" cy="15" r="3"/><circle cx="41" cy="33" r="3"/></svg></div><div class="overview-reading">'+(main?caption(main.caption,'caption-hero'):'<p class="overview-placeholder" aria-label="尚无整体评语">—</p>')+'</div>'+foot+highlights+(hasCaption?strategyDetails(strategy,recordMap):'')+'</section>';
   }
   function rarityLegend(){
     const tiers=root.PipSessionInsights?.tiers;if(!tiers)return '';
@@ -591,9 +617,11 @@
     closeGloss();
     const report=root.PipCaptions.review(table),summary=api.game.summarize(table),ended=!!table.endedAt,records=table.records||[];
     const analysis=root.PipSessionInsights?.analyze(table)||{rarest:null,qualifiedCount:0,strategy:{patterns:[],facets:[]},achievements:[]};
+    const order=new Map([...records,...(table.moments||[])].sort(eventOrder).map((record,index)=>[record.id,index+1]));
+    const recordMap=new Map(records.map(record=>[record.id,String(order.get(record.id)).padStart(2,'0')+' · '+(record.source||'Action')]));
     $('journalTitle').textContent=ended?'这一局':'本局';
     $('journalDate').textContent=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}).format(new Date(table.startedAt));
-    $('journalContent').innerHTML='<div class="session-overview">'+strategyCard(analysis.strategy,records)+rarestCard(analysis,records,table.moments||[])+'</div><dl class="game-totals"><div><dt>Score</dt><dd>'+summary.scored+'<small>／6</small></dd></div><div><dt>Bones</dt><dd>'+table.bones+'</dd></div><div><dt>BUST</dt><dd>'+summary.busts+'</dd></div></dl>'+achievements(analysis.achievements)+'<section class="session-actions" aria-labelledby="actionsTitle"><div class="section-heading"><h3 id="actionsTitle">Action</h3><span>'+((table.records||[]).length+(table.moments||[]).length)+' 次记录</span></div>'+timeline(table,report)+'</section>';
+    $('journalContent').innerHTML='<div class="session-overview">'+strategyCard(analysis.strategy,recordMap)+rarestCard(analysis,records,table.moments||[])+'</div><dl class="game-totals"><div><dt>Score</dt><dd>'+summary.scored+'<small>／6</small></dd></div><div><dt>Bones</dt><dd>'+table.bones+'</dd></div><div><dt>BUST</dt><dd>'+summary.busts+'</dd></div></dl>'+achievements(analysis.achievements)+'<section class="session-actions" aria-labelledby="actionsTitle"><div class="section-heading"><h3 id="actionsTitle">Action</h3><span>'+((table.records||[]).length+(table.moments||[]).length)+' 次记录</span></div>'+timeline(table,report)+'</section>';
     $('journalFinish').hidden=ended;$('resumeSession').hidden=!ended;$('newSession').hidden=!ended;$('journalBack').textContent=ended?'返回桌面':'继续游玩';
   }
   function renderPlan(mode,distribution){
