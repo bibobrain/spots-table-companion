@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const Strategy = require('../assets/journal-strategy.js');
 const Game = require('../assets/game-model.js');
+const Settlement = require('../assets/settlement-model.js');
 
 let number = 0;
 function check(name, run) { run(); number++; console.log('ok ' + number + ' - ' + name); }
@@ -280,6 +281,8 @@ check('the actual calculator produces supported risk, reward and unknown-boundar
   const core = html.slice(html.indexOf('function getNeed(){'), html.indexOf('function percent(')) +
     html.slice(html.indexOf('function sumNeed(a)'), html.indexOf('function paintMetric('));
   const context = {
+    Game, PipSettlement: Settlement,
+    table: Game.amend(Game.addDog(Game.newGame(1000), [1]), { dice: 1, yardDice: [1, 6] }),
     params: { supply: -1, source: 'none', walkExtra: 1 },
     dogs: 1, spots: [[1, 0, 0, 0, 0, 0]], dice: 1, yard: 7, bones: 0
   };
@@ -292,6 +295,7 @@ check('the actual calculator produces supported risk, reward and unknown-boundar
   assert.ok(Math.abs(Strategy.riskOf(r) - 5 / 6) < 1e-12);
   assert.equal(Strategy.summarize([r]).key, 'bold');
   context.yard = 0;
+  context.table = Game.amend(context.table, { yardDice: [] });
   const reward = context.playDeadBurial(0, 0);
   assert.equal(Strategy.riskOf({ kind: 'reward', bucket: '5+',
     probability: reward.fills.slice(5).reduce((a, b) => a + b, 0),

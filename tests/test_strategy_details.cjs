@@ -272,10 +272,16 @@ test('two or more dice concentrated on one dog differ from spread placement and 
  const mismatch=concentrated();mismatch.actualFilled=3;
  for(const record of [duplicate,mismatch])assert.ok(!byId(S.inspect([record]),'focused-placement'));
 });
-test('multiple completions require at least two newly full unscored dogs in the same record',()=>{
+test('multiple completions require two newly completed dogs with exact automatic or legacy scoring evidence',()=>{
  const item=byId(S.inspect([finishTwo()]),'multi-dogs-completed');
  assert.equal(item.count,1);assert.equal(item.facts.completedTransitions,'2');assert.equal(item.facts.dogsMin,2);assert.equal(item.facts.countsScore,false);
- assert.ok(item.basis.includes('尚未计分'));
+ assert.ok(item.basis.includes('同一次结算中填满'));
+ const automatic=finishTwo();automatic.afterBoard.cards.forEach(c=>{c.scored=true;});
+ automatic.autoScoredDogIds=automatic.afterBoard.cards.map(c=>c.id);
+ assert.equal(byId(S.inspect([automatic]),'multi-dogs-completed').facts.completedTransitions,'2');
+ for(const ids of [[],[automatic.autoScoredDogIds[0]],[...automatic.autoScoredDogIds,'phantom']]){
+  const forged={...automatic,autoScoredDogIds:ids};assert.ok(!byId(S.inspect([forged]),'multi-dogs-completed'));
+ }
  assert.ok(!byId(S.inspect([roll({id:'one-full-a'}),roll({id:'one-full-b'})]),'multi-dogs-completed'),'two separate one-dog completions are not a simultaneous completion');
  const oldFull=finishTwo();oldFull.beforeBoard.cards[1].filled=[true,true];oldFull.placements.pop();oldFull.actualFilled=1;
  assert.ok(!byId(S.inspect([oldFull]),'multi-dogs-completed'));
@@ -363,7 +369,7 @@ test('the same declared choice has the same assessment after a safe roll or BUST
 test('full and nearly full unscored dogs receive different risk context without judging the outcome',()=>{
  const fullCards=[card('full',[1,2],[true,true]),card('open',[3,4],[false,false])];
  const safe=decision({sourceCards:fullCards,risk:.6}),bust=decision({sourceCards:fullCards,risk:.6,kind:'bust'});
- assert.equal(S.summarize([safe]).focusId,'choice-full-dog-roll');assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
+ assert.equal(S.summarize([safe]).focusId,null);assert.deepEqual(S.summarize([safe]),S.summarize([bust]));
  assert.equal(byId(S.inspect([safe]),'choice-full-dog-roll').facts.fullDogsMin,1);
  const near=decision({sourceCards:[card('near',[1,2,3],[true,true,false])],risk:.6});
  assert.equal(S.summarize([near]).key,'details-only');assert.ok(byId(S.inspect([near]),'choice-near-full-roll'));
@@ -400,7 +406,7 @@ test('stop choices cover each recorded continuation control and remain plans aft
   assert.ok(byId(S.inspect([safe]),'choice-stop'),mode);assert.deepEqual(selectedChoices(safe),selectedChoices(bust));
  }
  const loaded=decision({mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]});
- assert.equal(S.summarize([loaded]).focusId,'choice-stop');
+ assert.equal(S.summarize([loaded]).focusId,null);
  assert.match(byId(S.inspect([loaded]),'choice-stop').basis,/其中1次开始时有未计分进度/);
 });
 test('continuation plans preserve quantities without claiming all batches were executed',()=>{
@@ -408,8 +414,18 @@ test('continuation plans preserve quantities without claiming all batches were e
   const r=decision({mode,params,kind:'bust'}),item=byId(S.inspect([r]),'choice-continue');
   assert.ok(item.basis.includes(word));assert.equal(item.facts.planned,true);
  }
- const unknown=decision({mode:'walk',params:{walkExtra:1}});unknown.calculationSnapshot.distribution.unknown=.1;unknown.calculationSnapshot.distribution.fills[1]-=.1;unknown.probability-=.1;
- assert.ok(!byId(S.inspect([unknown]),'choice-continue'));
+ // This record is a known fill; a different branch requires a new dog card.
+ const knownBranch=decision({mode:'walk',params:{walkExtra:1}});knownBranch.calculationSnapshot.distribution.unknown=.1;knownBranch.calculationSnapshot.distribution.fills[1]-=.1;knownBranch.probability-=.1;
+ const observed=byId(S.inspect([knownBranch]),'choice-continue');
+ assert.ok(observed);assert.equal(observed.facts.planned,true);
+ assert.equal(observed.count,1);assert.equal(observed.eligibleCount,1);
+ assert.equal(S.riskOf(knownBranch),null,'an observed choice does not resolve the whole-plan risk');
+ assert.ok(!byId(S.inspect([knownBranch]),'extension-plans'));
+ assert.ok(!S.inspect([knownBranch]).details.some(item=>item.group==='risk-context'));
+ const corruptMass=copy(knownBranch);corruptMass.calculationSnapshot.distribution.unknown=.2;
+ assert.ok(!byId(S.inspect([corruptMass]),'choice-continue'));
+ const wrongBucket=copy(knownBranch);wrongBucket.probability+=.1;
+ assert.ok(!byId(S.inspect([wrongBucket]),'choice-continue'));
 });
 test('Bolt stops require real paws and describe the selected stopping point even after BUST',()=>{
  const params={paws:2,boltSet:5,boltRolls:3};
@@ -445,9 +461,12 @@ test('Play Dead explains the actual selected destination rather than praising it
   assert.equal(byId(S.inspect([safe]),'choice-playdead-'+target).headlineEligible,target==='bury');
  }
 });
-test('Fetch and Guard describe only explicit, supported preferences',()=>{
+test('Fetch and Guard describe explicit valid preferences, including an unfillable Fetch face',()=>{
  const target=decision({mode:'fetch',params:{fetch:2}});assert.ok(byId(S.inspect([target]),'choice-fetch-target'));
- for(const fetch of [0,6,'2'])assert.ok(!byId(S.inspect([decision({mode:'fetch',params:{fetch}})]),'choice-fetch-target'));
+ const unfillable=byId(S.inspect([decision({mode:'fetch',params:{fetch:6}})]),'choice-fetch-target');
+ assert.ok(unfillable);assert.equal(unfillable.count,1);assert.equal(unfillable.eligibleCount,1);
+ assert.match(unfillable.basis,/对应 0 个空位/);
+ for(const fetch of [0,7,-1,'2'])assert.ok(!byId(S.inspect([decision({mode:'fetch',params:{fetch}})]),'choice-fetch-target'));
  for(const threshold of [1,2])assert.ok(byId(S.inspect([decision({mode:'guard',params:{threshold}})]),'choice-guard-small'));
  assert.ok(byId(S.inspect([decision({mode:'guard',params:{threshold:6}})]),'choice-guard-all'));
  assert.ok(!S.inspect([decision({mode:'guard',params:{threshold:0}})]).details.some(item=>item.id.startsWith('choice-guard-')));
@@ -487,10 +506,10 @@ test('reward net changes remain visible when they add information beyond declare
  assert.equal(S.detailCopy.boneNetLoss,'骨头比之前少了');
 });
 test('choice focus and display recompute after Undo and stay stable across save and record order',()=>{
- const records=[decision({id:'one'}),decision({id:'two',mode:'walk',params:{walkExtra:0},sourceCards:[card('near',[1,2,3],[true,true,false])]})];
+ const records=[decision({id:'one'}),decision({id:'two',mode:'playdead',params:{playdead:'bury'},kind:'reward'})];
  const original=JSON.stringify(records),summary=S.summarize(records);
  assert.deepEqual(summary,S.summarize(copy(records)));assert.deepEqual(summary,S.summarize([...records].reverse()));
- assert.equal(summary.focusId,'choice-stop');assert.equal(S.summarize(records.slice(0,1)).key,'details-only');
+ assert.equal(summary.focusId,'choice-playdead-bury');assert.equal(S.summarize(records.slice(0,1)).key,'details-only');
  assert.ok(byId(S.inspect(records.slice(0,1)),'choice-bones-reserve'));
  assert.equal(JSON.stringify(records),original);
  const report=S.summarizeDetails(records,{limit:4,excludeId:summary.focusId});assert.ok(report.selected.length<=4);assert.equal(new Set(report.selected.map(item=>item.group)).size,report.selected.length);

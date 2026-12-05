@@ -39,6 +39,160 @@
   const policyBudgetOf = p => owns(p, 'policyBudget') ? p.policyBudget :
     owns(p.before, 'actionBones') ? p.before.actionBones : p.before.bones;
   const isPreRollBust = p => p.type === 'bust' && ['retrieve','dig'].includes(p.mode) && p.baseYard > 7;
+  const CHAIN_MODES = new Set(['walk','run','chase','bolt','rollover']);
+  function chainChoice(mode, params) {
+    const keys = {walk:['walkExtra'],run:['rounds'],chase:['rounds'],bolt:['boltSet','boltRolls'],rollover:['rolloverExtra']}[mode];
+    return keys ? Object.fromEntries(keys.map(key => [key, params[key]])) : null;
+  }
+  function chainSpec(mode, before, params) {
+    if (!CHAIN_MODES.has(mode) || !before || !params) return null;
+    let stages;
+    if (mode === 'walk') stages = [2, ...(params.walkExtra ? [1] : [])];
+    if (mode === 'run') stages = [3, ...Array.from({length:params.rounds}, () => 1)];
+    if (mode === 'chase') stages = Array.from({length:params.rounds}, (_, i) => i + 1);
+    if (mode === 'bolt') stages = Array.from({length:params.boltRolls}, () => 1);
+    if (mode === 'rollover') {
+      if (!Array.isArray(before.yardDice)) return null;
+      stages = [...(before.yardDice.length ? [before.yardDice.length] : []), ...(params.rolloverExtra ? [1] : [])];
+    }
+    if (!stages.length || stages.length > 12 || stages.some(n => !Number.isSafeInteger(n) || n < 1 || n > 12)) return null;
+    return {version:1,rootRecordId:null,fromRecordId:null,start:0,end:stages.length,stages,choice:chainChoice(mode,params)};
+  }
+  function sameChoice(a, b) {
+    return a && b && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(key => a[key] === b[key]);
+  }
+  function sameMechanicalBoard(a, b, ignoreBudget = false) {
+    return !!a && !!b && a.yard === b.yard && a.bones === b.bones && (ignoreBudget || a.actionBones === b.actionBones) &&
+      Array.isArray(a.yardDice) && Array.isArray(b.yardDice) && sameBurial(a.yardDice,b.yardDice) &&
+      JSON.stringify(a.cards) === JSON.stringify(b.cards);
+  }
+  function refillMoments(record, state, strict = false) {
+    let board = record.afterBoard;
+    for (const moment of (state.moments || []).filter(item => item.revision > record.revision)) {
+      const detail = moment.details, before = moment.beforeBoard, after = moment.afterBoard;
+      if (moment.kind !== 'draw' || moment.mode !== 'refill' || !detail || !sameMechanicalBoard(board,before,true) ||
+          !after || after.cards?.length !== before.cards.length + 1 || after.yard !== before.yard || after.bones !== before.bones ||
+          after.actionBones !== before.actionBones || !sameBurial(after.yardDice,before.yardDice)) return false;
+      const added = after.cards.at(-1);
+      if (JSON.stringify(after.cards.slice(0,-1)) !== JSON.stringify(before.cards) ||
+          !added || added.id !== detail.dogId || added.pose !== detail.pose || JSON.stringify(added.faces) !== JSON.stringify(detail.faces) ||
+          added.scored || !Array.isArray(added.filled) || added.filled.some(Boolean)) return false;
+      board = after;
+    }
+    // A new budget changes only the upcoming throws. It neither spends stock
+    // nor changes the already completed stage or its frozen cost ledger.
+    return !strict || sameMechanicalBoard(board,state,true);
+  }
+  function chainContinuation(state, mode = null, currentParams = null) {
+    const record = state?.records?.at(-1), snapshot = record?.calculationSnapshot, chain = snapshot?.chain, cost = snapshot?.costPlan;
+    if (!record || !chain || chain.version !== 1 || !CHAIN_MODES.has(snapshot.mode) || (mode && mode !== snapshot.mode) ||
+        state.endedAt != null || state.preparedAction || record.kind !== 'unknown' || cost?.costPolicy !== 'sequence-checkpoint' ||
+        !Number.isSafeInteger(chain.start) || !Number.isSafeInteger(chain.end) || chain.start < 0 || chain.end <= chain.start ||
+        !Array.isArray(chain.stages) || chain.end >= chain.stages.length || chain.stages.length > 12 ||
+        chain.stages.some(n => !Number.isSafeInteger(n) || n < 1 || n > 12) ||
+        (state.evidenceEpoch || 0) !== (record.evidenceEpoch || 0) ||
+        (currentParams && !sameChoice(chain.choice,chainChoice(snapshot.mode,currentParams)) &&
+          !(snapshot.mode === 'bolt' && currentParams.boltSet === chain.choice.boltSet && Number.isSafeInteger(currentParams.boltRolls) &&
+            currentParams.boltRolls >= chain.end && currentParams.boltRolls <= currentParams.boltSet))) return null;
+    const before = record.beforeBoard, after = record.afterBoard;
+    if (!before || !after || after.cards.length >= 6 || !after.cards.every(card => card.scored) ||
+        record.scoringPolicy !== 'all-dogs-automatic' || !Array.isArray(record.autoScoredDogIds) ||
+        JSON.stringify(record.autoScoredDogIds) !== JSON.stringify(before.cards.filter(card => !card.scored).map(card => card.id)) ||
+        record.actualFilled !== before.cards.filter(card => !card.scored).reduce((n, card) => n + card.filled.filter(value => !value).length,0) ||
+        record.placements?.length !== record.actualFilled || record.removals?.length !== 0 ||
+        cost.budget !== before.actionBones || cost.declaredSpend !== before.actionBones || snapshot.bones !== before.actionBones ||
+        snapshot.boneStock !== before.bones || !Number.isSafeInteger(cost.spent) || cost.spent < 0 || cost.spent > cost.budget ||
+        record.bonesSpent !== cost.spent || cost.poolBefore !== before.bones || cost.remaining !== before.bones - cost.spent ||
+        after.bones !== cost.remaining || after.actionBones !== cost.budget - cost.spent ||
+        !refillMoments(record,state,true)) return null;
+    if (chain.start === 0) {
+      const original = chainSpec(snapshot.mode,before,snapshot.params);
+      if (!original || chain.fromRecordId !== null || chain.rootRecordId !== record.id ||
+          !sameChoice(chain.choice,original.choice) || !same(chain.stages,original.stages) || chain.stages.length !== original.stages.length) return null;
+    } else {
+      const previous = state.records.at(-2)?.calculationSnapshot?.chain;
+      if (!previous || state.records.at(-2).calculationSnapshot.mode !== snapshot.mode || chain.fromRecordId !== state.records.at(-2).id || chain.rootRecordId !== previous.rootRecordId ||
+          chain.start !== previous.end || (snapshot.mode === 'bolt' ? chain.choice.boltSet !== previous.choice.boltSet ||
+            chain.stages.length !== chain.choice.boltRolls || chain.stages.some(n => n !== 1) :
+            !sameChoice(chain.choice,previous.choice) || chain.stages.length !== previous.stages.length || !same(chain.stages,previous.stages))) return null;
+    }
+    const choice = snapshot.mode === 'bolt' && currentParams ? chainChoice('bolt',currentParams) : {...chain.choice};
+    const stages = snapshot.mode === 'bolt' && currentParams ? Array.from({length:choice.boltRolls}, () => 1) : chain.stages.slice();
+    const refillTotal = Math.min(6-after.cards.length,record.autoScoredDogIds.length), drawn = state.cards.length-after.cards.length;
+    if (drawn < 0 || drawn > refillTotal) return null;
+    return {mode:snapshot.mode,recordId:record.id,rootRecordId:chain.rootRecordId,start:chain.end,end:stages.length,
+      stages,choice,budget:state.actionBones,refillTotal,refillRemaining:refillTotal-drawn};
+  }
+  function fixedRetrievePlacement(p) {
+    if (p?.mode !== 'retrieve' || p.params?.retrieveStage === 'roll' ||
+        p.firstHit !== 1 || !Array.isArray(p.before?.cards)) return false;
+    const gaps = p.before.cards.filter(card => !card.scored).flatMap(card =>
+      card.faces.filter((_, slot) => !card.filled[slot]));
+    return gaps.length === 1 && gaps[0] === p.params.top;
+  }
+  function isPreRollScore(p) { return p?.type === 'unknown' && fixedRetrievePlacement(p); }
+  function isPreRollTerminal(p) {
+    return p?.type === '1' && p.before?.cards?.length === 6 && fixedRetrievePlacement(p);
+  }
+
+  // Retrieve can stop before its random batch to score and draw a dog. Resume
+  // only from that actual last record, with the old board intact and any newly
+  // drawn dogs still empty. There is no second continuation ledger to restore.
+  function retrieveContinuation(state) {
+    const record = state?.records?.at(-1), snapshot = record?.calculationSnapshot;
+    if (!record || state.endedAt != null || state.preparedAction || record.kind !== 'unknown' ||
+        snapshot?.mode !== 'retrieve' || snapshot.params?.retrieveStage === 'roll' ||
+        snapshot.costPlan?.costPolicy !== 'pre-roll-score' || record.bonesSpent !== 0 ||
+        (state.evidenceEpoch || 0) !== (record.evidenceEpoch || 0) ||
+        !refillMoments(record,state)) return null;
+    const before = record.beforeBoard, after = record.afterBoard, cost = snapshot.costPlan;
+    if (!before || !after || !Array.isArray(after.cards) || !after.cards.length || after.cards.length >= 6 ||
+        !Array.isArray(state.cards) || state.cards.length < after.cards.length ||
+        !isPreRollScore({mode:'retrieve',type:'unknown',firstHit:1,params:snapshot.params,before}) ||
+        record.actualFilled !== 1 || record.placements?.length !== 1 || record.removals?.length !== 0 ||
+        record.scoringPolicy !== 'all-dogs-automatic' ||
+        !Array.isArray(record.autoScoredDogIds) || !same(record.autoScoredDogIds,before.cards.filter(card => !card.scored).map(card => card.id)) ||
+        record.autoScoredDogIds.length !== before.cards.filter(card => !card.scored).length) return null;
+    if (!Number.isSafeInteger(before.actionBones) || before.actionBones < 0 || before.actionBones > before.bones ||
+        snapshot.bones !== before.actionBones || snapshot.boneStock !== before.bones ||
+        cost.budget !== before.actionBones || cost.declaredSpend !== before.actionBones || cost.spent !== 0 ||
+        cost.poolBefore !== before.bones || cost.remaining !== before.bones) return null;
+    const placement = record.placements[0], source = before.cards.find(card => card.id === placement.dogId);
+    if (!source || source.scored || !Number.isInteger(placement.slot) || source.filled[placement.slot] !== false ||
+        source.faces[placement.slot] !== snapshot.params.top || before.cards.length !== after.cards.length ||
+        before.yard !== after.yard || before.bones !== after.bones || state.yard !== after.yard || state.bones !== after.bones ||
+        !diceValid(before.yardDice) || !diceValid(after.yardDice) || !diceValid(state.yardDice) ||
+        !sameBurial(before.yardDice,after.yardDice) || !sameBurial(state.yardDice,after.yardDice)) return null;
+    for (let i = 0; i < after.cards.length; i++) {
+      const old = before.cards[i], scored = after.cards[i], current = state.cards[i];
+      if (!old || !current || old.id !== scored.id || current.id !== scored.id || !scored.scored || !current.scored ||
+          !Array.isArray(scored.faces) || !Array.isArray(current.faces) || old.faces.length !== scored.faces.length ||
+          current.faces.length !== scored.faces.length || !same(old.faces,scored.faces) || !same(current.faces,scored.faces) ||
+          !Array.isArray(scored.filled) || !Array.isArray(current.filled) || scored.filled.length !== scored.faces.length ||
+          current.filled.length !== scored.faces.length || !scored.filled.every(Boolean) || !current.filled.every(Boolean) ||
+          scored.pose !== old.pose || current.pose !== scored.pose) return null;
+    }
+    if (state.cards.slice(after.cards.length).some(card => card.scored || card.filled.some(Boolean))) return null;
+    const refillTotal = Math.min(6-after.cards.length,record.autoScoredDogIds.length), drawn = state.cards.length-after.cards.length;
+    if (drawn > refillTotal) return null;
+    return Object.freeze({recordId:record.id,face:snapshot.params.top,refillTotal,refillRemaining:refillTotal-drawn});
+  }
+
+  function continuationMatches(p) {
+    if (p.chain) {
+      const chain = p.chain, source = chain.start > 0 ? chainContinuation(p.before,p.mode,p.params) : null;
+      const original = chain.start === 0 ? chainSpec(p.mode,p.before,p.params) : null;
+      const expected = source || original;
+      if (!expected || source?.refillRemaining > 0 || chain.version !== 1 || !Number.isSafeInteger(chain.end) || chain.end <= chain.start || chain.end > chain.stages.length ||
+          chain.start !== expected.start || !sameChoice(chain.choice,expected.choice) ||
+          chain.stages.length !== expected.stages.length || !same(chain.stages,expected.stages) ||
+          (source ? chain.fromRecordId !== source.recordId || chain.rootRecordId !== source.rootRecordId : chain.fromRecordId !== null || chain.rootRecordId !== p.id) ||
+          (p.type === 'unknown' && (chain.end >= chain.stages.length || p.before.cards.length >= 6))) return false;
+    }
+    if (p.mode !== 'retrieve' || p.params?.retrieveStage !== 'roll') return true;
+    const source = retrieveContinuation(p.before);
+    return !!source && source.refillRemaining === 0 && source.recordId === p.params.retrieveFrom && p.firstHit === 0;
+  }
   function referenceProbability(value) {
     if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
     return value === 0 ? 0 : normalizedProbability(value);
@@ -49,7 +203,7 @@
   function distributionProbability(p) {
     if (!p.d || p.d.invalid || p.type === 'resource') return null;
     if (p.type === 'bust') return referenceProbability(p.d.bust);
-    if (p.type === 'unknown') return referenceProbability(p.d.unknown);
+    if (p.type === 'unknown') return referenceProbability(p.chain && Number.isSafeInteger(p.chain.end) ? p.d.refillNodes?.[p.chain.end] : p.d.unknown);
     if (!Array.isArray(p.d.fills)) return null;
     if (p.type === '5+') return referenceProbability(total(p.d.fills.slice(5)));
     return referenceProbability(p.d.fills[Number(p.type)]);
@@ -72,14 +226,18 @@
         p.before.actionBones > poolBefore || budget !== p.before.actionBones || declaredSpend !== p.before.actionBones)) {
       return refuse('本次用骨与行动开始时的记录不一致。');
     }
-    const preRollBust = isPreRollBust(p), resource = p.type === 'resource';
-    const spent = resource || preRollBust ? 0 : declaredSpend;
+    const preRollBust = isPreRollBust(p), preRollScore = isPreRollScore(p), preRollTerminal = isPreRollTerminal(p), resource = p.type === 'resource';
+    const checkpoint = !!p.chain && p.type === 'unknown', terminal = !!p.chain && p.chainTerminal === true;
+    const spendResolved = !(checkpoint || terminal) || (Number.isSafeInteger(p.chainSpent) && p.chainSpent >= 0 && p.chainSpent <= budget);
+    const spent = resource || preRollBust || preRollScore || preRollTerminal ? 0 : checkpoint || terminal ? (spendResolved ? p.chainSpent : 0) : declaredSpend;
     return Object.freeze({ok:true,accountingResolved:true,poolBefore,budget,declaredSpend,spent,
-      remaining:poolBefore-spent,costPolicy:resource?'resource-action':preRollBust?'pre-roll-bust':'declared-action'});
+      remaining:poolBefore-spent,spendResolved,costPolicy:resource?'resource-action':preRollBust?'pre-roll-bust':preRollScore?'pre-roll-score':
+        preRollTerminal?'pre-roll-terminal':checkpoint?'sequence-checkpoint':terminal?'sequence-terminal':'declared-action'});
   }
 
   function stagesFor(p, work) {
     const par = p.params, mode = p.mode;
+    if (p.chain) return Number.isSafeInteger(p.chain.end) ? p.chain.stages.slice(p.chain.start,p.chain.end).map(n => [n,'normal']) : null;
     const ordinary = {normal:p.before.dice,fetch:8,guard:4,hunt:2+par.paws,search:7,scavenge:4,track:3,trot:2,howl:1,dig:2,retrieve:2,dogpile:par.source==='none'?2:3,playdead:1};
     if (Object.hasOwn(ordinary, mode)) return [[ordinary[mode], ['fetch','guard','hunt','search','scavenge'].includes(mode) ? mode : 'normal']];
     if (mode === 'sprint') return [[work.cards.filter(c => !c.scored && c.filled.some(v => !v)).length, 'normal']];
@@ -120,7 +278,7 @@
     let expectedBase = beforeDice && Array.from(beforeDice);
     if (expectedBase) {
       if (!diceValid(expectedBase) || total(expectedBase) !== p.before.yard) return invalid('原庭院骰面与总点数不一致。');
-      if (p.mode === 'rollover') expectedBase = [];
+      if (p.mode === 'rollover' && !(p.chain?.start > 0)) expectedBase = [];
       else if (p.mode === 'dig') {
         if (typeof engine.applyDig !== 'function') return invalid('尚未核实 Dig 的逐骰调整。', false);
         try { expectedBase = engine.applyDig(expectedBase, p.params.digSteps || [], p.params.paws).dice; }
@@ -129,12 +287,12 @@
         const index = expectedBase.indexOf(p.params.src);
         if (index < 0) return invalid('庭院里没有所选的旧骰。');
         expectedBase.splice(index, 1);
-      } else if (p.mode === 'retrieve' && !p.firstHit) expectedBase.push(p.params.top);
+      } else if (p.mode === 'retrieve' && p.params.retrieveStage !== 'roll' && !p.firstHit) expectedBase.push(p.params.top);
       if (!diceValid(expectedBase, Infinity) || !diceValid(p.baseYardDice, Infinity) ||
           !sameBurial(expectedBase, p.baseYardDice) || total(expectedBase) !== p.baseYard) return invalid('前置行动后的庭院骰面不一致，请重新选择结果。');
     } else if (p.type !== 'bust') return invalid('请先补录当前庭院的实际骰面，再结算掷骰。', false);
 
-    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + (expectedBase ? burialKey(expectedBase) : '?') + '|' + counts.join(',') + '|' + budget + '|' + p.spent + '|' + p.face + '|' + p.type;
+    const cacheKey = keyOf(engine.needs(work), p.baseYard) + '|' + (expectedBase ? burialKey(expectedBase) : '?') + '|' + counts.join(',') + '|' + budget + '|' + p.spent + '|' + p.face + '|' + p.type + '|' + (p.chain?.end ?? '');
     let cache = memo.get(p);
     if (!cache) { cache = new Map(); memo.set(p, cache); }
     if (cache.has(cacheKey)) return cache.get(cacheKey);
@@ -151,7 +309,7 @@
     }
 
     let need = engine.needs(work), baseYard = p.baseYard;
-    if (p.mode === 'retrieve' && p.firstHit) {
+    if (p.mode === 'retrieve' && p.params.retrieveStage !== 'roll' && p.firstHit) {
       if (need[p.params.top-1] < 1 || (p.type !== 'bust' && counts[p.params.top-1] < 1)) return finish(invalid('请先选中取回骰子对应的空位。'));
       if (p.type !== 'bust') counts[p.params.top-1]--;
       need = need.slice(); need[p.params.top-1]--;
@@ -171,6 +329,7 @@
 
     const target = need.map((n,i) => n-counts[i]);
     if (target.some(n => n < 0)) return finish(invalid('所选点面超出了当前缺口。'));
+    if (isPreRollTerminal(p)) return finish(burialReport(baseYard, [[]], p.spent === 0 ? [[]] : []));
     const stages = stagesFor(p, work);
     // Six four-spot templates can supply twelve bonus dice to Hunt. Other
     // batches retain their existing twelve-die limit.
@@ -219,7 +378,7 @@
       const next = new Map();
       for (const state of states.values()) {
         if (total(state.need) === 0) {
-          if (p.type === 'unknown') terminal(state);
+          if (p.type === 'unknown' && !p.chain) terminal(state);
           continue;
         }
         const raw = outcomes(n,mode,state.need,state.yr);
@@ -243,7 +402,7 @@
       }
       states = next;
     }
-    if (p.type !== 'unknown') for (const state of states.values()) terminal(state);
+    if (p.type !== 'unknown' || p.chain) for (const state of states.values()) terminal(state);
     const rows = [...burialMasks.values()], burials = rows.map(row => row.dice);
     const compatible = withinBudget ? rows.filter(row => has(row.used,p.spent)).map(row => row.dice) : [];
     return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
@@ -265,6 +424,7 @@
   function bustPlan(p, work, engine) {
     const refuse = reason => Object.freeze({ok:false, accountingResolved:false, probabilityMatched:false, reason});
     if (!p || p.type !== 'bust' || !p.before || !p.d || !p.params || !engine || typeof engine.needs !== 'function') return refuse('请重新选择 BUST 结果。');
+    if (!continuationMatches(p)) return refuse(p.chain ? '续掷阶段已变化，请按当前桌面重新选择行动。' : 'Retrieve 的续掷已过期，请按当前桌面重新选择行动。');
     const accounting = costPlan(p);
     if (!accounting.ok) return accounting;
     const {budget,spent} = accounting;
@@ -299,7 +459,7 @@
     if (!Number.isInteger(p.before.yard) || p.before.yard < 0 || p.before.yard > 7 ||
         (beforeDice && (!diceValid(beforeDice) || total(beforeDice) !== p.before.yard))) return refuse('原庭院骰面与总点数不一致。');
     let expectedDice = beforeDice && Array.from(beforeDice), expectedYard = p.before.yard;
-    if (p.mode === 'rollover') { expectedDice = []; expectedYard = 0; }
+    if (p.mode === 'rollover' && !(p.chain?.start > 0)) { expectedDice = []; expectedYard = 0; }
     else if (p.mode === 'dig' && expectedDice) {
       if (typeof engine.applyDig !== 'function') return refuse('尚未核实 Dig 的逐骰调整。');
       try { expectedDice = engine.applyDig(expectedDice,par.digSteps || [],par.paws).dice; }
@@ -310,7 +470,7 @@
       const index = expectedDice.indexOf(par.src);
       if (index < 0) return refuse('庭院里没有所选的旧骰。');
       expectedDice.splice(index,1); expectedYard = total(expectedDice);
-    } else if (p.mode === 'retrieve') {
+    } else if (p.mode === 'retrieve' && par.retrieveStage !== 'roll') {
       if (!Number.isInteger(par.top) || par.top < 1 || par.top > 6 || p.firstHit !== (engine.needs(p.before)[par.top-1] > 0 ? 1 : 0)) return refuse('取回骰子与冻结牌面不一致。');
       if (!p.firstHit) { expectedYard += par.top; if (expectedDice) expectedDice.push(par.top); }
     }
@@ -366,12 +526,22 @@
     if (!accounting.ok) return accounting;
     const refuse = reason => Object.freeze({ok:false,accountingResolved:false,probabilityMatched:false,reason});
     if (!p.d || !p.params || !work || !Array.isArray(work.cards) || !engine || typeof engine.needs !== 'function') return refuse('缺少本次结算的牌面记录。');
+    if (!continuationMatches(p)) return refuse(p.chain ? '续掷阶段已变化，请按当前桌面重新选择行动。' : 'Retrieve 的续掷已过期，请按当前桌面重新选择行动。');
+    if (!accounting.spendResolved) return refuse('请记录到这一批实际用了几根骨头。');
     const planProbability = frozenProbability(p), expectedProbability = distributionProbability(p);
     if (!p.d.invalid && planProbability !== null && planProbability !== expectedProbability) return refuse('冻结概率与原方案分布不一致，请重新选择结果。');
     if (p.type === 'resource') return Object.freeze({...accounting,planProbability:null,probability:null,
       probabilityMatched:false,policy:'resource-action',reasonCode:'resource-action',unrankedReason:''});
     const fixed = {...p,spent:accounting.spent}, report = analyze(fixed,work,engine);
     if (!matchesBurial(fixed,report)) return refuse(report.reason || '请按实际点面完成本次结算。');
+    if (isPreRollTerminal(p)) {
+      if (p.d.invalid || !p.d.preRollScore || !p.d.preRollTerminal || p.d.bust !== 0 || p.d.unknown !== 0 ||
+          !Array.isArray(p.d.fills) || p.d.fills.some((value,index) => value !== (index === 1 ? 1 : 0))) {
+        return refuse('固定骰终点与当前牌面不一致。');
+      }
+      return Object.freeze({...accounting,planProbability:null,probability:null,probabilityMatched:false,
+        policy:'fixed-before-roll',reasonCode:'fixed-terminal',unrankedReason:'',report});
+    }
     const probabilityMatched = p.type !== 'unknown' && !p.d.invalid && planProbability > 0 &&
       report.verified && matchesProbability(fixed,report);
     const reasonCode = probabilityMatched ? '' : p.type === 'unknown' ? 'refill-node' :
@@ -419,5 +589,5 @@
     return {safe,safeBurials,bust};
   }
 
-  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,costPlan,settlementPlan,bustPlan});
+  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,costPlan,settlementPlan,bustPlan,retrieveContinuation,chainContinuation,chainSpec});
 }));

@@ -10,7 +10,7 @@ Development used AI coding assistance. The two Dalmatian illustration atlases we
 
 ## Short expressions
 
-The [phrase source ledger](assets/copy-provenance.json) records the expressions used in the app, their sources, relevant adaptations and usage conditions.
+The [phrase source ledger](assets/copy-provenance.json) records the earlier expressions, their sources, relevant adaptations and usage conditions. The current author-approved captions and their source links are in [captions-data.js](assets/captions-data.js).
 
 English material drawn from **Wiktionary contributors** retains its **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) / [GFDL](https://www.gnu.org/licenses/fdl-1.3.html)** attribution and applicable license terms. The ledger links individual entries and recorded revisions. Preserve the applicable attribution, license and adaptation notices when reusing this material; the project's MIT license does not replace them. Third-party illustrative quotations from dictionary entries are not reproduced.
 
@@ -28,11 +28,11 @@ The source inventory also consulted Taiwan Ministry of Education idiom and revis
 
 English idiom headwords were consulted through the [MAGPIE corpus](https://github.com/hslh/magpie-corpus), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Game-achievement titles were consulted on their original Steam Community pages; the ledger identifies the individual pages. Their publishers retain their respective rights. No third-party game artwork, achievement descriptions, dictionary bodies or corpus context passages are included in the app.
 
-The new Chinese captions are project-written interpretations of everyday scenes and decisions. Linked source titles identify inspiration or semantic comparisons; they are not presented as literal translations. The full research collection is separate from this lightweight runtime package.
+The Chinese captions introduced in that edition were project-written interpretations of everyday scenes and decisions. Linked source titles identify inspiration or semantic comparisons; they are not presented as literal translations. The full research collection is separate from this lightweight runtime package.
 
 ## Strategy commentary for 1.0.4
 
-The six new Chinese choice captions are project-written with AI assistance. They are new commentary, not source quotations or literal translations. Their references below are separate from the earlier corpus attributions; the 1.0.3 source and license notes remain historical records.
+The six Chinese choice captions introduced in that edition were project-written with AI assistance. They were new commentary, not source quotations or literal translations. Their references below are separate from the earlier corpus attributions; the 1.0.3 source and license notes remain historical records.
 
 - **熟鸭子试飞** draws on the relationship between the Ministry of Education dictionary entries [煮熟的鴨子飛了](https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0) and [蒸熟的鴨子](https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0), turning an unexpected loss into a proposed flight test.
 - **装死谋生** was jointly inspired by [The Stanley Parable's achievement list](https://steamcommunity.com/achievements/221910) and [GOV.UK's account of Larry's duties](https://www.gov.uk/government/history/10-downing-street). Their treatment of inactivity as an achievement or a duty helped suggest the new line; the game does not reproduce either source's full situation.
@@ -42,3 +42,10 @@ The six new Chinese choice captions are project-written with AI assistance. They
 - **天意，请按订单来** draws on the PRAY definition in Ambrose Bierce's [The Devil's Dictionary](https://home.mit.bme.hu/~meszaros/fun/devildic.htm), where a private request asks for an exception to universal laws. The source's judgment of the petitioner is not applied to the player.
 
 “悬崖边遛狗” remains an existing project caption. These links identify inspiration and comparison, not endorsement. Source texts, official publications and game material retain their respective rights and terms; the project's MIT license does not relicense them.
+
+
+## Pip & Paw 1.0 caption edition
+
+The current player includes 145 author-approved captions. The runtime preserves their wording and original-meaning notes. Source labels and available links are retained in [captions-data.js](assets/captions-data.js), distinguishing borrowed expressions and titles from author-written adaptations.
+
+A short note may translate an expression or summarize the original story. It does not claim that a borrowed title or expression was written for this game. The previous 1.0.3 and 1.0.4 sections document historical editions; withdrawn captions are not active in the current player. The project’s code license does not replace the rights or terms of the source materials.

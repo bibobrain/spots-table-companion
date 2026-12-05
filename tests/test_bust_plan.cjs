@@ -282,7 +282,8 @@ test('Dogpile invalid, scored or missing source is refused even when probability
   const missing=pending(g,'dogpile',{source:'none'});assert.equal(resolve(missing).ok,false);
   const absent=pending(game([[1]],{yardDice:[1,6],bones:2}),'dogpile',{source:'yard',src:3});
   assert.equal(absent.d.invalid,true);assert.equal(resolve(absent).ok,false);
-  let scored=game([[1]],{bones:2});scored=Game.scoreDogs(Game.toggleSpot(scored,scored.cards[0].id,0));
+  let scored=game([[1]],{bones:2});scored=Game.toggleSpot(scored,scored.cards[0].id,0);
+  assert.equal(scored.cards[0].scored,true);
   const scoredSource=pending(scored,'dogpile',{source:'dog',src:1});
   scoredSource.sourcePick={dogId:scored.cards[0].id,slot:0};assert.equal(resolve(scoredSource).ok,false);
 });

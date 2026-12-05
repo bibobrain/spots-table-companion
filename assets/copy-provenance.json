@@ -4898,37 +4898,27 @@
         }
       }
     ],
-    "choice_copy_note": "Current captions separate independently meaningful commentary from plain choice details. New Chinese wording is project-written; linked sources identify the relation explored, not a literal translation or a claim of first authorship. Pre-action choices do not change with the current roll outcome. Earlier adjacent-record facts remain plain details. User approval is not inferred from editorial selection or tests.",
+    "choice_copy_note": "Current main commentary includes three verbatim user-authored selections from the 2026-12-03 correction, the retained cliff phrase, and verified pre-roll endings. Rejected project captions now use plain detail titles. Their full former entries and source relations remain in choice_caption_history; external sources are not attributed to the user wording. Guards and outcome independence are unchanged.",
     "choice_captions": [
       {
         "copy_id": "choice-full-dog-roll",
         "strategy_id": "choice-full-dog-roll",
-        "title": "熟鸭子试飞",
+        "title": "满牌后继续投掷",
         "guard": "完整事前牌面和概率，至少一张已满未计分狗牌，计划爆掉概率大于0；排除掷骰前已结束的方案。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
-        "headline_eligible": true,
-        "source_ids": [
-          "duck-loss"
-        ],
-        "inspirations": [
-          {
-            "source_id": "duck-loss",
-            "title": "煮熟的鴨子飛了",
-            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0",
-            "owner": "臺灣教育部《重編國語辭典修訂本》",
-            "object": "已到手的东西再次失去；同时参照蒸熟的鸭子飞不了的熟语",
-            "companion_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0",
-            "identity": "Traditional expression as recorded in the dictionary; not a claim about earliest origin",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "熟鸭子本该飞不了；把意外丢失改成主动安排的试飞。",
-        "boundary": "不用于仅差一格的牌，不声称鸭子实际飞走或本次已经损失。",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts after the user rejected the prior headline.",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "退回事前设置或牌面事实，不再承担主点评。",
+        "boundary": "只说明未计分满牌仍处于投掷方案中；不改动已有事实guard。",
         "historical_entry": {
           "file": "docs/archive/choice-captions-1.0.3.json",
           "copy_id": "choice-full-dog-roll"
-        }
+        },
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "editorial_status": "fact-detail-after-user-rejection"
       },
       {
         "copy_id": "choice-near-full-roll",
@@ -5039,31 +5029,22 @@
       {
         "copy_id": "choice-stop",
         "strategy_id": "choice-stop",
-        "title": "合同签了，加班没签",
+        "title": "到这里收手",
         "guard": "Walk extra0、Run rounds0、Chase rounds1，或有合法非空庭院骰的 Roll Over extra0；完整事前方案，排除 Bolt。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
-        "headline_eligible": true,
-        "source_ids": [
-          "acas-work-to-rule"
-        ],
-        "inspirations": [
-          {
-            "source_id": "acas-work-to-rule",
-            "title": "If employment contract changes cannot be agreed — work to rule",
-            "url": "https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed",
-            "owner": "Acas",
-            "object": "照合同工作，额外任务不自动成为义务",
-            "identity": "A source for a relation between obligation and extras, not legal advice",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "先承认一份约定，再拒绝把额外工作算进同一份承诺。",
-        "boundary": "只说预设的基础批与追加边界；不说实际执行完毕、计分或结束本局。",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts after the user rejected the prior headline.",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "退回事前设置或牌面事实，不再承担主点评。",
+        "boundary": "只说明预设不追加的范围；不声称所有基础批次已经执行或已结束本局。",
         "historical_entry": {
           "file": "docs/archive/choice-captions-1.0.3.json",
           "copy_id": "choice-stop"
-        }
+        },
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "editorial_status": "fact-detail-after-user-rejection"
       },
       {
         "copy_id": "choice-continue",
@@ -5188,41 +5169,29 @@
       {
         "copy_id": "choice-playdead-bury",
         "strategy_id": "choice-playdead-bury",
-        "title": "装死谋生",
+        "title": "向死而生",
         "guard": "Play Dead 明确选择 bury，合法完整事前方案；当前可为安全奖励或 BUST。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
+        "kind": "user-authored",
+        "authorship": "User-authored wording supplied verbatim for this project in the current editorial round.",
         "headline_eligible": true,
-        "source_ids": [
-          "stanley-outside",
-          "larry-napping"
-        ],
-        "inspirations": [
-          {
-            "source_id": "stanley-outside",
-            "title": "The Stanley Parable — Go outside",
-            "url": "https://steamcommunity.com/achievements/221910",
-            "owner": "The Stanley Parable achievement list",
-            "object": "不玩游戏五年本身也被纳入游戏成就",
-            "identity": "Publisher achievement list; new Chinese wording is not a translation",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          },
-          {
-            "source_id": "larry-napping",
-            "title": "10 Downing Street — Larry, Chief Mouser",
-            "url": "https://www.gov.uk/government/history/10-downing-street",
-            "owner": "GOV.UK",
-            "object": "猫的午睡被写成测试古董家具舒适度的官方职责",
-            "identity": "Official humorous personification; no claim of salary or literal human employment",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "把不动纳入产出：死的姿态成为谋生的办法。",
-        "boundary": "借用不参与也能被制度记作成果的关系，原猫并不装死；谋生说用途，不承诺奖励到账或净赚。",
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "用户原文把Play Dead的动作名称，与选埋骰以获得后续资源的用途对置。",
+        "boundary": "只据事前bury用途，不承诺奖励到账、净赚、复活或绝境翻盘。允许零风险、原库存为正、结算净库存下降及当前BUST；不增加新限制。",
         "historical_entry": {
           "file": "docs/archive/choice-captions-1.0.3.json",
           "copy_id": "choice-playdead-bury"
-        }
+        },
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "authorship_note": "This records who supplied the project wording; it makes no claim of first coinage or exclusive authorship of the expression.",
+        "origin": {
+          "type": "conversation",
+          "owner": "user",
+          "date": "2026-12-03",
+          "verbatim": "向死而生"
+        },
+        "editorial_status": "adopted-from-user"
       },
       {
         "copy_id": "choice-playdead-place",
@@ -5242,31 +5211,22 @@
       {
         "copy_id": "choice-fetch-target",
         "strategy_id": "choice-fetch-target",
-        "title": "天意，请按订单来",
+        "title": "选择目标点数",
         "guard": "Fetch 事前明确选择合法点数，且该点数确有未填空位，完整匹配的计划概率。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
-        "headline_eligible": true,
-        "source_ids": [
-          "bierce-pray"
-        ],
-        "inspirations": [
-          {
-            "source_id": "bierce-pray",
-            "title": "Ambrose Bierce — The Devil’s Dictionary, PRAY",
-            "url": "https://home.mit.bme.hu/~meszaros/fun/devildic.htm",
-            "owner": "Bierce primary text, Internet Wiretap transcription mirrored at BME",
-            "object": "祈求被写成让普遍宇宙法则为一位申请人临时让步",
-            "identity": "Primary work transcription; new Chinese caption is an editorial transformation, not a quoted translation",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "不可支配的天意，被要求按一张私人订单交货。",
-        "boundary": "请是请求而非兑现；未掷出目标时仍须改选，不声称随机概率因愿望改变。",
+        "kind": "plain_fact",
+        "authorship": "Direct project-written description of recorded facts after the user rejected the prior headline.",
+        "headline_eligible": false,
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "退回事前设置或牌面事实，不再承担主点评。",
+        "boundary": "只说明显式点数偏好及对应空位；不承诺该点数会掷出。",
         "historical_entry": {
           "file": "docs/archive/choice-captions-1.0.3.json",
           "copy_id": "choice-fetch-target"
-        }
+        },
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "editorial_status": "fact-detail-after-user-rejection"
       },
       {
         "copy_id": "choice-guard-small",
@@ -5451,52 +5411,48 @@
       {
         "copy_id": "choice-dogpile-from-full-dog",
         "strategy_id": "choice-dogpile-from-full-dog",
-        "title": "拿奖杯换入场券",
+        "title": "dice or die",
         "guard": "Dogpile source=dog、src为有效点数、正风险；所有可能提供该已填点数的未计分狗牌均须已满，且至少一个来源。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
+        "kind": "user-authored",
+        "authorship": "User-authored wording supplied verbatim for this project in the current editorial round.",
         "headline_eligible": true,
-        "source_ids": [
-          "nhl-overtime-2024"
-        ],
-        "inspirations": [
-          {
-            "source_id": "nhl-overtime-2024",
-            "title": "NHL Official Rules 2024–25 — Rule 84.2",
-            "url": "https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141",
-            "owner": "National Hockey League",
-            "object": "加时撤下门将以换取额外进攻人手；在对应输球条件下连平局已保住的一分也会失去",
-            "identity": "Historical 2024–25 rule text; no claim about the current season. The goalkeeper leaves for an extra skater.",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "把完成的标志换成重新参与的资格，交换方向倒了过来。",
-        "boundary": "撤回一颗旧骰会拆开满牌状态，其他格仍保留；与两颗新骰同掷。奖杯是完成状态的部分映射，不是已计分分数；事后 removals 不能消除事前来源歧义。"
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "用户原文把掷骰与失败风险并置；保留现有Dogpile满牌旧骰场景，不把英文释成“不掷就死”。",
+        "boundary": "现有guard保持不变：满牌来源确定且事前有正风险；安全与BUST同题。不增加高风险、库存见底或失败结局限制；满牌是当前投放范围，不是新句的字面必要条件。",
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "authorship_note": "This records who supplied the project wording; it makes no claim of first coinage or exclusive authorship of the expression.",
+        "origin": {
+          "type": "conversation",
+          "owner": "user",
+          "date": "2026-12-03",
+          "verbatim": "dice or die"
+        },
+        "editorial_status": "adopted-from-user"
       },
       {
         "copy_id": "choice-repeat-single-extra",
         "strategy_id": "choice-repeat-single-extra",
-        "title": "每次只破例一次",
+        "title": "下次一定",
         "guard": "同一 Walk/Run/Chase/Roll Over 至少三条独立记录；该模式全部记录的牌面、概率、基础批、设置、全输入内非空唯一ID均完整，每条只追加1次。任一反例、缺证据或重复ID否决整组；Roll Over基础庭院须非空。",
-        "kind": "project_written_commentary",
-        "authorship": "New project-written Chinese wording",
+        "kind": "user-authored",
+        "authorship": "User-authored wording supplied verbatim for this project in the current editorial round.",
         "headline_eligible": true,
-        "source_ids": [
-          "twain-single-cigar"
-        ],
-        "inspirations": [
-          {
-            "source_id": "twain-single-cigar",
-            "title": "Mark Twain’s seventieth-birthday speech, reprinted in The Culver Citizen, 28 December 1905, page 9",
-            "url": "https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9",
-            "owner": "The Culver Citizen; scan hosted by Culver–Union Township Public Library history collection",
-            "object": "每次只抽一根雪茄，抽烟其他方面却不设限制：单次限量不限制总次数",
-            "identity": "Period newspaper reprint inspected as a page image; not a claim of first coinage",
-            "relationship": "Source relation consulted before this new caption; not a literal translation"
-          }
-        ],
-        "relation": "“只一次”缩小单次额度，“每次”又让这份例外持续供应。",
-        "boundary": "不跨模式凑三次，不挑选命中子集；三次是文案出现的编辑门槛，不是心理学证据。不声称玩家曾许诺、失控或连续执行到该批。"
+        "source_ids": [],
+        "inspirations": [],
+        "relation": "用户原文作为反复一次追加的旁白；事实依据只写已记录的次数与事前设置。",
+        "boundary": "原同mode全组、至少三条、完整证据及全输入唯一ID条件不变。不能声称玩家许过诺、食言、失控或下一次必定停手；不按当前结果选择标题。",
+        "editorial_round": "user-edit-2026-12-03",
+        "guard_changed": false,
+        "authorship_note": "This records who supplied the project wording; it makes no claim of first coinage or exclusive authorship of the expression.",
+        "origin": {
+          "type": "conversation",
+          "owner": "user",
+          "date": "2026-12-03",
+          "verbatim": "下次一定"
+        },
+        "editorial_status": "adopted-from-user"
       }
     ],
     "research_1_0_3": {
@@ -5538,12 +5494,306 @@
       "retired_at_user_request": [
         "到家门口，又拐回去",
         "最后这口，先夹走",
-        "上回呛着，这回小口"
+        "上回呛着，这回小口",
+        "熟鸭子试飞",
+        "合同签了，加班没签",
+        "天意，请按订单来"
       ],
       "ordinary_choices": "Remain factual details and do not claim the main commentary slot.",
       "pre_roll_exceptions": "Verified Dig/Retrieve overflow remains a prominent factual explanation.",
-      "no_choice_fallback": "Existing plain probability summaries remain when there is no qualified choice observation."
-    }
+      "no_choice_fallback": "Existing plain probability summaries remain when there is no qualified choice observation.",
+      "user_editorial_rounds": [
+        {
+          "round_id": "user-edit-2026-12-03",
+          "date": "2026-12-03",
+          "scope": "Current working-tree wording and headline status only; edition and release metadata are unchanged.",
+          "authorship": "The three replacements are user-authored for this project, not external quotations or claims of first coinage.",
+          "changes": [
+            {
+              "strategy_id": "choice-full-dog-roll",
+              "previous_title": "熟鸭子试飞",
+              "current_title": "满牌后继续投掷",
+              "status": "rejected-by-user-as-headline",
+              "headline_eligible": false,
+              "guard_changed": false
+            },
+            {
+              "strategy_id": "choice-stop",
+              "previous_title": "合同签了，加班没签",
+              "current_title": "到这里收手",
+              "status": "rejected-by-user-as-headline",
+              "headline_eligible": false,
+              "guard_changed": false
+            },
+            {
+              "strategy_id": "choice-playdead-bury",
+              "previous_title": "装死谋生",
+              "current_title": "向死而生",
+              "status": "superseded-by-user-authored",
+              "headline_eligible": true,
+              "guard_changed": false
+            },
+            {
+              "strategy_id": "choice-fetch-target",
+              "previous_title": "天意，请按订单来",
+              "current_title": "选择目标点数",
+              "status": "rejected-by-user-as-headline",
+              "headline_eligible": false,
+              "guard_changed": false
+            },
+            {
+              "strategy_id": "choice-dogpile-from-full-dog",
+              "previous_title": "拿奖杯换入场券",
+              "current_title": "dice or die",
+              "status": "superseded-by-user-authored",
+              "headline_eligible": true,
+              "guard_changed": false
+            },
+            {
+              "strategy_id": "choice-repeat-single-extra",
+              "previous_title": "每次只破例一次",
+              "current_title": "下次一定",
+              "status": "superseded-by-user-authored",
+              "headline_eligible": true,
+              "guard_changed": false
+            }
+          ]
+        }
+      ]
+    },
+    "choice_caption_history": [
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "rejected-by-user-as-headline",
+        "strategy_id": "choice-full-dog-roll",
+        "previous_entry": {
+          "copy_id": "choice-full-dog-roll",
+          "strategy_id": "choice-full-dog-roll",
+          "title": "熟鸭子试飞",
+          "guard": "完整事前牌面和概率，至少一张已满未计分狗牌，计划爆掉概率大于0；排除掷骰前已结束的方案。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "duck-loss"
+          ],
+          "inspirations": [
+            {
+              "source_id": "duck-loss",
+              "title": "煮熟的鴨子飛了",
+              "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=118472&la=0&powerMode=0",
+              "owner": "臺灣教育部《重編國語辭典修訂本》",
+              "object": "已到手的东西再次失去；同时参照蒸熟的鸭子飞不了的熟语",
+              "companion_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=117407&la=0&powerMode=0",
+              "identity": "Traditional expression as recorded in the dictionary; not a claim about earliest origin",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "熟鸭子本该飞不了；把意外丢失改成主动安排的试飞。",
+          "boundary": "不用于仅差一格的牌，不声称鸭子实际飞走或本次已经损失。",
+          "historical_entry": {
+            "file": "docs/archive/choice-captions-1.0.3.json",
+            "copy_id": "choice-full-dog-roll"
+          }
+        },
+        "replacement_title": "满牌后继续投掷",
+        "guard_changed": false
+      },
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "rejected-by-user-as-headline",
+        "strategy_id": "choice-stop",
+        "previous_entry": {
+          "copy_id": "choice-stop",
+          "strategy_id": "choice-stop",
+          "title": "合同签了，加班没签",
+          "guard": "Walk extra0、Run rounds0、Chase rounds1，或有合法非空庭院骰的 Roll Over extra0；完整事前方案，排除 Bolt。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "acas-work-to-rule"
+          ],
+          "inspirations": [
+            {
+              "source_id": "acas-work-to-rule",
+              "title": "If employment contract changes cannot be agreed — work to rule",
+              "url": "https://www.acas.org.uk/changing-an-employment-contract/employer-responsibilities/if-employment-contract-changes-cannot-be-agreed",
+              "owner": "Acas",
+              "object": "照合同工作，额外任务不自动成为义务",
+              "identity": "A source for a relation between obligation and extras, not legal advice",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "先承认一份约定，再拒绝把额外工作算进同一份承诺。",
+          "boundary": "只说预设的基础批与追加边界；不说实际执行完毕、计分或结束本局。",
+          "historical_entry": {
+            "file": "docs/archive/choice-captions-1.0.3.json",
+            "copy_id": "choice-stop"
+          }
+        },
+        "replacement_title": "到这里收手",
+        "guard_changed": false
+      },
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "superseded-by-user-authored",
+        "strategy_id": "choice-playdead-bury",
+        "previous_entry": {
+          "copy_id": "choice-playdead-bury",
+          "strategy_id": "choice-playdead-bury",
+          "title": "装死谋生",
+          "guard": "Play Dead 明确选择 bury，合法完整事前方案；当前可为安全奖励或 BUST。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "stanley-outside",
+            "larry-napping"
+          ],
+          "inspirations": [
+            {
+              "source_id": "stanley-outside",
+              "title": "The Stanley Parable — Go outside",
+              "url": "https://steamcommunity.com/achievements/221910",
+              "owner": "The Stanley Parable achievement list",
+              "object": "不玩游戏五年本身也被纳入游戏成就",
+              "identity": "Publisher achievement list; new Chinese wording is not a translation",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            },
+            {
+              "source_id": "larry-napping",
+              "title": "10 Downing Street — Larry, Chief Mouser",
+              "url": "https://www.gov.uk/government/history/10-downing-street",
+              "owner": "GOV.UK",
+              "object": "猫的午睡被写成测试古董家具舒适度的官方职责",
+              "identity": "Official humorous personification; no claim of salary or literal human employment",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "把不动纳入产出：死的姿态成为谋生的办法。",
+          "boundary": "借用不参与也能被制度记作成果的关系，原猫并不装死；谋生说用途，不承诺奖励到账或净赚。",
+          "historical_entry": {
+            "file": "docs/archive/choice-captions-1.0.3.json",
+            "copy_id": "choice-playdead-bury"
+          }
+        },
+        "replacement_title": "向死而生",
+        "guard_changed": false
+      },
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "rejected-by-user-as-headline",
+        "strategy_id": "choice-fetch-target",
+        "previous_entry": {
+          "copy_id": "choice-fetch-target",
+          "strategy_id": "choice-fetch-target",
+          "title": "天意，请按订单来",
+          "guard": "Fetch 事前明确选择合法点数，且该点数确有未填空位，完整匹配的计划概率。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "bierce-pray"
+          ],
+          "inspirations": [
+            {
+              "source_id": "bierce-pray",
+              "title": "Ambrose Bierce — The Devil’s Dictionary, PRAY",
+              "url": "https://home.mit.bme.hu/~meszaros/fun/devildic.htm",
+              "owner": "Bierce primary text, Internet Wiretap transcription mirrored at BME",
+              "object": "祈求被写成让普遍宇宙法则为一位申请人临时让步",
+              "identity": "Primary work transcription; new Chinese caption is an editorial transformation, not a quoted translation",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "不可支配的天意，被要求按一张私人订单交货。",
+          "boundary": "请是请求而非兑现；未掷出目标时仍须改选，不声称随机概率因愿望改变。",
+          "historical_entry": {
+            "file": "docs/archive/choice-captions-1.0.3.json",
+            "copy_id": "choice-fetch-target"
+          }
+        },
+        "replacement_title": "选择目标点数",
+        "guard_changed": false
+      },
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "superseded-by-user-authored",
+        "strategy_id": "choice-dogpile-from-full-dog",
+        "previous_entry": {
+          "copy_id": "choice-dogpile-from-full-dog",
+          "strategy_id": "choice-dogpile-from-full-dog",
+          "title": "拿奖杯换入场券",
+          "guard": "Dogpile source=dog、src为有效点数、正风险；所有可能提供该已填点数的未计分狗牌均须已满，且至少一个来源。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "nhl-overtime-2024"
+          ],
+          "inspirations": [
+            {
+              "source_id": "nhl-overtime-2024",
+              "title": "NHL Official Rules 2024–25 — Rule 84.2",
+              "url": "https://media.nhl.com/site/asset/public/ext/2024-25/2024-25Rules.pdf#page=141",
+              "owner": "National Hockey League",
+              "object": "加时撤下门将以换取额外进攻人手；在对应输球条件下连平局已保住的一分也会失去",
+              "identity": "Historical 2024–25 rule text; no claim about the current season. The goalkeeper leaves for an extra skater.",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "把完成的标志换成重新参与的资格，交换方向倒了过来。",
+          "boundary": "撤回一颗旧骰会拆开满牌状态，其他格仍保留；与两颗新骰同掷。奖杯是完成状态的部分映射，不是已计分分数；事后 removals 不能消除事前来源歧义。"
+        },
+        "replacement_title": "dice or die",
+        "guard_changed": false
+      },
+      {
+        "round_id": "user-edit-2026-12-03",
+        "date": "2026-12-03",
+        "decision_by": "user",
+        "status": "superseded-by-user-authored",
+        "strategy_id": "choice-repeat-single-extra",
+        "previous_entry": {
+          "copy_id": "choice-repeat-single-extra",
+          "strategy_id": "choice-repeat-single-extra",
+          "title": "每次只破例一次",
+          "guard": "同一 Walk/Run/Chase/Roll Over 至少三条独立记录；该模式全部记录的牌面、概率、基础批、设置、全输入内非空唯一ID均完整，每条只追加1次。任一反例、缺证据或重复ID否决整组；Roll Over基础庭院须非空。",
+          "kind": "project_written_commentary",
+          "authorship": "New project-written Chinese wording",
+          "headline_eligible": true,
+          "source_ids": [
+            "twain-single-cigar"
+          ],
+          "inspirations": [
+            {
+              "source_id": "twain-single-cigar",
+              "title": "Mark Twain’s seventieth-birthday speech, reprinted in The Culver Citizen, 28 December 1905, page 9",
+              "url": "https://www.culverahs.com/historygallery/wp-content/uploads/2013/02/culver-citizen-1905-12-28.pdf#page=9",
+              "owner": "The Culver Citizen; scan hosted by Culver–Union Township Public Library history collection",
+              "object": "每次只抽一根雪茄，抽烟其他方面却不设限制：单次限量不限制总次数",
+              "identity": "Period newspaper reprint inspected as a page image; not a claim of first coinage",
+              "relationship": "Source relation consulted before this new caption; not a literal translation"
+            }
+          ],
+          "relation": "“只一次”缩小单次额度，“每次”又让这份例外持续供应。",
+          "boundary": "不跨模式凑三次，不挑选命中子集；三次是文案出现的编辑门槛，不是心理学证据。不声称玩家曾许诺、失控或连续执行到该批。"
+        },
+        "replacement_title": "下次一定",
+        "guard_changed": false
+      }
+    ]
   },
   "collection_summary": {
     "headwords_screened": 10000,
@@ -5553,6 +5803,6 @@
     },
     "adopted_source_entries": 160,
     "full_dictionary_bodies_read_for_all_entries": false,
-    "scope": "Historical expression collection already present in v1.0.2. The 1.0.3 corpus is also historical. Current source-first captions are documented in strategy.research_1_0_4; cross-pool overlap was not measured."
+    "scope": "Historical expression collection already present in v1.0.2. The 1.0.3 corpus and 1.0.4 source-first proposals remain historical evidence. Current user rewrites are separately recorded in strategy.research_1_0_4 and choice_caption_history; cross-pool overlap was not measured."
   }
 }

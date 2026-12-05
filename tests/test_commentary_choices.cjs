@@ -9,7 +9,7 @@ const defaultCards = () => [card('dog', [1, 2, 3, 4], [true, false, false, false
 
 // A compact declared-choice fixture, following test_strategy_details.cjs.
 // Both outcomes share the frozen plan; only the settled result changes.
-function decision({ id = 'current', sequence = 1, mode = 'normal', params = {},
+function decision({ id = 'current', sequence = 1, evidenceEpoch = 0, mode = 'normal', params = {},
   risk = .2, kind = 'fill', dice = 3, cards = defaultCards(), yardDice = [2] } = {}) {
   const before = { cards: copy(cards), yardDice: [...yardDice],
     yard: yardDice.reduce((sum, face) => sum + face, 0), bones: 0, actionBones: 0, dice };
@@ -31,7 +31,7 @@ function decision({ id = 'current', sequence = 1, mode = 'normal', params = {},
     if (!c.scored) c.faces.forEach((face, index) => { if (!c.filled[index]) need[face - 1]++; });
   });
   const planProbability = kind === 'bust' ? risk : 1 - risk;
-  return { id, sequence, kind, bucket: kind === 'bust' ? null : 1,
+  return { id, sequence, evidenceEpoch, kind, bucket: kind === 'bust' ? null : 1,
     probability: planProbability, planProbability, probabilityScope: 'planned-outcome',
     actualFilled: kind === 'fill' ? 1 : 0, bonesSpent: 0, placements, removals: [],
     beforeBoard: before, afterBoard: after,
@@ -71,6 +71,15 @@ test('a smaller normal plan after an adjacent BUST is described identically afte
   const safe = smaller(safeRecords), bust = smaller(bustRecords);
   assert.ok(safe);
   assert.ok(bust);
+  for (const [records, item] of [[safeRecords, safe], [bustRecords, bust]]) {
+    for (const field of ['cards', 'yardDice', 'yard', 'bones']) {
+      assert.deepEqual(records[1].beforeBoard[field], records[0].afterBoard[field], field);
+    }
+    assert.equal(item.count, 1);
+    assert.equal(item.eligibleCount, 1);
+    assert.deepEqual(item.recordIds, ['current']);
+    assert.deepEqual(item.eligibleRecordIds, ['current']);
+  }
   assert.equal(safe.title, '爆掉后减骰，风险降低');
   assert.equal(safe.captionId, 'choice-after-bust-smaller');
   assert.ok(safe.basis.length > 0);
@@ -85,6 +94,36 @@ test('the preceding observation must be a real recorded BUST', () => {
   assert.equal(smaller([decision()]), undefined);
   assert.equal(smaller(afterBust({ previous: { kind: 'fill' } })), undefined);
   assert.equal(smaller(afterBust().reverse()), undefined);
+});
+
+test('after-BUST comparison requires a shared explicit evidence epoch', () => {
+  assert.equal(smaller(afterBust({ current: { evidenceEpoch: 1 } })), undefined);
+  for (const sides of [[0], [1], [0, 1]]) {
+    const records = afterBust();
+    sides.forEach(side => { delete records[side].evidenceEpoch; });
+    assert.equal(smaller(records), undefined, 'missing epoch on ' + sides.join(','));
+  }
+});
+
+test('adjacent array entries cannot bridge missing sequence numbers', () => {
+  assert.equal(smaller(afterBust({ current: { sequence: 3 } })), undefined);
+});
+
+test('after-BUST comparison requires the settled board to match the next starting board', () => {
+  for (const current of [{ cards: defaultCards() }, { yardDice: [1] }]) {
+    const records = afterBust({ current });
+    assert.equal(S.riskOf(records[1]), .2);
+    assert.equal(smaller(records), undefined, JSON.stringify(current));
+  }
+});
+
+test('duplicate IDs cannot supply after-BUST evidence', () => {
+  assert.equal(smaller(afterBust({ current: { id: 'previous' } })), undefined);
+  for (const side of [0, 1]) {
+    const records = afterBust();
+    records.push(copy(records[side]));
+    assert.equal(smaller(records), undefined, 'duplicate ID on ' + side);
+  }
 });
 
 test('normal plans cannot be paired across an intervening action or resource record', () => {

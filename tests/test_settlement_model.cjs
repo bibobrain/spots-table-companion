@@ -13,6 +13,7 @@ const baseParams={paws:0,threshold:0,fetch:0,top:1,rounds:2,walkExtra:1,rollover
 let number=0;
 function check(name,run){run();number++;console.log('ok '+number+' - '+name);}
 function game(cards,patch={}){let g=Game.newGame(1);cards.forEach(f=>{g=Game.addDog(g,f);});return Game.amend(g,{...patch,actionBones:patch.actionBones??patch.bones??0});}
+function legacyFilledDog(g){const legacy=Game.clone(g);legacy.cards[0].filled.fill(true);legacy.cards[0].scored=false;assert.deepEqual(Game.restore(JSON.stringify(legacy)),legacy);return legacy;}
 function pending(g,options={}){
  const mode=options.mode||'normal',params={...baseParams,...options.params};
  let baseYardDice=g.yardDice===null?null:g.yardDice.slice(),baseYard=g.yard;
@@ -103,8 +104,8 @@ check('Track optimal safe-positive stopping is validated, not merely BUST/zero',
  p.buriedDice=[2];assert.equal(SV.matchesBurial(p,examine(p)),false,'equal totals do not replace the two actual buried ones');
  assert.equal(SV.matchesProbability(p,examine(p)),false);
 });
-check('Dogpile makes the taken old dog die a real vacancy before settlement',()=>{
- let g=game([[1]]);g=Game.toggleSpot(g,g.cards[0].id,0);const work=Game.board(g);work.cards[0].filled[0]=false;
+check('Dogpile makes a taken legacy unscored dog die a real vacancy before settlement',()=>{
+ const g=legacyFilledDog(game([[1]])),work=Game.board(g);work.cards[0].filled[0]=false;
  const p=pending(g,{mode:'dogpile',params:{source:'dog',src:1},selected:[ref(g,0,0)]});
  assert.deepEqual(examine(p,work).yards,[2,3,4,5,6,7]);
 });
@@ -126,8 +127,8 @@ function setCoreBoard(g,params) {
  context.spots=g.cards.map(c=>{const a=[0,0,0,0,0,0];if(!c.scored)c.faces.forEach((f,i)=>{if(!c.filled[i])a[f-1]++;});return a;});
  context.params={...baseParams,...params};
 }
-check('Dogpile can reopen a complete unscored template by taking its actual die',()=>{
- let g=game([[1]]);g=Game.toggleSpot(g,g.cards[0].id,0);setCoreBoard(g,{source:'dog',src:1});
+check('Dogpile can reopen a legacy complete unscored template by taking its actual die',()=>{
+ const g=legacyFilledDog(game([[1]]));setCoreBoard(g,{source:'dog',src:1});
  assert.equal(context.compute('dogpile').invalid,false);
 });
 check('Dogpile cannot claim there are no old dice when a dog slot is occupied',()=>{

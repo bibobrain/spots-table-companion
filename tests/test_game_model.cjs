@@ -26,6 +26,19 @@ function frozen(value) {
   Object.values(value).forEach(v => { if (v && typeof v === 'object') frozen(v); });
   return value;
 }
+// An explicit historical save without a scoring policy; current records keep
+// their own atomic whole-group policy and are tested separately.
+function legacyDeferredScores(state, ids) {
+  const legacy = G.clone(state), selected = new Set(ids);
+  legacy.cards.forEach(card => { if (selected.has(card.id)) card.scored = false; });
+  const record = legacy.records.at(-1);
+  if (record) {
+    delete record.autoScoredDogIds; delete record.scoringPolicy;
+    record.afterBoard.cards.forEach(card => { if (selected.has(card.id)) card.scored = false; });
+  }
+  assert.deepEqual(G.restore(JSON.stringify(legacy)), legacy, 'the explicit legacy fixture must be a valid save');
+  return legacy;
+}
 
 test('action Bones are separate from the pool and only a pool reduction clamps the budget', () => {
   const empty = G.newGame(1000);
@@ -164,10 +177,9 @@ test('printed bonuses use the whole dog template, never its remaining vacancies'
   for (let slot = 1; slot < 3; slot++) filled = G.toggleSpot(filled, filled.cards[2].id, slot);
   for (let slot = 0; slot < 4; slot++) filled = G.toggleSpot(filled, filled.cards[3].id, slot);
   assert.ok(filled.cards.slice(2).every(card => card.filled.every(Boolean) && !card.scored));
-  assert.equal(G.totalBonus(filled), 3, 'full but unscored dogs still supply their printed bonuses');
-  const scored = G.scoreDogs(filled);
-  assert.equal(G.totalBonus(scored), 0);
-  assert.equal(G.bonusForDog(scored.cards[3]), 2, 'the printed value is separate from eligibility');
+  assert.equal(G.totalBonus(filled), 3, 'a full dog retains its bonus until the whole group is filled');
+  assert.equal(G.canScore(filled), false);
+  assert.equal(G.bonusForDog(filled.cards[3]), 2, 'the printed value is separate from eligibility');
   assert.ok(initial.cards.every(card => card.filled.every(value => !value)));
 });
 
@@ -176,11 +188,14 @@ test('bonus restores with the board while legacy action snapshots remain frozen'
   const legacyEvent = event('bonus-snapshot', 'fill', 3, 0.2, {
     calculationSnapshot: { mode: 'hunt', params: { paws: 8 }, distribution: { fills: [0.8, 0, 0, 0.2], bust: 0 } }
   });
-  const full = G.settle(initial, { event: legacyEvent, filled: [0, 1, 2].map(slot => ref(initial, 0, slot)), yardDiceAfter: [] });
-  const undoBoard = frozen(G.clone(full));
-  const scored = G.scoreDogs(full);
+  const full = legacyDeferredScores(G.settle(initial, { event: legacyEvent, filled: [0, 1, 2].map(slot => ref(initial, 0, slot)), yardDiceAfter: [] }), ['dog-1']);
+  assert.throws(() => G.scoreDogs(full), /所有狗狗/);
+  let allFull = full;
+  for (let slot = 0; slot < 3; slot++) allFull = G.toggleSpot(allFull, 'dog-2', slot);
+  const undoBoard = frozen(G.clone(allFull));
+  const scored = G.toggleSpot(allFull, 'dog-2', 3);
   assert.equal(G.totalBonus(full), 3);
-  assert.equal(G.totalBonus(scored), 2);
+  assert.equal(G.totalBonus(scored), 0);
   assert.deepEqual(scored.records, undoBoard.records, 'scoring adds no record and rewrites no old plan');
   assert.equal(G.totalBonus(G.clone(undoBoard)), 3, 'restoring the UI Undo board restores its bonus');
   const restored = G.restore(JSON.stringify(undoBoard));
@@ -188,14 +203,15 @@ test('bonus restores with the board while legacy action snapshots remain frozen'
   assert.equal(G.totalBonus(restored), 3);
   assert.equal(restored.records[0].calculationSnapshot.params.paws, 8);
   assert.equal(restored.records[0].probability, 0.2);
-  assert.equal(G.totalBonus(G.restore(JSON.stringify(scored))), 2);
+  assert.equal(G.totalBonus(G.restore(JSON.stringify(scored))), 0);
 });
 
 test('BUST clears dice without removing bonuses from unscored dogs', () => {
-  let s = start([[1, 2, 3, 4], [1, 2, 3], [4, 5, 6]]);
+  let s = start([[1, 2, 3, 4]]);
   for (let slot = 0; slot < 4; slot++) s = G.toggleSpot(s, s.cards[0].id, slot);
-  s = G.scoreDogs(s);
-  for (let slot = 0; slot < 3; slot++) s = G.toggleSpot(s, s.cards[1].id, slot);
+  s = G.addDog(G.addDog(s, [1, 2, 3]), [4, 5, 6]);
+  assert.equal(s.cards[0].scored, true);
+  for (let slot = 0; slot < 2; slot++) s = G.toggleSpot(s, s.cards[1].id, slot);
   s = G.toggleSpot(s, s.cards[2].id, 0);
   s = G.amend(s, { yardDice: [1, 6] });
   assert.equal(G.totalBonus(s), 2);
@@ -316,13 +332,13 @@ test('Chew can settle fifty held Bones to 101 without a public-supply cap', () =
   assert.throws(() => G.amend(s, { bones: Number.MAX_SAFE_INTEGER + 1 }), /安全整数/);
 });
 
-test('full but unscored dogs are still lost on a bust; scored dogs survive', () => {
-  let s = start([[1], [2], [3, 4]]);
+test('legacy complete but unscored dogs are still lost on a bust; scored dogs survive', () => {
+  let s = start([[1]]); s = G.toggleSpot(s, 'dog-1', 0);
+  s = G.addDog(G.addDog(s, [2]), [3, 4]);
   s = G.amend(s, { yardDice: [1, 6], bones: 8 });
-  s = G.toggleSpot(s, s.cards[0].id, 0);
-  s = G.scoreDogs(s);
   s = G.toggleSpot(s, s.cards[1].id, 0);
   s = G.toggleSpot(s, s.cards[2].id, 0);
+  s = legacyDeferredScores(s, ['dog-2']);
   assert.equal(s.cards[1].scored, false);
   const before = G.clone(s);
   const result = G.bust(frozen(s), event('b1', 'bust', null, 5 / 6));
@@ -339,57 +355,57 @@ test('full but unscored dogs are still lost on a bust; scored dogs survive', () 
   assert.deepEqual(G.summarize(result).filled, 0);
 });
 
-test('a safe final fill remains unscored until scoring is explicitly recorded', () => {
+test('the final fill scores the whole group without changing probability or adding a turn', () => {
   let s = start([[1], [2]]);
   s = G.amend(s, { yardDice: [1, 6] });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   const safe = settle(s, 's1', [ref(s, 1, 0)], 1, 1 / 6);
-  assert.ok(safe.cards.every(c => c.filled.every(Boolean) && !c.scored));
-  assert.ok(safe.records[0].afterBoard.cards.every(c => !c.scored));
-  assert.equal(safe.yard, 7);
-  assert.equal(s.cards[0].scored, false);
+  assert.ok(safe.cards.every(c => c.filled.every(Boolean) && c.scored));
+  assert.ok(safe.records[0].afterBoard.cards.every(c => c.scored));
+  assert.equal(safe.records[0].scoringPolicy, 'all-dogs-automatic');
+  assert.deepEqual(safe.records[0].autoScoredDogIds, ['dog-1', 'dog-2']);
+  assert.equal(safe.records.length, 1); assert.equal(safe.moments.length, 0);
+  assert.equal(safe.records[0].probability, 1 / 6);
+  assert.equal(safe.revision, s.revision + 1); assert.equal(safe.yard, 7);
+  assert.equal(G.canScore(s), false); assert.equal(G.canScore(safe), false);
   assert.deepEqual(G.needs(safe), [0, 0, 0, 0, 0, 0]);
-  const scored = G.scoreDogs(safe);
-  assert.ok(scored.cards.every(c => c.scored));
-  assert.deepEqual(scored.records, safe.records, 'recording a score does not rewrite the roll or invent a roll record');
-  const busted = G.bust(safe, event('b-before-score', 'bust', null, 0.1));
-  assert.ok(busted.cards.every(c => !c.scored && c.filled.every(v => !v)));
-  // Direct corrections and confirmed settlements use the same explicit-score boundary.
+  assert.throws(() => G.scoreDogs(safe), /所有狗狗/);
+  const busted = G.bust(safe, event('b-after-score', 'bust', null, 0.1));
+  assert.ok(busted.cards.every(c => c.scored && c.filled.every(Boolean)));
   const visuallyFull = G.toggleSpot(s, s.cards[1].id, 0);
-  assert.ok(visuallyFull.cards.every(c => !c.scored));
+  assert.equal(G.canScore(visuallyFull), false); assert.ok(visuallyFull.cards.every(c => c.scored));
+  assert.equal(visuallyFull.revision, s.revision + 1);
 });
 
-test('reward, resource and unknown settlements do not silently bank completed dogs', () => {
+test('rewards and resources preserve scores while an unknown final fill scores its completed group', () => {
   let partial = start([[1], [2]]);
   partial = G.toggleSpot(partial, partial.cards[0].id, 0);
-  partial = G.scoreDogs(partial);
   const full = G.toggleSpot(partial, partial.cards[1].id, 0);
   const cases = [
     { kind: 'reward', before: full, filled: [], yardAfter: 2, yardDiceAfter: [2], bonesAfter: 2,
-      extra: { actualFilled: 0, rewardBones: 2, buriedFace: 2 } },
-    { kind: 'resource', before: full, filled: [], yardAfter: 0, yardDiceAfter: [], bonesAfter: 1,
-      extra: { actualFilled: 0 } },
+      extra: { actualFilled: 0, rewardBones: 2, buriedFace: 2 }, scores: [true, true] },
+    { kind: 'resource', before: legacyDeferredScores(full, ['dog-2']), filled: [], yardAfter: 0, yardDiceAfter: [], bonesAfter: 1,
+      extra: { actualFilled: 0 }, scores: [true, false] },
     { kind: 'unknown', before: partial, filled: [ref(partial, 1, 0)], yardAfter: 0, yardDiceAfter: [], bonesAfter: 0,
-      extra: { actualFilled: 1 } }
+      extra: { actualFilled: 1 }, scores: [true, true] }
   ];
   for (const scenario of cases) {
     const before = frozen(G.clone(scenario.before));
     const after = G.settle(before, {
-      event: event('no-auto-score-' + scenario.kind, scenario.kind, null, null, scenario.extra),
+      event: event('score-boundary-' + scenario.kind, scenario.kind, null, null, scenario.extra),
       filled: scenario.filled, yardDiceAfter: scenario.yardDiceAfter, bonesAfter: scenario.bonesAfter
     });
-    assert.deepEqual(after.cards.map(c => c.scored), [true, false], scenario.kind);
+    assert.deepEqual(after.cards.map(c => c.scored), scenario.scores, scenario.kind);
     assert.ok(after.cards.every(c => c.filled.every(Boolean)), scenario.kind);
-    assert.deepEqual(after.records[0].afterBoard.cards.map(c => c.scored), [true, false], scenario.kind);
-    assert.equal(after.bones, scenario.bonesAfter);
-    assert.equal(after.yard, scenario.yardAfter);
+    assert.deepEqual(after.records[0].afterBoard.cards.map(c => c.scored), scenario.scores, scenario.kind);
+    assert.equal(after.bones, scenario.bonesAfter); assert.equal(after.yard, scenario.yardAfter);
     assert.equal(after.records[0].actualFilled, scenario.filled.length);
   }
 });
 
 test('restore preserves complete unscored cards and scores already present in legacy saves', () => {
   const before = start([[3]]);
-  const complete = settle(before, 'saved-last-fill', [ref(before, 0, 0)], 1, 1 / 6);
+  const complete = legacyDeferredScores(settle(before, 'saved-last-fill', [ref(before, 0, 0)], 1, 1 / 6), ['dog-1']);
   const restored = G.restore(JSON.stringify(complete));
   assert.deepEqual(restored, complete);
   assert.equal(restored.cards[0].scored, false);
@@ -404,15 +420,19 @@ test('restore preserves complete unscored cards and scores already present in le
   assert.deepEqual(afterBust.cards[0].filled, [true]);
 });
 
-test('scoreDogs scores every completed dog but preserves yard and partial dogs', () => {
+test('legacy scoreDogs rejects a partly full group and confirms old full saves', () => {
   let s = G.amend(start([[2], [3], [4, 4]]), { yardDice: [6] });
   s = G.toggleSpot(s, s.cards[0].id, 0);
   s = G.toggleSpot(s, s.cards[1].id, 0);
   s = G.toggleSpot(s, s.cards[2].id, 0);
-  const result = G.scoreDogs(s);
-  assert.deepEqual(result.cards.map(c => c.scored), [true, true, false]);
-  assert.equal(result.yard, 6);
-  assert.deepEqual(G.needs(result), [0, 0, 0, 1, 0, 0]);
+  assert.equal(G.canScore(s), false); assert.throws(() => G.scoreDogs(s), /所有狗狗/);
+  const full = G.clone(G.toggleSpot(s, s.cards[2].id, 1));
+  full.cards.forEach(card => { card.scored = false; });
+  assert.deepEqual(G.restore(JSON.stringify(full)), full);
+  assert.equal(G.canScore(full), true);
+  const result = G.scoreDogs(full);
+  assert.deepEqual(result.cards.map(c => c.scored), [true, true, true]);
+  assert.equal(result.yard, 6); assert.deepEqual(G.needs(result), [0, 0, 0, 0, 0, 0]);
   assert.throws(() => G.toggleSpot(result, result.cards[0].id, 0), /已记分/);
 });
 
@@ -511,15 +531,15 @@ test('minimum positive probability selects the earliest tie, not the most flatte
   s = G.bust(s, event('first', 'bust', null, 0.005));
   s = settle(s, 'equal', [ref(s, 0, 0)], 1, 0.005);
   assert.equal(G.summarize(s).highlight.id, 'first');
-  assert.equal(G.summarize(s).title, '平地风波');
+  assert.equal(G.summarize(s).title, '无妄之灾');
   s = settle(s, 'rarer', [ref(s, 0, 1)], 1, 0.0001);
   assert.equal(G.summarize(s).highlight.id, 'rarer');
 });
 
 test('card capacity counts scored cards; all public mutators return a new revision', () => {
   let s = start([[1], [2], [3], [4], [5], [6]]);
-  s = G.toggleSpot(s, s.cards[0].id, 0);
-  s = G.scoreDogs(s);
+  for (let i = 0; i < 6; i++) s = G.toggleSpot(s, s.cards[i].id, 0);
+  assert.equal(s.cards[0].scored, true);
   assert.throws(() => G.addDog(s, [1]), /最多 6/);
   const less = G.removeDog(s, s.cards[5].id);
   assert.equal(less.revision, s.revision + 1);

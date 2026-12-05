@@ -1,5 +1,30 @@
 # Release notes
 
+## [1.0.5] — 2026-12-05
+
+Pip & Paw 1.0 brings the current tabletop player and journal together in a public static release.
+
+### Table and actions
+
+- Ordinary Roll plus 22 Actions, with saved starting conditions and actual settlement details.
+- Automatic group scoring when every unscored dog is full.
+- Continued sequence actions across scoring and replacement cards, retaining the remaining batches and Bones.
+- Undo and Redo for board, Bones, settings and records within the current page session.
+
+### Journal
+
+- 145 author-approved captions, matched to observed choices, results and sequences.
+- One panel for overall readings, the rarest result, Achievement and Action.
+- Condition-specific frequencies and source notes in compact white bubbles.
+
+### Presentation and release
+
+- Refined rarity materials, borders and sheen, with equal-sized possible outcome cards including 0 and 5+.
+- A public README, real player screenshots, Chinese instructions and a detailed player guide.
+- Historical source attribution and license notices retained with the runtime.
+
+[1.0.5]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.5
+
 ## 1.0.4
 
 - Added six project-written choice captions: “熟鸭子试飞”, “装死谋生”, “合同签了，加班没签”, “拿奖杯换入场券”, “每次只破例一次” and “天意，请按订单来”. Retained “悬崖边遛狗”.
