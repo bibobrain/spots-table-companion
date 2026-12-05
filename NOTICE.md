@@ -49,3 +49,19 @@ The six Chinese choice captions introduced in that edition were project-written 
 The current player includes 145 author-approved captions. The runtime preserves their wording and original-meaning notes. Source labels and available links are retained in [captions-data.js](assets/captions-data.js), distinguishing borrowed expressions and titles from author-written adaptations.
 
 A short note may translate an expression or summarize the original story. It does not claim that a borrowed title or expression was written for this game. The previous 1.0.3 and 1.0.4 sections document historical editions; withdrawn captions are not active in the current player. The project’s code license does not replace the rights or terms of the source materials.
+
+## Fine edge reflections
+
+The rarity edge treatment adapts the CSS masking technique demonstrated in Magic UI's [Shine Border](https://magicui.design/docs/components/shine-border). [Magic Card](https://magicui.design/docs/components/magic-card) informed the comparison of soft surface and edge lighting. The palette, gradients, timing and integration are tailored to this player; no Magic UI or Motion runtime dependency is included.
+
+Magic UI's [MIT license](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md) is retained here for that adapted technique:
+
+> MIT License
+>
+> Copyright (c) Magic UI
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

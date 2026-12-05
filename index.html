@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://bibobrain.github.io/spots-table-companion/">
 <meta property="og:site_name" content="Pip &amp; Paw">
 <meta name="application-name" content="Pip &amp; Paw">
-<meta name="application-version" content="1.0.5">
+<meta name="application-version" content="1.0.7">
 <meta property="og:image" content="https://bibobrain.github.io/spots-table-companion/docs/images/table.jpg">
 <meta property="og:image:alt" content="Pip &amp; Paw: Dogs, Yard, Bones and live action odds on a quiet illustrated table.">
 <meta name="twitter:card" content="summary_large_image">
@@ -510,7 +510,7 @@ button.yard-die:focus-visible{outline:2px solid #4e6550;outline-offset:0;backgro
 .rule-step-heading strong{font-size:14px}
 @media(max-width:380px){.bonus-paws{max-width:150px;gap:6px}.bonus-paws .paw-mark{width:20px;height:20px}.section-nav{gap:3px}}
 
-</style><link rel="stylesheet" href="assets/caption-ui.css?v=1.0.5"><link rel="stylesheet" href="assets/table-visuals.css?v=1.0.5"></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="icon-button" id="redoButton" aria-label="重做上一步" title="重做上一步" disabled>↷</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div class="recording-entry"><button type="button" id="fullRecording">从开局开始记录</button><span id="recordingStatus" hidden>从开局记录中</span></div><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
+</style><link rel="stylesheet" href="assets/caption-ui.css?v=1.0.7"><link rel="stylesheet" href="assets/table-visuals.css?v=1.0.7"></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="icon-button" id="redoButton" aria-label="重做上一步" title="重做上一步" disabled>↷</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div class="recording-entry"><button type="button" id="fullRecording">从开局开始记录</button><span id="recordingStatus" hidden>从开局记录中</span></div><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs" tabindex="-1">
 <div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div class="yard-garden"><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-ground" aria-hidden="true"><svg viewBox="0 0 820 75" preserveAspectRatio="none"><g fill="none" stroke="#9eaa83" stroke-width="1.5" stroke-linecap="round" opacity=".65"><path d="M79 15l-4-7m4 7 5-10M749 14l-5-8m5 8 4-11M165 60l-4-6m4 6 4-8"/></g><g fill="#c4a98d" opacity=".5"><ellipse cx="106" cy="47" rx="4" ry="1.5"/><ellipse cx="706" cy="56" rx="3" ry="1.2"/><ellipse cx="299" cy="24" rx="2" ry="1.2"/></g><path d="M0 70q120-7 211 1t206-1 206 2 197-5" fill="none" stroke="#f1dec9" stroke-width="2" opacity=".5"/></svg></div><div class="yard-burials" id="yardDice" role="group" aria-label="已埋骰子"></div></div><div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
 <section class="bone-pool" aria-labelledby="bonePoolTitle"><div class="bone-pool-identity"><span id="bonePoolArt" class="bone-pool-art" aria-hidden="true"></span><h2 id="bonePoolTitle">Bone pool</h2></div><div class="stepper"><button type="button" id="bonePoolMinus" aria-label="减少骨头池库存">−</button><output id="bonePoolN" aria-label="骨头池库存" aria-live="polite">0</output><button type="button" id="bonePoolPlus" aria-label="增加骨头池库存">＋</button></div></section>
@@ -534,15 +534,15 @@ button.yard-die:focus-visible{outline:2px solid #4e6550;outline-offset:0;backgro
 <dialog id="yardEditDialog" class="game-dialog" aria-labelledby="yardEditTitle"><div class="dialog-header"><div><h2 id="yardEditTitle">补录庭院骰面</h2><small id="yardEditNote"></small></div><button type="button" class="icon-button" id="yardEditClose" aria-label="取消庭院调整">×</button></div><div class="dialog-body"><p id="yardEditTotal" class="yard-draft-total"></p><div id="yardEditDice" class="buried-dice"></div><div id="yardEditPalette" class="dice-entry" role="group" aria-label="补录庭院骰面"></div><p id="yardEditMessage" class="settlement-note"></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="yardEditCancel">取消</button><button type="button" class="primary-button" id="yardEditConfirm">保存骰面</button></div></dialog>
 <dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局</h2><small id="journalDate"></small></div><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div><div id="journalContent" class="dialog-body"></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
-<script src="assets/game-model.js?v=1.0.5"></script>
-<script src="assets/game-history.js?v=1.0.5"></script>
-<script src="assets/settlement-model.js?v=1.0.5"></script>
-<script src="assets/journal-strategy.js?v=1.0.5"></script>
-<script src="assets/captions-data.js?v=1.0.5"></script>
-<script src="assets/caption-engine.js?v=1.0.5"></script>
-<script src="assets/session-insights.js?v=1.0.5"></script>
-<script src="assets/caption-ui.js?v=1.0.5"></script>
-<script src="assets/table-visuals.js?v=1.0.5"></script>
+<script src="assets/game-model.js?v=1.0.7"></script>
+<script src="assets/game-history.js?v=1.0.7"></script>
+<script src="assets/settlement-model.js?v=1.0.7"></script>
+<script src="assets/journal-strategy.js?v=1.0.7"></script>
+<script src="assets/captions-data.js?v=1.0.7"></script>
+<script src="assets/caption-engine.js?v=1.0.7"></script>
+<script src="assets/session-insights.js?v=1.0.7"></script>
+<script src="assets/caption-ui.js?v=1.0.7"></script>
+<script src="assets/table-visuals.js?v=1.0.7"></script>
 <script>
 (()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',sourceIndex:0,buried:0,digSteps:[],digAnchor:'',rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,facedown:2,reroll:1,playdead:'bury'},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
 const DEFAULT_PARAMS=JSON.parse(JSON.stringify(params));

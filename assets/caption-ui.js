@@ -483,7 +483,7 @@
       case 'bolt':if(isInt(p.boltSet,3,12)&&isInt(p.boltRolls,1,12))plan='留出 '+p.boltSet+' 颗，预设投 '+p.boltRolls+' 颗';break;
       case 'retrieve':
         if(p.retrieveStage==='roll')plan='续掷 · 2 颗';
-        else if(isInt(p.top,1,6))plan='固定 '+p.top+' 点'+(['pre-roll-score','pre-roll-bust'].includes(snapshot.costPlan?.costPolicy)?'':' → 2 颗');
+        else if(isInt(p.top,1,6))plan='固定 '+p.top+' 点'+(['pre-roll-score','pre-roll-terminal','pre-roll-bust'].includes(snapshot.costPlan?.costPolicy)?'':' → 2 颗');
         break;
       case 'playdead':if(['bury','place'].includes(p.playdead))plan=p.playdead==='bury'?'埋入 Yard':'填狗牌';break;
       case 'stay':if(isInt(p.facedown,0,5))plan=p.facedown+' 张已翻面的行动牌';break;
@@ -502,6 +502,13 @@
       }
     }
     if(plan)rows.unshift(['方案',plan]);
+    const facts=(!hasChain||root.PipJournalStrategy?.chainShape(r))?root.PipCaptions?.facts(r):null;
+    const continuation=hasChain&&chain.start>0||snapshot.mode==='retrieve'&&p.retrieveStage==='roll';
+    const risk=facts?.plan&&facts.boneOK?root.PipSessionInsights?.percent(facts.risk):'';
+    if(risk)rows.push(['BUST',(continuation?'本段投掷前 ':'投掷前 ')+risk]);
+    if(['sequence-checkpoint','sequence-terminal'].includes(snapshot.costPlan?.costPolicy)&&
+        facts?.boneOK&&facts.budget!==null&&facts.spent!==facts.budget)
+      rows.push(['用骨',(continuation?'本段预设 ':'预设 ')+facts.budget+' 根 · 实际 '+facts.spent+' 根']);
     return recordFactRows(rows);
   }
   function momentDetail(r){

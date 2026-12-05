@@ -183,7 +183,9 @@
   rule('R4-058','outcome','prebust',120,f=>f.bust&&f.preBust&&f.mode==='retrieve'&&f.p.top===1&&f.b.yard===7);
   function actualProbabilityMatches(f){
     const r=f.r,d=f.s.distribution,valid=p=>typeof p==='number'&&Number.isFinite(p)&&p>=0&&p<=1;
-    if(f.isPlan||!['fill','reward','bust'].includes(r.kind)||!valid(r.probability)||r.probability===0||!f.boneOK||f.budget===null||f.spent!==f.budget||f.s.costPlan?.probabilityMatched===false||f.s.costPlan?.costPolicy==='pre-roll-bust')return false;
+    // A validated six-dog terminal may finish before consuming its full budget.
+    const matchedTerminal=f.s.costPlan?.costPolicy==='sequence-terminal'&&f.s.costPlan.probabilityMatched===true;
+    if(f.isPlan||!['fill','reward','bust'].includes(r.kind)||!valid(r.probability)||r.probability===0||!f.boneOK||f.budget===null||(f.spent!==f.budget&&!matchedTerminal)||f.s.costPlan?.probabilityMatched===false||f.s.costPlan?.costPolicy==='pre-roll-bust')return false;
     const unknown=d?.unknown===undefined?0:d.unknown;
     if(!d||(d.invalid!==undefined&&d.invalid!==false)||d.resource!=null||!Array.isArray(d.fills)||!d.fills.length||!d.fills.every(valid)||!valid(d.bust)||!valid(unknown)||Math.abs(sum(d.fills)+d.bust+unknown-1)>1e-6)return false;
     // Another unresolved branch does not erase the known bucket that actually happened.

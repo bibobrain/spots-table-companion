@@ -1,5 +1,16 @@
 # Release notes
 
+## [1.0.7] — 2026-12-05
+
+- Replaced the gold card's diagonal highlight with a soft champagne surface and a slowly changing, hairline reflection around its edge. Outcome cards and journal readings share the same treatment; reduced motion keeps the reflection still.
+- Added the verified pre-roll BUST risk to Action details. Continuation records identify the risk for their own stage, and a verified zero risk is shown as 0%.
+- When a verified sequence stops before using its full Bones budget, Action details now show the planned and actual use together.
+- Corrected Retrieve's plan description when its fixed die completes the sixth dog: it no longer lists a later roll.
+- Fixed a missing `23H59M60S` achievement when a verified result below 0.1% completes the sixth dog before the Action uses its full Bones budget. Unused Bones stay in the pool.
+- Updated the journal screenshot to show the current presentation.
+
+[1.0.7]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.7
+
 ## [1.0.5] — 2026-12-05
 
 Pip & Paw 1.0 brings the current tabletop player and journal together in a public static release.

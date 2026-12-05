@@ -18,7 +18,20 @@ Three different counts appear in the player:
 
 Hover, focus or tap a strategy count to see its condition and opportunity scope. Each reading has its own denominator. The journal can show up to three supported readings from different dimensions, with further matches available in the same panel.
 
+The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. Its arrow opens the **most recent supporting Action**; earlier steps remain in the Action timeline. A higher fraction across two different opportunity sets does not rank which strategy is better.
+
 The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability outcomes are omitted; tiny positive outcomes remain available. Deterministic placements do not receive an invented random probability.
+
+### How strategy readings are counted
+
+| Reading | Which decisions count |
+| --- | --- |
+| Risk | Complete, verifiable pre-action plans. Low risk means BUST probability ≤20%; high risk means ≥50%. Plans strictly between these limits belong to neither band. An unresolved replacement-card branch does not count as a known full-plan risk. |
+| Bone use | Decisions with starting stock above zero and a verifiable selected budget. Keeping, partly using or committing all stock describes that selection. Actual Bones spent are recorded separately, including an early end with unused Bones. |
+| Continue or stop | The initial plan for Walk, Run, Chase, or Roll Over with Yard dice. “Continue” means an extra batch was selected; it does not claim every planned batch was eventually rolled. Bolt uses its own paw-limited stopping condition. |
+| Named Action choices | The relevant Action's verifiable opportunities. Explicit Fetch targets and Guard calls exclude automatic selections. Retrieve's fixed placement and continuation count as one choice. |
+
+Continuous readings also require adjacent, verifiable actions on a continuing board. Repeatedly selecting just one extra batch requires at least three adjacent actions of the same type; the matching actions in that run each count once. The separate reading for repeatedly holding Bones starts counting at the third consecutive qualifying choice. A correction, omitted step or unverifiable continuation can break these runs.
 
 ### Rarity
 
@@ -72,6 +85,8 @@ After six dogs are scored, resource actions and preparations also stop. Undo, Re
 The current-game journal combines overall readings, the rarest result, **Achievement** and **Action** in one panel. An arrow opens the relevant step there.
 
 An Achievement describes its unlock condition. Its supporting Action holds the event's quantities, state changes and saved parameters. Earlier Action details use the board and source positions recorded at that time; changing today's controls does not change an old record.
+
+Action details show the verified BUST risk before the roll, including 0%. A continuation labels this as the risk before its own segment. When a sequence uses fewer Bones than selected, the details place that segment's planned and actual use together. These facts stay separate from the probability of the result that occurred.
 
 Choice readings use the starting board and the risk before the action. Success or BUST does not retroactively change the choice. Where a condition depends on a specific die, batch or source, the record needs that detail. Unknown details remain absent.
 
