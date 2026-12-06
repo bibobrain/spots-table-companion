@@ -2,7 +2,7 @@
 
 *A little company at the table.*
 
-**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.13)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
+**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.14)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
 
 A free, unofficial companion for **Spots**. Match your dog cards and Yard, explore the odds of your next move, and keep a small journal of your game.
 
@@ -11,8 +11,10 @@ A free, unofficial companion for **Spots**. Match your dog cards and Yard, explo
 ## At the table
 
 1. **Set up your pack.** Add your dog cards, mark their filled spaces, and match the dice in your Yard and the Bones in your pool.
-2. **Explore a move.** Choose an ordinary **Roll** or one of **22 Actions**, then set its parameters and Bones use. Roll your physical dice when you are ready.
+2. **Explore a move.** Use the shared **Roll & Action** panel: choose **Roll** or one of **22 Actions**, then set its parameters and **Bones Use**. Roll your physical dice when you are ready.
 3. **Keep the moment.** Select the result and confirm the placements. When every unscored dog is full, the group scores automatically. Undo and Redo let you revisit a recorded change.
+
+The Yard total sits beside the buried dice. Square dog cards keep their dice in a separate area, and the Bone pool is a compact stock control. Phones show two dog cards per row; wider screens place the board beside the operation panel. Open **规则** for an Action’s full steps. A pending Action keeps its **继续** entry available while you browse.
 
 For Scavenge, open **记录其他填格结果** when voluntary discards produce a fill count missing from the probability cards. Fill matching empty spaces first, then bury the remaining retained dice. The record keeps the actual placements and Bone balance; choices outside the displayed probability policy carry no result probability or rarity award. Retrieve names the fixed die's face if its placement is missing from the settlement.
 

@@ -4,6 +4,14 @@
 
 Use Pip & Paw beside the physical game. Match the displayed dogs, Yard and Bone pool to your table, choose an action, and record its result after rolling your dice.
 
+## The board and operation panel
+
+The large number to the left of the Yard is its total. Tap a buried die to take it out, or a face below the Yard to add one. Each square dog card has a separate dice area beside its drawing. **Bone pool** holds the stock.
+
+**Roll & Action** is the shared operation panel. **Roll** shows the ordinary Dice count and Bones Use. Selecting an Action shows its own required settings and results; its fixed or derived dice count comes from that Action. Beg, Chew, Gobble and Stay show their Bone result without roll controls. The short Action summary stays visible, and **规则** opens the complete steps.
+
+Phones use two dog cards per row. Wider tablets place the board and operation panel beside each other. Full rules, preparation and the journal open where they are used.
+
 ## Probabilities and frequencies
 
 The percentage on a result card describes that outcome under the **displayed board and selected placement / reroll policy**. It is not a whole-game winning chance or a claim of optimal play.
@@ -61,7 +69,7 @@ The unique **23H59M60S** Achievement appears only after a verified result with *
 
 ### Bones and the selected plan
 
-**Bone pool** is your total stock. **Bones** beside Dice is the amount selected for the action. An ordinary completed action deducts that selection; Bones received are added to the pool.
+**Bone pool** is your total stock. **Bones Use** in the operation panel is the amount selected for the action. An ordinary completed action deducts that selection; Bones received are added to the pool.
 
 The settlement footer names the next missing detail: a source die, completed batch, actual Bones, filled spaces or buried faces. Once those details match the selected outcome, it shows what will be recorded. Cancelling leaves the table and selected budget unchanged.
 
@@ -70,6 +78,10 @@ At a scoring checkpoint within a sequence, record the batch actually completed a
 When a recorded result both spends and earns Bones, its receipt and journal details list **用骨** (spent), **奖励** (rewarded) and **库存** (pool balance) separately. For example, starting with 3, spending 1 and earning 2 ends at 4; the receipt shows all three facts.
 
 The displayed plan probability describes an outcome category under the selected policy. It does not describe the chance of spending exactly a particular number of Bones. A result outside that policy's supported paths is excluded from rarity comparisons. A stage that stops to score has its own probability; later stages require the actual replacement cards before calculation can continue.
+
+## Adjusting the Yard with Dig
+
+Select a Yard die, then use the shared **− / ＋** controls. Reducing a 1 removes that die. **回退一步** reverses the last Dig adjustment; **重置调整** returns to the Yard at the start of this Dig preview. These adjustments are applied to the table when the Action is settled.
 
 ## Choosing which Scavenge dice to keep
 
@@ -101,7 +113,7 @@ After required replacement cards are entered, an optional sequence can stop at i
 
 The current receipt names any replacement dogs still required and the next batch's dice when known. If that continuation allows stopping, the hint says so. **继续** closes the receipt and returns to the current table; it does not record another throw.
 
-Browsing another Action does not cancel required preparation or a continuation. When recording the next step, the player returns to the pending action. This prevents repeating Howl's draw, Trot's move or Retrieve's fixed placement.
+The operation panel keeps a pending **继续** entry visible in ordinary Roll and category browsing. Browsing another Action does not cancel required preparation or a continuation. When recording the next step, the player returns to the pending action. This prevents repeating Howl's draw, Trot's move or Retrieve's fixed placement.
 
 Bolt can need a later stopping point after replacement dogs change the paw bonus. A compatible adjustment to its remaining plan is kept when browsing another Action and returning. A preview that changes the original set or another sequence's fixed plan returns to the actual checkpoint instead. The earlier batches and their spending stay recorded as they occurred.
 

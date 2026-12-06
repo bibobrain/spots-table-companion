@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://bibobrain.github.io/spots-table-companion/">
 <meta property="og:site_name" content="Pip &amp; Paw">
 <meta name="application-name" content="Pip &amp; Paw">
-<meta name="application-version" content="1.0.13">
+<meta name="application-version" content="1.0.14">
 <meta property="og:image" content="https://bibobrain.github.io/spots-table-companion/docs/images/table.jpg">
 <meta property="og:image:alt" content="Pip &amp; Paw: Dogs, Yard, Bones and live action odds on a quiet illustrated table.">
 <meta name="twitter:card" content="summary_large_image">
@@ -515,39 +515,48 @@ button.yard-die:focus-visible{outline:2px solid #4e6550;outline-offset:0;backgro
 .rule-step-heading strong{font-size:14px}
 @media(max-width:380px){.bonus-paws{max-width:150px;gap:6px}.bonus-paws .paw-mark{width:20px;height:20px}.section-nav{gap:3px}}
 
-</style><link rel="stylesheet" href="assets/caption-ui.css?v=1.0.13"><link rel="stylesheet" href="assets/table-visuals.css?v=1.0.13"></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="icon-button" id="redoButton" aria-label="重做上一步" title="重做上一步" disabled>↷</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div class="recording-entry"><button type="button" id="fullRecording">从开局开始记录</button><span id="recordingStatus" hidden>从开局记录中</span></div><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
+</style><link rel="stylesheet" href="assets/caption-ui.css?v=1.0.14"><link rel="stylesheet" href="assets/table-visuals.css?v=1.0.14"></head><body><main><header><div class="brand"><strong>Pip &amp; Paw</strong><small>A little company at the table</small></div><nav class="session-tools" aria-label="本局操作"><button type="button" class="icon-button" id="undoButton" aria-label="撤销上一步" title="撤销上一步" disabled>↶</button><button type="button" class="icon-button" id="redoButton" aria-label="重做上一步" title="重做上一步" disabled>↷</button><button type="button" class="quiet-button" id="openJournal">本局 <span id="journalCount">0</span></button><button type="button" class="secondary-button" id="endSession">结束本局</button></nav></header><div class="recording-entry"><button type="button" id="fullRecording">从开局开始记录</button><span id="recordingStatus" hidden>从开局记录中</span></div><div id="saveStatus" class="save-status" hidden>浏览器未允许保存；当前页面仍可继续使用。</div><div id="tableEnded" class="table-ended" hidden><span>这一局已收好。</span><button type="button" class="text-button" id="resumeTable">继续本局</button></div>
 <section class="general-module" id="generalModule" aria-label="Yard and Dogs" tabindex="-1">
-<div class="sheet"><div class="section yard-section"><div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardStatus" class="yard-status" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div><div class="yard-garden"><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-ground" aria-hidden="true"><svg viewBox="0 0 820 75" preserveAspectRatio="none"><g fill="none" stroke="#9eaa83" stroke-width="1.5" stroke-linecap="round" opacity=".65"><path d="M79 15l-4-7m4 7 5-10M749 14l-5-8m5 8 4-11M165 60l-4-6m4 6 4-8"/></g><g fill="#c4a98d" opacity=".5"><ellipse cx="106" cy="47" rx="4" ry="1.5"/><ellipse cx="706" cy="56" rx="3" ry="1.2"/><ellipse cx="299" cy="24" rx="2" ry="1.2"/></g><path d="M0 70q120-7 211 1t206-1 206 2 197-5" fill="none" stroke="#f1dec9" stroke-width="2" opacity=".5"/></svg></div><div class="yard-burials" id="yardDice" role="group" aria-label="已埋骰子"></div></div><div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
+<div class="sheet"><div class="section yard-section">
+<div class="head"><div class="yard-heading"><h2>Yard</h2><div id="yardMeter" class="yard-meter" role="meter" aria-label="庭院点数指示" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span data-yard-point="1" aria-hidden="true"></span><span data-yard-point="2" aria-hidden="true"></span><span data-yard-point="3" aria-hidden="true"></span><span data-yard-point="4" aria-hidden="true"></span><span data-yard-point="5" aria-hidden="true"></span><span data-yard-point="6" aria-hidden="true"></span><span data-yard-point="7" aria-hidden="true"></span></div></div><button class="none" id="zero" aria-label="清空庭院" title="清空庭院">↺</button></div>
+<div class="yard-console"><div id="yardStatus" class="yard-status yard-readout" data-level="calm" role="status"><span class="status-value"><output id="yardTotal">0</output><small>/ 7</small></span></div>
+<div class="yard-garden"><div id="yardScene" class="yard-scene" role="img" aria-label="后院"></div><div class="yard-ground" aria-hidden="true"><svg viewBox="0 0 820 75" preserveAspectRatio="none"><g fill="none" stroke="#9eaa83" stroke-width="1.5" stroke-linecap="round" opacity=".65"><path d="M79 15l-4-7m4 7 5-10M749 14l-5-8m5 8 4-11M165 60l-4-6m4 6 4-8"/></g><g fill="#c4a98d" opacity=".5"><ellipse cx="106" cy="47" rx="4" ry="1.5"/><ellipse cx="706" cy="56" rx="3" ry="1.2"/><ellipse cx="299" cy="24" rx="2" ry="1.2"/></g><path d="M0 70q120-7 211 1t206-1 206 2 197-5" fill="none" stroke="#f1dec9" stroke-width="2" opacity=".5"/></svg></div><div class="yard-burials" id="yardDice" role="group" aria-label="已埋骰子" data-dice-count="0"></div></div></div>
+<div class="yard" id="yard" role="group" aria-label="选择骰面埋入庭院"></div></div>
 <section class="bone-pool" aria-labelledby="bonePoolTitle"><div class="bone-pool-identity"><span id="bonePoolArt" class="bone-pool-art" aria-hidden="true"></span><h2 id="bonePoolTitle">Bone pool</h2></div><div class="stepper"><button type="button" id="bonePoolMinus" aria-label="减少骨头池库存">−</button><output id="bonePoolN" aria-label="骨头池库存" aria-live="polite">0</output><button type="button" id="bonePoolPlus" aria-label="增加骨头池库存">＋</button></div></section>
 <div class="section pack-section"><div class="head dogs-head"><div class="dogs-identity"><h2>Dogs</h2><button type="button" class="icon-button" id="openBuilder" aria-label="添加狗牌" aria-controls="dogBuilder" aria-expanded="false" aria-haspopup="dialog" popovertarget="dogBuilder">＋</button></div><div class="pack-heading-tools"><button type="button" class="text-button" id="legacyScorePack" hidden>全部记分</button><button type="button" class="primary-button finish-pack" id="finishPack" hidden>结算整局</button></div></div>
 <div class="dog-builder" id="dogBuilder" popover="auto" role="dialog" aria-labelledby="builderTitle" hidden><div class="builder-heading"><div><h3 id="builderTitle" class="sr-only">添加狗牌</h3><p>选点面</p></div><div class="builder-heading-right"><span class="builder-count" id="draftCount">0 / 4</span><button type="button" class="icon-button builder-close" id="builderClose" aria-label="关闭添加狗牌">×</button></div></div><div class="dice-palette" id="dicePalette" role="group" aria-label="选择狗牌点面"></div><div class="builder-footer"><div class="draft-selection"><div class="draft-slots" id="draftSlots" aria-label="已选点面"></div><button type="button" class="icon-button clear-draft" id="clearDraft" aria-label="清空已选点面" hidden>↺</button></div><button type="button" class="primary-button create-dog" id="createDog" aria-label="确认添加这张狗牌" disabled>＋</button></div></div>
 <div class="pack-grid" id="dogs"></div><div class="pack-empty" id="packEmpty" hidden><span>迎接新伙伴</span></div><div class="scored-dogs" id="scoredDogs" hidden><div class="scored-heading"><strong>已计分</strong><span id="scoredCount">0 / 6</span></div><div class="score-gallery" id="scoredList"></div></div></div>
 
 </div>
-<div class="outcomes" id="outcomes" aria-live="polite"><div class="outcome-heading"><h2 id="activeName">Roll</h2><button type="button" id="rollHome" class="menu-return " data-menu-return="table" aria-label="返回桌面" title="返回桌面"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div><div class="controlrow"><div class="valuebox"><label for="diceN">Dice</label><div id="diceArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="diceMinus" aria-label="减少骰子">−</button><output id="diceN" aria-label="骰子数量">2</output><button type="button" id="dicePlus" aria-label="增加骰子">＋</button></div></div><div class="valuebox"><label for="bonesN">Bones <small>Use</small></label><div id="bonesArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="bonesMinus" aria-label="减少本次行动骨头用量">−</button><output id="bonesN" aria-label="本次行动骨头用量" aria-describedby="bonesUseDescription">0</output><span id="bonesUseDescription" class="sr-only">本次行动使用的骨头数量，从独立骨头池扣除。</span><button type="button" id="bonesPlus" aria-label="增加本次行动骨头用量">＋</button></div></div></div><span class="event-definition result-definition" id="eventDefinition" hidden></span><p class="general-empty" id="generalEmpty" hidden></p><div class="result-matrix"><div class="fill-grid" id="fillGrid"><button type="button" class="fill-item" id="zeroNote"><span id="fillLabel0">0 颗</span><output id="fill0">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill1"><span id="fillLabel1">1 颗</span><output id="fill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill2"><span id="fillLabel2">2 颗</span><output id="fill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill3"><span id="fillLabel3">3 颗</span><output id="fill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill4"><span id="fillLabel4">4 颗</span><output id="fill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="moreNote"><span id="fillLabel5">5 颗以上</span><output id="fill5">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><button type="button" class="unknown-note" id="unknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="bustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="bust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="resourceResult" hidden><span id="resourceTitle">行动后骨头总数</span><output id="resourceValue">—</output></button><div class="context-note" id="scope" role="status"></div><details class="plan-reading" id="rollChoice" hidden></details></div></section>
-<section class="trick-module" id="trickModule" aria-label="Action rules and results" tabindex="-1">
-<div class="trick-heading"><h2>Action</h2><div class="section-nav"><small id="categorySummary">22 cards · 5 groups</small><button type="button" id="actionHome" class="menu-return " data-menu-return="table" aria-label="返回桌面" title="返回桌面"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div>
-<div class="trick-picker"><div class="trick-groups" id="trickGroups" role="group" aria-label="Action groups"></div>
-<div id="actionEmpty" class="action-empty"><span class="puppy empty-puppy" aria-hidden="true" style="--puppy-x:60%;--puppy-y:100%"></span><h3>Choose an action</h3></div>
-<div id="actionCards" class="action-cards" aria-label="Action cards" hidden></div></div>
+</section>
+<section class="trick-module" id="trickModule" aria-label="Roll and Action" tabindex="-1">
+<div class="trick-heading"><h2>Roll &amp; Action</h2><div class="section-nav"><small id="categorySummary">22 cards · 5 groups</small><button type="button" id="actionHome" class="menu-return " data-menu-return="table" aria-label="返回桌面" title="返回桌面"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div>
+<div class="workbench-navigation"><button type="button" id="rollMode" class="roll-mode" aria-pressed="true" aria-controls="outcomes">Roll</button><div class="trick-groups" id="trickGroups" role="group" aria-label="Action groups"></div></div>
+<div class="trick-picker"><div id="actionEmpty" class="action-empty" hidden><h3>Choose an action</h3></div><div id="actionCards" class="action-cards" aria-label="Action cards" hidden></div></div>
+<button class="choose-spots" id="continueAction" type="button" hidden></button>
 <div id="actionDetail" hidden><div class="detail-top"><button type="button" id="backToCards" class="menu-return back-button" data-menu-return="cards" aria-label="返回当前分类的行动牌" title="返回当前分类的行动牌"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button><div class="detail-identity"><span id="detailArt" aria-hidden="true"></span><h3 id="detailName" class="detail-name" tabindex="-1"></h3></div></div>
-<div class="trick-rule" aria-live="polite"><p id="actionRule" class="rule-lead"></p><ol id="ruleSteps" class="rule-steps"></ol></div>
+<p id="actionSummary" class="action-summary"></p>
+<details id="actionRules" class="action-rules"><summary>规则</summary><div class="trick-rule" aria-live="polite"><p id="actionRule" class="rule-lead"></p><ol id="ruleSteps" class="rule-steps"></ol></div></details>
 <div id="actionPreparation" class="action-preparation" hidden></div><div class="action-settings" id="actionSettings"><div id="specialExtra" class="special-extra"></div></div>
-<div class="outcomes action-outcome" id="actionOutcomes" aria-live="polite"><div class="outcome-heading"><h2 id="actionActiveName">Action</h2><div class="section-nav"><span class="event-definition" id="actionEventDefinition" hidden></span><button type="button" id="actionResultBack" class="menu-return " data-menu-return="cards" aria-label="返回当前分类的行动牌" title="返回当前分类的行动牌"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div><div class="result-matrix"><div class="fill-grid" id="actionFillGrid"><button type="button" class="fill-item" id="actionZeroNote"><span id="actionFillLabel0">0 颗</span><output id="actionFill0">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill1"><span id="actionFillLabel1">1 颗</span><output id="actionFill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill2"><span id="actionFillLabel2">2 颗</span><output id="actionFill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill3"><span id="actionFillLabel3">3 颗</span><output id="actionFill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill4"><span id="actionFillLabel4">4 颗</span><output id="actionFill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionMoreNote"><span id="actionFillLabel5">5 颗以上</span><output id="actionFill5">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><button type="button" class="unknown-note" id="actionUnknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="actionBustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="actionBust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="actionResourceResult" hidden><span id="actionResourceTitle">行动后骨头总数</span><output id="actionResourceValue">—</output></button><details class="scavenge-other" id="scavengeOther" hidden><summary>记录其他填格结果</summary><div class="scavenge-other-choices" id="scavengeOtherChoices"></div></details><div class="context-note" id="actionScope" role="status"></div><details class="plan-reading" id="actionChoice" hidden></details><button class="choose-spots" id="chooseSpots" type="button" hidden>Choose spots ↑</button><button class="choose-spots" id="continueAction" type="button" hidden></button></div></div></section>
+</div>
+<div class="controlrow play-controls" id="playControls"><div class="valuebox" id="diceControl"><label for="diceN">Dice</label><div id="diceArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="diceMinus" aria-label="减少骰子">−</button><output id="diceN" aria-label="骰子数量">2</output><button type="button" id="dicePlus" aria-label="增加骰子">＋</button></div></div><div class="valuebox" id="bonesControl"><label for="bonesN">Bones <small>Use</small></label><div id="bonesArt" class="resource-art" aria-hidden="true"></div><div class="stepper"><button type="button" id="bonesMinus" aria-label="减少本次行动骨头用量">−</button><output id="bonesN" aria-label="本次行动骨头用量" aria-describedby="bonesUseDescription">0</output><span id="bonesUseDescription" class="sr-only">本次行动使用的骨头数量，从独立骨头池扣除。</span><button type="button" id="bonesPlus" aria-label="增加本次行动骨头用量">＋</button></div></div></div>
+<div class="outcomes" id="outcomes" aria-live="polite"><div class="outcome-heading"><h2 id="activeName">Roll</h2><button type="button" id="rollHome" class="menu-return " data-menu-return="table" aria-label="返回桌面" title="返回桌面"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div><span class="event-definition result-definition" id="eventDefinition" hidden></span><p class="general-empty" id="generalEmpty" hidden></p><div class="result-matrix"><div class="fill-grid" id="fillGrid"><button type="button" class="fill-item" id="zeroNote"><span id="fillLabel0">0 颗</span><output id="fill0">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill1"><span id="fillLabel1">1 颗</span><output id="fill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill2"><span id="fillLabel2">2 颗</span><output id="fill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill3"><span id="fillLabel3">3 颗</span><output id="fill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="recordFill4"><span id="fillLabel4">4 颗</span><output id="fill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="moreNote"><span id="fillLabel5">5 颗以上</span><output id="fill5">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><button type="button" class="unknown-note" id="unknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="bustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="bust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="resourceResult" hidden><span id="resourceTitle">行动后骨头总数</span><output id="resourceValue">—</output></button><div class="context-note" id="scope" role="status"></div><details class="plan-reading" id="rollChoice" hidden></details></div>
+<div class="outcomes action-outcome" id="actionOutcomes" aria-live="polite"><div class="outcome-heading"><h2 id="actionActiveName">Action</h2><div class="section-nav"><span class="event-definition" id="actionEventDefinition" hidden></span><button type="button" id="actionResultBack" class="menu-return " data-menu-return="cards" aria-label="返回当前分类的行动牌" title="返回当前分类的行动牌"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div><div class="result-matrix"><div class="fill-grid" id="actionFillGrid"><button type="button" class="fill-item" id="actionZeroNote"><span id="actionFillLabel0">0 颗</span><output id="actionFill0">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill1"><span id="actionFillLabel1">1 颗</span><output id="actionFill1">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill2"><span id="actionFillLabel2">2 颗</span><output id="actionFill2">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill3"><span id="actionFillLabel3">3 颗</span><output id="actionFill3">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionRecordFill4"><span id="actionFillLabel4">4 颗</span><output id="actionFill4">—</output><small class="record-arrow" aria-hidden="true">↗</small></button><button type="button" class="fill-item" id="actionMoreNote"><span id="actionFillLabel5">5 颗以上</span><output id="actionFill5">—</output><small class="record-arrow" aria-hidden="true">↗</small></button></div><button type="button" class="unknown-note" id="actionUnknownNote" hidden>补新牌后继续</button><button type="button" class="bust-line" id="actionBustLine"><span class="bust-title"><span class="risk-dot"></span><strong>BUST</strong></span><output id="actionBust">—</output><span class="bust-reset" aria-hidden="true">↺</span></button></div><button type="button" class="resource-result" id="actionResourceResult" hidden><span id="actionResourceTitle">行动后骨头总数</span><output id="actionResourceValue">—</output></button><details class="scavenge-other" id="scavengeOther" hidden><summary>记录其他填格结果</summary><div class="scavenge-other-choices" id="scavengeOtherChoices"></div></details><div class="context-note" id="actionScope" role="status"></div><details class="plan-reading" id="actionChoice" hidden></details><button class="choose-spots" id="chooseSpots" type="button" hidden>Choose spots ↑</button></div>
+</section>
 <footer class="release-footer"><div class="foot-title">Pip &amp; Paw · Free, unofficial Spots companion</div><a href="https://www.cmyk.games/products/spots" target="_blank" rel="noopener noreferrer">Spots</a> · <a href="https://www.rulespal.com/spots/rulebook" target="_blank" rel="noopener noreferrer">Rules</a> · <a href="https://github.com/bibobrain/spots-table-companion" target="_blank" rel="noopener noreferrer">GitHub</a></footer></main>
 <dialog id="settlementDialog" class="game-dialog" aria-labelledby="settlementTitle"><div class="dialog-header"><div><h2 id="settlementTitle">本次结算</h2><small id="settlementOrigin"></small></div><button type="button" class="icon-button" id="settlementClose" aria-label="取消结算">×</button></div><div class="dialog-body"><div class="settlement-chance"><strong id="settlementProbability"></strong><span>事前方案概率</span></div><p class="settlement-note" id="settlementNote"></p><p class="settlement-unranked" id="settlementUnranked" hidden></p><div class="settlement-bones" id="settlementBones" aria-live="polite"><strong id="settlementBoneUse"></strong><span id="settlementBonePool"></span></div><div class="settle-resource" id="settleResource" hidden></div><div class="settlement-section" id="settleSource" hidden><div class="settle-section-head">取回哪一个旧骰</div><div class="settle-source-choices" id="settleSourceChoices"></div></div><div id="settleChain" class="settlement-chain" hidden><div class="settle-section-head"><span>完成到第几批</span><div id="settleChainStages" class="settle-source-choices"></div></div><label id="settleChainSpentLabel"><span id="settleChainSpentText">本段已用骨头</span> <input id="settleChainSpent" type="number" min="0" step="1" inputmode="numeric" placeholder="—" aria-label="本段实际使用的骨头"></label></div><div id="settleSlots"><div class="settle-section-head"><strong>这次填上的位置</strong><span id="settleCount"></span></div><div id="settlementDogs"></div></div><fieldset class="settlement-section" id="settleYardGroup"><legend>这次埋入 Yard 的骰子</legend><div class="buried-dice" id="settlementBurials"></div><div class="dice-entry" id="settlementYards" role="group" aria-label="本次埋入的骰面"></div><p class="dice-entry-total" id="settlementYardTotal"></p></fieldset><fieldset class="settlement-section" id="settleFaceGroup" hidden><legend>本次埋下的骰面</legend><div class="settlement-faces" id="settlementFaces"></div></fieldset><details id="observedDetails" class="observed-details" hidden></details><p id="settlementWarning" class="settlement-warning" hidden></p></div><div class="dialog-footer"><p id="settlementNext" class="settlement-next" role="status" aria-atomic="true"></p><button type="button" class="secondary-button" id="cancelSettlement">取消</button><button type="button" class="primary-button" id="confirmSettlement" aria-describedby="settlementNext">确认结算</button></div></dialog>
 <dialog id="yardEditDialog" class="game-dialog" aria-labelledby="yardEditTitle"><div class="dialog-header"><div><h2 id="yardEditTitle">补录庭院骰面</h2><small id="yardEditNote"></small></div><button type="button" class="icon-button" id="yardEditClose" aria-label="取消庭院调整">×</button></div><div class="dialog-body"><p id="yardEditTotal" class="yard-draft-total"></p><div id="yardEditDice" class="buried-dice"></div><div id="yardEditPalette" class="dice-entry" role="group" aria-label="补录庭院骰面"></div><p id="yardEditMessage" class="settlement-note"></p></div><div class="dialog-footer"><button type="button" class="secondary-button" id="yardEditCancel">取消</button><button type="button" class="primary-button" id="yardEditConfirm">保存骰面</button></div></dialog>
 <dialog id="journalDialog" class="game-dialog journal-dialog" aria-labelledby="journalTitle"><div class="dialog-header"><div><h2 id="journalTitle">本局</h2><small id="journalDate"></small></div><div class="journal-header-actions"><button type="button" class="journal-return" id="journalReturn" aria-label="返回查看前的位置" hidden>Back</button><button type="button" class="icon-button" id="journalClose" aria-label="关闭本局记录">×</button></div></div><div id="journalContent" class="dialog-body"></div><div class="dialog-footer journal-footer"><button type="button" class="secondary-button" id="journalBack">继续游玩</button><div><button type="button" class="secondary-button" id="resumeSession" hidden>继续本局</button><button type="button" class="primary-button" id="journalFinish">结束本局</button><button type="button" class="primary-button" id="newSession" hidden>新的一局 ＋</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
-<script src="assets/game-model.js?v=1.0.13"></script>
-<script src="assets/game-history.js?v=1.0.13"></script>
-<script src="assets/settlement-model.js?v=1.0.13"></script>
-<script src="assets/journal-strategy.js?v=1.0.13"></script>
-<script src="assets/captions-data.js?v=1.0.13"></script>
-<script src="assets/caption-engine.js?v=1.0.13"></script>
-<script src="assets/session-insights.js?v=1.0.13"></script>
-<script src="assets/caption-ui.js?v=1.0.13"></script>
-<script src="assets/table-visuals.js?v=1.0.13"></script>
+<script src="assets/game-model.js?v=1.0.14"></script>
+<script src="assets/game-history.js?v=1.0.14"></script>
+<script src="assets/settlement-model.js?v=1.0.14"></script>
+<script src="assets/journal-strategy.js?v=1.0.14"></script>
+<script src="assets/captions-data.js?v=1.0.14"></script>
+<script src="assets/caption-engine.js?v=1.0.14"></script>
+<script src="assets/session-insights.js?v=1.0.14"></script>
+<script src="assets/caption-ui.js?v=1.0.14"></script>
+<script src="assets/table-visuals.js?v=1.0.14"></script>
 <script>
 (()=>{'use strict';const $=s=>document.getElementById(s);const q=(s)=>document.querySelector(s);let yard=0,dice=2,bones=0,goal='one',dogs=3,params={threshold:0,paws:0,rounds:2,fetch:0,src:2,source:'choose',sourceIndex:0,buried:0,digSteps:[],digAnchor:'',rolloverExtra:1,walkExtra:1,boltSet:3,boltRolls:3,top:1,facedown:2,reroll:1,playdead:'bury'},active=null;const roundsByAction={run:2,chase:2};let spots=Array.from({length:6},()=>[0,0,0,0,0,0]);
 const DEFAULT_PARAMS=JSON.parse(JSON.stringify(params));
@@ -758,14 +767,15 @@ function gardenDieMarkup(face,index,arriving){
  const tag=table.endedAt?'span':'button';
  const control=table.endedAt?' role="img"':' type="button" data-yard-remove="'+index+'" title="取出这颗骰子"';
  const label=table.endedAt?'第'+(index+1)+'颗，'+face+'点':'取出第'+(index+1)+'颗，'+face+'点';
- const earth='<svg class="yard-die-earth" viewBox="0 0 64 24" aria-hidden="true" focusable="false"><ellipse cx="31" cy="16" rx="25" ry="5" fill="#b49b78" opacity=".24"/><path d="M8 18q12 5 30 1" fill="none" stroke="#b79873" stroke-width="1.2" opacity=".65"/><g class="yard-soil-crumbs" fill="#b2946c" opacity=".65"><ellipse cx="4" cy="17" rx="2.5" ry="1.2"/><ellipse cx="54" cy="14" rx="2" ry="1.3"/><ellipse cx="60" cy="20" rx="1.4" ry=".9"/></g><path d="m49 19 2-5m-2 5-3-4" fill="none" stroke="#919b73" stroke-width="1.25" stroke-linecap="round"/></svg>';
- return '<'+tag+' class="yard-die'+(arriving?' is-arriving':'')+'"'+control+' aria-label="'+label+'">'+earth+'<span class="yard-die-object">'+dieArt(face,{placed:true})+'</span></'+tag+'>';
+ const earth='<svg class="yard-die-earth" viewBox="0 0 64 24" aria-hidden="true" focusable="false"><ellipse cx="31" cy="16" rx="25" ry="5" fill="#b49b78" opacity=".24"/><path class="yard-soil-front" d="M0 16Q9 12 18 15T37 14Q48 12 64 16V24H0Z" fill="#e6cebc"/><path d="M8 18q12 5 30 1" fill="none" stroke="#b79873" stroke-width="1.2" opacity=".65"/><g class="yard-soil-crumbs" fill="#b2946c" opacity=".65"><ellipse cx="4" cy="17" rx="2.5" ry="1.2"/><ellipse cx="54" cy="14" rx="2" ry="1.3"/><ellipse cx="60" cy="20" rx="1.4" ry=".9"/></g><path d="m49 19 2-5m-2 5-3-4" fill="none" stroke="#919b73" stroke-width="1.25" stroke-linecap="round"/></svg>';
+ return '<'+tag+' class="yard-die'+(arriving?' is-arriving':'')+'"'+control+' aria-label="'+label+'"><span class="yard-die-object">'+dieArt(face,{placed:true})+'</span>'+earth+'</'+tag+'>';
 }
 function renderYardDice(){
  const host=$('yardDice'),known=Array.isArray(table.yardDice);
  const signature=JSON.stringify([table.yardDice,yard,!!table.endedAt]);
  if(host.dataset.diceSignature===signature)return;
  host.dataset.diceSignature=signature;
+ host.dataset.diceCount=known?String(table.yardDice.length):'unknown';
  const previous=lastRenderedYardDice;
  const added=known&&previous!==null&&table.yardDice.length>previous.length&&previous.every((face,index)=>table.yardDice[index]===face);
  host.innerHTML=known?table.yardDice.map((face,index)=>gardenDieMarkup(face,index,added&&index>=previous.length)).join(''):'<button type="button" class="yard-repair" id="repairYard" '+(table.endedAt?'disabled':'')+'>'+yard+' 点 · 补录骰面</button>';
@@ -1013,9 +1023,9 @@ function renderDogs() {
  const focused=document.activeElement?.dataset?.slotKey;
  const unscored=table.cards.filter(c=>!c.scored),scored=table.cards.filter(c=>c.scored);
  $('dogs').innerHTML=unscored.map(card=>{
-  const storedPose=DOG_ART.poses[card.pose],pose=storedPose?.slots[String(card.faces.length)]?storedPose:DOG_ART.poses.find(p=>p.slots[String(card.faces.length)]),positions=pose.slots[String(card.faces.length)];
+  const storedPose=DOG_ART.poses[card.pose],pose=storedPose?.slots[String(card.faces.length)]?storedPose:DOG_ART.poses.find(p=>p.slots[String(card.faces.length)]);
   const complete=card.filled.every(Boolean),name=dogNameText(card);
-  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-figure" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" style="--slot-x:'+positions[i][0]*100+'%;--slot-y:'+positions[i][1]*100+'%" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span class="pack-card-status">'+dogBonusMarkup(card)+(complete?'<span>待计分</span>':'')+'</span></div></article>';
+  return '<article class="pack-card'+(complete?' is-complete':'')+'" data-dog-id="'+card.id+'" style="--card-tone:'+['var(--mist-blue)','var(--mint-paper)','var(--peach-paper)','var(--mist-lilac)'][card.pose%4]+'"><div class="pack-card-heading"><div><span class="pack-number">'+String(table.cards.indexOf(card)+1).padStart(2,'0')+'</span><h3>'+dogNameMarkup(card)+'</h3></div><button class="icon-button remove-dog" data-remove="'+card.id+'" aria-label="'+escapeHTML('移除狗牌：'+name)+'" '+(table.endedAt?'disabled':'')+'>×</button></div><div class="pack-card-body"><div class="pack-figure" role="img" aria-label="'+pose.label+'的斑点狗">'+dogSprite(pose.id)+'</div><div class="pack-slots" role="group" aria-label="'+escapeHTML(name+'的点数')+'">'+card.faces.map((face,i)=>'<button type="button" class="card-slot '+(card.filled[i]?'is-filled':'')+'" data-dog="'+card.id+'" data-slot="'+i+'" data-slot-key="'+card.id+':'+i+'" aria-pressed="'+card.filled[i]+'" aria-label="'+escapeHTML(name+'，第'+(i+1)+'格，'+face+'点，'+(card.filled[i]?'已填':'空位'))+'" '+(table.endedAt?'disabled':'')+'>'+(card.filled[i]?dieArt(face,{placed:true}):emptySpot(face))+'</button>').join('')+'</div></div><div class="pack-card-foot"><span class="pack-progress" aria-label="已填'+card.filled.filter(Boolean).length+'格，共'+card.faces.length+'格">'+card.filled.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</span><span class="pack-card-status">'+dogBonusMarkup(card)+(complete?'<span>待计分</span>':'')+'</span></div></article>';
  }).join('');
  $('dogs').classList.toggle('one-dog',unscored.length===1);
  $('scoredDogs').hidden=scored.length===0;
@@ -1640,7 +1650,12 @@ function updateActionParameterRow(row, definition) {
   } else if (definition.kind === 'dig') {
     if(!Array.isArray(table.yardDice)){nodes.control.innerHTML='<button type="button" class="yard-repair" data-repair-yard>补录骰面</button>';return;}
     const result=Game.applyDig(table.yardDice,params.digSteps,params.paws),locked=result.bust||result.used>=params.paws;
-    nodes.control.innerHTML='<div class="dig-dice">'+result.dice.map((face,index)=>'<div class="dig-die"><button type="button" data-dig-index="'+index+'" data-dig-delta="-1" aria-label="第'+(index+1)+'颗'+face+'点减一'+(face===1?'，移除骰子':'')+'" '+(locked?'disabled':'')+'>−</button><span>'+dieArt(face)+'</span><button type="button" data-dig-index="'+index+'" data-dig-delta="1" aria-label="第'+(index+1)+'颗'+face+'点加一" '+(locked||face===6?'disabled':'')+'>＋</button></div>').join('')+'</div><div class="dig-tools"><span class="micro">'+sumNeed(result.dice)+' / 7 点'+(result.bust?' · BUST':'')+'</span><button type="button" data-dig-back '+(!params.digSteps.length?'disabled':'')+'>回退一步</button><button type="button" data-dig-reset '+(!params.digSteps.length?'disabled':'')+'>重置调整</button></div>';
+    const selected=Math.max(0,Math.min(Number(row.dataset.digSelectedIndex)||0,result.dice.length-1));
+    row.dataset.digSelectedIndex=String(selected);
+    const face=result.dice[selected],label=face?'第'+(selected+1)+'颗'+face+'点':'没有可调整的骰子';
+    nodes.control.innerHTML='<div class="dig-dice dig-selector" role="group" aria-label="选择要调整的庭院骰子">'+result.dice.map((value,index)=>'<button type="button" class="dig-select" data-dig-select="'+index+'" aria-pressed="'+(index===selected)+'" aria-label="第'+(index+1)+'颗'+value+'点">'+dieArt(value)+'<small class="dig-die-number" aria-hidden="true">'+(index+1)+'</small></button>').join('')+'</div>'+
+      '<div class="dig-adjust" role="group" aria-label="调整所选骰子"><button type="button" class="dig-adjust-button" data-dig-index="'+selected+'" data-dig-delta="-1" aria-label="'+label+'减一'+(face===1?'，移除骰子':'')+'" '+(locked||!face?'disabled':'')+'>−</button><span class="dig-selected">'+(face?'<small>第 '+(selected+1)+' 颗</small><span class="dig-selected-die">'+dieArt(face)+'</span>':'<small>庭院已清空</small>')+'</span><button type="button" class="dig-adjust-button" data-dig-index="'+selected+'" data-dig-delta="1" aria-label="'+label+'加一" '+(locked||!face||face===6?'disabled':'')+'>＋</button></div>'+
+      '<div class="dig-tools"><span class="micro">'+sumNeed(result.dice)+' / 7 点'+(result.bust?' · BUST':'')+'</span><button type="button" data-dig-back '+(!params.digSteps.length?'disabled':'')+'>回退一步</button><button type="button" data-dig-reset '+(!params.digSteps.length?'disabled':'')+'>重置调整</button></div>';
   } else if (definition.kind === 'derived') {
     const count=Number(value);
     nodes.output.innerHTML='<span class="sr-only">'+(count?count+'枚爪印':'无爪印')+'</span>'+pawMarks(count);
@@ -1725,6 +1740,13 @@ function bindActionControls() {
   host.addEventListener('click', event => {
     const stop=event.target.closest('[data-stop-action]');if(stop){stopPendingAction(stop);return;}
     const repair=event.target.closest('[data-repair-yard]');if(repair){openYardDraft('repair',[],repair);return;}
+    const selection=event.target.closest('[data-dig-select]');
+    if(selection&&host.contains(selection)){
+      const row=selection.closest('[data-param-key="digSteps"]');
+      if(!row)return;
+      row.dataset.digSelectedIndex=selection.dataset.digSelect;updateExtra();
+      host.querySelector('[data-dig-select="'+row.dataset.digSelectedIndex+'"]')?.focus({preventScroll:true});return;
+    }
     const step=event.target.closest('[data-dig-delta]'),back=event.target.closest('[data-dig-back]'),reset=event.target.closest('[data-dig-reset]');
     if(step||back||reset){
       const target=step||back||reset;if(target.disabled||!Array.isArray(table.yardDice))return;
@@ -1732,8 +1754,9 @@ function bindActionControls() {
       if(step)steps.push({index:Number(step.dataset.digIndex),delta:Number(step.dataset.digDelta)});else if(back)steps.pop();else steps.length=0;
       try{Game.applyDig(table.yardDice,steps,params.paws);}catch(error){notifyTable(error.message);return;}
       rememberChange('调整 Dig 骰子');params.digSteps=steps;recalc();
-      const selector=step?'[data-dig-index="'+step.dataset.digIndex+'"][data-dig-delta="'+step.dataset.digDelta+'"]':back?'[data-dig-back]':'[data-dig-reset]';
-      (host.querySelector(selector+':not(:disabled)')||host.querySelector('[data-dig-back]:not(:disabled)')||$('actionBustLine')).focus({preventScroll:true});return;
+      const selector=step?'[data-dig-delta="'+step.dataset.digDelta+'"]':back?'[data-dig-back]':'[data-dig-reset]';
+      const selectedDie=host.querySelector('[data-dig-select][aria-pressed="true"]'),adjustment=host.querySelector('[data-dig-delta]:not(:disabled)');
+      (host.querySelector(selector+':not(:disabled)')||(step?selectedDie:adjustment)||selectedDie||adjustment||host.querySelector('[data-dig-back]:not(:disabled)')||$('detailName')).focus({preventScroll:true});return;
     }
     const button = event.target.closest('button[data-p][data-value]');
     if (button && host.contains(button)) applyActionParameter(button.dataset.p, button.dataset.value);
@@ -1981,13 +2004,17 @@ function paintOutcome(prefix,mode){
   const markup=other.map(count=>'<button type="button" class="secondary-button" data-outcome="'+count+'" data-mode="scavenge" aria-label="记录实际填上 '+count+' 颗">'+count+' 颗</button>').join('');
   if(choices.innerHTML!==markup)choices.innerHTML=markup;
   $('chooseSpots').hidden=ended||!(needsSpots||d.awaitingRefill);$('chooseSpots').textContent=d.awaitingRefill?'补新狗牌 ＋':'Choose spots ↑';
-  const waiting=Game.pendingAction(table),different=waiting&&(waiting.mode!==mode||waiting.kind!=='preparation'&&mode!=='retrieve'&&!PipSettlement.chainContinuation(table,mode,params));
-  $('continueAction').hidden=ended||!different;
-  if(different)$('continueAction').textContent=sourceLabel(waiting.mode)+' · '+(waiting.kind==='preparation'?'投掷 '+waiting.stages[0]+' 颗':waiting.mode==='retrieve'?'续掷 2 颗':'第 '+(waiting.end+1)+' 批')+' →';
+  renderContinuation(mode);
  }
  const needsPreparation=!ended&&!finishedPack&&!!prefix&&['trot','howl'].includes(mode)&&!PipCaptionUI.preludeReady(mode);
  if(needsPreparation){get('fillGrid').hidden=true;get('bustLine').hidden=true;get('unknownNote').hidden=true;get('scope').textContent=mode==='trot'?'记下移动或选择不移动，再看投掷结果。':'录入抽到的狗牌，再看投掷结果。';$('actionChoice').hidden=true;}
  else PipCaptionUI.renderPlan(mode,d);
+}
+function renderContinuation(mode=active||'normal'){
+ const waiting=Game.pendingAction(table);
+ const different=waiting&&(waiting.mode!==mode||waiting.kind!=='preparation'&&mode!=='retrieve'&&!PipSettlement.chainContinuation(table,mode,params));
+ $('continueAction').hidden=!!table.endedAt||!different;
+ if(different)$('continueAction').textContent=sourceLabel(waiting.mode)+' · '+(waiting.kind==='preparation'?'投掷 '+waiting.stages[0]+' 颗':waiting.mode==='retrieve'?'续掷 2 颗':'第 '+(waiting.end+1)+' 批')+' →';
 }
 function renderActionRule(){
  if(!active)return;
@@ -2150,6 +2177,7 @@ function recalc(){
  $('scope').hidden=total===0;
  if(!table.cards.length&&yard===0)$('bustLine').hidden=true;
  if(active){updateExtra();paintOutcome('action',active);}
+ renderPlayWorkspace();
  PipCaptionUI.renderPreparation();PipCaptionUI.renderRecording();
  renderSessionControls();saveTable();
 }
@@ -2416,11 +2444,25 @@ function renderCategories(){
   b.setAttribute('aria-controls','actionCards');b.textContent=categoryNames[id];bar.append(b);
  }
 }
+function renderPlayWorkspace(){
+ const selected=!!active,browsing=!selected&&!!currentGroup,normal=!selected&&!currentGroup;
+ const boneOnly=selected&&['beg','chew','gobble','stay'].includes(active);
+ $('trickModule').dataset.view=selected?'action':browsing?'browse':'roll';
+ $('rollMode').setAttribute('aria-pressed',String(normal));
+ $('playControls').hidden=browsing||boneOnly;
+ $('playControls').dataset.mode=selected?'action':'roll';
+ $('diceControl').hidden=!normal;
+ $('bonesControl').hidden=boneOnly;
+ $('outcomes').hidden=!normal;
+ $('actionOutcomes').hidden=!selected;
+ renderContinuation();
+}
 function renderActionPanel(){
  const selected=!!active;
- $('actionEmpty').hidden=!!currentGroup;
+ $('actionEmpty').hidden=true;
  $('actionCards').hidden=!currentGroup||selected;
  $('actionDetail').hidden=!selected;
+ renderPlayWorkspace();
  const keys=Object.keys(category).filter(k=>category[k]===currentGroup);
  $('categorySummary').textContent=currentGroup?categoryNames[currentGroup]+' · '+keys.length+' cards':'22 cards · 5 groups';
  const home=$('actionHome'),homeLabel=currentGroup?'返回行动分类':'返回桌面';
@@ -2434,17 +2476,26 @@ function renderActionPanel(){
   cards.append(b);
  }
  if(selected){
+  const rules=$('actionRules');
+  if(rules.dataset.action!==active){rules.open=false;rules.dataset.action=active;}
   const [cn,...en]=labels[active][0].split(' ');
   $('detailName').innerHTML=cn+'<span>'+en.join(' ')+'</span>';
   $('detailArt').innerHTML=puppy(actionIllustrations[active],'detail-portrait');
+  $('actionSummary').textContent=summaries[active];
   updateExtra();renderActionRule();
- }
+ }else $('actionRules').open=false;
 }
 $('trickGroups').addEventListener('click',e=>{
  const button=e.target.closest('button[data-group]');if(!button)return;
- const id=button.dataset.group;currentGroup=currentGroup===id?null:id;active=null;
+ const id=button.dataset.group;currentGroup=currentGroup===id&&!active?null:id;active=null;
  renderCategories();renderActionPanel();saveTable();
  $('trickGroups').querySelector('[data-group="'+id+'"]').focus({preventScroll:true});
+});
+$('rollMode').addEventListener('click',()=>{
+ if(pending||yardDraft)return;
+ closeBuilder(false);active=null;currentGroup=null;
+ renderCategories();renderActionPanel();recalc();
+ $('rollMode').focus({preventScroll:true});
 });
 $('actionCards').addEventListener('click',e=>{
  const button=e.target.closest('button[data-action]');if(!button)return;

@@ -1,5 +1,14 @@
 # Release notes
 
+## [1.0.14] — 2026-12-06
+
+- Rebuilt the board for compact phone and tablet use: a large Yard total beside the soil, shallower burial space, square dog cards with a separate dice area, and a compact Bone pool.
+- Combined ordinary Roll and the 22 Actions into one operation panel. The selected mode shows its own settings and results, with complete rules available in place.
+- Kept pending-action continuation available from Roll and category browsing, while preserving the action's remaining batches and selected plan.
+- Made Dogpile's source dice use the full control width. Dig now selects one Yard die and adjusts it with shared controls; resetting or undoing adjustments keeps keyboard focus on an available control.
+
+[1.0.14]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.14
+
 ## [1.0.13] — 2026-12-06
 
 This public update from 1.0.11 includes the changes prepared in 1.0.12.
