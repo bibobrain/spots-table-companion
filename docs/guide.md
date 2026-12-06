@@ -6,11 +6,11 @@ Use Pip & Paw beside the physical game. Match the displayed dogs, Yard and Bone 
 
 ## The board and operation panel
 
-The large number to the left of the Yard is its total. Tap a buried die to take it out, or a face below the Yard to add one. Each square dog card has a separate dice area beside its drawing. **Bone pool** holds the stock.
+The large number to the left of the Yard is its total. Tap a buried die to take it out, or a face below the Yard to add one. Each dog card has a separate dice area beside its drawing. **Bone pool** holds the stock.
 
 **Roll & Action** is the shared operation panel. **Roll** shows the ordinary Dice count and Bones Use. Selecting an Action shows its own required settings and results; its fixed or derived dice count comes from that Action. Beg, Chew, Gobble and Stay show their Bone result without roll controls. The short Action summary stays visible, and **规则** opens the complete steps.
 
-Phones use two dog cards per row. Wider tablets place the board and operation panel beside each other. Full rules, preparation and the journal open where they are used.
+Phones use one short, wide dog card per row, with the illustration on the left and dice on the right. Tablets show two cards per row. The board and operation panel sit beside each other when there is enough width. Full rules, preparation and the journal open where they are used.
 
 ## Probabilities and frequencies
 

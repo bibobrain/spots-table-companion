@@ -1,5 +1,13 @@
 # Release notes
 
+## [1.0.15] — 2026-12-06
+
+- Restored more space for the dog illustrations, headings and rewards. Phones use short, wide dog cards; tablets show two cards per row, with a separate dice area on every card.
+- Gave the Yard, Bone pool and Action details more breathing room. Action cards again lead with their illustrations above the name and summary.
+- Kept the prominent Yard total, shared Roll & Action controls, pending-action continuation and Dig adjustments from the compact layout.
+
+[1.0.15]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.15
+
 ## [1.0.14] — 2026-12-06
 
 - Rebuilt the board for compact phone and tablet use: a large Yard total beside the soil, shallower burial space, square dog cards with a separate dice area, and a compact Bone pool.

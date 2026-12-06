@@ -1,6 +1,6 @@
 # Pip & Paw 1.0 · 中文说明
 
-**[开始游戏](https://bibobrain.github.io/spots-table-companion/)** · **[下载](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.14)** · **[English](../README.md)** · **[详细指南](guide.md)**
+**[开始游戏](https://bibobrain.github.io/spots-table-companion/)** · **[下载](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.15)** · **[English](../README.md)** · **[详细指南](guide.md)**
 
 Pip & Paw 是《Spots / 狗运当头》的免费非官方桌边助手。把实体桌面的狗牌、骰子和骨头录入页面，就能查看下一步的结果分布，并把这一局的经过留在同一个面板里。
 
@@ -14,7 +14,7 @@ Pip & Paw 是《Spots / 狗运当头》的免费非官方桌边助手。把实�
 4. 掷完实体骰子后，先选对应结果，再确认实际填入和埋入的骰子。这样记录会保留行动前的牌面与参数。
 5. 每一步都能在「本局」回看；用 **Undo / Redo** 撤回或重做本页中的变化。
 
-Yard 左侧的大数字是当前总点数。狗牌采用方形，点面集中在狗图右侧的留白处；手机每行两张，较宽的平板把桌面和操作区并排显示。
+Yard 左侧的大数字是当前总点数。狗图和点面各有自己的空间，点数集中在狗图右侧。手机每行一张横向短卡，平板每行两张；屏幕足够宽时，桌面和操作区并排显示。狗狗、骨头池和行动插图留有更舒展的空间，操作仍集中在 Roll & Action 中。
 
 ## 狗狗怎样计分
 
