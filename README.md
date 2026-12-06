@@ -2,7 +2,7 @@
 
 *A little company at the table.*
 
-**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.11)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
+**[Play](https://bibobrain.github.io/spots-table-companion/)** · **[Download](https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.13)** · **[中文说明](docs/README.zh-CN.md)** · **[Guide](docs/guide.md)**
 
 A free, unofficial companion for **Spots**. Match your dog cards and Yard, explore the odds of your next move, and keep a small journal of your game.
 
@@ -14,12 +14,14 @@ A free, unofficial companion for **Spots**. Match your dog cards and Yard, explo
 2. **Explore a move.** Choose an ordinary **Roll** or one of **22 Actions**, then set its parameters and Bones use. Roll your physical dice when you are ready.
 3. **Keep the moment.** Select the result and confirm the placements. When every unscored dog is full, the group scores automatically. Undo and Redo let you revisit a recorded change.
 
+For Scavenge, open **记录其他填格结果** when voluntary discards produce a fill count missing from the probability cards. Fill matching empty spaces first, then bury the remaining retained dice. The record keeps the actual placements and Bone balance; choices outside the displayed probability policy carry no result probability or rarity award. Retrieve names the fixed die's face if its placement is missing from the settlement.
+
 ## A small journal, with character
 
 - **The whole game in one panel.** **Strategy** and **Rarest** sit above **Achievement** and **Action**. Open a supporting step, then use **Back** to return to the same reading.
 - **145 captions, matched to the moment.** Choices, outcomes and longer sequences have their own conditions. Each strategy's evidence disclosure explains its frequency and links to every matching Action.
 - **Room for the words.** Short source notes open in compact white bubbles, only where a phrase needs context.
-- **Quiet materials.** Fine borders, subtle surfaces and a soft sheen distinguish rarity. Possible outcomes keep the same visual weight, including **0** and **5+**.
+- **Quiet materials.** Safe-result cards use pale gold for **稀有 (10%–<20%)**, amethyst for the rarer **罕见 (1%–<10%)**, and diamond for **极罕见 (0% < p < 1%)**. Amethyst has a slow, soft reflection; reduced-motion settings keep it still. Possible outcomes keep the same visual weight, including **0** and **5+**.
 
 ![The current-game journal: strategy readings and the rarest result](docs/images/journal.jpg)
 

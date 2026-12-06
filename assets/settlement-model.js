@@ -263,6 +263,41 @@
     return counts;
   }
 
+  function scavengePhysicalOutcomes(need, yard, originalYard, engine, visit) {
+    const kept = [0,0,0,0,0,0];
+    for (const row of engine.hist(4)) {
+      function retain(face) {
+        if (face === 6) {
+          const result = engine.process(kept,need,yard,'normal',{});
+          if (!result.bust) visit(result);
+          return;
+        }
+        // Only faces below the original Yard may be discarded. Every other
+        // die from this four-die roll must be kept and placed or buried.
+        const first = face + 1 < originalYard ? 0 : row.c[face];
+        for (let count = first; count <= row.c[face]; count++) {
+          kept[face] = count; retain(face + 1);
+        }
+      }
+      retain(0);
+    }
+  }
+  function scavengePhysicalBurials(need, target, yard, originalYard, engine) {
+    const burials = [];
+    scavengePhysicalOutcomes(need,yard,originalYard,engine,result=>{
+      if (same(result.need,target)) burials.push(result.buriedDice);
+    });
+    return burials;
+  }
+  function scavengeFillCounts(before, engine) {
+    if (!before || !Number.isInteger(before.yard) || before.yard < 2 || before.yard > 7 ||
+        !diceValid(before.yardDice) || total(before.yardDice) !== before.yard) return [];
+    const need = engine.needs(before), gaps = total(need), counts = new Set();
+    if (!gaps) return [];
+    scavengePhysicalOutcomes(need,before.yard,before.yard,engine,result=>counts.add(gaps-total(result.need)));
+    return [...counts].sort((a,b)=>a-b);
+  }
+
   function analyze(p, work, engine) {
     const counts = countsFor(p, work);
     const invalid = (reason, verified = true) => burialReport(p.baseYard, [], [], reason, verified);
@@ -310,7 +345,7 @@
 
     let need = engine.needs(work), baseYard = p.baseYard;
     if (p.mode === 'retrieve' && p.params.retrieveStage !== 'roll' && p.firstHit) {
-      if (need[p.params.top-1] < 1 || (p.type !== 'bust' && counts[p.params.top-1] < 1)) return finish(invalid('请先选中取回骰子对应的空位。'));
+      if (need[p.params.top-1] < 1 || (p.type !== 'bust' && counts[p.params.top-1] < 1)) return finish({...invalid('请先选中取回骰子对应的空位。'),requiredFixedFace:p.params.top});
       if (p.type !== 'bust') counts[p.params.top-1]--;
       need = need.slice(); need[p.params.top-1]--;
     }
@@ -405,7 +440,10 @@
     if (p.type !== 'unknown' || p.chain) for (const state of states.values()) terminal(state);
     const rows = [...burialMasks.values()], burials = rows.map(row => row.dice);
     const compatible = withinBudget ? rows.filter(row => has(row.used,p.spent)).map(row => row.dice) : [];
-    return finish(burialReport(baseYard, burials, compatible, compatible.length ? '' : mismatchText));
+    // Optional Scavenge retention broadens physical support, not the reference
+    // strategy or its spending trace used for probability qualification.
+    const physical = p.mode === 'scavenge' ? scavengePhysicalBurials(need,target,baseYard,p.before.yard,engine) : burials;
+    return finish(burialReport(baseYard, physical, compatible, compatible.length ? '' : mismatchText));
   }
 
   function matchesBurial(p, result) {
@@ -589,5 +627,5 @@
     return {safe,safeBurials,bust};
   }
 
-  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,costPlan,settlementPlan,bustPlan,retrieveContinuation,chainContinuation,chainSpec});
+  return Object.freeze({analyze,matchesBurial,matchesProbability,normalizedProbability,traceTrackPolicy,costPlan,settlementPlan,bustPlan,retrieveContinuation,chainContinuation,chainSpec,scavengeFillCounts});
 }));

@@ -20,7 +20,9 @@ Open **判定依据** beside a strategy count to see its condition and opportuni
 
 The numerator counts matches for that exact caption, even when its condition is narrower than the general strategy. Inside **判定依据**, **命中记录** links to every matching Action by its journal step number and Action name. For a continuous reading, these are the steps where its condition became true; the earlier steps that led to it remain in the timeline. The separate **最近一次** link opens the most recent match. A higher fraction across two different opportunity sets does not rank which strategy is better.
 
-The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability fill and reward buttons are omitted; tiny positive outcomes remain available. A manual BUST can still record what happened outside the modeled safe paths, but receives no comparable outcome probability or rarity award. Deterministic placements do not receive an invented random probability.
+The **5+** result combines all qualifying counts above four. The recorded event still keeps the actual number filled. Exact zero-probability fill and reward cards are omitted; tiny positive outcomes remain available. Scavenge provides a separate **记录其他填格结果** entry for voluntary discards that produce a fill count absent from its probability cards. A manual BUST can also record what happened outside the modeled safe paths. Results outside the selected policy receive no comparable outcome probability or rarity award. Deterministic placements do not receive an invented random probability.
+
+The **投掷前** disclosure includes applicable captions for verified plans with exactly 0% or 100% BUST risk. A tiny positive risk still counts as a risk.
 
 ### How strategy readings are counted
 
@@ -51,7 +53,9 @@ The five ordinary bands use these strict boundaries:
 | 少见 | 20% ≤ p < 50% |
 | 常见 | 50% ≤ p ≤ 100% |
 
-Rarity appears through the card's material and a short label. BUST keeps its own visual treatment across the bands. The preview uses only these five ordinary bands.
+Safe-result cards use **pale gold for 稀有**, **amethyst for the rarer 罕见**, and **diamond for 极罕见**. Pale gold has a quiet, static surface. Amethyst adds a broad, soft reflection over 28 seconds and a fine edge glint over 22 seconds; its corner facets stay fixed. Reduced-motion settings keep both reflections still. The diamond material and its motion retain their existing treatment.
+
+The short rarity label and probability remain visible alongside the material. BUST keeps its red treatment across the bands. The yellow and purple Action category colors continue to identify their existing Action groups. The preview uses only these five ordinary rarity bands.
 
 The unique **23H59M60S** Achievement appears only after a verified result with **0 < p < 0.1%** actually occurs. Exactly 0.1% does not qualify. Zero, missing or unsupported probabilities do not qualify either.
 
@@ -67,6 +71,14 @@ When a recorded result both spends and earns Bones, its receipt and journal deta
 
 The displayed plan probability describes an outcome category under the selected policy. It does not describe the chance of spending exactly a particular number of Bones. A result outside that policy's supported paths is excluded from rarity comparisons. A stage that stops to score has its own probability; later stages require the actual replacement cards before calculation can continue.
 
+## Choosing which Scavenge dice to keep
+
+Use the Yard total **before** the four-die throw as the discard threshold. You may discard any of the dice below that number; keep all the others. Place the retained dice in matching empty spaces or bury them in the Yard.
+
+The app's placement policy fills matching spaces before burying the remaining retained dice. If your voluntary discards produce a fill count absent from the probability cards, open **记录其他填格结果** and select the actual count. Confirm the filled spaces and buried dice using that placement policy. Retention choices outside the probability policy remain in the journal without a result probability or rarity award.
+
+For example, with Yard 6 and a dog needing only 2 and 3, a throw of four 1s permits discarding three and burying the retained 1. Record zero filled spaces and Yard 6 → 7.
+
 ## Scoring and sequence actions
 
 A full dog stays unscored while another unscored dog still has empty spaces. The last placement that fills **every unscored dog** scores the group immediately and shows 「全部狗狗已记分」. This also applies to manual placement and Trot's moved die.
@@ -78,7 +90,7 @@ When an action continues after scoring, enter one actual replacement dog for eac
 | Walk, Run, Chase, Roll Over, Bolt | Continue at the remaining batch after scoring and replacement cards. Earlier segments stay recorded. |
 | Roll Over with an empty Yard | Choose the optional single die to make a throw. Choosing no extra die creates no result and spends no Bones. |
 | Roll Over after a scoring checkpoint | Keep the newly established Yard; do not reroll that same Yard a second time. |
-| Retrieve fixed placement | Spend no Bones for the fixed die. If it scores the group, enter required replacement dogs before the two-die continuation. |
+| Retrieve fixed placement | Include the fixed die's actual space in the settlement selection; a missing placement names the required face. Spend no Bones for this die. If it scores the group, enter required replacement dogs before the two-die continuation. |
 | Retrieve completing the sixth dog | Finish at the fixed placement. There is no replacement dog or two-die continuation. |
 | Howl preparation | Enter the new dog, unless six cards are already present, then complete the required throw. |
 | Trot preparation | Record the actual die and destination, or choose not to move a die, then complete the required throw. |

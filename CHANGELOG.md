@@ -1,5 +1,25 @@
 # Release notes
 
+## [1.0.13] — 2026-12-06
+
+This public update from 1.0.11 includes the changes prepared in 1.0.12.
+
+- Reassigned safe-result materials: pale gold for 稀有 (10% ≤ p < 20%), amethyst for the rarer 罕见 (1% ≤ p < 10%). The diamond tier and the yellow/purple Action categories retain their existing roles.
+- Gave amethyst a soft 28-second surface reflection and a fine 22-second edge glint, with fixed corner facets. Reduced-motion settings keep the reflections still.
+- Let legal Scavenge retention choices settle with matching spaces filled first, including fill counts reached through 「记录其他填格结果」. Records keep their actual placements and Bone balance; results outside the displayed probability policy receive no result probability or rarity award.
+- Made Retrieve name the fixed die's face when its placement is missing from the settlement.
+- Corrected pre-roll captions for exactly safe and certain-BUST plans affected by floating-point residue. Tiny positive risks still count as risks.
+- Improved the contrast of Action details and small BUST rarity labels.
+
+[1.0.13]: https://github.com/bibobrain/spots-table-companion/releases/tag/v1.0.13
+
+## 1.0.12 — 2026-12-05 · Development checkpoint
+
+- Allowed legal Scavenge retention choices to settle independently of the calculation policy. Added a separate entry for actual fill counts absent from the probability cards; results outside the policy keep their real placements and inventory without a probability or rarity award.
+- Made Retrieve settlement name the fixed die's face, including the correction shown when its placement is missing.
+- Restored applicable pre-roll captions for certain-safe and certain-BUST plans affected by floating-point residue. Tiny positive risks remain positive.
+- Deepened Action-detail text and small BUST rarity labels for clearer reading. Preserved the shallow, slow gold surface and edge effects.
+
 ## [1.0.11] — 2026-12-05
 
 - Kept an adjusted, compatible Bolt continuation when browsing another Action and returning to the unfinished batch.

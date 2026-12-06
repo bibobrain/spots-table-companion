@@ -39,11 +39,14 @@
   const countFilled=cards=>sum(cards.filter(c=>!c.scored).map(c=>c.filled.filter(Boolean).length));
   const full=cards=>cards.filter(c=>!c.scored&&c.filled.every(Boolean));
   function distributionRisk(d,allowUnknown=false){
-    const valid=p=>typeof p==='number'&&Number.isFinite(p)&&p>=0&&p<=1,unknown=d?.unknown===undefined?0:d.unknown;
-    if(!d||(d.invalid!==undefined&&d.invalid!==false)||d.resource!=null||!Array.isArray(d.fills)||!d.fills.length||
-      !d.fills.every(valid)||!valid(d.bust)||!valid(unknown)||!allowUnknown&&unknown>1e-9||
-      Math.abs(sum(d.fills)+d.bust+unknown-1)>1e-6)return null;
-    return d.bust;
+    // Read the same boundary residue as recorded plans; keep in-range odds exact.
+    const probability=p=>typeof p==='number'&&Number.isFinite(p)&&p>=-RISK_EPSILON&&p<=1+RISK_EPSILON?
+      Math.min(1,Math.max(0,p)):null;
+    if(!d||(d.invalid!==undefined&&d.invalid!==false)||d.resource!=null||!Array.isArray(d.fills)||!d.fills.length)return null;
+    const fills=d.fills.map(probability),bust=probability(d.bust),unknown=probability(d.unknown===undefined?0:d.unknown);
+    if(fills.some(p=>p===null)||bust===null||unknown===null||!allowUnknown&&unknown>1e-9||
+      Math.abs(sum(fills)+bust+unknown-1)>1e-6)return null;
+    return bust;
   }
   function planDice(mode,p,b,need){
     const paws=sum(b.cards.filter(c=>!c.scored).map(c=>Math.max(0,c.faces.length-2)));
